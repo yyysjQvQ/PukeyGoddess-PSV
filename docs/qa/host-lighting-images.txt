@@ -1,0 +1,4 @@
+pick 15 painting pairs, affected pixels 2486 to 2829
+cup 15 painting pairs, affected pixels 1157 to 1682
+counter 15 painting pairs, affected pixels 3899 to 3987
+90 frames. All cup scenes keep character colour, including the fourth stage with the optional filter.

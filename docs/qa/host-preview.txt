@@ -1,0 +1,75 @@
+PGST Vita 0.9.13, check
+Host GL NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2
+Fixed 30 FPS, frame interval 33367 us
+Short effects: 32 cached, 274816 bytes in 0.47 ms
+Content ready, 1442 text entries, 891 sounds, 83 clips
+Scene 60.0 MiB materials, 878 batches, counter 1, 73 ms
+preview 180 frames, screen 4, phase 0
+preview 360 frames, screen 5, phase 0
+preview 540 frames, screen 5, phase 0
+preview 720 frames, screen 5, phase 0
+Start entrance walk frame 742
+preview 900 frames, screen 6, phase 0
+Sticks entrance frames=177 distance=489.9 cm yaw=70.7 deg maxStep=3.77 cm pos=53.8,18.2,189.7
+First dialogue frame 1012
+preview 1080 frames, screen 5, phase 0
+turn 1 player=0 foe=0 bottles 2/1/2
+preview 1260 frames, screen 10, phase 1
+preview 1440 frames, screen 10, phase 3
+preview 1620 frames, screen 10, phase 9
+preview 1800 frames, screen 10, phase 11
+preview 1980 frames, screen 10, phase 13
+turn 2 player=5 foe=1 bottles 1/2/2
+preview 2160 frames, screen 10, phase 1
+preview 2340 frames, screen 10, phase 8
+preview 2520 frames, screen 10, phase 11
+preview 2700 frames, screen 10, phase 12
+result 1 player=6 foe=6 coins=156 time=91.2
+preview 2880 frames, screen 5, phase 12
+preview 3060 frames, screen 5, phase 12
+preview 3240 frames, screen 5, phase 12
+Start victory walk frame 3379
+preview 3420 frames, screen 6, phase 12
+preview 3600 frames, screen 6, phase 12
+Sticks paintings frames=364 distance=824.8 cm yaw=286.7 deg maxStep=3.77 cm pos=114.2,-12.9,186.0
+preview 3780 frames, screen 6, phase 12
+Sticks soul frames=513 distance=1195.1 cm yaw=397.0 deg maxStep=3.77 cm pos=-256.0,-3.0,186.0
+Inspect soul frame 3874
+preview 3960 frames, screen 8, phase 12
+preview 4140 frames, screen 5, phase 12
+preview 4320 frames, screen 5, phase 12
+Soul result closed frame 4406
+Sticks back at bar frames=604 distance=1453.8 cm yaw=414.4 deg maxStep=3.77 cm pos=2.3,10.0,186.0
+preview 4500 frames, screen 6, phase 12
+preview 4680 frames, screen 5, phase 12
+preview 4860 frames, screen 5, phase 12
+preview 5040 frames, screen 5, phase 12
+preview 5220 frames, screen 5, phase 12
+preview 5400 frames, screen 6, phase 12
+Notebook walk starts at frame 5480
+Rabbit position 1 frame 5518
+preview 5580 frames, screen 6, phase 12
+preview 5760 frames, screen 6, phase 12
+preview 5940 frames, screen 6, phase 12
+preview 6120 frames, screen 6, phase 12
+Sticks book pile frames=613 distance=1319.4 cm yaw=582.7 deg maxStep=3.77 cm pos=226.2,-261.7,186.0
+preview 6300 frames, screen 6, phase 12
+Notebook open frame 6302 memos=00001
+preview 6480 frames, screen 6, phase 12
+preview 6660 frames, screen 6, phase 12
+Sticks locked room frames=846 distance=1715.1 cm yaw=836.2 deg maxStep=3.77 cm pos=-137.7,-267.4,186.0
+Stair chapter starts at frame 6760
+preview 6840 frames, screen 5, phase 12
+preview 7020 frames, screen 5, phase 12
+preview 7200 frames, screen 6, phase 12
+preview 7380 frames, screen 6, phase 12
+preview 7560 frames, screen 6, phase 12
+preview 7740 frames, screen 6, phase 12
+Sticks stair tour frames=519 distance=865.7 cm yaw=387.4 deg maxStep=3.38 cm pos=-530.3,-27.2,187.4
+Preview: 7913 frames / 263.767 sec, errors=0
+Art high 42.0 MiB, misses art=0 text=0 audio=0
+Prepared 0 illustrations, unavailable glyphs 0
+Video frames: 0 prefetched, 0 immediate, 0 from prepared starts
+Short effects: 89 memory starts
+Audio prefetch 32 pages, 0 gaps
+Exit 0

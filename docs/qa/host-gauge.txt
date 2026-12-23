@@ -1,0 +1,57 @@
+ref-judge 426 403 417 RGB 210 153 179 max delta 6.0
+ref-judge 683 385 421 RGB 151 207 195 max delta 6.0
+ref-judge2 426 380 415 RGB 210 155 179 max delta 7.0
+ref-judge2 683 303 310 RGB 51 186 149 max delta 21.0
+ref-judge2 683 319 333 RGB 112 198 177 max delta 8.5
+ref-judge2 683 385 419 RGB 151 207 195 max delta 8.0
+ref-judge3 426 344 358 RGB 208 142 170 max delta 6.5
+ref-judge3 683 290 300 RGB 27 180 138 max delta 22.0
+ref-judge3 683 308 324 RGB 74 191 160 max delta 9.0
+ref-judge3 683 350 380 RGB 151 207 195 max delta 19.0
+ref-judge3 683 395 415 RGB 151 207 195 max delta 3.0
+ref-first-win 680 180 236 RGB 219 58 135 max delta 10.0
+ref-first-win 680 301 318 RGB 240 167 209 max delta 15.0
+ref-first-win 849 227 243 RGB 5 150 110 max delta 9.0
+ref-first-win 849 301 320 RGB 126 177 166 max delta 8.0
+ref-slump 680 177 242 RGB 220 58 135 max delta 11.0
+ref-slump 849 236 245 RGB 8 151 112 max delta 13.0
+ref-slump 849 306 321 RGB 126 177 166 max delta 3.0
+ref-recover-lean 680 184 224 RGB 255 47 163 max delta 3.0
+ref-recover-lean 680 304 322 RGB 255 180 221 max delta 2.0
+ref-recover-lean 849 237 257 RGB 38 162 125 max delta 7.5
+ref-recover-lean 849 296 316 RGB 163 198 189 max delta 3.0
+ref-judge lit sockets 1
+ref-judge2 lit sockets 2
+ref-judge3 lit sockets 3
+ref-first-win lit sockets 2
+ref-slump lit sockets 1
+ref-recover-rest lit sockets 3
+Average absolute channel deviation 5.75, peak 22.0
+22 tube colour samples and 6 board states verified.
+ref-hand description left,top,width,height 254 477 196 12
+ref-hand cost left,top,width,height 449 512 62 9
+ref-hand type left,top,width,height 472 426 16 8
+ref-hand ribbon left,top,width,height 339 440 283 19
+ref-inspect description left,top,width,height 254 477 196 12
+ref-inspect cost left,top,width,height 449 512 62 9
+ref-inspect type left,top,width,height 472 426 16 8
+ref-inspect ribbon left,top,width,height 339 440 283 19
+ref-mark description left,top,width,height 254 477 196 12
+ref-mark cost left,top,width,height 448 512 63 9
+ref-mark type left,top,width,height 472 426 16 8
+ref-mark ribbon left,top,width,height 339 440 283 19
+ref-hand-double body 254 469 148 27
+ref-hand-tax body 254 469 276 27
+ref-hand-tax tax 182 ink pixels
+ref-hand-passive body 254 469 152 27
+ref-hand-enabled green 237.0
+ref-hand green 176.0
+ref-mark green 176.0
+ref-hand-passive green 119.0
+Card type, name ribbon, description, cost and help fit the reference panels.
+Result collapse wallet 0 bonus 0
+Result slump wallet 0 bonus 0
+Result win-count wallet 746 bonus 317
+Result win-dust wallet 746 bonus 7
+Result first-win wallet 746 bonus 239
+Collapse and position of the win award verified.

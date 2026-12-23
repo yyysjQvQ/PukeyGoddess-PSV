@@ -1,0 +1,23 @@
+ref-first-win body correlation 0.96245
+  RGB [249 152 174] from 14352 opaque samples
+  RGB [67 62 66] from 2036 opaque samples
+ref-first-lean body correlation 0.96481
+ref-first-dust body correlation 0.94031
+collapse visible body correlation 0.97775, 56963 samples
+slump visible body correlation 0.96972, 31601 samples
+recover-lean visible body correlation 0.97342, 71124 samples
+  level 2 RGB [247 166 194] from 11933 opaque samples
+  level 2 RGB [248 194 206] from 4583 opaque samples
+  level 2 RGB [248 247 247] from 7184 opaque samples
+  level 2 RGB [63 45 53] from 1790 opaque samples
+recover-rest visible body correlation 0.95393, 43172 samples
+ref-mark check mark at 560.65 312.25, 593 pixels
+ref-discard-ready check mark at 560.65 337.25, 593 pixels
+ref-discard-snap check mark at 560.65 337.25, 593 pixels
+card1_1 centre 162 164.75, score 1.0000
+cardback centre 798 335.25, score 1.0000
+ref-flip-bounce centre 480 287.5, score 0.9022
+ref-flip-water centre 480 272.5, score 0.8957
+ref-rule-hold colour crop correlation 0.99999
+ref-rule-art colour crop correlation 1.00000
+Victory, discard stages, trick list, coin bounce and cut-in verified.

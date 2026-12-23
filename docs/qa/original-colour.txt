@@ -1,0 +1,6 @@
+art            881 valid entries
+T_ENDING_ 11 originals, 3 non-grey.
+T_EVENT_ 37 originals, 37 non-grey.
+T_SPECIALART_ 3 originals, 3 non-grey.
+Source plates with maximum RGB channel range <= 4: T_ENDING_000, T_ENDING_010, T_ENDING_020, T_ENDING_030, T_ENDING_040, T_ENDING_050, T_ENDING_070, T_ENDING_080
+51 plates. Exact resized RGBA verified. No changes in colour classification.

@@ -1,0 +1,14 @@
+Shuffle 949 | black R [11, 11, 11, 11] | tint [142.   68.5  88.5] | yellow [1316, 1192, 1041, 788, 854, 1024, 1056] | panel 5693
+Shuffle 2027 | black R [11, 11, 11, 11] | tint [142.   68.5  88.5] | yellow [1256, 1119, 1071, 816, 882, 1054, 1077] | panel 5882
+Shuffle 3016 | black R [11, 11, 11, 11] | tint [142.  59.  80.] | yellow [1280, 1192, 1036, 784, 852, 1021, 1048] | panel 5996
+idle reflection RGB [149 107 120] target [146, 104, 119] max diff 3
+toast reflection RGB [151 100 125] target [153, 103, 127] max diff 3
+glass face RGB [161 103 114] target [170, 108, 118] max diff 9
+judge upper window RGB [170 113 146] target [174, 117, 151] max diff 5
+judge lower window RGB [183 147 171] target [181, 144, 167] max diff 4
+board RGB [22 17 22] target [24, 18, 23] max diff 2
+scoreboard edge RGB [40 31 35] target [36, 26, 30] max diff 5
+Bottle 423 centre 422.5 bottom 322 size 153 score 0.717
+Bottle 480 centre 480.0 bottom 323 size 155 score 0.717
+Bottle 537.5 centre 537.5 bottom 324 size 115 score 0.904
+90 turn checks, 0 failures

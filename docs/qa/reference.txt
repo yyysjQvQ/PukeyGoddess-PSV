@@ -1,0 +1,10 @@
+Counter foreground, 30 consecutive frames: maximum mean RGB change 0.0
+Drink strength regions: 6 worst registration delta 0 px
+Settlement numeric regions: 9 worst registration delta 0 px
+first-fire Dice 0.9574
+first-ribbon Dice 0.8897
+fire Dice 0.9542
+flame-peak Dice 0.939
+ribbon Dice 0.8935
+Verified 230 regions in 119 paired scenes.
+Private viewer written, 142631316 bytes.

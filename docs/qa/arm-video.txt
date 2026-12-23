@@ -1,0 +1,23 @@
+111 PGST Vita 0.9.12, check
+463 Battle lens 960x544, GXM render target
+529 Short effects: 32 cached, 274816 bytes in 2.50 ms
+682 Content ready, 1442 text entries, 891 sounds, 83 clips
+1121 Movie preload: 46 surfaces, 37.09 MiB
+7250 Video check 8 clips, 485 frames, 129 seeks
+11600 Video check 16 clips, 872 frames, 258 seeks
+18442 Video check 24 clips, 1546 frames, 380 seeks
+24262 Video check 32 clips, 2160 frames, 509 seeks
+28347 Video check 40 clips, 2461 frames, 645 seeks
+34275 Video check 48 clips, 2868 frames, 781 seeks
+55381 Video check 56 clips, 4734 frames, 903 seeks
+60197 Video check 64 clips, 5226 frames, 1018 seeks
+70258 Video check 72 clips, 6197 frames, 1133 seeks
+73583 Video check 80 clips, 6522 frames, 1262 seeks
+74398 VIDEO clips=83 frames=6554 distinct=4088 seeks=1313 matched RGBA with direct decode
+74398 Art high 4.3 MiB, misses art=0 text=0 audio=0
+74398 Prepared 0 illustrations, unavailable glyphs 0
+74399 Video frames: 4398 prefetched, 419 immediate, 68 from prepared starts
+74418 Prepared sound starts 0, used 0
+74418 Short effects: 0 memory starts
+74459 Audio prefetch 0 pages, 0 gaps
+74459 Exit 0

@@ -1,0 +1,46 @@
+{
+  "art.bin": {
+    "bytes": 90652325,
+    "sha256": "88288849d9663bf0d8e38a74545fb6237aa7aa4f8ba2b73b09034c89dc224d26"
+  },
+  "credits.bin": {
+    "bytes": 27768,
+    "sha256": "890e950ca86e63679bd8d5c6e9bf3b9af82036c05b4a7e2cb7fa596f43dc9cb0"
+  },
+  "credits2.bin": {
+    "bytes": 2876,
+    "sha256": "6bace6ffe0fb78a9b85f607c85f94d493caebbdf293fa1f5933f50796318a8f3"
+  },
+  "fonts.bin": {
+    "bytes": 1740349,
+    "sha256": "4ed2b97b4c1f9736eefd78fbaec18a1c5ac662829b653216886d12af3107494a"
+  },
+  "materials.bin": {
+    "bytes": 37450261,
+    "sha256": "ce0b43f53bf8e0fa8f540f80738698798f7e4dcdc0fcd5cf6ec93698416940f8"
+  },
+  "movie.bin": {
+    "bytes": 241548165,
+    "sha256": "142ec9664c7275db0e6259000d047b1aa20449b3633561fe24fbcea939f73fbd"
+  },
+  "nav.bin": {
+    "bytes": 695400,
+    "sha256": "7890c08a55f3d2dfbdd1aff664c9309c3453fa7dd0a801f0582a803e3e42e131"
+  },
+  "sound.bin": {
+    "bytes": 121010556,
+    "sha256": "1efbba3b800862ada8f936d9e5753c15c8d6419eb3708211f1bfab346d726ca4"
+  },
+  "speech.bin": {
+    "bytes": 184772,
+    "sha256": "b56d978ec97cca27c5ae036cb0c7e7d7b003cb66fb790836ad28c97bc275f09b"
+  },
+  "strings.bin": {
+    "bytes": 103317,
+    "sha256": "d2ef7ebdfdbcc9fd9b2dec286a6581749fb8381a4576ff0508aee662dc0167a9"
+  },
+  "world.bin": {
+    "bytes": 4716136,
+    "sha256": "e2c3270378d7cfb0d02240194a40348e43fcab2d17a1a63edeb2cb72d72f5381"
+  }
+}

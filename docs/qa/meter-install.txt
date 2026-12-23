@@ -1,0 +1,8 @@
+VPK 9DE4F2327049F59B6E809E130471CDA1834F94171F99B9FB018B1341B0FE74E1
+Content loaded True, still running after test False
+123756 REPORT scenes=9 frames=3552 fps=29.950 >50ms=0 load=1.342 min_memory=49.0 audio_gaps=0 missing=0 errors=0 saved=1
+183771 UI missing glyphs=0
+183901 Exit 0
+Diagnostic completed without creating a game save directory.
+Verified all 22 installed VPK members.
+Installed data and executable verified.

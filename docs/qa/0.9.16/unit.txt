@@ -1,0 +1,22 @@
+Short effects: 35 cached, 320932 bytes in 0.89 ms
+Short effects: 140 memory starts
+Short effects: 35 cached, 320932 bytes in 0.82 ms
+Short effects: 1 memory starts
+Short effects: 35 cached, 320932 bytes in 0.61 ms
+Prepared sound starts 6, used 7
+Short effects: 29 memory starts
+Timing: 30/60, window boundary, slow frame context and waits passed
+front touch tap, drag, menu handoff and button swap passed
+Controls and both frame caps verified, intervals 16683 and 33367 us.
+Board eyes and both rule slots preserved in independent saves, legacy flags 0 and 1 accepted
+save journal fallback passed, 816 bytes
+Worker journal: 320 queued writes, alternating readback, shutdown, rollover and failed second file preserved
+35 effects, 140 starts without a file cursor, 450 stereo chunks identical to direct reads
+music, SE, dialogue 8.99s and crossfade 1997.2 mean magnitude, 0 peak samples
+decoded 891 audio tracks, 239745460 source samples, 6969.7 seconds, 709 dialogue envelopes, 0 quiet tracks
+music paging matched every sample for 364.44 sec, 559 reads, 0 gaps
+PC levels, 7 offers, wallet, victory payout and 2500 weighted proposals passed
+Both difficulty tables, all 1935 experience balances preserved
+cards, levels, rules, endings and draw passed
+simulation 71483 turns, win 1323 loss 8392 draw 285
+all passed, 1442 strings

@@ -1,0 +1,19 @@
+PGST Vita 0.9.13, check
+Host GL NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2
+Fixed 30 FPS, frame interval 33367 us
+Short effects: 32 cached, 274816 bytes in 0.62 ms
+Content ready, 1442 text entries, 891 sounds, 83 clips
+Scene 60.0 MiB materials, 878 batches, counter 1, 72 ms
+Reference result clock 0.700 channel=actor clip=ae19aa1b frame=4
+Reference result clock 1.200 channel=actor clip=ae19aa1b frame=2
+Reference result clock 2.700 channel=actor clip=ae19aa1b frame=11
+Reference result clock 2.400 channel=actor clip=ae19aa1b frame=4
+Reference match: 3 adjudications, 2 deck rewards, side order and half-turn board covered
+Launch: notice, intro movie, title, overwrite, both difficulties, 252 XP, door, skip and first board
+Journey finished, 187 rendered, 2902 ms, 0 assertions failed
+Art high 53.7 MiB, misses art=0 text=0 audio=0
+Prepared 0 illustrations, unavailable glyphs 0
+Video frames: 0 prefetched, 65 immediate, 0 from prepared starts
+Short effects: 55 memory starts
+Audio prefetch 46 pages, 0 gaps
+Exit 0

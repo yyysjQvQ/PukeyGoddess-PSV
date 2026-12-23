@@ -1,0 +1,8 @@
+Source 540 length 1203 end frame 1203
+Source 1743 length 331 end frame 1534
+Source 2074 length 329 end frame 1863
+Source 2403 length 495 end frame 2358
+Source 2898 length 672 end frame 3030
+Video 3030 frames, 101.000 s. 271 sampled including each chapter. Mean RGB error PC 1.670, port 1.823. Max sample 3.140.
+Audio 48 kHz stereo. Decoded channel correlations 0.9993, 0.9993.
+SHA256 e3f967bd97d16ad81c61a9ba351cdf2e612d54a390c258aa7e9a7629f6308110

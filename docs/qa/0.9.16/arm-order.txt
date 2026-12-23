@@ -1,0 +1,17 @@
+121 Starting scene probe
+161 GXM fenced, pool=1048576, GPU=222 MHz, xbar=166 MHz
+162 GPU ready
+342 Battle lens 960x544, GXM render target
+832 Movie preload: 46 surfaces, 37.09 MiB
+1305 Scene 60.0 MiB materials, 878 batches, counter 1, 932 ms
+1305 Scene ready
+1338 Frame 0, draws 170, meshes 42068
+1836 Frame 30, draws 170, meshes 42068
+3677 Frame 60, draws 170, meshes 42068
+5464 Frame 90, draws 170, meshes 42068
+7389 Frame 120, draws 170, meshes 42068
+8684 Probe 140 fps=18.99 start=0.03 draw=0.40 lens=0.55 finish=46.43 swap=3.51 ms
+8821 GXM finished frames=140 passes=245 poolMax=60176 skips=0
+8918 GPU order: frames=140 passes=245 offscreen=105 completed=245 swaps=140 retired=140
+8918 GPU risks: pool=0 scene=0 early_swap=0 queued=0 free=0 invalid=0
+8923 Probe complete, result=PASS

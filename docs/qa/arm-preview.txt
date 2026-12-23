@@ -1,0 +1,76 @@
+84 PGST Vita 0.9.12, check
+279 Battle lens 960x544, GXM render target
+309 Short effects: 32 cached, 274816 bytes in 2.46 ms
+377 Content ready, 1442 text entries, 891 sounds, 83 clips
+726 Movie preload: 46 surfaces, 37.09 MiB
+10537 Scene preloaded 107 textures before play
+11109 Scene 60.0 MiB materials, 878 batches, counter 1, 572 ms
+13168 preview 180 frames, screen 4, phase 0
+24176 preview 360 frames, screen 5, phase 0
+35845 preview 540 frames, screen 5, phase 0
+47659 preview 720 frames, screen 5, phase 0
+49168 Start entrance walk frame 742
+59730 preview 900 frames, screen 6, phase 0
+67217 Sticks entrance frames=177 distance=489.9 cm yaw=70.7 deg maxStep=3.77 cm pos=53.8,18.2,165.0
+67218 First dialogue frame 1012
+71605 preview 1080 frames, screen 5, phase 0
+79741 turn 1 player=0 foe=0 bottles 2/1/2
+83439 preview 1260 frames, screen 10, phase 1
+95398 preview 1440 frames, screen 10, phase 3
+107388 preview 1620 frames, screen 10, phase 9
+119010 preview 1800 frames, screen 10, phase 11
+130891 preview 1980 frames, screen 10, phase 13
+136944 turn 2 player=5 foe=1 bottles 1/2/2
+142824 preview 2160 frames, screen 10, phase 1
+154676 preview 2340 frames, screen 10, phase 8
+166645 preview 2520 frames, screen 10, phase 11
+178476 preview 2700 frames, screen 10, phase 12
+180879 result 1 player=6 foe=6 coins=156 time=91.2
+190178 preview 2880 frames, screen 5, phase 12
+201955 preview 3060 frames, screen 5, phase 12
+213733 preview 3240 frames, screen 5, phase 12
+222421 Start victory walk frame 3379
+225188 preview 3420 frames, screen 6, phase 12
+237173 preview 3600 frames, screen 6, phase 12
+242355 Sticks paintings frames=364 distance=824.8 cm yaw=286.7 deg maxStep=3.77 cm pos=114.2,-12.9,186.0
+248797 preview 3780 frames, screen 6, phase 12
+252140 Sticks soul frames=513 distance=1195.1 cm yaw=397.0 deg maxStep=3.77 cm pos=-256.0,-3.0,186.0
+254986 Inspect soul frame 3874
+260650 preview 3960 frames, screen 8, phase 12
+272642 preview 4140 frames, screen 5, phase 12
+284597 preview 4320 frames, screen 5, phase 12
+290728 Soul result closed frame 4406
+296754 Sticks back at bar frames=604 distance=1453.8 cm yaw=414.4 deg maxStep=3.77 cm pos=2.3,10.0,186.0
+296951 preview 4500 frames, screen 6, phase 12
+308974 preview 4680 frames, screen 5, phase 12
+320807 preview 4860 frames, screen 5, phase 12
+332716 preview 5040 frames, screen 5, phase 12
+344334 preview 5220 frames, screen 5, phase 12
+356022 preview 5400 frames, screen 6, phase 12
+361054 Notebook walk starts at frame 5480
+363471 Rabbit position 1 frame 5518
+367592 preview 5580 frames, screen 6, phase 12
+379268 preview 5760 frames, screen 6, phase 12
+390684 preview 5940 frames, screen 6, phase 12
+402445 preview 6120 frames, screen 6, phase 12
+411549 Sticks book pile frames=613 distance=1319.4 cm yaw=582.7 deg maxStep=3.77 cm pos=226.2,-261.7,186.0
+414381 preview 6300 frames, screen 6, phase 12
+414551 Notebook open frame 6302 memos=00001
+426688 preview 6480 frames, screen 6, phase 12
+438476 preview 6660 frames, screen 6, phase 12
+445041 Sticks locked room frames=846 distance=1715.1 cm yaw=836.2 deg maxStep=3.77 cm pos=-137.7,-267.4,186.0
+445042 Stair chapter starts at frame 6760
+450272 preview 6840 frames, screen 5, phase 12
+462018 preview 7020 frames, screen 5, phase 12
+473679 preview 7200 frames, screen 6, phase 12
+485219 preview 7380 frames, screen 6, phase 12
+497296 preview 7560 frames, screen 6, phase 12
+509463 preview 7740 frames, screen 6, phase 12
+513979 Sticks stair tour frames=519 distance=865.7 cm yaw=387.4 deg maxStep=3.38 cm pos=-530.3,-27.2,187.4
+520905 Preview: 7913 frames / 263.767 sec, errors=0
+520906 Art high 50.0 MiB, misses art=0 text=0 audio=0
+520906 Prepared 95 illustrations, unavailable glyphs 0
+520906 Video frames: 476 prefetched, 3 immediate, 12 from prepared starts
+520906 Short effects: 89 memory starts
+521035 Audio prefetch 458 pages, 0 gaps
+521036 Exit 0

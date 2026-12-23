@@ -1,0 +1,19 @@
+酒鬼女神的酒诡 / PUKEY GODDESS SHOT TRICK
+PS Vita 非官方本地重制版
+
+游戏的图像、动画、场景、文本、音乐、语音和原版制作名单来自用户提供的 PC 版游戏文件。原作署名与制作名单可在游戏标题菜单查看。本工程与原作开发商及发行商无隶属关系。
+
+The game data comes from a locally supplied copy of the PC game. All original game content remains the property of its respective rights holders. This is an unofficial homebrew port.
+
+This software is based in part on the work of the Independent JPEG Group.
+libjpeg-turbo 3.2.0
+https://libjpeg-turbo.org/
+See libjpeg-turbo-LICENSE.txt and libjpeg-turbo-IJG.txt.
+
+libvita2d
+https://github.com/xerpi/libvita2d
+See libvita2d-LICENSE.txt.
+
+VitaSDK
+https://vitasdk.org/
+The build tools and the PC game's executable are not part of this package.

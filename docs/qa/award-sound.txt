@@ -1,0 +1,12 @@
+[('me002', 0.606, 91.2), ('EVE_010_000', 0.695, 91.9), ('EVE_010_010', 0.975, 94.933), ('EVE_010_020', 0.963, 95.933), ('EVE_010_030', 0.984, 98.933), ('EVE_010_060', 0.254, 77.527), ('GainCoins', 0.513, 91.701)]
+Relative to me002 [('me002', 0.0), ('EVE_010_000', 0.7), ('EVE_010_010', 3.7333), ('EVE_010_020', 4.7333), ('EVE_010_030', 7.7333), ('EVE_010_060', -13.6732), ('GainCoins', 0.5007)]
+Second positions are relative to the beginning of each file.
+Clip, full-playthrough PC time, matching score, Vita3K demo time, matching score
+me002 294.257 0.194 91.2 0.606
+GainCoins 294.648 0.815 91.701 0.513
+EVE_010_000 294.94 0.866 91.9 0.695
+Relative to me002: PC vs Vita3K
+GainCoins 0.3905 0.5007, absolute delta 0.1102 s
+EVE_010_000 0.6827 0.7000, absolute delta 0.0173 s
+Sampled the first win on the supplementary version 1.0.0 video. Audio latencies vary between devices.
+First win signal verification passed.

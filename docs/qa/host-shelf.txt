@@ -1,0 +1,8 @@
+ref-bottles white 0.188%, dark 15.22%, red minus green 58.9, minimum channel SD 49.0
+ref-back white 0.191%, dark 13.83%, red minus green 61.5, minimum channel SD 48.3
+ref-board-start white 0.191%, dark 13.83%, red minus green 61.5, minimum channel SD 48.3
+ref-board-edge white 0.191%, dark 13.83%, red minus green 61.5, minimum channel SD 48.3
+ref-board-name white 0.191%, dark 13.83%, red minus green 61.5, minimum channel SD 48.3
+ref-board-return white 0.191%, dark 13.97%, red minus green 57.8, minimum channel SD 49.4
+ref-board-number white 0.191%, dark 13.97%, red minus green 57.8, minimum channel SD 49.4
+Drink shelf, 7 rendered frames. Largest fraction of near-white pixels 0.191%.

@@ -1,0 +1,10 @@
+1037 recognized texture packages, 1035 unique short names, 2 verified identical pairs.
+1008 paths mapped to conversion records, 29 without a separate texture transfer.
+UE material or effect input 7
+mapped 1008
+UE stylized renderer resource 13
+detail map omitted 2
+parent material, scene uses 6-10 3
+fallback texture 3
+identity transform 1
+No reachability or visual equivalence inferred from this mapping.

@@ -1,0 +1,1 @@
+0.9.9 through 0.9.12 produced identical PCM in this three-turn sample. The 22 previous voice matches still apply. SHA-256 316F4935DA1A398BC37F503DE76D3C18909E6BC44A2767A25B3F5E9B368A7A40

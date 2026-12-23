@@ -1,0 +1,14 @@
+SUCCESS ending=0 W/L/D=1/1/0 retries=0 turns=5 actions=297
+SUCCESS ending=1 W/L/D=19/12/0 retries=119 turns=792 actions=35181
+SUCCESS ending=2 W/L/D=8/4/0 retries=45 turns=209 actions=9291
+SUCCESS ending=3 W/L/D=9/3/0 retries=0 turns=144 actions=6620
+SUCCESS ending=4 W/L/D=6/33/2 retries=244 turns=269 actions=11216
+SUCCESS ending=5 W/L/D=7/37/0 retries=197 turns=151 actions=6528
+SUCCESS ending=6 W/L/D=13/9/0 retries=110 turns=499 actions=22107
+SUCCESS ending=7 W/L/D=8/5/0 retries=45 turns=238 actions=10520
+SUCCESS ending=9 W/L/D=19/537/5 retries=1422 turns=13207 actions=588690
+SUCCESS ending=10 W/L/D=99/809/1 retries=1850 turns=24284 actions=1098016
+SUCCESS ending=8 W/L/D=19/64/2 retries=244 turns=1819 actions=77508
+SUCCESS ending=10 W/L/D=99/809/1 retries=1850 turns=24284 actions=1098001
+Matching MSVC, AddressSanitizer and Vita3K ARM results for 12 routes.
+Journal writes after 11 fresh endings: 7501 After 99 wins on an unlocked profile: 11269

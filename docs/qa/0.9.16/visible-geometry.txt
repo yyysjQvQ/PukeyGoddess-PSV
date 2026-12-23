@@ -1,0 +1,2 @@
+Host GL NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2
+Visibility: 8640 views including camera cache, 47526 interactive batches kept, 717628 -> 650883 batches, 128337281 -> 118018357 triangles

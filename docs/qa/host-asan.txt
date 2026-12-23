@@ -1,0 +1,15 @@
+PGST Vita 0.9.13, check
+Host GL NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2
+Fixed 30 FPS, frame interval 33367 us
+Short effects: 32 cached, 274816 bytes in 0.80 ms
+Content ready, 1442 text entries, 891 sounds, 83 clips
+Scene 60.0 MiB materials, 878 batches, counter 1, 281 ms
+336 story cues inspected
+Reward audit: 54 soul rows, 52 rejected payments, 24 card results, 28 stat results, 2 hand reveals, 22 icon selectors
+Coverage 32705 checks, 0 failed
+Art high 54.5 MiB, misses art=0 text=0 audio=0
+Prepared 0 illustrations, unavailable glyphs 0
+Video frames: 0 prefetched, 180 immediate, 0 from prepared starts
+Short effects: 1960 memory starts
+Audio prefetch 1224 pages, 0 gaps
+Exit 0

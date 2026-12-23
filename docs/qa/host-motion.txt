@@ -1,0 +1,18 @@
+PGST Vita 0.9.13, check
+Host GL NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2
+Fixed 30 FPS, frame interval 33367 us
+Short effects: 32 cached, 274816 bytes in 0.57 ms
+Content ready, 1442 text entries, 891 sounds, 83 clips
+Scene 60.0 MiB materials, 878 batches, counter 1, 78 ms
+Battle dialogue: 139 different original lines, 35 groups, 9 scripts
+Checked 94 actor rows at both alcohol limits, including challenge tenth rounds
+Tabletop motion: all ten actions, 12 cut-in combinations, 12 bottles, eight illustrated rules
+Tour motion: waving hand, candle extinction, smoke and 22 soul offers
+Bar talk: 200 voiced lines, 12 poses, 400 mouth samples, 80 negative checks
+Motion audit: 5322 rendered frames, 0 failures
+Art high 53.9 MiB, misses art=0 text=0 audio=0
+Prepared 0 illustrations, unavailable glyphs 0
+Video frames: 0 prefetched, 1036 immediate, 0 from prepared starts
+Short effects: 70 memory starts
+Audio prefetch 302 pages, 0 gaps
+Exit 0

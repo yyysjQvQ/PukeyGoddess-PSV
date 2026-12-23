@@ -1,0 +1,112 @@
+"""Exhaustive structural and decode audit of the runtime asset banks."""
+from pathlib import Path
+import struct,sys,io,math,hashlib
+from bank import tag
+from ue import ROOT,WORK
+sys.path.insert(0,str(WORK/'pylib'))
+from PIL import Image
+import numpy as np
+import lz4.block as lz
+
+def entries(name):
+ p=ROOT/'assets'/(name+'.bin')
+ with p.open('rb') as f:
+  magic,n=struct.unpack('<4sI',f.read(8))
+  assert magic==b'PGV1' and 0<n<=32768
+  index=[struct.unpack('<III',f.read(12)) for i in range(n)]
+  before=0;last=8+12*n
+  for key,offset,sz in index:
+   assert before<key and offset>=last and offset%16==0 and 0<sz<=64*1024**2
+   f.seek(offset);data=f.read(sz)
+   assert len(data)==sz
+   yield key,data
+   before=key;last=offset+sz
+  assert p.stat().st_size==last
+  print('%-12s %5d valid entries'%(name,n),flush=True)
+
+def validate():
+ keys={}
+ def scan(name,decode):
+  keys[name]=set()
+  for k,b in entries(name):
+   keys[name].add(k);decode(k,b)
+ def tex(k,b):
+  w,h,pad=struct.unpack_from('<HHI',b)
+  assert 0<w<=2048 and 0<h<=2048 and len(lz.decompress(b[8:],4*w*h))==4*w*h
+  if pad&0x80000000:assert w+(pad>>16&32767)<=800 and h+(pad&65535)<=450
+ for group in ('art','materials'):scan(group,tex)
+ def snd(k,b):
+  ch,frames,size=struct.unpack_from('<III',b)
+  assert ch in (1,2) and len(b)==12+size and size%1024==0
+  assert 0<frames<=(size//1024)*(2048//ch-7)
+  blocks=np.frombuffer(b,dtype=np.uint8,offset=12).reshape((-1,1024))
+  assert all((blocks[:,4*j+2]<=88).all() for j in range(ch))
+ scan('sound',snd)
+ def speech(k,b):
+  assert k in keys['sound'] and len(b) and max(b)<=2
+ scan('speech',speech)
+ counters=[0,0,0]
+ def movie(k,b):
+  w,h,rate,n,keyed=struct.unpack_from('<HHIII',b)
+  assert w<=768 and h<=432 and 0<rate<=24000 and 0<n<=4096
+  frames={};base=16+20*n;counters[0]+=n
+  for j in range(n):
+   record=struct.unpack_from('<III4H',b,16+20*j)
+   offset,js,ms,x,y,tw,th=record
+   if offset in frames:
+    assert frames[offset]==record;continue
+   frames[offset]=record
+   assert 0<tw<=w-x and 0<th<=h-y and js>0 and base+offset+js+ms<=len(b)
+   assert bool(ms)==bool(keyed)
+   if ms:
+    mask=lz.decompress(b[base+offset+js:base+offset+js+ms],tw*th)
+    assert len(mask)==tw*th
+    counters[2]+=1
+   with Image.open(io.BytesIO(b[base+offset:base+offset+js])) as im:
+    assert im.size==(tw,th) and im.format=='JPEG' and im.mode=='RGB'
+    im.load()
+    rgb=np.asarray(im)[::12,::12].astype(np.int16)
+    green=np.mean((rgb[:,:,1]-np.maximum(rgb[:,:,0],rgb[:,:,2]))>150)
+    assert green<.1,('unmasked green',hex(k),j,green)
+   counters[1]+=1
+ scan('movie',movie)
+ print('Video        %5d frames, %d distinct JPEG images, %d alpha masks'%tuple(counters))
+ world=(ROOT/'assets/world.bin').read_bytes()
+ calls,length=struct.unpack_from('<II',world);at=8;cc=0;nv=nt=0
+ for i in range(calls):
+  tex,c,v,idx,flags,x,y,z,r=struct.unpack_from('<5I4f',world,at);at+=36
+  assert tex in keys['materials'] and 0<v<65536 and idx%3==0 and idx>0 and r>0 and math.isfinite(x+y+z+r)
+  points=np.frombuffer(world,'<f4',v*5,at);assert np.isfinite(points).all()
+  faces=np.frombuffer(world,'<u2',idx,at+v*20);assert faces.max()<v
+  size=(v*20+idx*2+3)&~3;at+=size;cc+=size;nv+=v;nt+=idx//3
+ assert at==len(world) and cc==length
+ nav=(ROOT/'assets/nav.bin').read_bytes()
+ assert len(nav)==1220*570 and set(nav)=={0,1,2,3}
+ print('Geometry     %5d batches, %d triangles, %d vertices, 3 navigation zones'%(calls,nt,nv))
+ fonts={}
+ for k,b in entries('fonts'):
+  n,size,w,h=struct.unpack_from('<IIII',b)
+  assert 0<n<12000 and size<=(96 if k in (tag('score'),tag('price')) else 48) and w<=2048 and h<=2048
+  assert len(lz.decompress(b[16+18*n:],w*h))==w*h
+  glyphs=set()
+  for i in range(n):
+   code,x,y,gx,gy,ox,oy,advance=struct.unpack_from('<I4H2hH',b,16+18*i)
+   assert x+gx<=w and y+gy<=h and code not in glyphs
+   glyphs.add(code)
+  fonts[k]=glyphs
+ assert set(map(ord,"0123456789?"))<=fonts[tag('score')]
+ assert set(map(ord,"0123456789?+OK()TURN"))<=fonts[tag('price')]
+ raw=io.BytesIO((ROOT/'assets/strings.bin').read_bytes())
+ n=struct.unpack('<I',raw.read(4))[0];seen=set()
+ for _ in range(n):
+  a,b=struct.unpack('<HH',raw.read(4))
+  key=raw.read(a).decode('utf8');value=raw.read(b).decode('utf8')
+  assert key not in seen;seen.add(key)
+  assert all(ord(c)<32 or ord(c) in fonts[tag('normal')]for c in value),key
+ assert not raw.read(1)
+ for name in ('credits','credits2'):
+  text=(ROOT/f'assets/{name}.bin').read_text(encoding='utf8')
+  assert all(ord(c)<32 or ord(c) in fonts[tag('normal')]for c in text)
+ print('Text         %5d strings, both credit rolls covered'%n)
+ print('All asset checks passed.')
+if __name__=='__main__':validate()

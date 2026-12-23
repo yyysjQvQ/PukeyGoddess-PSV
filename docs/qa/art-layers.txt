@@ -1,0 +1,11 @@
+art            881 valid entries
+character with PC lighting 85
+colour cut-in 73
+first-person action 20
+generated lighting 4
+hand pose 15
+ink layer 24
+material mask 4
+projected PC mesh 5
+230 additional layer checks passed with original animation offsets.
+Checked 881/881 total entries with colour-audit.csv.

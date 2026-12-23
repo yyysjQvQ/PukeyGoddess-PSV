@@ -1,0 +1,5 @@
+Toast 660x300 movie 0.99756, hold 1.00000, transition 0.99582
+room-reach caption shading median error 0.6
+lost-last caption shading median error 0.4
+23 transformed illustrations, lowest central RGB correlation 0.99706
+Comic art, transparency, clean view, two spirits and death title verified.

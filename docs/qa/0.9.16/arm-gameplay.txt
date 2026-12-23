@@ -1,0 +1,36 @@
+80 PGST Vita 0.9.16, check
+116 GXM fenced, pool=1048576, GPU=222 MHz, xbar=166 MHz
+272 Battle lens 960x544, GXM render target
+306 Short effects: 35 cached, 320932 bytes in 2.52 ms
+423 Content ready, 1442 text entries, 891 sounds, 83 clips
+435 Testing menu / combat / bar
+751 Movie preload: 46 surfaces, 37.09 MiB
+1529 Scene preloaded 32 textures before play
+2173 Scene 60.0 MiB materials, 878 batches, counter 1, 644 ms
+40980 Phase after a round 12, alcohol 5/15 and 1/6
+62809 Projection 0 calls 261 triangles 50020
+62884 Projection 1 calls 2 triangles 4
+62968 Projection 2 calls 190 triangles 47357
+63040 Projection 3 calls 1 triangles 2
+63216 Sticks entrance frames=177 distance=489.9 cm yaw=70.7 deg maxStep=3.77 cm pos=53.8,18.2,189.7
+63497 Sticks bar frames=548 distance=1052.9 cm yaw=531.4 deg maxStep=3.77 cm pos=-308.0,11.7,186.0
+64115 Sticks stairs frames=944 distance=1918.4 cm yaw=760.8 deg maxStep=3.77 cm pos=-530.5,-27.3,187.4
+64280 Sticks behind bar frames=1448 distance=3291.5 cm yaw=1010.6 deg maxStep=3.77 cm pos=-137.6,-267.4,186.0
+64662 Sticks bar keys frames=1546 distance=3541.3 cm yaw=1025.0 deg maxStep=3.77 cm pos=87.1,-6.0,186.0
+64663 Manual exploration audit 21 screenshots, errors=0
+124479 Lip comparison: 24 pairs with matched actor frame and mouth pose
+127729 Reference result clock 0.700 channel=overlay clip=ae19aa1b frame=4
+127810 Reference result clock 1.200 channel=overlay clip=ae19aa1b frame=2
+127894 Reference result clock 2.700 channel=overlay clip=ae19aa1b frame=11
+128111 Reference result clock 2.400 channel=overlay clip=ae19aa1b frame=4
+139126 Reference match: 3 adjudications, 2 deck rewards, side order and half-turn board covered
+140676 Launch: notice, intro movie, title, overwrite, both difficulties, 252 XP, door, skip and first board
+140676 Journey finished, 2136 rendered, 140241 ms, 0 assertions failed
+140676 Art high 53.5 MiB, misses art=0 text=0 audio=0
+140677 Prepared 153 illustrations, unavailable glyphs 0
+140677 Video frames: 165 prefetched, 51 immediate, 19 from prepared starts
+140689 Prepared sound starts 87, used 45
+140689 Short effects: 174 memory starts
+140802 GXM finished frames=2136 passes=2196 poolMax=283224 skips=0
+140813 Audio prefetch 495 pages, 0 gaps
+140813 Exit 0

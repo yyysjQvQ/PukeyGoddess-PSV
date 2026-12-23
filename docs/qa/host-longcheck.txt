@@ -1,0 +1,48 @@
+PGST Vita 0.9.13, check
+Host GL NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2
+Fixed 30 FPS, frame interval 33367 us
+Short effects: 32 cached, 274816 bytes in 0.69 ms
+Content ready, 1442 text entries, 891 sounds, 83 clips
+Scene 60.0 MiB materials, 878 batches, counter 1, 69 ms
+Minute 1 fps=2420.31 max_ms=0.00 free=0.0 art=38.7 wins=0 losses=0 saves=0 round=1 turn=0 scene=5
+Minute 2 fps=19936.87 max_ms=0.00 free=0.0 art=47.0 wins=0 losses=0 saves=0 round=1 turn=0 scene=5
+Minute 3 fps=19734.46 max_ms=0.00 free=0.0 art=49.9 wins=0 losses=0 saves=0 round=1 turn=0 scene=5
+Campaign match mode=0 steps=5479 round=1 tier=1 wins=0 xp=Lv1/0 gold=100 candle=0 cap=15 key=0 lust=0 
+Minute 4 fps=19273.19 max_ms=0.00 free=0.0 art=48.0 wins=0 losses=0 saves=0 round=1 turn=3 scene=10
+Minute 5 fps=20165.81 max_ms=0.00 free=0.0 art=48.0 wins=1 losses=0 saves=0 round=2 turn=3 scene=8
+Campaign match mode=0 steps=10255 round=2 tier=1 wins=1 xp=Lv1/11 gold=78 candle=0 cap=25 key=0 lust=0 
+Minute 6 fps=19563.30 max_ms=0.00 free=0.0 art=47.1 wins=1 losses=0 saves=0 round=2 turn=1 scene=10
+Minute 7 fps=20216.31 max_ms=0.00 free=0.0 art=47.6 wins=1 losses=0 saves=0 round=2 turn=4 scene=10
+Minute 8 fps=19812.66 max_ms=0.00 free=0.0 art=47.6 wins=2 losses=0 saves=0 round=3 turn=4 scene=5
+Campaign match mode=0 steps=15080 round=3 tier=1 wins=2 xp=Lv1/23 gold=118 candle=0 cap=30 key=0 lust=0 
+Minute 9 fps=14634.74 max_ms=0.00 free=0.0 art=48.2 wins=2 losses=0 saves=0 round=3 turn=2 scene=10
+Minute 10 fps=19730.14 max_ms=0.00 free=0.0 art=47.9 wins=2 losses=0 saves=0 round=3 turn=4 scene=10
+Minute 11 fps=20303.42 max_ms=0.00 free=0.0 art=48.4 wins=3 losses=0 saves=0 round=4 turn=5 scene=5
+Minute 12 fps=19477.99 max_ms=0.00 free=0.0 art=48.6 wins=3 losses=0 saves=0 round=4 turn=5 scene=5
+Minute 13 fps=20153.62 max_ms=0.00 free=0.0 art=48.8 wins=3 losses=0 saves=0 round=4 turn=5 scene=5
+Campaign match mode=0 steps=24030 round=4 tier=2 wins=0 xp=Lv2/10 gold=198 candle=0 cap=41 key=1 lust=0 
+Minute 14 fps=19235.50 max_ms=0.00 free=0.0 art=48.4 wins=3 losses=0 saves=0 round=4 turn=2 scene=10
+Minute 15 fps=19932.45 max_ms=0.00 free=0.0 art=49.2 wins=3 losses=0 saves=0 round=4 turn=5 scene=10
+Minute 16 fps=19823.79 max_ms=0.00 free=0.0 art=48.8 wins=3 losses=0 saves=0 round=4 turn=7 scene=10
+Minute 17 fps=19869.30 max_ms=0.00 free=0.0 art=48.8 wins=3 losses=0 saves=0 round=4 turn=8 scene=10
+Minute 18 fps=20070.02 max_ms=0.00 free=0.0 art=48.9 wins=4 losses=0 saves=0 round=5 turn=8 scene=6
+Campaign match mode=0 steps=32466 round=5 tier=2 wins=1 xp=Lv2/24 gold=99 candle=0 cap=46 key=1 lust=0 
+Minute 19 fps=19917.01 max_ms=0.00 free=0.0 art=49.0 wins=4 losses=0 saves=0 round=5 turn=3 scene=10
+Minute 20 fps=19327.41 max_ms=0.00 free=0.0 art=48.7 wins=4 losses=0 saves=0 round=5 turn=5 scene=10
+Minute 21 fps=17785.86 max_ms=0.00 free=0.0 art=48.9 wins=4 losses=0 saves=0 round=5 turn=8 scene=10
+Minute 22 fps=19887.96 max_ms=0.00 free=0.0 art=47.8 wins=4 losses=0 saves=0 round=5 turn=10 scene=10
+Minute 23 fps=19320.35 max_ms=0.00 free=0.0 art=48.8 wins=4 losses=0 saves=0 round=5 turn=12 scene=10
+Minute 24 fps=20072.93 max_ms=0.00 free=0.0 art=48.9 wins=5 losses=0 saves=0 round=6 turn=12 scene=5
+Minute 25 fps=19976.92 max_ms=0.00 free=0.0 art=48.7 wins=5 losses=0 saves=0 round=6 turn=3 scene=10
+Minute 26 fps=19446.22 max_ms=0.00 free=0.0 art=49.0 wins=5 losses=0 saves=0 round=6 turn=5 scene=10
+Minute 27 fps=18904.39 max_ms=0.00 free=0.0 art=48.9 wins=5 losses=0 saves=0 round=6 turn=8 scene=10
+Minute 28 fps=19826.85 max_ms=0.00 free=0.0 art=48.9 wins=5 losses=0 saves=0 round=6 turn=10 scene=10
+Minute 29 fps=19252.37 max_ms=0.00 free=0.0 art=49.0 wins=5 losses=0 saves=0 round=6 turn=12 scene=10
+Minute 30 fps=20355.31 max_ms=0.00 free=0.0 art=48.8 wins=5 losses=0 saves=0 round=6 turn=14 scene=10
+ENDURANCE frames=54000 seconds=3.43 actions=601 W/L/D=5/0/0 f_battle=35222 f_walk=972 f_script=14280 f_speech=26974
+Art high 51.0 MiB, misses art=0 text=0 audio=0
+Prepared 0 illustrations, unavailable glyphs 0
+Video frames: 0 prefetched, 234 immediate, 0 from prepared starts
+Short effects: 1194 memory starts
+Audio prefetch 144 pages, 0 gaps
+Exit 0

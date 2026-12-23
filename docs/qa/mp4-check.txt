@@ -1,0 +1,7 @@
+Explore [742, 1012) PCM vs AAC channel correlation 0.9982, 0.9980
+Explore [3379, 4406) PCM vs AAC channel correlation 0.9993, 0.9993
+Explore [5480, 7913) PCM vs AAC channel correlation 0.9986, 0.9985
+Explore 3730 frames 129 compared to raw readback; mean absolute RGB error 1.684, worst sample 2.980
+Vita3K [0, 6760) PCM vs AAC channel correlation 0.9993, 0.9993
+Vita3K 6760 frames 227 compared to raw readback; mean absolute RGB error 1.717, worst sample 3.054
+Audio, duration, decoded frames and section boundaries verified.

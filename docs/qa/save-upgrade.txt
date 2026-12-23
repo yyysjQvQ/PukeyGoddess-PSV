@@ -1,0 +1,82 @@
+base.cpp
+store.cpp
+upgrades.cpp
+正在生成代码...
+base.cpp
+store.cpp
+upgrades.cpp
+正在生成代码...
+Previous writer v091
+Wrote and reloaded. v4 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Read, migrated, saved again and recovered after corruption. v4 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+base.cpp
+store.cpp
+upgrades.cpp
+正在生成代码...
+Previous writer v092
+Wrote and reloaded. v4 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Read, migrated, saved again and recovered after corruption. v4 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+base.cpp
+store.cpp
+upgrades.cpp
+正在生成代码...
+Previous writer v093
+Wrote and reloaded. v4 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Read, migrated, saved again and recovered after corruption. v4 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+base.cpp
+store.cpp
+upgrades.cpp
+正在生成代码...
+Previous writer v094
+Wrote and reloaded. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Read, migrated, saved again and recovered after corruption. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+base.cpp
+store.cpp
+upgrades.cpp
+正在生成代码...
+Previous writer v095
+Wrote and reloaded. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Read, migrated, saved again and recovered after corruption. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+base.cpp
+store.cpp
+upgrades.cpp
+正在生成代码...
+Previous writer v096
+Wrote and reloaded. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Read, migrated, saved again and recovered after corruption. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+base.cpp
+store.cpp
+upgrades.cpp
+正在生成代码...
+Previous writer v097
+Wrote and reloaded. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Read, migrated, saved again and recovered after corruption. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+base.cpp
+store.cpp
+upgrades.cpp
+正在生成代码...
+Previous writer v098
+Wrote and reloaded. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Read, migrated, saved again and recovered after corruption. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+base.cpp
+store.cpp
+upgrades.cpp
+正在生成代码...
+Previous writer v099
+Wrote and reloaded. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Read, migrated, saved again and recovered after corruption. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+base.cpp
+store.cpp
+upgrades.cpp
+正在生成代码...
+Previous writer v0910
+Wrote and reloaded. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Read, migrated, saved again and recovered after corruption. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+base.cpp
+store.cpp
+upgrades.cpp
+正在生成代码...
+Previous writer v0911
+Wrote and reloaded. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Read, migrated, saved again and recovered after corruption. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Verified 11 previous writers. No player saves used.

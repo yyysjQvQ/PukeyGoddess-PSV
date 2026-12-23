@@ -1,0 +1,10 @@
+art            881 valid entries
+materials      148 valid entries
+sound          891 valid entries
+speech         709 valid entries
+movie           83 valid entries
+Video         6554 frames, 4088 distinct JPEG images, 1605 alpha masks
+Geometry       878 batches, 155810 triangles, 187445 vertices, 3 navigation zones
+fonts            4 valid entries
+Text          1442 strings, both credit rolls covered
+All asset checks passed.

@@ -1,0 +1,44 @@
+"""Assemble the small rebuild kit. No converted game banks, saves or host programs."""
+from pathlib import Path
+import zipfile,json,os,sys,hashlib
+from restore import BANKS,ROOT,digest
+from captures import SHOTS
+VERSION='0.9.16'
+def manifest():
+ m={}
+ for key in BANKS:
+  f=ROOT/'assets'/(key+'.bin')
+  m[f.name]={'bytes':f.stat().st_size,'sha256':digest(f)}
+ (ROOT/'packaging/assets.json').write_text(json.dumps(m,indent=2,sort_keys=True)+'\n',encoding='utf8')
+ return m
+def source():
+ out=ROOT/'dist'/('PukeyGoddess-PSV-'+VERSION+'-source.zip')
+ out.parent.mkdir(exist_ok=True)
+ files=[ROOT/'README.md',ROOT/'work/stb_image.h',ROOT/'dist/安装和操作说明.txt',ROOT/'dist/PSV快速上手.html',ROOT/'dist/画面与素材核对.html',ROOT/'diagnostic/性能检查说明.txt',ROOT/'diagnostic/真机帧率查看.html']
+ files.extend(ROOT/'docs/screens'/(name+'.png') for name in SHOTS)
+ files.extend(ROOT/'docs/screens/v091'/(name+'.png') for name in ('bottles','hand','locations'))
+ for folder,extensions in {
+   'src':{'.cpp','.hpp','.inc'},'tests':{'.cpp','.hpp'},
+   'tools':{'.py','.ps1'},'packaging':{'.txt','.xml','.png','.json'},
+   'docs':{'.md','.txt','.csv'}
+ }.items():
+  files.extend(x for x in (ROOT/folder).rglob('*') if x.is_file() and x.suffix in extensions)
+ assert len(files)==len(set(files))
+ tmp=out.with_suffix('.tmp')
+ with zipfile.ZipFile(tmp,'w',compression=zipfile.ZIP_DEFLATED) as z:
+  for f in sorted(files):
+   if f.is_symlink() or not f.resolve().is_relative_to(ROOT):raise ValueError(f)
+   path=f.relative_to(ROOT).as_posix()
+   entry=zipfile.ZipInfo(path,(2026,12,20,0,0,0))
+   entry.create_system=0;entry.external_attr=32
+   z.writestr(entry,f.read_bytes(),zipfile.ZIP_DEFLATED,compresslevel=9)
+ with zipfile.ZipFile(tmp) as z:
+  assert z.testzip() is None
+  assert len(z.infolist())==len(files)
+  for f in files:
+   assert z.read(f.relative_to(ROOT).as_posix())==f.read_bytes()
+ os.replace(tmp,out)
+ print('Source',out.name,len(files),'members',out.stat().st_size,'bytes',digest(out))
+if __name__=='__main__':
+ manifest()
+ if '--manifest' not in sys.argv:source()

@@ -1,0 +1,4 @@
+dist/PukeyGoddess-PSV-0.9.12.vpk 446743113 PGST00001 01.02 酒鬼女神的酒诡 22 entries; only ['eboot.bin', 'sce_sys/param.sfo'] changed since 0.9.11
+d325d303d576be31446df08af8c4ef8377313ee180e29fc47bfe7cc8be11b98e
+diagnostic/PGST-FPS-Test-0.9.12.vpk 446720986 PGST90001 01.02 酒鬼女神 性能检查 22 entries; only ['eboot.bin', 'sce_sys/param.sfo'] changed since 0.9.11
+9de4f2327049f59b6e809e130471cda1834f94171f99b9fb018b1341b0fe74e1

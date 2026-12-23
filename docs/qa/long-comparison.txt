@@ -1,0 +1,2 @@
+104 pairs from 20 videos, 260 regions. Correlations use luma, not pixel equality.
+Passed viewer interactions for all 104 pairs, 17 sections and 208 unique images, including direct #difficulty hash, wipe boundaries, keyboard, jump and wrap.

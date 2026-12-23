@@ -1,0 +1,1 @@
+Static HTML check passed. 22 self-contained 960x544 captures, 23 local anchors, 66 markers. No scripts or external loads. 1,781 layout-width checks.

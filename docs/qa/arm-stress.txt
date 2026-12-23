@@ -1,0 +1,29 @@
+81 PGST Vita 0.9.12, check
+278 Battle lens 960x544, GXM render target
+308 Short effects: 32 cached, 274816 bytes in 2.36 ms
+394 Content ready, 1442 text entries, 891 sounds, 83 clips
+744 Movie preload: 46 surfaces, 37.09 MiB
+1347 Scene 60.0 MiB materials, 878 batches, counter 1, 937 ms
+1920 Free user memory 83.0 MiB, sprite resident 36.1 MiB
+6934 BENCH title frames=150 wall=5006 fps=30.0 ms50=0.45 ms95=2.00 max=37.92 >33ms=1 >50ms=0
+13943 BENCH intro frames=210 wall=7009 fps=30.0 ms50=0.15 ms95=0.94 max=15.77 >33ms=0 >50ms=0
+23959 BENCH counter frames=300 wall=10010 fps=30.0 ms50=0.73 ms95=2.03 max=19.46 >33ms=0 >50ms=0
+23959 Free user memory 56.0 MiB, sprite resident 41.0 MiB
+50987 BENCH duel frames=810 wall=27027 fps=30.0 ms50=0.63 ms95=2.29 max=12.83 >33ms=0 >50ms=0
+50987 Free user memory 54.0 MiB, sprite resident 42.3 MiB
+67020 BENCH walk frames=480 wall=16027 fps=29.9 ms50=0.63 ms95=2.47 max=10.54 >33ms=0 >50ms=0
+67021 Free user memory 54.0 MiB, sprite resident 42.3 MiB
+72040 BENCH talk frames=150 wall=5018 fps=29.9 ms50=0.55 ms95=1.81 max=9.64 >33ms=0 >50ms=0
+98069 BENCH skills frames=780 wall=26028 fps=30.0 ms50=1.82 ms95=4.99 max=23.68 >33ms=0 >50ms=0
+113496 BENCH endings frames=462 wall=15426 fps=29.9 ms50=0.30 ms95=2.38 max=8.77 >33ms=0 >50ms=0
+113497 Free user memory 49.0 MiB, sprite resident 47.3 MiB
+120518 BENCH return frames=210 wall=7020 fps=29.9 ms50=1.80 ms95=4.04 max=17.18 >33ms=0 >50ms=0
+120519 STRESS 3552 frames, 0 above 50 ms, 0 assertions failed
+120519 Art high 50.9 MiB, misses art=0 text=0 audio=0
+120519 Prepared 25 illustrations, unavailable glyphs 0
+120519 Video frames: 606 prefetched, 1 immediate, 33 from prepared starts
+120520 Journal worker writes=5 peak_queue=1 worst_io=11.97 ms error=0
+120535 Prepared sound starts 25, used 21
+120536 Short effects: 41 memory starts
+120675 Audio prefetch 308 pages, 0 gaps
+120676 Exit 0

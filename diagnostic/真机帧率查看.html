@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>PS Vita 帧率记录 · 酒鬼女神的酒诡</title>
+<style>
+:root{color-scheme:dark;--paper:#171418;--tile:#221e23;--line:#42383f;--fg:#fff5e8;--dim:#bfb1bc;--gold:#ffcf96;--pink:#ff8dac;--green:#73dbc2;--red:#ff967d}
+*{box-sizing:border-box}
+body{margin:0;color:var(--fg);background:var(--paper);font:15px/1.65 "Segoe UI","Microsoft YaHei UI",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1040px,100%);margin:0 auto;padding:32px 32px 46px}
+header,.flex,.row,.switch{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-bottom:18px;border-bottom:1px solid var(--line);font-size:14px}
+.brand,.safe{display:flex;align-items:center;gap:10px}
+.brand{font-weight:700;letter-spacing:.08em}
+.brand svg{color:var(--pink)}
+.safe{color:var(--dim);font-size:13px}
+.safe:before{content:"";height:7px;width:7px;background:var(--green);border-radius:50%}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(29px,4vw,44px);line-height:1.35;letter-spacing:.015em}
+h2{font-size:21px;line-height:1.5}h3{font-size:16px;margin-bottom:9px}
+.sub,small,.muted,footer{color:var(--dim)}
+.sub{margin:9px 0 0}
+.intro{margin:36px 0 25px}
+button,input,select{font:inherit}
+button,select{border-radius:8px;cursor:pointer;background:var(--tile);border:1px solid var(--line);color:var(--fg);padding:7px 15px}
+button:hover,select:hover{border-color:var(--gold)}
+button:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+button:disabled{opacity:.45;cursor:default}
+.primary{border:0;background:var(--pink);color:#28151e;font-weight:700;padding:10px 24px}
+.primary:hover{background:#ffb1c6}
+.drop{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;text-align:center;padding:35px 20px 37px;border:1px dashed #956379;border-radius:16px;background:linear-gradient(126deg,#32232c,#251e25 65%)}
+.drop svg{color:var(--pink)}
+.drop .primary{margin-top:11px}
+.over .drop{border-color:var(--gold);background:#3a2a27}
+.columns,.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.detail,.stat{min-width:0;background:var(--tile);border:1px solid #392f37;border-radius:12px;padding:20px 23px}
+.detail p+p{margin-top:8px}
+code,.mono{font:14px/1.6 Consolas,monospace;color:var(--gold);overflow-wrap:anywhere}
+.path{display:block;margin:9px 0 11px}
+footer{padding-top:20px;margin-top:26px;border-top:1px solid var(--line);font-size:13px}
+footer p+p{margin-top:5px}
+.loaded .intro{margin:24px 0 18px}.loaded .intro h1{font-size:28px}
+.loaded .intro p,.loaded #help,.loaded .drop>*:not(button){display:none}
+.loaded .drop{background:none;padding:0;border:none;text-align:left;align-items:flex-start}
+.loaded .drop .primary{margin:0;font-size:14px;padding:7px 16px}
+.loaded .flexHead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+#result{margin-top:10px}
+#fileName{font-weight:600;overflow-wrap:anywhere;color:var(--gold)}
+#meta{font-size:13px;margin-top:2px}
+.switch{gap:4px;padding:4px;background:#100e11;border-radius:10px}
+.switch button{border:0;border-radius:7px;background:transparent;color:var(--dim);font-size:14px}
+.switch button[aria-pressed=true]{color:var(--fg);background:#40313c}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.stat{padding:16px 18px}
+.stat .val{font:600 clamp(26px,3vw,34px)/1.4 "Segoe UI",sans-serif;letter-spacing:-.02em;color:var(--fg);overflow-wrap:anywhere}
+.stat:first-child .val{color:var(--green)}.stat.warn .val{color:var(--gold)}
+.stat small{display:block;font-size:13px}
+.note{padding:15px 19px;margin:16px 0;border-radius:8px;background:#2e242a;border-left:3px solid var(--pink);overflow-wrap:anywhere}
+.note strong{color:var(--pink)}
+.alert{border-color:var(--red);background:#372521}.alert strong{color:var(--red)}
+.caption{font-size:13px;line-height:1.7;color:var(--dim);margin-top:7px}
+.listhead{margin:28px 0 10px}.listhead h2{font-size:18px}
+.listhead button,.listhead select,.pager button{font-size:13px;padding:5px 12px}
+.scroll{overflow:auto;max-width:100%;border:1px solid var(--line);border-radius:11px}
+table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap}
+th,td{text-align:right;padding:10px 14px;border-bottom:1px solid #3a3038}
+th{background:#29232a;color:var(--dim);font-size:13px;font-weight:500}
+th:first-child,td:first-child{text-align:left}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:#211c21}
+tbody tr:hover{background:#342932}
+td:first-child{color:var(--fg);max-width:220px;overflow:hidden;text-overflow:ellipsis}
+.ok{color:var(--green)}.caution{color:var(--gold)}
+.bar{display:flex;gap:11px;align-items:center;justify-content:flex-end}
+.track{display:block;background:#493c45;border-radius:4px;width:clamp(60px,10vw,112px);height:6px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--green);border-radius:4px}.caution .track i{background:var(--gold)}
+.bar span{font-weight:600;min-width:48px}
+.pager{margin:13px 0 0;font-size:13px}
+[hidden]{display:none!important}
+@media(max-width:750px){
+ main{padding:20px 18px 36px}.columns{grid-template-columns:1fr;gap:10px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stat{padding:11px 14px}.stat .val{font-size:26px}.stat small{font-size:12px}
+ .intro{margin-top:25px}h2{font-size:17px}.detail{padding:16px}.safe{font-size:12px}
+ .loaded .intro h1{font-size:22px}.loaded .drop .primary{font-size:13px;padding:6px 12px}
+ th,td{padding:9px 10px}.track{display:none}.bar span{min-width:36px}
+ .note{padding:13px}.listhead{margin-top:22px}.listhead h2{font-size:16px}
+ .drop{padding:26px 15px}.brand{font-size:13px}.brand svg{width:25px}
+ header{gap:6px}.row{align-items:flex-start}
+}
+@media(max-width:670px){
+ .scroll{overflow:visible}
+ table,tbody{display:block;white-space:normal}
+ thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ tbody tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;padding:12px;border-bottom:1px solid var(--line)}
+ tbody tr:last-child{border-bottom:none}
+ td,td:first-child{border:0;max-width:none;padding:0;min-width:0;text-align:left;overflow-wrap:anywhere;line-height:1.55}
+ td:first-child,td:nth-child(2){font-weight:600;grid-column:span 2;font-size:15px}
+ td:nth-child(2){color:var(--green)}td.caution:nth-child(2){color:var(--gold)}
+ td:nth-child(2) span:after{content:" FPS";font-size:12px}
+ td:nth-child(n+3):before{content:attr(data-label);font-size:11px;display:block;color:var(--dim);margin-bottom:3px}
+ td:nth-child(n+3){font-size:13px}
+ td:last-child{text-align:right}
+ .bar{gap:0;justify-content:flex-end}
+ .bar span{text-align:right}
+}
+@media(max-width:370px){tbody tr{grid-template-columns:repeat(2,minmax(0,1fr))}td:first-child,td:nth-child(2){grid-column:auto}td:nth-child(even){text-align:right}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg width="35" height="25" viewBox="0 0 35 25" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 14h6l4-9 5 16 6-16 4 9h6"/></svg>酒鬼女神的酒诡</div>
+<div class="safe">仅在本机读取</div>
+</header>
+<div class="flexHead">
+<div class="intro"><h1>PS Vita 帧率记录</h1><p class="sub">查看实际帧率、卡顿次数和最慢的一帧。</p></div>
+<div class="drop">
+<svg width="46" height="42" viewBox="0 0 46 42" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 26v7q0 4 4 4h28q4 0 4-4v-7M23 4v22m-8-8 8 8 8-8"/></svg>
+<h2>把日志拖到这里</h2>
+<p class="muted">支持 run.log、run-prev.log 和 summary.txt</p>
+<button id="pick" class="primary" type="button">选择文件</button>
+</div>
+</div>
+<input type="file" id="input" hidden accept=".txt,.log,text/plain">
+<div id="result" aria-live="polite" hidden>
+<div class="row"><div><div id="fileName"></div><div class="muted" id="meta"></div></div><div id="modes" class="switch" hidden></div></div>
+<div id="report"></div>
+</div>
+<div id="help" class="columns">
+<section class="detail"><h3>游戏本体</h3><span class="muted">进入游戏至少 10 秒，再从下方目录取出日志。</span>
+<code class="path">ux0:/data/PGST00001/run.log</code><p>重新打开过一次游戏，请选 <code>run-prev.log</code>。0.9.14 及以前没有分段帧率记录。</p></section>
+<section class="detail"><h3>独立性能检查</h3><span class="muted">可选工具跑完 9 个场景后，打开这份报告。</span>
+<code class="path">ux0:/data/PGST90001/summary.txt</code><p>只玩本体时，直接查看游戏日志即可。</p></section>
+</div>
+<footer><p>旧档会保留帧率上限。按住 R 启动到开场提示，切到 60 FPS。按住 L 启动，回到 30 FPS。</p>
+<p>文件留在当前浏览器中。此页不会上传或保存日志，也不需要存档和崩溃转储。</p></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const scenes='开场提示 标志 标题 难度 推门 剧情 探索 酒吧 灵魂 笔记 对局 结算 结局 制作人员'.split(' ');
+const phases='开始 选酒 接受 洗杯 手牌 选目标 抛硬币 使用卡牌 选杯 揭示 干杯 饮用 计分 发牌 弃牌 特写 规则 选规则 亲吻 卡牌效果 硬币结果'.split(' ');
+const layers='无 暂停 设置 图鉴 帮助 确认 跳转 状态 对话记录 检查 挑战 链接 阅读物品'.split(' ');
+const lenses='无 对焦 饮用 计分'.split(' ');
+function el(tag,css,txt){
+ const e=document.createElement(tag);
+ if(css)e.className=css;
+ if(txt!==undefined)e.textContent=txt;
+ return e;
+}
+function btn(txt,action){const b=el('button','',txt);b.type='button';b.onclick=action;return b;}
+function spot(x){
+ if(x.slow_screen===undefined)return '未记录';
+ const parts=[scenes[x.slow_screen]||'未知场景'];
+ if(x.slow_screen===10&&phases[x.slow_phase])parts.push(phases[x.slow_phase]);
+ if(x.slow_layer&&layers[x.slow_layer])parts.push(layers[x.slow_layer]);
+ return parts.join(' · ');
+}
+function clock(ms){
+ const s=Math.floor(ms/1000);
+ return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+}
+function number(v){return v.toLocaleString('en-US',{maximumFractionDigits:0})}
+function parse(txt){
+ const version=/\bPGST Vita (\d+\.\d+\.\d+)/.exec(txt)?.[1];
+ const info={version,rows:[],alerts:[],details:[],game:!!version};
+ const lines=txt.split(/\r?\n/);
+ const diagnostic=/性能检查\s+(\d+\.\d+\.\d+)/.exec(txt.slice(0,200));
+ if(diagnostic&&/PGST90001/.test(txt.slice(0,280))){
+  info.game=false;info.version=diagnostic[1];
+  for(const s of lines){
+   const f=s.trim().split('\t');
+   if(f.length===11&&/^[\u4e00-\u9fa5]{1,14}$/.test(f[0])&&f.slice(1).every(v=>/^-?\d+(\.\d+)?$/.test(v)&&Number.isFinite(+v))){
+    const [n,fps,p95,max,long,late,main,gfx,flip,gpu]=f.slice(1).map(Number);
+    if(!(n>0&&fps>0&&fps<10000&&n>=late&&late>=long&&long>=0&&p95>=0&&max>=0))continue;
+    info.rows.push({name:f[0],n,fps,p95,max,long,late,main,gfx,flip,gpu,cap:60});
+   }
+   if(s.startsWith('校验失败')&&s.length<92){if((s.match(/\d+/g)||[]).some(x=>Number(x)>0))info.alerts.push(s);else info.details.push(s)}
+   if(s.startsWith('采样时最低可用')&&s.length<92)info.details.push(s);
+   const match=/^合计\s+(\d+)\s*帧，([\d.]+)\s*s，平均\s*([\d.]+)\s*FPS/.exec(s);
+   if(match)info.total={n:+match[1],seconds:+match[2],fps:+match[3]};
+  }
+  if(info.rows.length!==9||!info.total||!info.total.seconds||!info.total.fps||info.total.n!==info.rows.reduce((s,x)=>s+x.n,0))throw Error('报告不完整。请等独立检查工具运行完毕，再选择 summary.txt。');
+ }else{
+  if(!version){
+   if(txt.includes('PGST90001')||txt.includes('PGST FPS TEST'))throw Error('请改选独立性能检查工具生成的 summary.txt。');
+   throw Error('无法识别这份文件。请选择游戏的 run.log、run-prev.log 或独立检查工具的 summary.txt。');
+  }
+  let v=version;
+  for(const s of lines){
+   if(s.length>1600)continue;
+   const hit=/\bPGST Vita (\d+\.\d+\.\d+)/.exec(s);
+   if(hit){v=hit[1];info.version=v}
+   if(/\bGXM (error|skipped) /.test(s)&&info.alerts.length<4)info.alerts.push(s.slice(0,150));
+   if(!s.includes('Perf cap='))continue;
+   const x=Object.fromEntries(Array.from(s.matchAll(/(\w+)=(-?\d+(?:\.\d+)?)(?=\s|$)/g),m=>[m[1],Number(m[2])]));
+   if(![60,30].includes(x.cap)||!(x.frames>=2&&x.fps>0&&x.fps<10000&&x.max_ms>=0&&x.p95_ms>=0&&x.p95_ms<=200))continue;
+   if(!['late','frames','skips','gpuMHz','p95_ms'].every(k=>Number.isInteger(x[k])))continue;
+   if(!Object.entries(x).every(([k,val])=>Number.isFinite(val)&&(val>=0||k==='gpuMHz')))continue;
+   const n=x.frames-(v==='0.9.15'?1:0);
+   if(x.late>n)continue;
+   const end=parseInt(s,10);
+   info.rows.push({n,cap:x.cap,fps:x.fps,max:x.max_ms,p95:x.p95_ms,late:x.late,main:x.slow_main_ms,gfx:x.slow_gfx_ms,flip:x.slow_flip_ms,gpu:x.gpuMHz,skips:x.skips,
+    name:Number.isFinite(end)?clock(Math.max(0,end-n*1000/x.fps))+' – '+clock(end):'区间 '+(info.rows.length+1),spot:spot(x),lens:lenses[x.slow_lens]});
+  }
+  const skipped=info.rows.reduce((n,x)=>Math.max(n,x.skips),0);
+  if(skipped)info.alerts.push('累计跳过绘制 '+number(skipped)+' 次。');
+ }
+ return info;
+}
+function note(title,message,warn=false){
+ const n=el('div','note'+(warn?' alert':''));
+ n.append(el('strong','',title),el('p','',message));$('report').append(n);
+}
+function stat(label,value,sub,warn=false){
+ const box=el('div','stat'+(warn?' warn':''));
+ box.append(el('small','',label),el('div','val',value),el('small','',sub));return box;
+}
+function list(rows,game,cap){
+ const size=12,area=el('section'),wrap=el('div','scroll'),head=el('div','flex listhead');
+ area.append(head,wrap);head.append(el('h2','',game?'分段表现':'分场景表现'));
+ const control=el('select');control.setAttribute('aria-label','排列方式');
+ for(const label of [game?'时间顺序':'测试顺序','最慢帧优先','帧率从低到高','超时最多优先'])control.append(el('option','',label));
+ head.append(control);
+ const table=el('table'),thead=el('thead'),titles=el('tr'),body=el('tbody');
+ const fields=game?['运行时间','平均 FPS','P95 毫秒','最慢 毫秒','超时帧数','最慢帧场景']:['场景','平均 FPS','P95 毫秒','最慢 毫秒','超时帧数','超过 50 毫秒'];
+ for(const h of fields)titles.append(el('th','',h));thead.append(titles);table.append(thead,body);wrap.append(table);
+ let page=0;
+ const pager=el('div','pager flex'),pageNo=el('span','muted');
+ const prev=btn('上一页',()=>{page--;fill()}),next=btn('下一页',()=>{page++;fill()});
+ pager.append(prev,pageNo,next);pager.hidden=rows.length<=size;area.append(pager);
+ area.append(el('p','caption',game?'每行约 10 秒。时间从应用启动开始计算，P95 表示约 95% 的帧在该时间内完成。未写入日志的尾段不计入平均值。':'每行对应一次独立场景测试。场景加载时间单独计量。'));
+ function fill(){
+  const data=rows.slice();
+  switch(control.selectedIndex){case 1:data.sort((a,b)=>b.max-a.max);break;case 2:data.sort((a,b)=>a.fps-b.fps);break;case 3:data.sort((a,b)=>b.late-a.late);break}
+  body.replaceChildren();
+  for(const r of data.slice(page*size,(page+1)*size)){
+   const row=el('tr');row.append(el('td','',r.name));
+   const v=el('td',r.fps<cap*.98?'caution':''),bar=el('div','bar'),track=el('div','track'),ink=el('i');
+   ink.style.width=Math.min(100,r.fps*100/cap)+'%';track.append(ink);
+   bar.append(track,el('span','',r.fps.toFixed(2)));v.append(bar);
+   row.append(v,el('td','',game?(r.p95===200?'>199':r.p95):r.p95.toFixed(2)),el('td',r.late?'caution':'',r.max.toFixed(game?1:2)),el('td',r.late?'caution':'',number(r.late)),el('td','',game?r.spot:r.long));
+   Array.from(row.cells).forEach((cell,j)=>cell.dataset.label=fields[j]);
+   body.append(row);
+  }
+  pageNo.textContent=(page+1)+' / '+Math.ceil(data.length/size);prev.disabled=!page;next.disabled=(page+1)*size>=data.length;
+ }
+ control.onchange=()=>{page=0;fill()};fill();$('report').append(area);
+}
+function showData(info,cap){
+ const {game}=info;
+ const rows=info.rows.filter(r=>r.cap===cap);
+ $('report').replaceChildren();
+ for(const child of $('modes').children)child.setAttribute('aria-pressed',String(child.textContent===cap+' FPS'));
+ $('meta').textContent=(game?'游戏本体':'独立性能检查')+'　'+info.version+(rows.length?'　'+(game?rows.length+' 段记录':'9 个场景'):'');
+ if(info.alerts.length)note('日志中有异常记录',info.alerts.join('　'),true);
+ if(!rows.length){
+  note('没有完整的帧率记录','0.9.15 起支持此功能。进入游戏后请至少运行 10 秒，再选择日志。重新启动过一次游戏，请打开 run-prev.log。');return;
+ }
+ const sum=fn=>rows.reduce((s,r)=>s+fn(r),0);
+ const total=sum(r=>r.n),late=sum(r=>r.late),seconds=game?sum(r=>r.n/r.fps):info.total.seconds;
+ const fps=game?total/seconds:info.total.fps;
+ const worst=rows.reduce((a,b)=>a.max>=b.max?a:b);
+ const cards=el('div','stats');
+ cards.append(stat('平均帧率 · FPS',fps.toFixed(2),'目标 '+cap+' FPS',fps<cap*.98),
+  stat('统计帧数',number(total),'约 '+seconds.toFixed(1)+' 秒'),
+  stat('超过 '+(1500/cap)+' 毫秒',number(late)+' 帧','占 '+(100*late/total).toFixed(2)+'%',late>0),
+  stat('最慢帧 · 毫秒',worst.max.toFixed(game?1:2),game?worst.spot:worst.name,worst.late>0));
+ $('report').append(cards);
+ const location=game?worst.spot:worst.name;
+ if([worst.main,worst.gfx,worst.flip].every(Number.isFinite)){
+  const label=game?'最慢帧发生在 '+worst.name+'　'+location:'最慢帧在「'+location+'」　以下为该场景的平均耗时';
+  let text='主线程其余 '+worst.main.toFixed(2)+' 毫秒　渲染等待 '+worst.gfx.toFixed(2)+' 毫秒　显示等待 '+worst.flip.toFixed(2)+' 毫秒';
+  if(game&&worst.lens&&worst.lens!=='无')text+='　镜头效果为'+worst.lens;
+  note(label,text);
+ }
+ const speeds=rows.filter(r=>r.gpu>0).map(r=>r.gpu);
+ let clockText='未读到有效的 GPU 频率。';
+ if(speeds.length){
+  const lo=speeds.reduce((a,b)=>Math.min(a,b)),hi=speeds.reduce((a,b)=>Math.max(a,b));
+  clockText='GPU 频率采样 '+lo+(lo===hi?'':' 至 '+hi)+' MHz。';
+ }
+ $('report').append(el('p','caption',clockText+' 显示等待包含垂直同步，不能直接当作 GPU 的运行时间。'));
+ if(info.details.length)$('report').append(el('p','caption',info.details.join('　')));
+ list(rows,game,cap);
+}
+let counter=0;
+async function loadFile(f){
+ if(!f)return;
+ const token=++counter;
+ let info,error;
+ try{
+  if(!/\.(txt|log)$/i.test(f.name))throw Error('这里只读取 .log 或 .txt 文件。请保留存档和转储原件。');
+  if(f.size>8*1024*1024)throw Error('文件超过 8 MiB。请选取较短的日志。');
+  info=parse(await f.text());
+ }catch(e){error=e.message||'读取文件失败。'}
+ if(token!==counter)return;
+ document.body.classList.add('loaded');$('pick').textContent='换一份文件';
+ $('result').hidden=false;$('modes').replaceChildren();$('modes').hidden=true;$('report').replaceChildren();$('meta').textContent='';
+ if(error)note('未能读取报告',error,true);
+ else{
+  const modes=[60,30].filter(m=>info.rows.some(r=>r.cap===m));
+  for(const cap of modes)$('modes').append(btn(cap+' FPS',()=>showData(info,cap)));
+  $('modes').hidden=!modes.length;
+  showData(info,modes[0]||60);
+ }
+ $('fileName').textContent=f.name;
+}
+$('pick').onclick=()=>$('input').click();
+$('input').onchange=e=>{const f=e.target.files[0];e.target.value='';loadFile(f)};
+document.ondragover=e=>{e.preventDefault();document.body.classList.add('over')};
+document.ondragleave=e=>{if(!e.relatedTarget)document.body.classList.remove('over')};
+document.ondrop=e=>{e.preventDefault();document.body.classList.remove('over');loadFile(e.dataTransfer?.files?.[0])};
+</script>
+</body>
+</html>

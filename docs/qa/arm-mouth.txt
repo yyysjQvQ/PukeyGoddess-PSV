@@ -1,0 +1,8 @@
+24 rendered mouth pairs: 10 ink-only frames unchanged, 14 skin-backed variants improved.
+Median skin vs local film, maximum RGB distance 25.0 -> 3.0 out of 255.
+8605 black pixels unchanged. No changed pixels outside the active mouth rectangle.
+Light 1: 14 rendered variants. Max median channel difference 4.0 in lip-03-2-1
+Light 2: 14 rendered variants. Max median channel difference 2.0 in lip-05-2-0
+Light 4: 14 rendered variants. Max median channel difference 3.0 in lip-04-2-0
+Light 5: 14 rendered variants. Max median channel difference 4.0 in lip-05-2-0
+Light 6: 14 rendered variants. Max median channel difference 3.0 in lip-05-2-0

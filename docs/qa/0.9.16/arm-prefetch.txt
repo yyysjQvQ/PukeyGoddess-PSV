@@ -1,0 +1,46 @@
+81 PGST Vita 0.9.16, check
+119 GXM fenced, pool=1048576, GPU=222 MHz, xbar=166 MHz
+294 Battle lens 960x544, GXM render target
+338 Short effects: 35 cached, 320932 bytes in 2.67 ms
+487 Content ready, 1442 text entries, 891 sounds, 83 clips
+865 Movie preload: 46 surfaces, 37.09 MiB
+1506 Scene 60.0 MiB materials, 878 batches, counter 1, 1009 ms
+1507 Prefetch test ready
+1507 Cache warmup 60
+1846 Cache baseline 60, 147 images
+1854 Cache replay entry-light frames=30
+2359 Cache replay wave frames=150
+4859 Cache wave hz=60 seen=28/28 synchronous=0 total=147 prepared=29
+4861 Cache replay pair:event0 frames=60
+5858 Cache replay pair:event1 frames=60
+6858 Cache replay pair:event2 frames=90
+8359 Cache story hz=60 seen=16/16 synchronous=0 total=17 prepared=45
+8361 Cache replay soul-drink frames=60
+9358 Cache replay soul-rank frames=30
+9859 Cache card hz=60 seen=4/4 synchronous=0 total=1 prepared=49
+11858 Cache spirit hz=60 seen=8/8 synchronous=0 total=4 prepared=57
+12858 Cache deal hz=60 seen=2/2 synchronous=0 total=2 prepared=59
+12858 Cache cold reset after first run
+12982 Cache warmup 30
+13301 Cache baseline 30, 147 images
+13302 Cache replay entry-light frames=15
+13808 Cache replay wave frames=75
+16337 Cache wave hz=30 seen=28/28 synchronous=0 total=147 prepared=88
+16337 Cache replay pair:event0 frames=30
+17355 Cache replay pair:event1 frames=30
+18374 Cache replay pair:event2 frames=45
+19893 Cache story hz=30 seen=16/16 synchronous=0 total=17 prepared=104
+19893 Cache replay soul-drink frames=30
+20907 Cache replay soul-rank frames=15
+21411 Cache card hz=30 seen=4/4 synchronous=0 total=1 prepared=108
+23443 Cache spirit hz=30 seen=8/8 synchronous=0 total=4 prepared=116
+24457 Cache deal hz=30 seen=2/2 synchronous=0 total=2 prepared=118
+24457 PREFETCH errors=0
+24457 Art high 49.1 MiB, misses art=0 text=0 audio=0
+24457 Prepared 118 illustrations, unavailable glyphs 0
+24457 Video frames: 0 prefetched, 0 immediate, 2 from prepared starts
+24466 Prepared sound starts 7, used 8
+24466 Short effects: 10 memory starts
+24591 GXM finished frames=990 passes=990 poolMax=77184 skips=0
+24605 Audio prefetch 68 pages, 0 gaps
+24605 Exit 0

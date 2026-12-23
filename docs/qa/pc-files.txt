@@ -1,0 +1,3 @@
+Steam build 27430232
+26 files, 1172518216 bytes. Compared the installed tree with the pre-test inventory. All relative paths, file sizes, UTC modification times and SHA-256 matched.
+The reference recording SHA-256 also matched. No test reading or writing player saves was needed for migration.

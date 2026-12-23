@@ -1,0 +1,16 @@
+suite 520 drawn, cumulative 520
+screens 286 drawn, cumulative 569
+walk 166 drawn, cumulative 578
+walkTest 364 drawn, cumulative 629
+roam 154 drawn, cumulative 633
+motion 822 drawn, cumulative 1062
+transitions 361 drawn, cumulative 1062
+longcheck 428 drawn, cumulative 1066
+flow 364 drawn, cumulative 1066
+recorded 320 drawn, cumulative 1067
+lipcheck 46 drawn, cumulative 1069
+lighting 67 drawn, cumulative 1080
+pairs dry 170 drawn, cumulative 1080
+art submitted: 851 / 881
+movie submitted: 81 / 83
+materials submitted: 148 / 148

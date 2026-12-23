@@ -1,0 +1,14 @@
+PGST Vita 0.9.13, check
+Host GL NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2
+Fixed 30 FPS, frame interval 33367 us
+Short effects: 32 cached, 274816 bytes in 0.48 ms
+Content ready, 1442 text entries, 891 sounds, 83 clips
+Scene 60.0 MiB materials, 878 batches, counter 1, 73 ms
+Stage coverage: 3 cameras x 3 effect settings x 5 looks x 2 painting states
+Journey finished, 90 rendered, 744 ms, 0 assertions failed
+Art high 11.1 MiB, misses art=0 text=0 audio=0
+Prepared 0 illustrations, unavailable glyphs 0
+Video frames: 0 prefetched, 2 immediate, 0 from prepared starts
+Short effects: 0 memory starts
+Audio prefetch 6 pages, 0 gaps
+Exit 0

@@ -1,0 +1,4 @@
+ref-link0.ppm OK https://alliance-arts.co.jp/news-detail/2793/
+ref-link1.ppm OK https://alliance-arts.co.jp/redirect/whoyou_discord/
+ref-link2.ppm OK https://x.com/pukeygoddess
+ref-link3.ppm OK https://steamcommunity.com/app/4150720/discussions/

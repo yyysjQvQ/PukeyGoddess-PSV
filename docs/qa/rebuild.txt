@@ -1,0 +1,8 @@
+Clean Windows VitaSDK rebuild from source files and paired VPK.
+SHA-256 checks of the following complete files:
+IDENTICAL 02f0fc48ba6ef19b62893093011cb4ac57bccb6db9fe69373d1ef103553c1d1f build/release/app/eboot.bin
+IDENTICAL d325d303d576be31446df08af8c4ef8377313ee180e29fc47bfe7cc8be11b98e dist/PukeyGoddess-PSV-0.9.12.vpk
+IDENTICAL 590fc061e59dbfe62af63a5f855ec25accd84a8695933f4cdaeaa2f00a31a82c build/meter/app/eboot.bin
+IDENTICAL 9de4f2327049f59b6e809e130471cda1834f94171f99b9fb018b1341b0fe74e1 diagnostic/PGST-FPS-Test-0.9.12.vpk
+IDENTICAL e0138216968ebbc4e4ca76c20118c4e585864b250365f8613f87aa64bb6d8f29 dist/PSV快速上手.html
+IDENTICAL 1b03eeaf8197d39369854f8d504a750117b8a6ebc445882a972cc43ee04b1d75 dist/画面与素材核对.html

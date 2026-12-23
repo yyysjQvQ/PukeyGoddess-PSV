@@ -1,0 +1,91 @@
+#include "base.hpp"
+namespace pg {
+#if defined(__vita__) && !defined(PGST_CHECK) && !defined(PGST_METER)
+static FILE* openRunLog(){
+ const char* current="ux0:data/PGST00001/run.log";
+ const char* backup="ux0:data/PGST00001/run-prev.log";
+ FILE* last=fopen(current,"rb");
+ if(last){
+  bool useful=fgetc(last)!=EOF;
+  fclose(last);
+  if(useful){
+   std::remove(backup);
+   if(std::rename(current,backup)!=0)return fopen(current,"a");
+  }
+ }
+ return fopen(current,"w");
+}
+#endif
+void log(const char *s,...){
+ char msg[840]; va_list a;va_start(a,s);vsnprintf(msg,sizeof(msg),s,a);va_end(a);
+#ifdef __vita__
+#ifdef PGST_METER
+ static FILE *f=fopen("ux0:data/PGST90001/run.log","w");
+#elif defined(PGST_CHECK)
+ static FILE *f=fopen("ux0:data/PGST00001/run.log","w");
+#else
+ static FILE *f=openRunLog();
+#endif
+ if(f){fprintf(f,"%llu %s\n",(unsigned long long)(micros()/1000),msg);fflush(f);}
+#else
+ fprintf(stderr,"%s\n",msg);fflush(stderr);
+#endif
+}
+bool Bank::open(const char* name){
+ close();string path=string(content)+name+".bin";file=fopen(path.c_str(),"rb");u32 header[2];
+ if(!file||!read(0,header,8)||header[0]!=0x31564750||!header[1]||header[1]>32768){log("Missing or corrupt %s",path.c_str());close();return false;}
+ list.resize(header[1]);if(!read(8,list.data(),u32(list.size()*12))){close();return false;}
+ return true;
+}
+bool Bank::read(u32 at,void* ptr,u32 n){
+ return file&&fseek(file,long(at),SEEK_SET)==0&&fread(ptr,1,n,file)==n;
+}
+const Bank::Entry* Bank::find(u32 id)const{
+ auto it=std::lower_bound(list.begin(),list.end(),id,[](Entry e,u32 k){return e.id<k;});
+ return it!=list.end()&&it->id==id?&*it:nullptr;
+}
+bool Bank::bytes(u32 id,Bytes& out){
+ auto e=find(id);if(!e||!e->sz||e->sz>(64u<<20))return false;
+ out.resize(e->sz);return read(e->off,out.data(),e->sz);
+}
+bool decompress(const u8* src,size_t len,u8* dest,size_t size){
+ // Raw LZ4 blocks. All reads and writes are bounded by the bank entry.
+ const u8* end=src+len;u8* limit=dest+size,*out=dest;
+ while(src<end){
+  unsigned token=*src++;size_t n=token>>4;
+  if(n==15){unsigned more;do{if(src==end)return false;more=*src++;n+=more;}while(more==255);}
+  if(n>size_t(end-src)||n>size_t(limit-out))return false;
+  memcpy(out,src,n);out+=n;src+=n;
+  if(src==end)break;
+  if(end-src<2)return false;
+  unsigned back=get16(src);src+=2;if(!back||back>unsigned(out-dest))return false;
+  n=4+(token&15);
+  if(n==19){unsigned more;do{if(src==end)return false;more=*src++;n+=more;}while(more==255);}
+  if(n>size_t(limit-out))return false;
+  if(back>=n)memcpy(out,out-back,n);
+  else if(back==1)memset(out,out[-1],n);
+  else if(back==4){u32 pat=get32(out-4);size_t i=0;for(;i+4<=n;i+=4)memcpy(out+i,&pat,4);if(i<n)memcpy(out+i,&pat,n-i);}
+  else{size_t i=back;memcpy(out,out-back,back);while(i<n){size_t step=min(i,n-i);memcpy(out+i,out,step);i+=step;}}
+  out+=n;
+ }
+ return out==limit;
+}
+void Camera::set(Vec p,float y,float a,float f){
+ pos=p;yaw=y;pitch=a;fov=f;
+ float c=cosf(y*Deg),s=sinf(y*Deg),ca=cosf(a*Deg),sa=sinf(a*Deg);
+ dir={c*ca,s*ca,sa};right={-s,c,0};up={-c*sa,-s*sa,ca};
+ focal=.5f*W/tanf(f*.5f*Deg);
+ Vec u=right*(focal/(W*.5f)),v=up*(focal/(H*.5f));
+ constexpr float nearZ=3.5f,farZ=2600.f;
+ const float A=farZ/(farZ-nearZ),B=-nearZ*A;
+ Vec z=dir*A;
+ float m0[16]={u.x,v.x,z.x,dir.x,u.y,v.y,z.y,dir.y,u.z,v.z,z.z,dir.z,-u.dot(p),-v.dot(p),B-z.dot(p),-dir.dot(p)};
+ memcpy(m,m0,sizeof(m));
+}
+bool Camera::project(Vec p,float&x,float&y,float&scale)const{
+ Vec r=p-pos;float d=dir.dot(r);if(d<4)return false;
+ scale=focal/d;x=W*.5f+right.dot(r)*scale;y=H*.5f-up.dot(r)*scale;
+ return true;
+}
+}
+

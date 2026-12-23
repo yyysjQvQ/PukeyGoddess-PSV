@@ -1,0 +1,26 @@
+171 PGST90001 device diagnostic 0.9.12 CPU=444 GPU=222
+481 Battle lens 960x544, GXM render target
+514 Short effects: 32 cached, 274816 bytes in 2.30 ms
+617 Content ready, 1442 text entries, 891 sounds, 83 clips
+1434 Movie preload: 46 surfaces, 37.09 MiB
+4641 Scene 60.0 MiB materials, 878 batches, counter 1, 983 ms
+5086 Free user memory 83.0 MiB, sprite resident 36.1 MiB
+10118 BENCH title frames=150 wall=5019 fps=29.9 ms50=0.58 ms95=2.29 max=36.62 >33ms=1 >50ms=0
+17140 BENCH intro frames=210 wall=7021 fps=29.9 ms50=0.28 ms95=1.68 max=15.05 >33ms=0 >50ms=0
+27161 BENCH counter frames=300 wall=10012 fps=30.0 ms50=0.83 ms95=2.49 max=39.25 >33ms=1 >50ms=0
+27161 Free user memory 56.0 MiB, sprite resident 41.0 MiB
+54203 BENCH duel frames=810 wall=27041 fps=30.0 ms50=1.33 ms95=4.56 max=33.71 >33ms=1 >50ms=0
+54204 Free user memory 54.0 MiB, sprite resident 42.3 MiB
+70245 BENCH walk frames=480 wall=16022 fps=30.0 ms50=0.83 ms95=2.99 max=45.53 >33ms=1 >50ms=0
+70246 Free user memory 54.0 MiB, sprite resident 42.3 MiB
+75264 BENCH talk frames=150 wall=5018 fps=29.9 ms50=0.58 ms95=2.05 max=6.57 >33ms=0 >50ms=0
+101295 BENCH skills frames=780 wall=26030 fps=30.0 ms50=1.94 ms95=4.96 max=49.06 >33ms=2 >50ms=0
+116724 BENCH washroom frames=462 wall=15425 fps=30.0 ms50=0.60 ms95=1.14 max=16.95 >33ms=0 >50ms=0
+116724 Free user memory 49.0 MiB, sprite resident 47.0 MiB
+123733 BENCH return frames=210 wall=7008 fps=30.0 ms50=1.01 ms95=3.40 max=4.38 >33ms=0 >50ms=0
+123734 STRESS 3552 frames, 0 above 50 ms, 0 assertions failed
+123750 Prepared sound starts 25, used 21
+123750 Short effects: 47 memory starts
+123756 REPORT scenes=9 frames=3552 fps=29.950 >50ms=0 load=1.342 min_memory=49.0 audio_gaps=0 missing=0 errors=0 saved=1
+183771 UI missing glyphs=0
+183901 Exit 0

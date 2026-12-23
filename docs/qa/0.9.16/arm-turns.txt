@@ -1,0 +1,84 @@
+[ARM input and render log]
+79 PGST Vita 0.9.16, check
+114 GXM fenced, pool=1048576, GPU=222 MHz, xbar=166 MHz
+273 Battle lens 960x544, GXM render target
+303 Short effects: 35 cached, 320932 bytes in 2.45 ms
+374 Content ready, 1442 text entries, 891 sounds, 83 clips
+708 Movie preload: 46 surfaces, 37.09 MiB
+1274 Scene 60.0 MiB materials, 878 batches, counter 1, 888 ms
+1280 Clip 0 source=540 duration=3030
+1622 Step 19 @ 18.633 phase 0 -> 1, totals 0 0
+6836 Step 331 @ 29.033 phase 1 -> 2, totals 0 0
+7219 Step 354 @ 29.800 phase 2 -> 1, totals 0 0
+7586 Step 376 @ 30.533 phase 1 -> 2, totals 0 0
+8312 Step 409 @ 31.633 phase 2 -> 3, totals 0 0
+11605 Step 456 @ 33.200 phase 3 -> 4, totals 0 0
+23448 Step 634 @ 39.133 phase 4 -> 8, totals 0 0
+29035 Step 719 @ 41.967 phase 8 -> 9, totals 0 0
+34739 Step 802 @ 44.733 phase 9 -> 10, totals 0 0
+38973 Step 863 @ 46.767 phase 10 -> 11, totals 0 0
+48171 Step 999 @ 51.300 phase 11 -> 12, totals 1 5
+54011 Step 1089 @ 54.300 phase 12 -> 13, totals 1 5
+59167 Step 1168 @ 56.933 phase 13 -> 0, totals 1 5
+61552 Step 1205 @ 58.167 phase 0 -> 1, totals 1 5
+74114 Step 1395 @ 64.500 phase 1 -> 2, totals 1 5
+75657 Step 1418 @ 65.267 phase 2 -> 1, totals 1 5
+78027 Step 1454 @ 66.467 phase 1 -> 2, totals 1 5
+80201 Step 1487 @ 67.567 phase 2 -> 3, totals 1 5
+83367 Step 1534 @ 69.133 phase 3 -> 4, totals 1 5
+84490 Step 1551 @ 69.700 phase 4 -> 5, totals 1 5
+86593 Step 1582 @ 70.733 phase 5 -> 7, totals 1 5
+88686 Step 1614 @ 71.800 phase 7 -> 19, totals 1 5
+91535 Step 1658 @ 73.267 phase 19 -> 4, totals 1 5
+92688 Step 1676 @ 73.867 phase 4 -> 5, totals 1 5
+95125 Step 1710 @ 75.000 phase 5 -> 7, totals 1 5
+102124 Step 1819 @ 78.633 phase 7 -> 19, totals 1 5
+105049 Step 1863 @ 80.100 phase 19 -> 8, totals 1 5
+107415 Step 1898 @ 81.267 phase 8 -> 9, totals 1 5
+112822 Step 1981 @ 84.033 phase 9 -> 10, totals 1 5
+116825 Step 2042 @ 86.067 phase 10 -> 11, totals 1 5
+125715 Step 2178 @ 90.600 phase 11 -> 12, totals 2 10
+131395 Step 2268 @ 93.600 phase 12 -> 13, totals 2 10
+134930 Step 2322 @ 95.400 phase 13 -> 0, totals 2 10
+137346 Step 2359 @ 96.633 phase 0 -> 1, totals 2 10
+142988 Step 2443 @ 99.433 phase 1 -> 2, totals 2 10
+145199 Step 2476 @ 100.533 phase 2 -> 3, totals 2 10
+148365 Step 2523 @ 102.100 phase 3 -> 4, totals 2 10
+150022 Step 2548 @ 102.933 phase 4 -> 8, totals 2 10
+152763 Step 2590 @ 104.333 phase 8 -> 9, totals 2 10
+158207 Step 2673 @ 107.100 phase 9 -> 10, totals 2 10
+162158 Step 2734 @ 109.133 phase 10 -> 11, totals 2 10
+171150 Step 2870 @ 113.667 phase 11 -> 12, totals 3 11
+175986 Step 2944 @ 116.133 phase 12 -> 13, totals 3 11
+181197 Step 3023 @ 118.767 phase 13 -> 16, totals 3 11
+181653 Timed comparison: 3030 frames, 44 automatic/input transitions, 0 failures
+181653 Art high 42.5 MiB, misses art=0 text=0 audio=0
+181653 Prepared 30 illustrations, unavailable glyphs 0
+181653 Video frames: 371 prefetched, 0 immediate, 28 from prepared starts
+181654 Short effects: 140 memory starts
+181765 GXM finished frames=3034 passes=3262 poolMax=78736 skips=0
+181776 Audio prefetch 157 pages, 0 gaps
+181776 Exit 0
+
+[Checks on selected frames]
+shot0690.ppm with and without buttons 2826 pixels 334 296 832 492
+shot1578.ppm with and without buttons 1473 pixels 467 430 833 485
+shot1707.ppm with and without buttons 1473 pixels 566 430 833 485
+shot1890.ppm with and without buttons 2826 pixels 334 296 832 492
+Capture audio 19392000 bytes 4848000 stereo sample pairs at 48 kHz, peak 30059
+Previous and current audio differ on 0 individual channel samples
+105 selected ARM frames + 4 control variants, full 3030-frame input path.
+Shuffle 949 | black R [11, 11, 11, 11] | tint [142.   68.5  88.5] | yellow [1316, 1192, 1041, 788, 854, 1024, 1056] | panel 5693
+Shuffle 2027 | black R [11, 11, 11, 11] | tint [142.   68.5  88.5] | yellow [1256, 1119, 1071, 816, 882, 1054, 1077] | panel 5882
+Shuffle 3016 | black R [11, 11, 11, 11] | tint [142.  59.  80.] | yellow [1280, 1192, 1036, 784, 852, 1021, 1048] | panel 5996
+idle reflection RGB [149 107 120] target [146, 104, 119] max diff 3
+toast reflection RGB [151 100 125] target [153, 103, 127] max diff 3
+glass face RGB [161 103 114] target [170, 108, 118] max diff 9
+judge upper window RGB [170 113 146] target [174, 117, 151] max diff 5
+judge lower window RGB [183 147 171] target [181, 144, 167] max diff 4
+board RGB [22 17 22] target [24, 18, 23] max diff 2
+scoreboard edge RGB [40 31 35] target [36, 26, 30] max diff 5
+Bottle 423 centre 422.5 bottom 322 size 153 score 0.717
+Bottle 480 centre 480.0 bottom 323 size 155 score 0.717
+Bottle 537.5 centre 537.5 bottom 324 size 115 score 0.904
+90 turn checks, 0 failures

@@ -1,0 +1,379 @@
+PGST Vita 0.9.13, check
+Host GL NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2
+Fixed 30 FPS, frame interval 33367 us
+Short effects: 32 cached, 274816 bytes in 0.43 ms
+Content ready, 1442 text entries, 891 sounds, 83 clips
+Scene 60.0 MiB materials, 878 batches, counter 1, 71 ms
+Campaign match mode=0 steps=46 round=1 tier=1 wins=0 xp=Lv1/0 gold=100 candle=0 cap=15 key=0 lust=0 
+Campaign match mode=0 steps=185 round=2 tier=1 wins=1 xp=Lv1/11 gold=66 candle=0 cap=15 key=0 lust=0 
+Campaign completed mode=0 steps=297 round=2 tier=1 wins=1 xp=Lv1/26 gold=195 candle=0 cap=15 key=0 lust=0 
+SUCCESS ending=0 W/L/D=1/1/0 retries=0 turns=5 actions=297
+Disk verification ending=0 updates=12
+Campaign match mode=0 steps=44 round=1 tier=1 wins=0 xp=Lv1/0 gold=100 candle=0 cap=15 key=0 lust=0 
+Campaign match mode=0 steps=207 round=2 tier=1 wins=1 xp=Lv1/11 gold=78 candle=0 cap=25 key=0 lust=0 
+Campaign match mode=0 steps=408 round=3 tier=1 wins=2 xp=Lv1/23 gold=118 candle=0 cap=30 key=0 lust=0 
+Campaign match mode=0 steps=697 round=4 tier=2 wins=0 xp=Lv2/10 gold=198 candle=0 cap=41 key=1 lust=0 
+Campaign match mode=0 steps=1072 round=5 tier=2 wins=1 xp=Lv2/24 gold=99 candle=0 cap=46 key=1 lust=0 
+Campaign match mode=0 steps=2202 round=7 tier=3 wins=0 xp=Lv4/28 gold=309 candle=1 cap=48 key=3 lust=0 
+Campaign match mode=0 steps=6833 round=9 tier=3 wins=2 xp=Lv10/25 gold=265 candle=3 cap=67 key=3 lust=0 
+Campaign match mode=0 steps=22776 round=15 tier=3 wins=8 xp=Lv20/137 gold=43 candle=1 cap=94 key=3 lust=0 unlocked
+Campaign completed mode=0 steps=35181 round=21 tier=3 wins=14 xp=Lv20/562 gold=999 candle=2 cap=94 key=3 lust=0 unlocked
+SUCCESS ending=1 W/L/D=19/12/0 retries=119 turns=792 actions=35181
+Disk verification ending=1 updates=221
+Campaign match mode=0 steps=44 round=1 tier=1 wins=0 xp=Lv1/0 gold=100 candle=0 cap=15 key=0 lust=0 
+Campaign match mode=0 steps=207 round=2 tier=1 wins=1 xp=Lv1/11 gold=78 candle=0 cap=25 key=0 lust=0 
+Campaign match mode=0 steps=408 round=3 tier=1 wins=2 xp=Lv1/23 gold=118 candle=0 cap=30 key=0 lust=0 
+Campaign match mode=0 steps=697 round=4 tier=2 wins=0 xp=Lv2/10 gold=198 candle=0 cap=41 key=1 lust=0 
+Campaign match mode=0 steps=1072 round=5 tier=2 wins=1 xp=Lv2/24 gold=99 candle=0 cap=46 key=1 lust=0 
+Campaign match mode=0 steps=2202 round=7 tier=3 wins=0 xp=Lv4/28 gold=309 candle=1 cap=48 key=3 lust=0 
+Campaign match mode=0 steps=6833 round=9 tier=3 wins=2 xp=Lv10/25 gold=265 candle=3 cap=67 key=3 lust=0 
+Campaign completed mode=0 steps=9291 round=10 tier=3 wins=3 xp=Lv12/5 gold=380 candle=2 cap=69 key=3 lust=0 
+SUCCESS ending=2 W/L/D=8/4/0 retries=45 turns=209 actions=9291
+Disk verification ending=2 updates=316
+Campaign match mode=0 steps=44 round=1 tier=1 wins=0 xp=Lv1/0 gold=100 candle=0 cap=15 key=0 lust=0 
+Campaign match mode=0 steps=207 round=2 tier=1 wins=1 xp=Lv1/11 gold=78 candle=0 cap=25 key=0 lust=0 
+Campaign match mode=0 steps=408 round=3 tier=1 wins=2 xp=Lv1/23 gold=118 candle=0 cap=30 key=0 lust=0 
+Campaign match mode=0 steps=697 round=4 tier=2 wins=0 xp=Lv2/10 gold=198 candle=0 cap=41 key=1 lust=0 
+Campaign match mode=0 steps=1072 round=5 tier=2 wins=1 xp=Lv2/24 gold=99 candle=0 cap=46 key=1 lust=0 
+Campaign match mode=0 steps=2537 round=7 tier=3 wins=0 xp=Lv5/40 gold=133 candle=0 cap=54 key=3 lust=0 
+Campaign match mode=0 steps=5585 round=10 tier=3 wins=3 xp=Lv10/1 gold=726 candle=1 cap=72 key=3 lust=0 unlocked
+Campaign completed mode=0 steps=6620 round=11 tier=3 wins=4 xp=Lv11/38 gold=725 candle=0 cap=85 key=3 lust=0 unlocked
+SUCCESS ending=3 W/L/D=9/3/0 retries=0 turns=144 actions=6620
+Disk verification ending=3 updates=419
+Campaign match mode=0 steps=44 round=1 tier=1 wins=0 xp=Lv1/0 gold=100 candle=0 cap=15 key=0 lust=0 
+Campaign match mode=0 steps=183 round=2 tier=1 wins=1 xp=Lv1/11 gold=178 candle=0 cap=15 key=0 lust=0 
+Campaign match mode=0 steps=375 round=3 tier=1 wins=2 xp=Lv1/23 gold=268 candle=0 cap=15 key=0 lust=0 
+Campaign match mode=0 steps=668 round=4 tier=2 wins=0 xp=Lv2/3 gold=418 candle=0 cap=16 key=1 lust=0 
+Campaign match mode=0 steps=861 round=4 tier=2 wins=0 xp=Lv2/19 gold=496 candle=0 cap=16 key=1 lust=0 
+Campaign match mode=0 steps=1076 round=4 tier=2 wins=0 xp=Lv3/4 gold=638 candle=1 cap=17 key=1 lust=0 
+Campaign match mode=0 steps=1254 round=4 tier=2 wins=0 xp=Lv3/25 gold=720 candle=0 cap=17 key=1 lust=0 
+Campaign match mode=0 steps=1548 round=4 tier=2 wins=0 xp=Lv4/11 gold=505 candle=1 cap=18 key=1 lust=0 
+Campaign match mode=0 steps=1726 round=4 tier=2 wins=0 xp=Lv4/33 gold=603 candle=0 cap=18 key=1 lust=0 
+Campaign match mode=0 steps=1907 round=4 tier=2 wins=0 xp=Lv5/13 gold=446 candle=1 cap=19 key=1 lust=0 
+Campaign match mode=0 steps=2057 round=4 tier=2 wins=0 xp=Lv5/34 gold=518 candle=0 cap=19 key=1 lust=0 
+Campaign match mode=0 steps=2242 round=4 tier=2 wins=0 xp=Lv6/10 gold=494 candle=2 cap=20 key=1 lust=0 
+Campaign match mode=0 steps=2445 round=4 tier=2 wins=0 xp=Lv6/37 gold=244 candle=1 cap=20 key=1 lust=0 
+Campaign match mode=0 steps=2643 round=4 tier=2 wins=0 xp=Lv7/8 gold=350 candle=0 cap=21 key=1 lust=0 
+Campaign match mode=0 steps=2902 round=4 tier=2 wins=0 xp=Lv7/32 gold=282 candle=2 cap=21 key=1 lust=0 
+Campaign match mode=0 steps=3097 round=4 tier=2 wins=0 xp=Lv8/8 gold=384 candle=1 cap=22 key=1 lust=0 
+Campaign match mode=0 steps=3280 round=4 tier=2 wins=0 xp=Lv8/30 gold=488 candle=0 cap=22 key=1 lust=0 
+Campaign match mode=0 steps=3676 round=5 tier=2 wins=1 xp=Lv8/48 gold=191 candle=0 cap=22 key=1 lust=0 
+Campaign match mode=0 steps=3962 round=5 tier=2 wins=1 xp=Lv9/13 gold=223 candle=2 cap=23 key=1 lust=0 
+Campaign match mode=0 steps=4207 round=5 tier=2 wins=1 xp=Lv9/38 gold=3 candle=1 cap=23 key=1 lust=0 
+Campaign match mode=0 steps=4411 round=5 tier=2 wins=1 xp=Lv10/0 gold=7 candle=1 cap=24 key=1 lust=0 
+Campaign match mode=0 steps=4697 round=5 tier=2 wins=1 xp=Lv10/30 gold=23 candle=0 cap=24 key=1 lust=0 
+Campaign match mode=0 steps=5132 round=5 tier=2 wins=1 xp=Lv10/63 gold=317 candle=0 cap=24 key=1 lust=0 
+Campaign match mode=0 steps=5585 round=6 tier=2 wins=2 xp=Lv11/18 gold=335 candle=0 cap=25 key=1 lust=0 
+Campaign match mode=0 steps=9161 round=6 tier=2 wins=2 xp=Lv15/49 gold=999 candle=1 cap=29 key=1 lust=0 
+Campaign match mode=0 steps=9933 round=7 tier=3 wins=0 xp=Lv16/17 gold=949 candle=0 cap=30 key=3 lust=0 
+Campaign completed mode=0 steps=11216 round=7 tier=3 wins=0 xp=Lv17/85 gold=875 candle=0 cap=31 key=3 lust=0 
+SUCCESS ending=4 W/L/D=6/33/2 retries=244 turns=269 actions=11216
+Disk verification ending=4 updates=591
+Campaign match mode=1 steps=7 round=1 tier=1 wins=0 xp=Lv1/0 gold=300 candle=0 cap=15 key=0 lust=0 
+low cap 15 drunk 5 at challenge 1 turn 2, cool -1
+Campaign match mode=1 steps=177 round=2 tier=1 wins=1 xp=Lv1/12 gold=220 candle=0 cap=15 key=0 lust=0 
+Campaign match mode=1 steps=298 round=3 tier=1 wins=2 xp=Lv1/19 gold=429 candle=0 cap=15 key=0 lust=0 
+Campaign match mode=1 steps=591 round=3 tier=1 wins=2 xp=Lv2/1 gold=173 candle=0 cap=16 key=0 lust=0 
+Campaign match mode=1 steps=780 round=4 tier=1 wins=3 xp=Lv2/13 gold=223 candle=0 cap=16 key=0 lust=0 
+low cap 13 drunk 1 at challenge 4 turn 5, cool -1
+Campaign match mode=1 steps=1014 round=5 tier=1 wins=4 xp=Lv2/22 gold=148 candle=0 cap=13 key=0 lust=0 
+low cap 11 drunk 1 at challenge 7 turn 5, cool -1
+low cap 8 drunk 0 at challenge 8 turn 4, cool -1
+Campaign match mode=1 steps=2534 round=8 tier=1 wins=7 xp=Lv4/4 gold=87 candle=0 cap=9 key=0 lust=0 
+low cap 6 drunk 1 at challenge 8 turn 4, cool -1
+low cap 3 drunk 0 at challenge 8 turn 6, cool -1
+Campaign match mode=1 steps=4184 round=8 tier=1 wins=7 xp=Lv5/52 gold=98 candle=0 cap=4 key=0 lust=0 
+Campaign match mode=1 steps=5619 round=8 tier=1 wins=7 xp=Lv7/8 gold=166 candle=0 cap=6 key=0 lust=0 
+Campaign completed mode=1 steps=6528 round=8 tier=1 wins=7 xp=Lv7/56 gold=458 candle=0 cap=3 key=0 lust=0 
+SUCCESS ending=5 W/L/D=7/37/0 retries=197 turns=151 actions=6528
+Disk verification ending=5 updates=773
+Campaign match mode=0 steps=44 round=1 tier=1 wins=0 xp=Lv1/0 gold=100 candle=0 cap=15 key=0 lust=0 
+Campaign match mode=0 steps=207 round=2 tier=1 wins=1 xp=Lv1/11 gold=78 candle=0 cap=25 key=0 lust=0 
+Campaign match mode=0 steps=408 round=3 tier=1 wins=2 xp=Lv1/23 gold=118 candle=0 cap=30 key=0 lust=0 
+Campaign match mode=0 steps=697 round=4 tier=2 wins=0 xp=Lv2/10 gold=198 candle=0 cap=41 key=1 lust=0 
+Campaign match mode=0 steps=1072 round=5 tier=2 wins=1 xp=Lv2/24 gold=99 candle=0 cap=46 key=1 lust=0 
+Campaign match mode=0 steps=2202 round=7 tier=3 wins=0 xp=Lv4/28 gold=309 candle=1 cap=48 key=3 lust=0 
+Campaign match mode=0 steps=6833 round=9 tier=3 wins=2 xp=Lv10/25 gold=265 candle=3 cap=67 key=3 lust=0 
+Campaign completed mode=0 steps=22107 round=15 tier=3 wins=8 xp=Lv20/117 gold=999 candle=1 cap=94 key=3 lust=0 unlocked
+SUCCESS ending=6 W/L/D=13/9/0 retries=110 turns=499 actions=22107
+Disk verification ending=6 updates=933
+Campaign match mode=0 steps=44 round=1 tier=1 wins=0 xp=Lv1/0 gold=100 candle=0 cap=15 key=0 lust=0 
+Campaign match mode=0 steps=207 round=2 tier=1 wins=1 xp=Lv1/11 gold=78 candle=0 cap=25 key=0 lust=0 
+Campaign match mode=0 steps=408 round=3 tier=1 wins=2 xp=Lv1/23 gold=118 candle=0 cap=30 key=0 lust=0 
+Campaign match mode=0 steps=697 round=4 tier=2 wins=0 xp=Lv2/10 gold=198 candle=0 cap=41 key=1 lust=0 
+Campaign match mode=0 steps=1072 round=5 tier=2 wins=1 xp=Lv2/24 gold=99 candle=0 cap=46 key=1 lust=0 
+Campaign match mode=0 steps=2202 round=7 tier=3 wins=0 xp=Lv4/28 gold=309 candle=1 cap=48 key=3 lust=0 
+Campaign match mode=0 steps=6833 round=9 tier=3 wins=2 xp=Lv10/25 gold=265 candle=3 cap=67 key=3 lust=0 
+Campaign completed mode=0 steps=10520 round=10 tier=3 wins=3 xp=Lv13/58 gold=147 candle=1 cap=87 key=3 lust=0 
+SUCCESS ending=7 W/L/D=8/5/0 retries=45 turns=238 actions=10520
+Disk verification ending=7 updates=1037
+Campaign match mode=2 steps=45 round=1 tier=1 wins=0 xp=Lv1/0 gold=100 candle=0 cap=15 key=0 lust=0 
+Campaign match mode=2 steps=184 round=1 tier=1 wins=0 xp=Lv1/21 gold=288 candle=0 cap=15 key=0 lust=0 
+Campaign match mode=2 steps=322 round=1 tier=1 wins=0 xp=Lv2/4 gold=390 candle=0 cap=16 key=0 lust=0 
+Campaign match mode=2 steps=458 round=2 tier=1 wins=1 xp=Lv2/10 gold=362 candle=0 cap=21 key=0 lust=0 
+Campaign match mode=2 steps=734 round=3 tier=1 wins=2 xp=Lv2/26 gold=544 candle=0 cap=26 key=0 lust=0 
+Campaign match mode=2 steps=1013 round=4 tier=2 wins=0 xp=Lv3/1 gold=682 candle=1 cap=38 key=1 lust=0 
+Campaign match mode=2 steps=1467 round=4 tier=2 wins=0 xp=Lv3/39 gold=46 candle=0 cap=37 key=1 lust=0 
+Campaign match mode=2 steps=1987 round=4 tier=2 wins=0 xp=Lv4/33 gold=142 candle=1 cap=38 key=1 lust=0 
+Campaign match mode=2 steps=2442 round=5 tier=2 wins=1 xp=Lv5/16 gold=428 candle=1 cap=44 key=1 lust=0 
+Campaign match mode=2 steps=4421 round=7 tier=3 wins=0 xp=Lv7/29 gold=607 candle=1 cap=59 key=3 lust=0 
+Campaign match mode=2 steps=20936 round=8 tier=3 wins=1 xp=Lv17/146 gold=261 candle=3 cap=86 key=3 lust=0 
+Campaign match mode=2 steps=39570 round=9 tier=3 wins=2 xp=Lv20/0 gold=198 candle=0 cap=89 key=3 lust=0 
+Campaign match mode=2 steps=58974 round=9 tier=3 wins=2 xp=Lv20/0 gold=324 candle=3 cap=89 key=3 lust=0 
+Campaign match mode=2 steps=76983 round=11 tier=3 wins=4 xp=Lv20/0 gold=340 candle=0 cap=89 key=3 lust=0 
+Campaign match mode=2 steps=89459 round=14 tier=3 wins=7 xp=Lv20/0 gold=623 candle=3 cap=94 key=3 lust=2 unlocked
+Campaign match mode=2 steps=100171 round=15 tier=3 wins=8 xp=Lv20/0 gold=325 candle=0 cap=94 key=3 lust=2 unlocked
+Campaign match mode=2 steps=111722 round=15 tier=3 wins=8 xp=Lv20/0 gold=87 candle=0 cap=94 key=3 lust=2 unlocked
+Campaign match mode=2 steps=124086 round=17 tier=3 wins=10 xp=Lv20/0 gold=32 candle=2 cap=94 key=3 lust=3 unlocked
+Campaign match mode=2 steps=136381 round=17 tier=3 wins=10 xp=Lv20/0 gold=29 candle=1 cap=94 key=3 lust=3 unlocked
+Campaign match mode=2 steps=139537 round=18 tier=4 wins=0 xp=Lv20/0 gold=949 candle=3 cap=100 key=7 lust=3 unlocked
+Campaign match mode=2 steps=148211 round=19 tier=4 wins=1 xp=Lv20/0 gold=344 candle=2 cap=94 key=7 lust=3 unlocked
+Campaign match mode=2 steps=161218 round=19 tier=4 wins=1 xp=Lv20/0 gold=457 candle=1 cap=94 key=7 lust=3 unlocked
+Campaign match mode=2 steps=171852 round=19 tier=4 wins=1 xp=Lv20/0 gold=285 candle=1 cap=94 key=7 lust=3 unlocked
+Campaign match mode=2 steps=184131 round=19 tier=4 wins=1 xp=Lv20/0 gold=13 candle=2 cap=94 key=7 lust=3 unlocked
+Campaign match mode=2 steps=197513 round=19 tier=4 wins=1 xp=Lv20/0 gold=386 candle=0 cap=94 key=7 lust=3 unlocked
+Campaign match mode=2 steps=210809 round=20 tier=4 wins=2 xp=Lv20/0 gold=189 candle=0 cap=94 key=7 lust=3 unlocked
+Campaign match mode=2 steps=223071 round=20 tier=4 wins=2 xp=Lv20/0 gold=200 candle=0 cap=94 key=7 lust=3 unlocked
+Campaign match mode=2 steps=234704 round=20 tier=4 wins=2 xp=Lv20/0 gold=240 candle=2 cap=94 key=7 lust=3 unlocked
+Campaign match mode=2 steps=247735 round=20 tier=4 wins=2 xp=Lv20/0 gold=86 candle=2 cap=94 key=7 lust=3 unlocked
+Campaign match mode=2 steps=259916 round=20 tier=4 wins=2 xp=Lv20/0 gold=238 candle=2 cap=94 key=7 lust=3 unlocked
+Campaign match mode=2 steps=271709 round=20 tier=4 wins=2 xp=Lv20/0 gold=402 candle=3 cap=94 key=7 lust=3 unlocked
+Campaign match mode=2 steps=283124 round=20 tier=4 wins=2 xp=Lv20/0 gold=1 candle=3 cap=94 key=7 lust=3 unlocked
+Campaign match mode=2 steps=296496 round=20 tier=4 wins=2 xp=Lv20/0 gold=212 candle=3 cap=94 key=7 lust=3 unlocked
+Campaign match mode=2 steps=310130 round=20 tier=4 wins=2 xp=Lv20/0 gold=103 candle=0 cap=94 key=7 lust=3 unlocked
+Campaign match mode=2 steps=322236 round=20 tier=4 wins=2 xp=Lv20/0 gold=309 candle=2 cap=94 key=7 lust=3 unlocked
+Campaign match mode=2 steps=334818 round=20 tier=4 wins=2 xp=Lv20/0 gold=498 candle=1 cap=94 key=7 lust=3 unlocked
+Campaign match mode=2 steps=346831 round=20 tier=4 wins=2 xp=Lv20/0 gold=256 candle=2 cap=94 key=7 lust=3 unlocked
+Campaign match mode=2 steps=357818 round=20 tier=4 wins=2 xp=Lv20/0 gold=359 candle=2 cap=94 key=7 lust=3 unlocked
+Campaign match mode=2 steps=368158 round=20 tier=4 wins=2 xp=Lv20/0 gold=253 candle=0 cap=94 key=7 lust=3 unlocked
+Campaign match mode=2 steps=381287 round=20 tier=4 wins=2 xp=Lv20/0 gold=507 candle=2 cap=94 key=7 lust=3 unlocked
+Campaign match mode=2 steps=392733 round=20 tier=4 wins=2 xp=Lv20/0 gold=166 candle=3 cap=94 key=7 lust=3 unlocked
+Campaign match mode=2 steps=405013 round=20 tier=4 wins=2 xp=Lv20/0 gold=208 candle=1 cap=94 key=7 lust=3 unlocked
+Campaign match mode=2 steps=418575 round=20 tier=4 wins=2 xp=Lv20/0 gold=285 candle=1 cap=94 key=7 lust=3 unlocked
+Campaign match mode=2 steps=429711 round=20 tier=4 wins=2 xp=Lv20/0 gold=36 candle=1 cap=94 key=7 lust=3 unlocked
+Campaign match mode=2 steps=442673 round=20 tier=4 wins=2 xp=Lv20/0 gold=332 candle=1 cap=94 key=7 lust=3 unlocked
+Campaign match mode=2 steps=454933 round=20 tier=4 wins=2 xp=Lv20/0 gold=246 candle=2 cap=94 key=7 lust=3 unlocked
+Campaign match mode=2 steps=467168 round=20 tier=4 wins=2 xp=Lv20/0 gold=237 candle=1 cap=94 key=7 lust=3 unlocked
+Campaign match mode=2 steps=479044 round=20 tier=4 wins=2 xp=Lv20/0 gold=178 candle=3 cap=94 key=7 lust=3 unlocked
+Campaign match mode=2 steps=491863 round=20 tier=4 wins=2 xp=Lv20/0 gold=179 candle=3 cap=94 key=7 lust=3 unlocked
+Campaign match mode=2 steps=504954 round=20 tier=4 wins=2 xp=Lv20/0 gold=244 candle=2 cap=94 key=7 lust=3 unlocked
+Campaign match mode=2 steps=516859 round=20 tier=4 wins=2 xp=Lv20/0 gold=443 candle=2 cap=94 key=7 lust=3 unlocked
+Campaign match mode=2 steps=529347 round=20 tier=4 wins=2 xp=Lv20/0 gold=44 candle=1 cap=94 key=7 lust=3 unlocked
+Campaign match mode=2 steps=540912 round=20 tier=4 wins=2 xp=Lv20/0 gold=206 candle=2 cap=94 key=7 lust=3 unlocked
+Campaign match mode=2 steps=552859 round=20 tier=4 wins=2 xp=Lv20/0 gold=282 candle=1 cap=94 key=7 lust=3 unlocked
+Campaign match mode=2 steps=564040 round=20 tier=4 wins=2 xp=Lv20/0 gold=301 candle=2 cap=94 key=7 lust=3 unlocked
+Campaign match mode=2 steps=576749 round=20 tier=4 wins=2 xp=Lv20/0 gold=169 candle=2 cap=94 key=7 lust=3 unlocked
+Campaign completed mode=2 steps=588690 round=21 tier=4 wins=3 xp=Lv20/0 gold=985 candle=0 cap=94 key=7 lust=3 unlocked
+SUCCESS ending=9 W/L/D=19/537/5 retries=1422 turns=13207 actions=588690
+Disk verification ending=9 updates=3307
+Campaign match mode=1 steps=7 round=1 tier=1 wins=0 xp=Lv1/0 gold=300 candle=0 cap=15 key=0 lust=0 
+Campaign match mode=1 steps=220 round=2 tier=1 wins=1 xp=Lv1/12 gold=70 candle=0 cap=25 key=0 lust=0 
+Campaign match mode=1 steps=401 round=3 tier=1 wins=2 xp=Lv1/19 gold=29 candle=0 cap=40 key=0 lust=0 
+Campaign match mode=1 steps=652 round=4 tier=1 wins=3 xp=Lv2/4 gold=244 candle=0 cap=47 key=0 lust=0 
+Campaign match mode=1 steps=904 round=5 tier=1 wins=4 xp=Lv2/16 gold=70 candle=0 cap=46 key=0 lust=0 
+Campaign match mode=1 steps=3231 round=12 tier=1 wins=11 xp=Lv5/52 gold=738 candle=1 cap=60 key=0 lust=0 
+Campaign match mode=1 steps=10569 round=22 tier=1 wins=21 xp=Lv11/84 gold=849 candle=1 cap=79 key=0 lust=0 
+Campaign match mode=1 steps=20341 round=31 tier=1 wins=30 xp=Lv17/22 gold=357 candle=2 cap=91 key=0 lust=0 
+Campaign match mode=1 steps=33299 round=41 tier=1 wins=40 xp=Lv20/0 gold=111 candle=0 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=46374 round=48 tier=1 wins=47 xp=Lv20/0 gold=949 candle=3 cap=100 key=0 lust=0 
+Campaign match mode=1 steps=61394 round=54 tier=1 wins=53 xp=Lv20/0 gold=159 candle=1 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=74610 round=58 tier=1 wins=57 xp=Lv20/0 gold=949 candle=1 cap=100 key=0 lust=0 
+Campaign match mode=1 steps=87988 round=62 tier=1 wins=61 xp=Lv20/0 gold=899 candle=1 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=101699 round=64 tier=1 wins=63 xp=Lv20/0 gold=357 candle=3 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=115935 round=67 tier=1 wins=66 xp=Lv20/0 gold=836 candle=2 cap=100 key=0 lust=0 
+Campaign match mode=1 steps=130777 round=70 tier=1 wins=69 xp=Lv20/0 gold=747 candle=1 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=145544 round=73 tier=1 wins=72 xp=Lv20/0 gold=781 candle=0 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=161158 round=75 tier=1 wins=74 xp=Lv20/0 gold=349 candle=2 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=175484 round=76 tier=1 wins=75 xp=Lv20/0 gold=943 candle=3 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=190626 round=77 tier=1 wins=76 xp=Lv20/0 gold=949 candle=0 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=206545 round=79 tier=1 wins=78 xp=Lv20/0 gold=164 candle=2 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=222289 round=81 tier=1 wins=80 xp=Lv20/0 gold=899 candle=0 cap=100 key=0 lust=0 
+Campaign match mode=1 steps=236795 round=81 tier=1 wins=80 xp=Lv20/0 gold=413 candle=0 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=250497 round=81 tier=1 wins=80 xp=Lv20/0 gold=121 candle=0 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=266560 round=82 tier=1 wins=81 xp=Lv20/0 gold=625 candle=1 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=280939 round=82 tier=1 wins=81 xp=Lv20/0 gold=174 candle=1 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=295834 round=83 tier=1 wins=82 xp=Lv20/0 gold=694 candle=2 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=310762 round=84 tier=1 wins=83 xp=Lv20/0 gold=348 candle=3 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=326271 round=85 tier=1 wins=84 xp=Lv20/0 gold=367 candle=0 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=341894 round=85 tier=1 wins=84 xp=Lv20/0 gold=735 candle=0 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=356410 round=85 tier=1 wins=84 xp=Lv20/0 gold=327 candle=0 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=373501 round=87 tier=1 wins=86 xp=Lv20/0 gold=717 candle=2 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=390020 round=89 tier=1 wins=88 xp=Lv20/0 gold=48 candle=0 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=404737 round=89 tier=1 wins=88 xp=Lv20/0 gold=180 candle=0 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=421386 round=89 tier=1 wins=88 xp=Lv20/0 gold=140 candle=0 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=435337 round=89 tier=1 wins=88 xp=Lv20/0 gold=213 candle=0 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=449397 round=89 tier=1 wins=88 xp=Lv20/0 gold=226 candle=0 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=464859 round=91 tier=1 wins=90 xp=Lv20/0 gold=319 candle=2 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=477211 round=91 tier=1 wins=90 xp=Lv20/0 gold=162 candle=2 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=493689 round=91 tier=1 wins=90 xp=Lv20/0 gold=139 candle=2 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=508893 round=91 tier=1 wins=90 xp=Lv20/0 gold=408 candle=2 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=525186 round=91 tier=1 wins=90 xp=Lv20/0 gold=102 candle=3 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=539292 round=91 tier=1 wins=90 xp=Lv20/0 gold=217 candle=3 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=553075 round=91 tier=1 wins=90 xp=Lv20/0 gold=368 candle=3 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=567163 round=91 tier=1 wins=90 xp=Lv20/0 gold=277 candle=3 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=582524 round=91 tier=1 wins=90 xp=Lv20/0 gold=256 candle=3 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=598627 round=92 tier=1 wins=91 xp=Lv20/0 gold=273 candle=0 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=613268 round=92 tier=1 wins=91 xp=Lv20/0 gold=192 candle=0 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=627239 round=92 tier=1 wins=91 xp=Lv20/0 gold=54 candle=0 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=641565 round=92 tier=1 wins=91 xp=Lv20/0 gold=761 candle=0 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=656757 round=92 tier=1 wins=91 xp=Lv20/0 gold=215 candle=0 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=671477 round=95 tier=1 wins=94 xp=Lv20/0 gold=949 candle=3 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=687989 round=95 tier=1 wins=94 xp=Lv20/0 gold=127 candle=3 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=702994 round=96 tier=1 wins=95 xp=Lv20/0 gold=57 candle=0 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=718046 round=96 tier=1 wins=95 xp=Lv20/0 gold=95 candle=0 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=732895 round=96 tier=1 wins=95 xp=Lv20/0 gold=549 candle=0 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=747248 round=96 tier=1 wins=95 xp=Lv20/0 gold=497 candle=0 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=760548 round=96 tier=1 wins=95 xp=Lv20/0 gold=241 candle=0 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=776149 round=96 tier=1 wins=95 xp=Lv20/0 gold=97 candle=0 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=791503 round=96 tier=1 wins=95 xp=Lv20/0 gold=193 candle=0 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=804933 round=96 tier=1 wins=95 xp=Lv20/0 gold=170 candle=0 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=819324 round=96 tier=1 wins=95 xp=Lv20/0 gold=95 candle=0 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=834254 round=96 tier=1 wins=95 xp=Lv20/0 gold=478 candle=0 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=847976 round=96 tier=1 wins=95 xp=Lv20/0 gold=16 candle=0 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=862724 round=96 tier=1 wins=95 xp=Lv20/0 gold=385 candle=0 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=876400 round=96 tier=1 wins=95 xp=Lv20/0 gold=350 candle=0 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=889518 round=96 tier=1 wins=95 xp=Lv20/0 gold=341 candle=0 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=903557 round=96 tier=1 wins=95 xp=Lv20/0 gold=279 candle=0 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=918842 round=96 tier=1 wins=95 xp=Lv20/0 gold=337 candle=0 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=935342 round=97 tier=1 wins=96 xp=Lv20/0 gold=545 candle=1 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=948561 round=97 tier=1 wins=96 xp=Lv20/0 gold=576 candle=1 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=964048 round=98 tier=1 wins=97 xp=Lv20/0 gold=251 candle=2 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=979588 round=98 tier=1 wins=97 xp=Lv20/0 gold=320 candle=2 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=994028 round=98 tier=1 wins=97 xp=Lv20/0 gold=406 candle=2 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=1008944 round=98 tier=1 wins=97 xp=Lv20/0 gold=227 candle=2 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=1022720 round=98 tier=1 wins=97 xp=Lv20/0 gold=157 candle=2 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=1036987 round=98 tier=1 wins=97 xp=Lv20/0 gold=183 candle=2 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=1051635 round=98 tier=1 wins=97 xp=Lv20/0 gold=93 candle=2 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=1066220 round=98 tier=1 wins=97 xp=Lv20/0 gold=144 candle=2 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=1079174 round=99 tier=1 wins=98 xp=Lv20/0 gold=849 candle=1 cap=100 key=0 lust=0 
+Campaign match mode=1 steps=1080977 round=99 tier=1 wins=98 xp=Lv20/0 gold=443 candle=0 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=1082512 round=99 tier=1 wins=98 xp=Lv20/0 gold=207 candle=3 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=1083153 round=99 tier=1 wins=98 xp=Lv20/0 gold=264 candle=2 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=1085040 round=99 tier=1 wins=98 xp=Lv20/0 gold=867 candle=1 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=1086581 round=99 tier=1 wins=98 xp=Lv20/0 gold=511 candle=0 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=1088506 round=99 tier=1 wins=98 xp=Lv20/0 gold=215 candle=3 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=1090674 round=99 tier=1 wins=98 xp=Lv20/0 gold=780 candle=2 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=1091672 round=99 tier=1 wins=98 xp=Lv20/0 gold=547 candle=1 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=1093031 round=99 tier=1 wins=98 xp=Lv20/0 gold=292 candle=0 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=1094897 round=99 tier=1 wins=98 xp=Lv20/0 gold=69 candle=3 cap=94 key=0 lust=0 
+Campaign match mode=1 steps=1096315 round=99 tier=1 wins=98 xp=Lv20/0 gold=614 candle=2 cap=94 key=0 lust=0 
+Campaign completed mode=1 steps=1098016 round=99 tier=1 wins=99 xp=Lv20/0 gold=999 candle=2 cap=94 key=0 lust=0 
+SUCCESS ending=10 W/L/D=99/809/1 retries=1850 turns=24284 actions=1098016
+Disk verification ending=10 updates=7077
+Campaign match mode=0 steps=44 round=1 tier=1 wins=0 xp=Lv1/0 gold=100 candle=0 cap=15 key=0 lust=0 
+Campaign match mode=0 steps=207 round=2 tier=1 wins=1 xp=Lv1/11 gold=78 candle=0 cap=25 key=0 lust=0 
+Campaign match mode=0 steps=408 round=3 tier=1 wins=2 xp=Lv1/23 gold=118 candle=0 cap=30 key=0 lust=0 
+Campaign match mode=0 steps=697 round=4 tier=2 wins=0 xp=Lv2/10 gold=198 candle=0 cap=41 key=1 lust=0 
+Campaign match mode=0 steps=1072 round=5 tier=2 wins=1 xp=Lv2/24 gold=99 candle=0 cap=46 key=1 lust=0 
+Campaign match mode=0 steps=2202 round=7 tier=3 wins=0 xp=Lv4/28 gold=309 candle=1 cap=48 key=3 lust=0 
+Campaign match mode=0 steps=6833 round=9 tier=3 wins=2 xp=Lv10/25 gold=265 candle=3 cap=67 key=3 lust=0 
+Campaign match mode=0 steps=21877 round=15 tier=3 wins=8 xp=Lv20/119 gold=87 candle=1 cap=94 key=3 lust=1 unlocked
+Campaign match mode=0 steps=31061 round=18 tier=4 wins=0 xp=Lv20/562 gold=849 candle=3 cap=100 key=7 lust=2 unlocked
+Campaign match mode=0 steps=32866 round=19 tier=4 wins=1 xp=Lv20/562 gold=271 candle=2 cap=94 key=7 lust=3 unlocked
+Campaign match mode=0 steps=43279 round=20 tier=4 wins=2 xp=Lv20/562 gold=356 candle=0 cap=94 key=7 lust=4 unlocked
+Campaign match mode=0 steps=54707 round=20 tier=4 wins=2 xp=Lv20/562 gold=343 candle=2 cap=94 key=7 lust=4 unlocked
+Campaign match mode=0 steps=64720 round=20 tier=4 wins=2 xp=Lv20/562 gold=197 candle=0 cap=94 key=7 lust=4 unlocked
+Campaign match mode=0 steps=74236 round=20 tier=4 wins=2 xp=Lv20/562 gold=437 candle=1 cap=94 key=7 lust=4 unlocked
+Campaign completed mode=0 steps=77508 round=21 tier=4 wins=3 xp=Lv20/562 gold=999 candle=3 cap=94 key=7 lust=4 unlocked
+SUCCESS ending=8 W/L/D=19/64/2 retries=244 turns=1819 actions=77508
+All 11 endings verified from fresh profiles, 7501 journal updates
+Campaign match mode=1 steps=7 round=1 tier=1 wins=0 xp=Lv1/0 gold=300 candle=0 cap=15 key=0 lust=0 unlocked
+Campaign match mode=1 steps=218 round=2 tier=1 wins=1 xp=Lv1/12 gold=70 candle=0 cap=25 key=0 lust=0 unlocked
+Campaign match mode=1 steps=398 round=3 tier=1 wins=2 xp=Lv1/19 gold=29 candle=0 cap=40 key=0 lust=0 unlocked
+Campaign match mode=1 steps=648 round=4 tier=1 wins=3 xp=Lv2/4 gold=244 candle=0 cap=47 key=0 lust=0 unlocked
+Campaign match mode=1 steps=899 round=5 tier=1 wins=4 xp=Lv2/16 gold=70 candle=0 cap=46 key=0 lust=0 unlocked
+Campaign match mode=1 steps=3219 round=12 tier=1 wins=11 xp=Lv5/52 gold=738 candle=1 cap=60 key=0 lust=0 unlocked
+Campaign match mode=1 steps=10554 round=22 tier=1 wins=21 xp=Lv11/84 gold=849 candle=1 cap=79 key=0 lust=0 unlocked
+Campaign match mode=1 steps=20326 round=31 tier=1 wins=30 xp=Lv17/22 gold=357 candle=2 cap=91 key=0 lust=0 unlocked
+Campaign match mode=1 steps=33284 round=41 tier=1 wins=40 xp=Lv20/0 gold=111 candle=0 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=46359 round=48 tier=1 wins=47 xp=Lv20/0 gold=949 candle=3 cap=100 key=0 lust=0 unlocked
+Campaign match mode=1 steps=61379 round=54 tier=1 wins=53 xp=Lv20/0 gold=159 candle=1 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=74595 round=58 tier=1 wins=57 xp=Lv20/0 gold=949 candle=1 cap=100 key=0 lust=0 unlocked
+Campaign match mode=1 steps=87973 round=62 tier=1 wins=61 xp=Lv20/0 gold=899 candle=1 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=101684 round=64 tier=1 wins=63 xp=Lv20/0 gold=357 candle=3 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=115920 round=67 tier=1 wins=66 xp=Lv20/0 gold=836 candle=2 cap=100 key=0 lust=0 unlocked
+Campaign match mode=1 steps=130762 round=70 tier=1 wins=69 xp=Lv20/0 gold=747 candle=1 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=145529 round=73 tier=1 wins=72 xp=Lv20/0 gold=781 candle=0 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=161143 round=75 tier=1 wins=74 xp=Lv20/0 gold=349 candle=2 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=175469 round=76 tier=1 wins=75 xp=Lv20/0 gold=943 candle=3 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=190611 round=77 tier=1 wins=76 xp=Lv20/0 gold=949 candle=0 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=206530 round=79 tier=1 wins=78 xp=Lv20/0 gold=164 candle=2 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=222274 round=81 tier=1 wins=80 xp=Lv20/0 gold=899 candle=0 cap=100 key=0 lust=0 unlocked
+Campaign match mode=1 steps=236780 round=81 tier=1 wins=80 xp=Lv20/0 gold=413 candle=0 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=250482 round=81 tier=1 wins=80 xp=Lv20/0 gold=121 candle=0 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=266545 round=82 tier=1 wins=81 xp=Lv20/0 gold=625 candle=1 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=280924 round=82 tier=1 wins=81 xp=Lv20/0 gold=174 candle=1 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=295819 round=83 tier=1 wins=82 xp=Lv20/0 gold=694 candle=2 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=310747 round=84 tier=1 wins=83 xp=Lv20/0 gold=348 candle=3 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=326256 round=85 tier=1 wins=84 xp=Lv20/0 gold=367 candle=0 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=341879 round=85 tier=1 wins=84 xp=Lv20/0 gold=735 candle=0 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=356395 round=85 tier=1 wins=84 xp=Lv20/0 gold=327 candle=0 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=373486 round=87 tier=1 wins=86 xp=Lv20/0 gold=717 candle=2 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=390005 round=89 tier=1 wins=88 xp=Lv20/0 gold=48 candle=0 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=404722 round=89 tier=1 wins=88 xp=Lv20/0 gold=180 candle=0 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=421371 round=89 tier=1 wins=88 xp=Lv20/0 gold=140 candle=0 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=435322 round=89 tier=1 wins=88 xp=Lv20/0 gold=213 candle=0 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=449382 round=89 tier=1 wins=88 xp=Lv20/0 gold=226 candle=0 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=464844 round=91 tier=1 wins=90 xp=Lv20/0 gold=319 candle=2 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=477196 round=91 tier=1 wins=90 xp=Lv20/0 gold=162 candle=2 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=493674 round=91 tier=1 wins=90 xp=Lv20/0 gold=139 candle=2 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=508878 round=91 tier=1 wins=90 xp=Lv20/0 gold=408 candle=2 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=525171 round=91 tier=1 wins=90 xp=Lv20/0 gold=102 candle=3 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=539277 round=91 tier=1 wins=90 xp=Lv20/0 gold=217 candle=3 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=553060 round=91 tier=1 wins=90 xp=Lv20/0 gold=368 candle=3 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=567148 round=91 tier=1 wins=90 xp=Lv20/0 gold=277 candle=3 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=582509 round=91 tier=1 wins=90 xp=Lv20/0 gold=256 candle=3 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=598612 round=92 tier=1 wins=91 xp=Lv20/0 gold=273 candle=0 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=613253 round=92 tier=1 wins=91 xp=Lv20/0 gold=192 candle=0 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=627224 round=92 tier=1 wins=91 xp=Lv20/0 gold=54 candle=0 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=641550 round=92 tier=1 wins=91 xp=Lv20/0 gold=761 candle=0 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=656742 round=92 tier=1 wins=91 xp=Lv20/0 gold=215 candle=0 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=671462 round=95 tier=1 wins=94 xp=Lv20/0 gold=949 candle=3 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=687974 round=95 tier=1 wins=94 xp=Lv20/0 gold=127 candle=3 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=702979 round=96 tier=1 wins=95 xp=Lv20/0 gold=57 candle=0 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=718031 round=96 tier=1 wins=95 xp=Lv20/0 gold=95 candle=0 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=732880 round=96 tier=1 wins=95 xp=Lv20/0 gold=549 candle=0 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=747233 round=96 tier=1 wins=95 xp=Lv20/0 gold=497 candle=0 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=760533 round=96 tier=1 wins=95 xp=Lv20/0 gold=241 candle=0 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=776134 round=96 tier=1 wins=95 xp=Lv20/0 gold=97 candle=0 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=791488 round=96 tier=1 wins=95 xp=Lv20/0 gold=193 candle=0 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=804918 round=96 tier=1 wins=95 xp=Lv20/0 gold=170 candle=0 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=819309 round=96 tier=1 wins=95 xp=Lv20/0 gold=95 candle=0 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=834239 round=96 tier=1 wins=95 xp=Lv20/0 gold=478 candle=0 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=847961 round=96 tier=1 wins=95 xp=Lv20/0 gold=16 candle=0 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=862709 round=96 tier=1 wins=95 xp=Lv20/0 gold=385 candle=0 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=876385 round=96 tier=1 wins=95 xp=Lv20/0 gold=350 candle=0 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=889503 round=96 tier=1 wins=95 xp=Lv20/0 gold=341 candle=0 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=903542 round=96 tier=1 wins=95 xp=Lv20/0 gold=279 candle=0 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=918827 round=96 tier=1 wins=95 xp=Lv20/0 gold=337 candle=0 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=935327 round=97 tier=1 wins=96 xp=Lv20/0 gold=545 candle=1 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=948546 round=97 tier=1 wins=96 xp=Lv20/0 gold=576 candle=1 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=964033 round=98 tier=1 wins=97 xp=Lv20/0 gold=251 candle=2 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=979573 round=98 tier=1 wins=97 xp=Lv20/0 gold=320 candle=2 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=994013 round=98 tier=1 wins=97 xp=Lv20/0 gold=406 candle=2 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=1008929 round=98 tier=1 wins=97 xp=Lv20/0 gold=227 candle=2 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=1022705 round=98 tier=1 wins=97 xp=Lv20/0 gold=157 candle=2 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=1036972 round=98 tier=1 wins=97 xp=Lv20/0 gold=183 candle=2 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=1051620 round=98 tier=1 wins=97 xp=Lv20/0 gold=93 candle=2 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=1066205 round=98 tier=1 wins=97 xp=Lv20/0 gold=144 candle=2 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=1079159 round=99 tier=1 wins=98 xp=Lv20/0 gold=849 candle=1 cap=100 key=0 lust=0 unlocked
+Campaign match mode=1 steps=1080962 round=99 tier=1 wins=98 xp=Lv20/0 gold=443 candle=0 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=1082497 round=99 tier=1 wins=98 xp=Lv20/0 gold=207 candle=3 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=1083138 round=99 tier=1 wins=98 xp=Lv20/0 gold=264 candle=2 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=1085025 round=99 tier=1 wins=98 xp=Lv20/0 gold=867 candle=1 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=1086566 round=99 tier=1 wins=98 xp=Lv20/0 gold=511 candle=0 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=1088491 round=99 tier=1 wins=98 xp=Lv20/0 gold=215 candle=3 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=1090659 round=99 tier=1 wins=98 xp=Lv20/0 gold=780 candle=2 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=1091657 round=99 tier=1 wins=98 xp=Lv20/0 gold=547 candle=1 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=1093016 round=99 tier=1 wins=98 xp=Lv20/0 gold=292 candle=0 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=1094882 round=99 tier=1 wins=98 xp=Lv20/0 gold=69 candle=3 cap=94 key=0 lust=0 unlocked
+Campaign match mode=1 steps=1096300 round=99 tier=1 wins=98 xp=Lv20/0 gold=614 candle=2 cap=94 key=0 lust=0 unlocked
+Campaign completed mode=1 steps=1098001 round=99 tier=1 wins=99 xp=Lv20/0 gold=999 candle=2 cap=94 key=0 lust=0 unlocked
+SUCCESS ending=10 W/L/D=99/809/1 retries=1850 turns=24284 actions=1098001
+99 wins, both endings preserved, 11269 journal updates
+Art high 123.3 MiB, misses art=0 text=0 audio=0
+Prepared 0 illustrations, unavailable glyphs 0
+Video frames: 0 prefetched, 0 immediate, 0 from prepared starts
+Short effects: 1222779 memory starts
+Audio prefetch 62058 pages, 0 gaps
+Exit 0

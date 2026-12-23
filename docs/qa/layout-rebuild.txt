@@ -1,0 +1,13 @@
+Stage colour targets 139 plus the keyed character clips
+match looks e115192b8aab46ad342a107bea70e13bdb7b3a0031523f537a93abefd3fc895b
+Comic slot 810.00 x 390.00, three sprite anchors, six picture moves.
+match comic_layout 08252e3c1df125a6528b35cda1c75abb33b4f5310ddc9c13c66019903838fe64
+Checked PC ending, heading, notebook, panel and two-column score widgets.
+match panel_layout 2ed9519b60436e5ebeeec1c99a6c82b8a3be25222e3e138e68c40418f2ab0810
+Verified two palm poses, three counter pivots, three world meshes and interactable boxes, the return camera, first win, three battle reward delays and two item timelines, three popups and the original search dialogue controls.
+match item_layout 1373c2466538286157ea934fbc92d7dce4c46033d2dba365092e8bf16e6de4df
+Verified 71 section bindings in 17 cooked widgets.
+Two actor timelines, three hand exits, focus, arrival, drop, coin panel, tier, active card, frame, bonus plate, glass guide and three score slot timings verified.
+match choice_motion 5711e3dd9584a860384442ec505f740e6901c7ac859d099c0754fd4614bb61c0
+35 groups, 176 branches, 139 distinct lines
+match battle_lines efbea67e30d238fd802425dd8e1d243b1ba567a48abf2974f7153b9495515d47

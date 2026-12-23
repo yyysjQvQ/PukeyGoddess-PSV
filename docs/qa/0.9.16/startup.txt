@@ -1,0 +1,10 @@
+[New profile]
+818 Settings: saved=0 cap=60 swap=0 prompts=1 icons=1
+840 Display limit 60 FPS, vsync on
+10869 Perf cap=60 fps=58.94 frames=590 p95_ms=18 max_ms=111.5 late=4 main_ms=1.07 gfx_wait_ms=0.91 flip_wait_ms=14.97 drawMax=15 poolMax=12272 skips=0 screen=1 phase=0 gpuMHz=222 slow_screen=0 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=24.27 slow_gfx_ms=86.28 slow_flip_ms=0.00
+20885 Perf cap=60 fps=60.00 frames=601 p95_ms=18 max_ms=22.4 late=0 main_ms=0.38 gfx_wait_ms=0.54 flip_wait_ms=15.73 drawMax=15 poolMax=1360 skips=0 screen=1 phase=0 gpuMHz=222 slow_screen=1 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=0.09 slow_gfx_ms=0.36 slow_flip_ms=16.14
+
+[Existing 30 FPS profile]
+664 Display limit 30 FPS, vsync on
+10677 Perf cap=30 fps=29.57 frames=296 p95_ms=35 max_ms=35.3 late=0 main_ms=0.88 gfx_wait_ms=0.34 flip_wait_ms=0.00 drawMax=15 poolMax=12272 skips=0 screen=1 phase=0 gpuMHz=222 slow_screen=0 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=1.67 slow_gfx_ms=0.80 slow_flip_ms=0.00
+20700 Perf cap=30 fps=29.63 frames=297 p95_ms=35 max_ms=35.3 late=0 main_ms=0.45 gfx_wait_ms=0.31 flip_wait_ms=0.00 drawMax=15 poolMax=1360 skips=0 screen=1 phase=0 gpuMHz=222 slow_screen=1 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=0.09 slow_gfx_ms=0.15 slow_flip_ms=0.00

@@ -1,0 +1,3 @@
+GPU trace readers: two app IDs, three layouts, bounded main stack, invalid metadata, plain and gzip passed.
+Frame reports: version accounting, weighted FPS, mixed caps, invalid clocks, incomplete windows and spikes passed.
+Offline report: emulated release 60/30 log intervals, benchmark summary, previous version, invalid input, GPU warning, 720 windows, four viewport widths passed. Zero external page requests.

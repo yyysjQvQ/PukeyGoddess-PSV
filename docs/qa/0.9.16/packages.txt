@@ -1,0 +1,75 @@
+[VPK files]
+PukeyGoddess-PSV-0.9.16.vpk 446763039 bytes, 22 entries 80e71159d64a7bf8498845b0a164ec8074a539d76e58491aa5d6cd80680e19b6
+PGST-FPS-Test-0.9.16.vpk 446738886 bytes, 22 entries a2c333702c34edf10af5e35cde4fbfdeab5401a2291a9d8c1c5ade095ebd5c84
+PukeyGoddess-PSV-0.9.12.vpk 446743113 bytes, 22 entries d325d303d576be31446df08af8c4ef8377313ee180e29fc47bfe7cc8be11b98e
+Changes from 12 ['eboot.bin', 'sce_sys/param.sfo']
+PukeyGoddess-PSV-0.9.13.vpk 446750020 bytes, 22 entries d84b684e7d86ac83604c540714561500cbb3ef38369bae163f007f8bbae9599a
+Changes from 13 ['eboot.bin', 'sce_sys/param.sfo']
+PukeyGoddess-PSV-0.9.14.vpk 446755167 bytes, 22 entries 9a9c653ae1402c10c138dcf302a62b5f740967758986ecdca9e7847039db404c
+Changes from 14 ['eboot.bin', 'sce_sys/param.sfo']
+PukeyGoddess-PSV-0.9.15.vpk 446758809 bytes, 22 entries dbc7c454f138190b5fe9a0a2820e69c608fa7d88966e43b690711c473b421978
+Changes from 15 ['eboot.bin', 'sce_sys/param.sfo']
+release completion and checks linked. No notification tickets, GPU clock writes or private test hooks.
+meter completion and checks linked. No notification tickets, GPU clock writes or private test hooks.
+PASS: checked binaries, versions, flags, and all 11 assets against working data and four prior versions.
+
+[Game installation]
+Verified all 22 installed VPK members.
+Installed data and executable verified.
+
+[Benchmark installation]
+Diagnostic completed without creating a game save directory.
+Verified all 22 installed VPK members.
+Installed data and executable verified.
+
+[Desktop log readers]
+GPU trace readers: two app IDs, three layouts, bounded main stack, invalid metadata, plain and gzip passed.
+Frame reports: version accounting, weighted FPS, mixed caps, invalid clocks, incomplete windows and spikes passed.
+
+[Synthetic migration]
+Previous writer v091
+Wrote and reloaded. v4 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Read, migrated, saved again and recovered after corruption. v4 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Previous writer v092
+Wrote and reloaded. v4 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Read, migrated, saved again and recovered after corruption. v4 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Previous writer v093
+Wrote and reloaded. v4 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Read, migrated, saved again and recovered after corruption. v4 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Previous writer v094
+Wrote and reloaded. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Read, migrated, saved again and recovered after corruption. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Previous writer v095
+Wrote and reloaded. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Read, migrated, saved again and recovered after corruption. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Previous writer v096
+Wrote and reloaded. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Read, migrated, saved again and recovered after corruption. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Previous writer v097
+Wrote and reloaded. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Read, migrated, saved again and recovered after corruption. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Previous writer v098
+Wrote and reloaded. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Read, migrated, saved again and recovered after corruption. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Previous writer v099
+Wrote and reloaded. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Read, migrated, saved again and recovered after corruption. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Previous writer v0910
+Wrote and reloaded. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Read, migrated, saved again and recovered after corruption. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Previous writer v0911
+Wrote and reloaded. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Read, migrated, saved again and recovered after corruption. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Previous writer v0912
+Wrote and reloaded. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Read, migrated, saved again and recovered after corruption. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Previous writer v0913
+Wrote and reloaded. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Read, migrated, saved again and recovered after corruption. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Previous writer v0914
+Wrote and reloaded. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Read, migrated, saved again and recovered after corruption. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Previous writer v0915
+Wrote and reloaded. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Read, migrated, saved again and recovered after corruption. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Verified 15 previous writers. No player saves used.

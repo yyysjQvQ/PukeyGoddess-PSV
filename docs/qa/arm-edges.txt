@@ -1,0 +1,1 @@
+12 held/drinking frames compared to a full-canvas upload with the uniform background keyed out. Both background colours verified in each image. Max channel error 0 mean 0.00000000

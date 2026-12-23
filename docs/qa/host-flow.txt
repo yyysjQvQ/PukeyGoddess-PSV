@@ -1,0 +1,25 @@
+PGST Vita 0.9.13, check
+Host GL NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2
+Fixed 30 FPS, frame interval 33367 us
+Short effects: 32 cached, 274816 bytes in 4.60 ms
+Content ready, 1442 text entries, 891 sounds, 83 clips
+Testing menu / combat / bar
+Scene 60.0 MiB materials, 878 batches, counter 1, 85 ms
+Phase after a round 12, alcohol 5/15 and 1/6
+Projection 0 calls 278 triangles 52321
+Projection 1 calls 2 triangles 4
+Projection 2 calls 206 triangles 49609
+Projection 3 calls 1 triangles 2
+Sticks entrance frames=177 distance=489.9 cm yaw=70.7 deg maxStep=3.77 cm pos=53.8,18.2,189.7
+Sticks bar frames=548 distance=1052.9 cm yaw=531.4 deg maxStep=3.77 cm pos=-308.0,11.7,186.0
+Sticks stairs frames=944 distance=1918.4 cm yaw=760.8 deg maxStep=3.77 cm pos=-530.5,-27.3,187.4
+Sticks behind bar frames=1448 distance=3291.5 cm yaw=1010.6 deg maxStep=3.77 cm pos=-137.6,-267.4,186.0
+Sticks bar keys frames=1546 distance=3541.3 cm yaw=1025.0 deg maxStep=3.77 cm pos=87.1,-6.0,186.0
+Manual exploration audit 21 screenshots, errors=0
+Journey finished, 1804 rendered, 12232 ms, 0 assertions failed
+Art high 52.7 MiB, misses art=0 text=0 audio=0
+Prepared 0 illustrations, unavailable glyphs 0
+Video frames: 0 prefetched, 162 immediate, 0 from prepared starts
+Short effects: 110 memory starts
+Audio prefetch 110 pages, 0 gaps
+Exit 0
