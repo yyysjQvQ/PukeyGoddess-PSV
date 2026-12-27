@@ -54,7 +54,7 @@ def banner(chapter,current,host):
  text(236,'原始录屏',regular,ivory)
  text(570,chapter,regular,ivory)
  d.rectangle((984,20,990,54),fill=mint)
- text(1008,'PS Vita  0.9.16',semibold,mint)
+ text(1008,'PS Vita  0.9.27',semibold,mint)
  text(1245,'桌面开发版' if host else 'Vita3K 实际渲染',regular,ivory)
  text(1548,'连续三轮  ·  移植版音轨',regular,'#ddcbd1')
  for i in range(len(S)):
@@ -134,4 +134,3 @@ def main():
   check(stage,truth,sound)
   stage.replace(dest)
 if __name__=='__main__':main()
-

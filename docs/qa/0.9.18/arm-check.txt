@@ -1,0 +1,41 @@
+170 PGST Vita 0.9.18, check
+244 Solid material program available
+246 GXM fenced, pool=1048576, GPU=222 MHz, xbar=166 MHz
+611 Battle lens 576x320, GXM render target, dedicated=1 opaque=1
+695 Short effects: 37 cached, 338364 bytes in 19.79 ms
+756 Mouth and glass preload: 30 cels, 270055 bytes
+925 Content ready, 1442 text entries, 891 sounds, 85 clips
+951 Testing menu / combat / bar
+1461 Movie preload: 46 surfaces, 37.09 MiB
+2192 Scene preloaded 25 textures before play
+3848 Scene 62.5 MiB materials, 878 batches, counter 1, 1657 ms
+206424 Phase after a round 12, alcohol 5/15 and 1/6
+323743 Projection 0 calls 218 triangles 17619
+323928 Projection 1 calls 2 triangles 4
+324246 Projection 2 calls 186 triangles 13215
+324604 Projection 3 calls 1 triangles 2
+325405 Sticks entrance frames=177 distance=489.9 cm yaw=70.7 deg maxStep=3.77 cm pos=53.8,18.2,189.7
+326599 Sticks bar frames=548 distance=1052.9 cm yaw=531.4 deg maxStep=3.77 cm pos=-308.0,11.7,186.0
+329271 Sticks stairs frames=944 distance=1918.4 cm yaw=760.8 deg maxStep=3.77 cm pos=-530.5,-27.3,187.4
+329933 Sticks behind bar frames=1448 distance=3291.5 cm yaw=1010.6 deg maxStep=3.77 cm pos=-137.6,-267.4,186.0
+331799 Sticks bar keys frames=1546 distance=3541.3 cm yaw=1025.0 deg maxStep=3.77 cm pos=87.1,-6.0,186.0
+331800 Manual exploration audit 21 screenshots, errors=0
+546209 Lip comparison: 24 pairs with matched actor frame and mouth pose
+561741 Reference result clock 0.700 channel=overlay clip=ae19aa1b frame=4
+562140 Reference result clock 1.200 channel=overlay clip=ae19aa1b frame=2
+562506 Reference result clock 2.700 channel=overlay clip=ae19aa1b frame=11
+563540 Reference result clock 2.400 channel=overlay clip=ae19aa1b frame=4
+618236 Reference match: 3 adjudications, 2 deck rewards, side order and half-turn board covered
+624721 First table fade 0.800 left at 0.767
+625053 Launch: notice, intro movie, title, overwrite, both difficulties, 252 XP, door, skip and first board
+625053 Journey finished, 2146 rendered, 624101 ms, 0 assertions failed
+625053 Art high 53.1 MiB, misses art=0 text=0 audio=0
+625053 Prepared 148 illustrations, unavailable glyphs 0
+625053 Video frames: 165 prefetched, 51 immediate, 19 from prepared starts
+625053 Movie lighting: 91 prepared, 126 immediate
+625063 Prepared sound starts 87, used 44
+625063 Short effects: 173 memory starts
+625294 Resident graphics memory peak=25165824 left=0
+625294 GXM finished frames=2146 passes=3029 poolMax=91160 skips=0
+625370 Audio prefetch 1234 pages, 0 gaps
+625370 Exit 0

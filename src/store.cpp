@@ -14,6 +14,15 @@
 namespace pg {
 constexpr u32 saveMagic=0x53554750u,saveVersion=5;
 struct Header{u32 magic,version,size,hash;};
+// Preserve the journal byte format, including any padding in the checked
+// payload. The header and payload are committed through the same handle.
+template<class T> static bool writeRecord(const string& path,const Header& h,const T& data){
+ static_assert(std::is_trivially_copyable<T>::value,"Binary journal type");
+ u8 record[sizeof(h)+sizeof(data)];
+ memcpy(record,&h,sizeof(h));memcpy(record+sizeof(h),&data,sizeof(data));
+ return writeFileExact(path,record,sizeof(record));
+}
+#include "device.inc"
 static_assert(std::is_trivially_copyable<Save>::value,"The journal requires fixed-sized data.");
 static_assert(sizeof(int)==4&&sizeof(float)==4,"Unexpected platform type layout");
 static_assert(offsetof(Save,other)==440,"v4 journal prefix");
@@ -71,13 +80,12 @@ void Save::selectRun(bool challenge){
  other.run.challenge=challenge?0:1;
 }
 bool Storage::readOne(Save&s,int slot){
- FILE*f=fopen(filename(slot).c_str(),"rb");if(!f)return false;
+ FileReader file;if(!file.open(filename(slot)))return false;
  Header h{};Save candidate;
- bool ok=fread(&h,1,sizeof(h),f)==sizeof(h)&&h.magic==saveMagic
+ bool ok=file.read(0,&h,sizeof(h))&&h.magic==saveMagic
   &&((h.version==saveVersion&&h.size==sizeof(Save))||(h.version==4&&h.size==offsetof(Save,other))
      ||(h.version==3&&h.size==offsetof(Save,last)))
-  &&fread(&candidate,1,h.size,f)==h.size&&checksum(&candidate,h.size)==h.hash&&candidate.valid();
- fclose(f);
+  &&file.read(sizeof(h),&candidate,h.size)&&checksum(&candidate,h.size)==h.hash&&candidate.valid();
  if(ok)s=candidate;
  return ok;
 }
@@ -147,13 +155,13 @@ struct SaveWriter{
   u32 n=done.load(std::memory_order_relaxed);
   if(n==issued.load(std::memory_order_acquire))return;
   if(!failed.load(std::memory_order_acquire)){
-#if defined(PGST_ENDURANCE) || defined(PGST_STRESS)
+#if defined(PGST_ENDURANCE) || defined(PGST_STRESS) || defined(PGST_TRANSITIONS)
    u64 before=micros();
 #endif
    Save item=pending[n%slots];
    if(item.writes!=committed||(!disk.write(item)&&!disk.write(item)))failed.store(true,std::memory_order_release);
    else committed=item.writes;
-#if defined(PGST_ENDURANCE) || defined(PGST_STRESS)
+#if defined(PGST_ENDURANCE) || defined(PGST_STRESS) || defined(PGST_TRANSITIONS)
    worst=max(worst,u32(micros()-before));
 #endif
   }
@@ -201,7 +209,7 @@ bool Storage::pending()const{return writer&&writer->busy();}
 bool Storage::close(){
  if(!writer)return true;
  writer->wait();bool ok=!writer->failed.load(std::memory_order_acquire);
-#if defined(PGST_ENDURANCE) || defined(PGST_STRESS)
+#if defined(PGST_ENDURANCE) || defined(PGST_STRESS) || defined(PGST_TRANSITIONS)
  log("Journal worker writes=%u peak_queue=%u worst_io=%.2f ms error=%d",writer->done.load(),writer->peak,writer->worst*.001f,int(!ok));
 #endif
  delete writer;writer=nullptr;
@@ -211,17 +219,12 @@ bool Storage::close(){
  // A missing or interrupted preference write always shows the controls.
 bool Storage::readHints()const{
  if(!enabled)return true;
- FILE* file=fopen((directory+"pad-hints.cfg").c_str(),"rb");
- if(!file)return true;
- int code=fgetc(file);bool hide=code=='0'&&fgetc(file)==EOF&&!ferror(file);
- fclose(file);return !hide;
+ FileReader file;char code;
+ return !file.open(directory+"pad-hints.cfg")||file.size()!=1||!file.read(0,&code,1)||code!='0';
 }
 bool Storage::saveHints(bool on)const{
  if(!enabled)return true;
- FILE* file=fopen((directory+"pad-hints.cfg").c_str(),"wb");
- if(!file)return false;
- bool ok=fputc(on?'1':'0',file)!=EOF;
- return fclose(file)==0&&ok;
+ return writeFileExact(directory+"pad-hints.cfg",on?"1":"0",1);
 }
 bool Storage::read(Save&s){
  if(!enabled)return false;
@@ -236,27 +239,31 @@ bool Storage::write(Save&s){
  if(!enabled)return true;
  if(!s.valid()){log("Refusing invalid save state");return false;}
  u32 seq=s.writes+1;int slot=seq&1;
- FILE*f=fopen(filename(slot).c_str(),"wb");if(!f)return false;
  Save candidate=s;candidate.writes=seq;
  Header h{saveMagic,saveVersion,sizeof(Save),checksum(&candidate,sizeof(Save))};
- bool ok=fwrite(&h,1,sizeof(h),f)==sizeof(h)&&fwrite(&candidate,1,sizeof(Save),f)==sizeof(Save)&&fflush(f)==0;
- if(fclose(f)!=0)ok=false;
+ bool ok=writeRecord(filename(slot),h,candidate);
  Save verify;
  if(!ok||!readOne(verify,slot)||verify.writes!=seq)return false;
  s.writes=seq;
  return true;
 }
-bool Texts::load(){
- FILE*f=fopen((string(content)+"strings.bin").c_str(),"rb");if(!f)return false;
- u32 count=0;bool ok=fread(&count,1,4,f)==4&&count>100&&count<10000;
- if(ok){data.reserve(count);keys.reserve(count);}
- for(u32 i=0;ok&&i<count;i++){
-  u16 n[2];if(fread(n,1,4,f)!=4||n[0]>128||n[1]>8192){ok=false;break;}
-  string key(n[0],0),value(n[1],0);
-  ok=fread(key.data(),1,n[0],f)==n[0]&&fread(value.data(),1,n[1],f)==n[1];
-  if(ok){keys.push_back(key);data.emplace(key,std::move(value));}
+bool Texts::load(Language locale){
+ Bank langs;Bytes block;
+ if(locale>=Language::Count||!langs.open("strings")||!langs.bytes(tag(languageCode(locale)),block)||block.size()<12)return false;
+ const u8* b=block.data();size_t size=block.size();
+ u32 count=get32(b),port=get32(b+4);
+ if(count<100||count>9999||port>1024||checksum(b+12,size-12)!=get32(b+8))return false;
+ data.clear();keys.clear();data.reserve(count+port);keys.reserve(count);
+ size_t off=12;
+ for(u32 i=0;i<count+port;++i){
+  if(off+4>size)return false;
+  size_t n=get16(b+off),m=get16(b+off+2);off+=4;
+  if(!n||n>128||!m||m>8192||off+n+m>size)return false;
+  string k(reinterpret_cast<const char*>(b+off),n),v(reinterpret_cast<const char*>(b+off+n),m);off+=n+m;
+  if(i<count)keys.push_back(k); // never include port labels in seeded voice choices
+  if(!data.emplace(std::move(k),std::move(v)).second)return false;
  }
- fclose(f);std::sort(keys.begin(),keys.end());return ok;
+ std::sort(keys.begin(),keys.end());return off==size;
 }
 const string& Texts::get(const string&key){
  static const string empty="";
@@ -274,4 +281,3 @@ string Texts::randomLine(const string&prefix,Random&r)const{
  return lines.empty()?string():lines[r.pick(int(lines.size()))];
 }
 }
-

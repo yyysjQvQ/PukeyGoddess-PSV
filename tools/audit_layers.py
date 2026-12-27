@@ -13,14 +13,16 @@ from props import build as bake
 
 def run():
  rows=[]
- names=[line.split(' (')[0] for line in (WORK/'sprites.txt').read_text('utf8').splitlines()]
+ from fill import decode,combine,mip,ROOT
+ names=(ROOT/'packaging/art-names.txt').read_text('utf8').splitlines()
  by_hash={tag(k):k for k in names}
- assert len(names)==len(by_hash)==881
+ assert len(names)==len(by_hash)==888
  with (WORK/'colour-audit.csv').open(encoding='utf-8-sig',newline='') as stream:
   direct={r['Vita bank'] for r in csv.DictReader(stream)}
  assert len(direct)==651
- remaining={by_hash[k]:b for k,b in entries('art') if by_hash[k] not in direct}
- assert len(remaining)+len(direct)==881
+ bank={by_hash[k]:b for k,b in entries('art')}
+ remaining={k:b for k,b in bank.items() if k not in direct}
+ assert len(remaining)+len(direct)==888
  def verify(label,source,kind,pixels,cel=False):
   packed=remaining.pop(label)
   w,h,pivot=struct.unpack_from('<HHI',packed)
@@ -91,13 +93,21 @@ def run():
   im=Image.new('RGBA',(256,256),'white')
   im.putalpha(Image.fromarray(np.uint8(mask*255)))
   verify(name,'Vita','generated lighting',im)
+ for n,key in [(2,'standHalf'),(3,'standFar')]:
+  verify(key,'stand1','coverage-weighted distance copy',Image.fromarray(mip(decode(bank['stand1']),n)))
+ layers2={'vignette':bank['vignette'],'shade':bank['shade']}
+ combine(layers2)
+ for i in range(4):
+  key=f'stageEdge{i}'
+  verify(key,'vignette + shade','static light composite',Image.fromarray(decode(layers2[key])))
+ verify('focusEdge','vignette + shade','static focus composite',Image.fromarray(decode(layers2['focusEdge'])))
  assert not remaining,sorted(remaining)
- assert len(rows)==230
+ assert len(rows)==237
  with (WORK/'layers-audit.csv').open('w',encoding='utf-8-sig',newline='') as f:
   w=csv.writer(f)
   w.writerow(['Vita bank','Processing','Source','Pivot X','Pivot Y','Width','Height','Coloured pixels','Visible pixels','RGBA SHA-256'])
   w.writerows(sorted(rows))
  for kind,n in sorted(Counter(r[1] for r in rows).items()):print(kind,n)
  print(len(rows),'additional layer checks passed with original animation offsets.')
- print('Checked 881/881 total entries with colour-audit.csv.')
+ print('Checked 888/888 total entries with colour-audit.csv.')
 if __name__=='__main__':run()

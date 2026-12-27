@@ -1,0 +1,36 @@
+158 Starting scene probe
+226 Solid material program available
+227 GXM fenced, pool=1048576, GPU=222 MHz, xbar=166 MHz
+231 GPU ready
+546 Battle lens 960x544, GXM render target, dedicated=1 opaque=1
+1405 Movie preload: 46 surfaces, 37.09 MiB
+2627 Scene 62.5 MiB materials, 878 batches, counter 1, 2021 ms
+2628 Font textures: 4 single channel, 5996544 bytes
+2774 Scene ready
+2781 Battle lens 576x320, GXM render target, dedicated=1 opaque=1
+2821 Frame 0, draws 166, meshes 11309
+3012 Battle lens 736x416, GXM render target, dedicated=1 opaque=1
+3200 Battle lens 960x544, GXM render target, dedicated=1 opaque=1
+3516 Battle lens 576x320, GXM render target, dedicated=1 opaque=1
+3719 Frame 30, draws 166, meshes 11309
+6435 Battle lens 736x416, GXM render target, dedicated=1 opaque=1
+10079 Battle lens 960x544, GXM render target, dedicated=1 opaque=1
+16373 Battle lens 576x320, GXM render target, dedicated=1 opaque=1
+16758 Frame 60, draws 166, meshes 11309
+20288 Battle lens 736x416, GXM render target, dedicated=1 opaque=1
+24239 Battle lens 960x544, GXM render target, dedicated=1 opaque=1
+30556 Battle lens 576x320, GXM render target, dedicated=1 opaque=1
+30896 Frame 90, draws 166, meshes 11309
+34356 Battle lens 736x416, GXM render target, dedicated=1 opaque=1
+38376 Battle lens 960x544, GXM render target, dedicated=1 opaque=1
+44639 Battle lens 576x320, GXM render target, dedicated=1 opaque=1
+44974 Frame 120, draws 166, meshes 11309
+48474 Battle lens 736x416, GXM render target, dedicated=1 opaque=1
+52421 Solid material draws: 6200
+52424 Probe 140 fps=2.82 start=0.05 draw=1.07 lens=90.92 finish=249.46 swap=2.64 ms
+52424 Burn: 80 checks, 2 surfaces
+52556 Resident graphics memory peak=25165824 left=0
+52556 GXM finished frames=140 passes=252 poolMax=60192 skips=0
+52588 GPU order: frames=140 passes=252 offscreen=112 completed=252 swaps=140 retired=140
+52588 GPU risks: pool=0 scene=0 early_swap=0 queued=0 free=0 invalid=0
+52589 Probe complete, result=PASS

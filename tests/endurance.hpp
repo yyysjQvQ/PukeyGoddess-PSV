@@ -15,6 +15,9 @@ struct Endurance {
 #endif
 #ifdef __vita__
  int frameBuckets[502]{};
+#ifdef PGST_ENDURANCE
+ u64 maxBank=0,maxLog=0;unsigned bankCalls=0,logCalls=0;
+#endif
  int percentile(int percentage)const{
   int goal=(frames*percentage+99)/100;
   for(int n=0;n<=501;n++)if((goal-=frameBuckets[n])<=0)return n;
@@ -53,6 +56,9 @@ struct Endurance {
   }
  }
  void frame(Game&g,Input&in){
+#if defined(__vita__) && defined(PGST_ENDURANCE)
+  mainTiming()={};
+#endif
   u64 start=micros();
   if(!first){first=mark=start;}
   float dt=1.f/60;
@@ -79,6 +85,12 @@ struct Endurance {
   ++frameBuckets[clamp((cost+999)/1000,0,501)];
   slow+=cost>50000;late+=cost>33367;missed+=cost>25000;
   high=max(high,cost);worst=max(worst,cost);
+#ifdef PGST_ENDURANCE
+  const auto io=mainTiming();
+  bankCalls+=io.reads;logCalls+=io.messages;
+  maxBank=max(maxBank,io.bank);maxLog=max(maxLog,io.logTime);
+  if(cost>50000)log("IO frame=%d reads=%u bytes=%u bank_ms=%.3f log_lines=%u log_ms=%.3f",frames,io.reads,io.bytes,io.bank*.001,io.messages,io.logTime*.001);
+#endif
   if(cost>50000)log("LONG FRAME n=%d screen=%d phase=%d story=%d cue=%d view=%s duration_ms=%.2f step=%.2f draw=%.2f swap=%.2f",frames,lastScreen,int(g.phase),int(g.story),g.current,g.screen==Screen::Script?g.backdrop.c_str():"-",cost*.001f,(draw-start)*.001f,(flip-draw)*.001f,(start+cost-flip)*.001f);
   pacer.finish(start,60);
 #endif
@@ -102,6 +114,9 @@ struct Endurance {
   log("Frames over 25 ms: %d",missed);
   log("Processing + swap ceil ms p50=%d p95=%d p99=%d (>500 grouped in 501)",percentile(50),percentile(95),percentile(99));
   log("Score foreground loads: %u",g.p.art.resultLoads);
+#ifdef PGST_ENDURANCE
+  log("Main frame IO: %u bank reads max_frame_ms=%.3f, %u log lines max_frame_ms=%.3f",bankCalls,maxBank*.001,logCalls,maxLog*.001);
+#endif
   Save file;
   if(!g.disk.read(file)||file.writes!=g.saved.writes||!file.valid()||int(file.writes)<minWrites)return 21;
   log("Final endurance journal read back, %u updates",file.writes);

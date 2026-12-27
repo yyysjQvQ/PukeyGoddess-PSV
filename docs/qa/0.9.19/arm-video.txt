@@ -1,0 +1,33 @@
+158 PGST Vita 0.9.19, check
+229 Solid material program available
+230 GXM fenced, pool=1048576, GPU=222 MHz, xbar=166 MHz
+583 Battle lens 576x320, GXM render target, dedicated=1 opaque=1
+649 Short effects: 37 cached, 338364 bytes in 5.53 ms
+700 Mouth and glass preload: 30 cels, 270055 bytes
+850 Content ready, 1442 text entries, 891 sounds, 85 clips
+1364 Movie preload: 46 surfaces, 37.09 MiB
+1374 Movie index: 85 headers and frame tables, 171360 bytes
+3286 Worker light test: ready=20 fallback=19
+14761 Video check 8 clips, 485 frames, 129 seeks
+22003 Video check 16 clips, 872 frames, 258 seeks
+33684 Video check 24 clips, 1546 frames, 380 seeks
+43783 Video check 32 clips, 2160 frames, 509 seeks
+50078 Video check 40 clips, 2461 frames, 645 seeks
+58158 Video check 48 clips, 2868 frames, 781 seeks
+96675 Video check 56 clips, 5694 frames, 896 seeks
+114932 Video check 64 clips, 7026 frames, 1011 seeks
+128806 Video check 72 clips, 7885 frames, 1126 seeks
+137143 Video check 80 clips, 8440 frames, 1248 seeks
+139876 Movie metadata: 9 primes without foreground file access, first and last RGBA matched
+146744 Skill prefetch: 404 RGBA matches, 191 cache hits, 64 focus changes
+146744 VIDEO clips=85 frames=8500 distinct=5992 seeks=1333 matched RGBA with direct decode
+146745 Art high 4.3 MiB, misses art=0 text=0 audio=0
+146745 Prepared 0 illustrations, unavailable glyphs 0
+146745 Video frames: 6669 prefetched, 452 immediate, 71 from prepared starts
+146745 Movie lighting: 69 prepared, 599 immediate
+146763 Prepared sound starts 0, used 0
+146763 Short effects: 0 memory starts
+146799 Resident graphics memory peak=5767168 left=0
+146799 GXM finished frames=0 passes=0 poolMax=0 skips=0
+146823 Audio prefetch 0 pages, 0 gaps
+146823 Exit 0

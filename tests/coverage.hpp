@@ -41,22 +41,22 @@ struct Coverage{
  int run(){
   if(!g.p.world.load())return 9;
   allText();rooms();branches();dynamics();restored();rewards();
-  // Inline controls and the frame cap are independent on page two.
+  // Inline controls and the frame cap are independent on page one.
   {
-   g.opts=Options{};g.opts.fpsLimit=30;g.setScreen(Screen::Title);g.overlay(Layer::Settings,12);
+   g.opts=Options{};g.opts.fpsLimit=30;g.setScreen(Screen::Title);g.overlay(Layer::Settings,5);
    press(Ok);verify(g.opts.fpsLimit==30,"frame limit on confirm");
    verify(!g.keyHints,"confirm turns pad help off");
    press(Right);verify(g.opts.fpsLimit==30,"frame limit on right");
    verify(g.keyHints,"right turns pad help on");
-   click(696,301);verify(g.opts.fpsLimit==30,"frame limit on touch");
+   click(696,346);verify(g.opts.fpsLimit==30,"frame limit on touch");
    verify(!g.keyHints,"touch turns pad help off");
    press(Left);verify(g.opts.fpsLimit==30,"frame limit on left");
    verify(g.keyHints,"left turns pad help on");
-   g.row=14;press(Ok);verify(g.opts.fpsLimit==60&&g.keyHints,"confirm selects 60");
+   g.row=3;press(Ok);verify(g.opts.fpsLimit==60&&g.keyHints,"confirm selects 60");
    press(Left);verify(g.opts.fpsLimit==30,"left selects 30");
-   click(696,391);verify(g.opts.fpsLimit==60&&g.row==14,"touch selects 60");
+   click(696,256);verify(g.opts.fpsLimit==60&&g.row==3,"touch selects 60");
    press(Right);verify(g.opts.fpsLimit==30,"right selects 30");
-   g.row=12;press(Ok);g.row=16;press(Ok);verify(g.keyHints&&g.opts.fpsLimit==60,"reset shows hints at 60");
+   g.row=5;press(Ok);g.row=18;press(Ok);verify(g.keyHints&&g.opts.fpsLimit==60,"reset shows hints at 60");
    g.opts=Options{};g.layer=Layer::None;
   }
   {
@@ -91,7 +91,7 @@ struct Coverage{
    g.setScreen(S::Soul,0);g.sel=0;verify(g.palmKey(0)==Ok&&g.palmKey(1)==Right,"soul selection");
    g.sel=1;verify(g.palmKey(0)==Left&&g.palmKey(1)==Ok,"soul purchase");
    for(int swap=0;swap<2;swap++){
-    g.opts.swap=swap;
+    g.device.pad.assign(Ok,swap?Back:Ok);
     verify(g.padIndex(Ok)==swap&&g.padIndex(Back)==1-swap,"mapped confirm and return");
     for(auto button:{Square,Tri,Left,Right,Up,Down})verify(g.padIndex(button)>=2&&g.padIndex(button)<8,"physical pad marks");
    }
@@ -294,7 +294,7 @@ struct Coverage{
  }
   // Marking only selects cards. The confirmation gesture and the burn
   // can be interrupted, but each group must be settled exactly once.
-  for(int mode=0;mode<5;mode++){
+  for(int mode=0;mode<7;mode++){
    reset();g.beginDuel();g.opts.animation=mode!=0;g.opts.effects=mode==4?0:1;
    g.d.count=0;g.d.handMax=2;g.profile.coins=991;g.hand=2;
    for(int id:{Check,DoubleDrink,Cool})g.d.add(id);
@@ -313,7 +313,24 @@ struct Coverage{
      wait(1.05f);
     }else if(mode==2){wait(.23f);press(R);}
     else if(mode==3){wait(.22f);click(840,415);}
-    else{wait(.18f);press(Back);}
+    else if(mode==4){wait(.18f);press(Back);}
+    else{
+     // Relative onsets from seven recordings: .277 to .299 for the
+     // snap, .811 to .832 for the ignition after the hand click.
+     auto effects=[&](){int next=g.sound.next;return next==Sound::Voices-1?5:next+1;};
+     auto played=[&](int ch,const char* key){
+      // Coverage uses the offline mixer, so the slot cannot advance.
+      return !g.sound.active.load()&&g.sound.track[ch].id==tag(key);
+     };
+     wait(.26f);int snap=g.sound.next;int after=effects();
+     wait(.05f);verify(g.sound.next==after&&played(snap,"ClickRightHand2"),"snap window");
+     wait(.49f);verify(g.sound.next==after,"ignition not early");
+     int fire=g.sound.next;after=effects();wait(.045f);
+     verify(g.sound.next==after&&played(fire,"TrickCard_Lost"),"ignition onset");
+     if(mode==5){wait(.14f);verify(g.sound.next==after,"single ignition");}
+     press(Back,.02f);
+     verify(played(after,"GainCoins"),"skip never adds a second ignition");
+    }
    }
    verify(g.phase!=Phase::Discard&&g.d.count==2&&g.d.cards[0].id==Check&&g.d.cards[1].id==DoubleDrink&&
      g.profile.coins==999&&g.d.coins==20&&g.d.turn==2,"discard animation, skip and wallet cap");
@@ -336,6 +353,43 @@ struct Coverage{
   verify(g.bookRequirement(Kiss,1)==13,"collection includes active soul bonuses");
   g.screen=Screen::Battle;
   verify(g.bookRequirement(Kiss,1)==17,"in battle use current cap and fog");
+  // Relative to the player's hand click, checked against three PC
+  // accepts and thirteen more from the playthrough. Record the effects
+  // as they are queued. The offline mixer never advances these slots.
+  for(int hz:{20,30,60})for(int turn:{1,2,5})for(int mode=0;mode<8;mode++){
+   reset();g.opts=Options{};g.opts.animation=mode!=4;g.beginDuel();
+   g.d.turn=turn;g.d.roll(g.profile,g.run,g.rng);g.d.count=1;g.d.cards[0]={Check,1};
+   g.profile.coins=mode==5?999:100;g.d.bonus=mode==6?0:12;
+   g.setPhase(Phase::Bottle);g.pt=2;g.sel=1;
+   press(Ok,1.f/hz);
+   int start=g.profile.coins,slot=g.sound.next,snaps=0,coins=0,extra=0;
+   float snap=-1,coin=-1;vector<float> hits;
+   verify(g.phase==Phase::BottlePick&&g.sel==1,"accept rack");
+   for(int f=1;f*10<=hz*33;f++){
+    bool skip=(mode==1&&f==hz/5)||(mode==2&&f==hz-1)||(mode==3&&f==hz*2);
+    press(skip?Ok:mode==7?R:0,1.f/hz);
+    for(;slot!=g.sound.next;slot=slot==Sound::Voices-1?5:slot+1){
+     u32 id=g.sound.track[slot].id;
+     if(id==tag("ClickRightHand2")){snap=f/float(hz);snaps++;}
+     if(id==tag("GainCoins")){
+      coin=f/float(hz);coins++;
+      verify(g.sound.track[slot].target==(turn==1?116:232)*290,"rack chime level by turn");
+     }
+     if(id==tag("ChallengeBonus"))extra++;
+     if(id==tag("PutGlass"))hits.push_back(f/float(hz));
+    }
+   }
+   verify(!extra,"no unrelated bonus over coins");
+   verify(coins==(mode==5||mode==6?0:1)&&g.profile.coins==start,"wallet and chime applied once, only on gain");
+   if(!mode){
+    verify(snaps==1&&fabsf(snap-.278f)<.04f,"rack snap timing");
+    verify(fabsf(coin-.811f)<.04f,"wallet chime timing");
+    verify(hits.size()==4&&fabsf(hits[0]-1.216f)<.05f&&fabsf(hits[1]-2.539f)<.05f&&
+           fabsf(hits[2]-2.603f)<.05f&&fabsf(hits[3]-3.008f)<.055f,"tray and three landings");
+   }
+   if(mode==3||mode==7)verify(hits.size()<=1,"skipping stops pending glass sounds");
+   if(mode==4)verify(hits.size()==2&&hits.back()-hits.front()>.3f,"short animation does not stack three glass effects");
+  }
   log("Coverage %d checks, %d failed",total,fails);return fails?5:0;
  }
 };

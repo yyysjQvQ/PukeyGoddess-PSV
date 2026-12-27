@@ -17,7 +17,7 @@ notebook=count('Notebook walk starts at frame')
 stair=count('Stair chapter starts at frame')
 assert afterSoul<notebook<count('Notebook open frame')<stair
 for label,cuts in [('Explore',[(start,first),(win,afterSoul),(notebook,len(raw))]),('Vita3K',[(0,stair)])]:
- p=ROOT/f'dist/PukeyGoddess-PSV-0.9.16-{label}.mp4'
+ p=ROOT/f'dist/PukeyGoddess-PSV-0.9.27-{label}.mp4'
  a,v=1,0
  info=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-of','json',str(p)]))['streams']
  assert len(info)==2 and (info[v]['codec_name'],info[v]['width'],info[v]['height'],info[v]['r_frame_rate'])==('h264',960,544,'30/1')

@@ -45,7 +45,7 @@ def actor():
  keys=[line.split(' ')[0] for line in (WORK/'sprites.txt').read_text('utf8').splitlines()]
  want=[x for x in keys if x.startswith(('wave','stand','T_FamMouth_','T_FAM_')) and 'TRICK_TYPE-' not in x]
  ids=sorted(tag(x)for x in want)
- allkeys=[tag(k) for k in keys]+[x^((level*0x3c6ef365)&0xffffffff) for x in ids for level in (1,2,3,4,5,6,8,9)]
+ allkeys=[tag(k) for k in keys]+[x^((level*0x3c6ef365)&0xffffffff) for x in ids for level in (1,2,3,4,5,6,8,9,12)]
  assert len(allkeys)==len(set(allkeys))
  table('u32','actorLookIds',('0x%08xu'%x for x in ids),8)
  (ROOT/'src/looks.inc').write_text('\n'.join(lines)+'\n',encoding='utf8')

@@ -1,0 +1,7 @@
+Verified 22 members / 632540430 unpacked bytes
+Package PukeyGoddess-PSV-0.9.24.vpk 575156918 bytes
+SHA256 c7c4b070212ccdcaab05d8cee22542242079489ff54873351fd633e2e830da67
+
+Verified 22 members / 632522360 unpacked bytes
+Package PGST-FPS-Test-0.9.24.vpk 575134788 bytes
+SHA256 ee985f0a67310a0d65d4aa86dc23133c774913248f43b0dff93837dae0929c65

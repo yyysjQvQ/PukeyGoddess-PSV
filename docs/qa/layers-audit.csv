@@ -193,6 +193,7 @@ T_FAM_WIN_A_TYPEA_FRONT_0017,character with PC lighting,T_FAM_WIN_A_TYPEA_FRONT_
 T_FAM_WIN_A_TYPEA_FRONT_0018,character with PC lighting,T_FAM_WIN_A_TYPEA_FRONT_0018,118,0,565,417,117163,133495,60c746e0ac8bd5e88f6430c444a8ef27de2d788b2eecb271afbb16991da4e751
 T_FAM_WIN_A_TYPEA_FRONT_0020,character with PC lighting,T_FAM_WIN_A_TYPEA_FRONT_0020,122,0,558,418,119477,134370,0ddc0c851a9512b123824053e9c38193a781875f46c418b19cb3c29ea38c25f4
 drunkEdge,material mask,T_DrunkPostProcessMask,0,0,480,270,0,26172,13da1e3ec9d0e594d096df5165223986365c16bc8f40450d895eb51fdd087c73
+focusEdge,static focus composite,vignette + shade,0,0,480,272,0,36172,297e66fb075501e8d8e4c74353255ddc9888879ceed1e6bb0aa14e523e576e08
 iceEdge,material mask,T_Frost,0,0,480,270,21219,21232,e49057c29332e85d228bce93bf293bfd0d0aa489fc973409e254514eb00d5b93
 ink0,ink layer,T2DA_Number[0],0,0,80,110,3575,5165,cf139fc1e2f82c799c6d69fd95d5975a1c6d2a3d419cd9fb0088e852ed7a88f7
 ink1,ink layer,T2DA_Number[1],0,0,80,110,3037,4713,2841f8ca60040763cf1953f6e8a916523a323df2b24f7220480a6ee15de75a45
@@ -227,5 +228,11 @@ rack,projected PC mesh,SM_ChainShelf01,0,0,331,870,13,21207,76a8cb8f65b0061cd7c3
 shade,generated lighting,Vita,0,0,256,256,0,19200,eb8ea0270ada917e6d31bd89ac430029e562d275453f4f06e34032380b605730
 shadow,generated lighting,Vita,0,0,256,256,0,19856,73c3f735f8661fec03b816270e830f6559b2a7cae5169a4f890369f3ca4c02ac
 soft,generated lighting,Vita,0,0,256,256,0,10492,bb6ccf4f89eb796717b606bff6479d1c9ad469be37bbf4a2787cd4e9bf13cfad
+stageEdge0,static light composite,vignette + shade,0,0,480,272,17957,44681,1fed0aee6a16bdd66f629c92a5daf576907f8a2bca25373d40d436e0b39342ba
+stageEdge1,static light composite,vignette + shade,0,0,480,272,19667,39743,1b32da348bec59879443e2e6b7cc124e215608fc93ffc6175ef5b3ac38428b3a
+stageEdge2,static light composite,vignette + shade,0,0,480,272,21798,42570,b7c72cecbcaecbb951d8279a6b3f38ebac87ce10f1f9e38350a77387d5f5892f
+stageEdge3,static light composite,vignette + shade,0,0,480,272,23155,39116,6fe183189aeb140410d901d50f37e7bf43c9e508c025c4ec7af14b91c3e4ecf9
+standFar,coverage-weighted distance copy,stand1,0,0,134,274,13179,14636,1ebd970d2bea67e4c8624f030b19acb4871808494a6552fcf7dbc5448c841819
+standHalf,coverage-weighted distance copy,stand1,0,0,201,410,29362,32924,08837d2a348a0bb32baf46eabd9b3b9cefa610c298b0dfa5c8d107f58416bf95
 tube,projected PC mesh,SM_BoardTube01,0,0,44,676,0,25511,f57b69d19dc04f026bd78b5c81aaa07b14314e9b8db313af60388891bbc49d62
 vignette,generated lighting,Vita,0,0,256,256,0,7756,ff6f5d57697097ec0b5e13a415bc0cecc5da6f12b21c4ee053328a932758455c

@@ -1,0 +1,46 @@
+Short effects: 37 cached, 338364 bytes in 5.29 ms
+Short effects: 148 memory starts
+Short effects: 37 cached, 338364 bytes in 3.34 ms
+Short effects: 1 memory starts
+Short effects: 37 cached, 338364 bytes in 4.86 ms
+Prepared sound starts 0, used 0
+Short effects: 0 memory starts
+Short effects: 37 cached, 338364 bytes in 1.91 ms
+Prepared sound starts 3, used 3
+Short effects: 0 memory starts
+Short effects: 37 cached, 338364 bytes in 2.08 ms
+Prepared sound starts 0, used 0
+Short effects: 0 memory starts
+Short effects: 37 cached, 338364 bytes in 2.19 ms
+Prepared sound starts 0, used 0
+Short effects: 0 memory starts
+Short effects: 37 cached, 338364 bytes in 4.59 ms
+Prepared sound starts 0, used 0
+Short effects: 0 memory starts
+Short effects: 37 cached, 338364 bytes in 1.74 ms
+Prepared sound starts 6, used 7
+Short effects: 29 memory starts
+Mix checks: music 10082 with voice 10082, dialogue/replay 5607, effects 11441, mute and peak polarity passed
+Timing: 30/60, window boundary, quality, reuse, slow frame context and waits passed
+4 graphics presets, old detail IDs, saved selection, invalid flag and fallback OK
+15 languages, 20 system codes, all 144 assignments x 4096 chords, preferences recovery OK
+Opaque checks respect single partial texels and re-uploads
+front touch tap, drag, menu handoff and default confirm mapping passed
+Controls and both frame caps verified, intervals 16683 and 33367 us.
+Board eyes and both rule slots preserved in independent saves, legacy flags 0 and 1 accepted
+save journal fallback passed, 816 bytes
+Worker journal: 320 queued writes, alternating readback, shutdown, rollover and failed second file preserved
+37 effects, 148 starts without a file cursor, 470 stereo chunks identical to direct reads
+music, SE, dialogue 8.99s and crossfade 1200.8 mean magnitude, 0 peak samples
+decoded 891 audio tracks, 239745460 source samples, 6969.7 seconds, 709 dialogue envelopes, 0 quiet tracks
+Reader 0: paused for 2.496 s, first unequal buffer -1, page misses 0
+Reader 1: paused for 4.992 s, first unequal buffer -1, page misses 0
+Reader 2: paused for 11.989 s, first unequal buffer -1, page misses 0
+Reader 3: one read per 16 buffers for 20.480 s, first unequal buffer -1, page misses 0
+Reader 4: paused for 1.195 s, first unequal buffer -1, page misses 0
+music paging matched every sample for 364.44 sec, 340 reads, 0 gaps
+PC levels, 7 offers, wallet, victory payout and 2500 weighted proposals passed
+Both difficulty tables, all 1935 experience balances preserved
+cards, levels, rules, endings and draw passed
+simulation 71483 turns, win 1323 loss 8392 draw 285
+all passed, 1442 game strings and 111 port labels per language

@@ -12,7 +12,7 @@ PAIRS=[
  ["lift",29.5,"更改酒瓶","旧酒架完全升起，原来的三瓶酒离开画面。"],
  ["back",30,"重抽后查看酒瓶","改为 5、1、1。计分板转到背面，下一次更改需要 10 枚硬币。"],
  ["snap",31,"选定本轮酒瓶","右手按原始帧表打响指，出酒奖励随后入账。"],
- ["hand",35,"查看自己的手牌","手牌放在左下方，说明栏压在卡面前方。"],
+ ["hand",35,"查看自己的手牌","醉酒度不够时，牌面变暗，说明下方的要求数字显示红色。"],
  ["peek",38,"查看桌面状态","三杯酒、左侧酒瓶和右侧计分板同时可见。"],
  ["glass",42,"选择酒杯","镜头靠近杯子，问号和桌面一起进入近景。"],
  ["hold",44,"拿起杯子","右手拿杯停留片刻，桌上还剩一杯。"],
@@ -41,7 +41,7 @@ MOTION=[
  (690,"offer-lamp","酒瓶上方的光","数字仍然清楚，灯光会照到梵的头发。"),
  (735,"inspect-card","看手里有什么牌","手牌升起，显示查验牌的说明。酒架留在后面。"),
  (758,"inspect-back","停在返回上","选中返回，手牌放低，说明收起。"),
- (825,"coin-help","硬币的用途","打开硬币说明，按 × 关闭，回到原先的三瓶酒。"),
+ (825,"coin-help","硬币的用途","打开硬币说明，按 ○ 关闭，回到原先的三瓶酒。"),
  (939,"half-away","再看第三瓶酒","确认出酒后仍能短暂查看酒瓶。"),
  (940,"turn-side","计分板侧面","羊角随木牌一起往侧面转，能看见木牌的厚度。"),
  (942,"rack-confirm","选酒结束","酒瓶先离开，空架向上收起，木牌上仍是第三瓶酒。"),
@@ -82,7 +82,7 @@ MOTION=[
  (2175,"first-fire","中间杯的蓝火","中间杯的问号正在变成数字，另外两杯还没查验。"),
  (2182,"first-ribbon","第一圈火光散开","蓝色火光向两边展开。中间杯是 1。"),
  (2205,"return-hand","回到剩下的一张牌","视角重新移向手牌，右手正在上抬。选择对决可以保留这张牌。"),
- (2215,"last-card","继续使用查验牌","焦点移回卡面，右侧对决按钮恢复黑色。"),
+ (2215,"last-card","继续使用查验牌","醉酒度已经够了，查验牌恢复原色。焦点移回卡面，右侧对决按钮恢复黑色。"),
  (2219,"second-exit","收起第二张牌","说明和手掌正在淡出。回到酒杯后仍可取消这次操作。"),
  (2247,"last-target","右杯待查","中间杯已显示 1。第二次改选右侧酒杯。"),
  (2380,"flame-peak","第二次点燃","这次完整播放打火机特写，蓝火在右杯上方展开。"),
@@ -271,7 +271,8 @@ def check_control(key,pc,ps,plain):
  dice=2.*(a&b).sum()/(a.sum()+b.sum()+1.e-12)
  assert a.sum()>=65 and dice>.965,(key,'moved text',a.sum(),b.sum(),dice)
  icon=ps[cy-10:cy+11,cx-10:cx+11].astype('int16')
- chroma=icon[:,:,0]-icon[:,:,2]
+ # Default confirm is the red Circle and return is the blue Cross.
+ chroma=icon[:,:,2]-icon[:,:,0]
  if label=='return':chroma=-chroma
  colour_pixels=int((chroma>32).sum())
  assert colour_pixels>=60,(key,'key colour',colour_pixels)
@@ -279,6 +280,27 @@ def check_control(key,pc,ps,plain):
  diff=cv2.absdiff(plain[y:y+h,x:x+w],ps[y:y+h,x:x+w]).max(2)>12
  assert diff.sum()>300 and not diff[:3].any() and not diff[-3:].any() and not diff[:,:3].any() and not diff[:,-3:].any(),key
  return [key,label,x1-10,y1-10,round(peak,5),shift,round(dice,5),colour_pixels,int(diff.sum())]
+# Normalized correlation only checks shape. A print accidentally rendered
+# at half brightness may pass it. Check the original colour separately
+# on the desk, during the deal and when control returns to the player.
+CARD_REGIONS={('inspect-card','card'),('inspect-back','lower'),('snap-duel','card'),
+ ('deal-glass','first card'),('deal-flip','first card'),('deal-flip','second card'),
+ ('two-card-hand','right card'),('return-hand','check'),('last-card','check'),
+ ('hold-card','retained'),('next-hand','first'),('next-hand','second')}
+def card_colours(key,pc,ps,found):
+ result=[]
+ rects={name:(x,y,w,h) for name,x,y,w,h in REGIONS.get(key,())}
+ for _,label,dx,dy,corr in found:
+  if (key,label) not in CARD_REGIONS:continue
+  x,y,w,h=rects[label]
+  def stats(m):
+   rgb=m[:,:,::-1].astype(np.float32)
+   return (*rgb.mean((0,1),dtype=np.float64),np.ptp(rgb,axis=2).mean(dtype=np.float64))
+  ref=np.array(stats(pc[y+dy:y+h+dy,x+dx:x+w+dx]))
+  port=np.array(stats(ps[y:y+h,x:x+w]))
+  result.append([key,label,*[round(float(v),3) for v in (*ref,*port)]])
+  assert np.max(abs(ref-port))<12 and abs(ref[3]-port[3])<7,(key,label,'card colour',ref,port)
+ return result
 def checks(key,pc,ps,plain=None):
  gray=lambda a:cv2.cvtColor(a,cv2.COLOR_BGR2GRAY)
  out=[]
@@ -359,7 +381,7 @@ small,.counter{font:600 .86rem/1.6 Consolas,monospace;letter-spacing:.09em;color
 article{padding:16px 0 18px;display:grid;gap:4px}p,footer{color:#d8c8d2}footer{font-size:.91rem;padding:16px 0 24px;border-top:1px solid var(--line)}.kbd{color:var(--mint)}
 @media(max-width:850px){#view{grid-template-columns:1fr}header{padding-top:10px}button,select{font-size:.9em;padding:5px 9px}figure{border-radius:4px}}
 </style></head>
-<body><header><div><small>PUKEY GODDESS SHOT TRICK　/　PS VITA 0.9.16</small><h1>原版录屏与掌机版对照</h1></div>
+<body><header><div><small>PUKEY GODDESS SHOT TRICK　/　PS VITA 0.9.27</small><h1>原版录屏与掌机版对照</h1></div>
 <div class="group"><button id="sides" aria-pressed="true">并排</button><button id="wipe" aria-pressed="false">滑动对照</button></div></header>
 <nav id="tags" aria-label="按场景跳转"></nav>
 <section id="controls"><div class="group"><button id="prev" aria-label="上一个画面">←</button><select id="jump" aria-label="选择画面"></select><button id="next" aria-label="下一个画面">→</button></div><b class="counter" id="counter"></b></section>
@@ -407,12 +429,18 @@ def main():
  ap.add_argument('--timed',action='store_true',help='Include the 30 Hz game capture made by the pairs build.')
  ap.add_argument('--prologue',type=Path,help='Optional gameplay capture of the original 1.0.0 prologue.')
  ap.add_argument('--verify-only',action='store_true')
+ ap.add_argument('--capture',type=Path,default=RAW,help='Capture directory including the launch frames.')
+ ap.add_argument('--output',type=Path,default=BASE,help='Directory for local validation tables and the optional page.')
+ ap.add_argument('--samples',action='store_true',help='Use the 210 selected shots from the samples test for --timed.')
  opts=ap.parse_args()
+ capture=opts.capture
+ comparison=capture/('samples' if opts.samples else 'comparison')
+ dest=opts.output
  if opts.recording:
   probe=['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=width,height,r_frame_rate,nb_frames','-of','json',str(opts.recording)]
   info=json.loads(subprocess.check_output(probe))['streams'][0]
   assert (info['width'],info['height'],info['r_frame_rate'],info['nb_frames'])==(2560,1600,'60/1','7344')
- output=[];summary=[];control_rows=[]
+ output=[];summary=[];control_rows=[];card_rows=[]
  groups=list(LABELS)
  samples=[(k,s,label,note,category(i),None,False) for i,(k,s,label,note) in enumerate(PAIRS)]
  if opts.timed:
@@ -433,7 +461,7 @@ def main():
   # felt on the first beat of the toast. Prove it stays beneath the bar.
   swatches=[]
   for n in range(1342,1372):
-   with Image.open(RAW/'comparison'/('shot%04d.ppm'%offsets.index(n))) as img:
+   with Image.open(comparison/('shot%04d.ppm'%offsets.index(n))) as img:
     swatches.append(np.asarray(img.crop((376,462,424,512))).astype(float))
   drift=np.abs(np.array(swatches)-swatches[0]).mean((1,2,3))
   assert drift.max()<2.5,drift
@@ -446,30 +474,38 @@ def main():
    a=subprocess.check_output(['ffmpeg','-nostdin','-v','error','-ss',str(s),'-threads','4','-i',str(opts.prologue),'-frames:v','1','-vf','scale=960:540:flags=area','-f','image2pipe','-vcodec','png','-'])
   else:a=snapshot(opts.recording,s)
   pc=readpng(a)
-  path=RAW/('ref-'+k+'.ppm') if frame is None else RAW/'comparison'/('shot%04d.ppm'%frame)
+  path=capture/('ref-'+k+'.ppm') if frame is None else comparison/('shot%04d.ppm'%frame)
   with Image.open(path) as raw:
    assert raw.size==(960,544) and raw.mode=='RGB'
    ps=np.asarray(raw)[2:542,:,::-1].copy()
   plain=None
   if frame is not None and k in PAD_LABELS:
-   with Image.open(RAW/'comparison'/'plain'/('shot%04d.ppm'%frame)) as other:
+   with Image.open(comparison/'plain'/('shot%04d.ppm'%frame)) as other:
     assert other.size==(960,544) and other.mode=='RGB'
     plain=np.asarray(other)[2:542,:,::-1].copy()
    control_rows.append(check_control(k,pc,ps,plain))
-  summary+=checks(k,pc,ps,plain)
+  verified=checks(k,pc,ps,plain)
+  summary+=verified
+  if opts.timed:card_rows+=card_colours(k,pc,ps,verified)
   if not opts.verify_only:
    ok,b=cv2.imencode('.png',ps,[cv2.IMWRITE_PNG_COMPRESSION,5]);assert ok and np.array_equal(readpng(b),ps)
    output.append(dict(id=k,t=s,name=label,desc=note,section=section,prologue=prologue,pc=inline(a),vita=inline(b)))
- BASE.mkdir(exist_ok=True,parents=True)
- with open(BASE/'reference-checks.csv','w',encoding='utf-8-sig',newline='') as f:
+ dest.mkdir(exist_ok=True,parents=True)
+ with open(dest/'reference-checks.csv','w',encoding='utf-8-sig',newline='') as f:
   writer=csv.writer(f);writer.writerow(['shot','ROI','dx','dy','NCC or Dice']);writer.writerows(summary)
  if opts.timed:
   assert len(control_rows)==4 and {r[0]for r in control_rows}==set(PAD_LABELS)
-  with open(BASE/'reference-pad-checks.csv','w',encoding='utf-8-sig',newline='') as f:
+  with open(dest/'reference-pad-checks.csv','w',encoding='utf-8-sig',newline='') as f:
    writer=csv.writer(f)
    writer.writerow(['shot','control','shown dx','shown dy','shown NCC','label shift px','text Dice','key colour pixels','control changed pixels'])
    writer.writerows(control_rows)
   print('Four control labels verified with icons on and off.')
+  assert {(r[0],r[1]) for r in card_rows}==CARD_REGIONS
+  with open(dest/'card-colours.csv','w',encoding='utf-8-sig',newline='') as f:
+   writer=csv.writer(f)
+   writer.writerow(['shot','ROI','PC R','PC G','PC B','PC channel range','Vita R','Vita G','Vita B','Vita channel range'])
+   writer.writerows(card_rows)
+  print('Card colour checks:',len(card_rows),'passed on the aligned card faces.')
  digits=[v for v in summary if v[0] in ('judge','judge2','judge3') and v[1] in ('FEMME','YOU','limits')]
  powers=[v for v in summary if v[0] in ('judge','judge2','judge3') and v[1] in ('power L','power R')]
  assert len(powers)==6 and all(max(abs(r[2]),abs(r[3]))<=2 for r in powers)
@@ -483,6 +519,6 @@ def main():
  lesson='启动和难度取自一段连续操作。三回合对局另用一段 101 秒的连续操作，中途没有重设手牌和分数。' if opts.timed else '各个动作单独设置初始状态。'
  doc=PAGE.replace('@@TAKE@@',lesson).replace('@@JSON@@',json.dumps({'groups':groups,'frames':output},ensure_ascii=False,separators=(',',':')))
  assert doc.count('data:image/png;base64,')==2*len(output)
- site=BASE/'原版录屏与PSV.html';site.write_text(doc,encoding='utf8')
+ site=dest/'原版录屏与PSV.html';site.write_text(doc,encoding='utf8')
  print('Private viewer written,',site.stat().st_size,'bytes.')
 if __name__=='__main__':main()

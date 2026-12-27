@@ -48,7 +48,7 @@ def cores():
         for data in (fake_core(),gzip.compress(fake_core())):
             path.write_bytes(data)
             assert trace.read(path)==trace.records(fake_core())
-    print('GPU trace readers: two app IDs, three layouts, bounded main stack, invalid metadata, plain and gzip passed.')
+    print('GPU trace readers: two app IDs, four versions, bounded main stack, invalid metadata, plain and gzip passed.')
 
 def performance():
     hdr='0 PGST Vita 0.9.16, play\n'
@@ -67,6 +67,20 @@ def performance():
     for label in ('20.0 秒','57.50 FPS','30.00 FPS','43.0 毫秒','对局','动作 饮用','界面 无','21.50 毫秒','未读到有效频率'):
         assert label in result,label
     assert '-1 MHz' not in result and '0 至 0 MHz' not in result
+    cur=hdr.replace('0.9.16','0.9.17')+a.replace('slow_lens=2','slow_lens=4')+' quality=0 sceneW=576 sceneH=320 reused=71'
+    prev=cur.replace('0.9.17','0.9.18')
+    assert parse(prev)==('0.9.18',parse(cur)[1])
+    prev=cur.replace('0.9.17','0.9.19')
+    assert parse(prev)==('0.9.19',parse(cur)[1])
+    updated=cur.replace('0.9.17','0.9.20')
+    version,rows=parse(updated)
+    assert version=='0.9.20' and len(rows)==1 and rows==parse(cur)[1]
+    fresh='\n'.join(summary(updated))
+    assert all(x in fresh for x in ('性能','576×320','复用 71 帧','场景缩放')),fresh
+    direct=updated.replace('0.9.20','0.9.27').replace('quality=0 sceneW=576 sceneH=320','quality=3 sceneW=960 sceneH=544')
+    assert parse(direct)[0]=='0.9.27'
+    split='\n'.join(summary(direct+'\n'+cur.splitlines()[-1]))
+    assert all(t in split for t in ('性能960档','性能档','960×544','576×320')),split
     for bad in (a.replace('60.00','0.00'),a.replace('frames=600','frames=1'),a.replace('late=2','late=601'),a.replace('cap=60','cap=120')):
         assert not parse(hdr+bad)[1]
     print('Frame reports: version accounting, weighted FPS, mixed caps, invalid clocks, incomplete windows and spikes passed.')

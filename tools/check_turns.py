@@ -76,6 +76,17 @@ def measure(folder):
  judge=(1560,1575,1620,2775,2790)
  spot('judge upper window',judge,401,64,77,62,[174,117,151],18)
  spot('judge lower window',judge,345,478,173,52,[181,144,167],18)
+ # Compare the lit panes and the adjacent dark mullion separately. They
+ # can average to the right value even when the light spills over the bar.
+ spot('judge reflection',judge,344,478,155,22,[236,196,222],13)
+ spot('judge right pane',judge,480,478,32,28,[232,181,216],24)
+ spot('judge dark post',judge,524,482,46,39,[63,37,45],12)
+ spot('judge sill',judge,416,495,172,44,[97,71,86],12)
+ # The slumped pose occupies the left side of the same window.
+ sleeve=(3420,3480)
+ spot('sleeve upper window',sleeve,401,64,77,62,[176,116,150],12)
+ spot('sleeve lower window',sleeve,345,478,173,52,[127,82,96],12)
+ spot('sleeve dark post',sleeve,524,482,46,39,[53,34,39],14)
  spot('board',judge,504,217,60,79,[24,18,23],7)
  spot('scoreboard edge',judge,783,170,96,189,[36,26,30],9)
  # Resting bottles are independent of the animated numbers above them.
@@ -116,6 +127,6 @@ if __name__=='__main__':
  where=parser.add_mutually_exclusive_group(required=True)
  where.add_argument('--host',action='store_true')
  where.add_argument('--vita',action='store_true')
+ where.add_argument('--folder',type=Path,help='Read a samples or comparison capture directory.')
  args=parser.parse_args()
- sys.exit(measure(ROOT/('build/pairs' if args.host else 'work/emulator/portable/fs/ux0/data/PGST00001/comparison')))
-
+ sys.exit(measure(args.folder or ROOT/('build/pairs' if args.host else 'work/emulator/portable/fs/ux0/data/PGST00001/comparison')))

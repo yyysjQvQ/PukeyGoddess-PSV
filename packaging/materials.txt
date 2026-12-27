@@ -122,3 +122,7 @@ flat
 frozenWindow
 stepLight
 stepRise
+litfrontPool
+litseatPool
+litrearPool
+liteventPool

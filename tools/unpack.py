@@ -9,7 +9,6 @@ def unpack():
    if s.startswith(GAMEID+'/Content/Bacchus/'):rel=s.split('/Bacchus/')[1]
    elif s.startswith(GAMEID+'/Content/_Fab/'):rel=s.split('/Content/')[1]
    else:continue
-   if rel.endswith(('_EN.mp4','_JP.mp4')):continue
    out=WORK/'raw'/rel
    assert out.resolve().is_relative_to((WORK/'raw').resolve())
    out.parent.mkdir(exist_ok=True,parents=True)

@@ -30,9 +30,28 @@ struct Cue{
 };
 struct Game{
  Paint p;
+ // Only valid clips from the currently loaded bank. A held story
+ // illustration can ask for its ending time every display frame.
+ std::unordered_map<u32,float> clipTimes;
  Sound sound;
  Texts words;
  Storage disk;
+ DevicePrefs device;
+ enum class SettingsPanel {Main,Bindings,LanguageList};
+ SettingsPanel panel=SettingsPanel::Main;
+ int cursor=0;
+ float bindingTime=0;
+ bool waitForRelease=false,deviceDirty=false;
+ void mapInput(Input&,Repeat&,float);
+ void updateSettings(const Input&);
+ void settingsPage(const Input&);
+ void drawSettingsPage();
+ bool changeLanguage(Language);
+ void saveDevice();
+ void padReset();
+ string keyName(u32 action)const;
+ string numberText(const char* key,int number);
+ string controlsText(const char* key);
  Save saved;
  Record live;
  Record& record=live;
@@ -41,6 +60,7 @@ struct Game{
  Visit& visit=live.run.visit;
  Random& rng=live.rng;
  Options& opts=saved.settings;
+ int loadedCap=60;
  Duel d;
  Random decor;
  Camera camera;
@@ -53,7 +73,9 @@ struct Game{
  int acquiredRank=1,beforeSoul[4]{},pauseSoul=-1;
  int introBattle=0,battleRound=1,outcome=0;
  float speakTime=0,speakLength=0,lipElapsed=0,tipTime=0,focusTime=0;
- string saying,tip,topic,backdrop;
+ string saying,sayingKey,tip,topic,backdrop;
+ float revealRate=1;
+ void timeText();
  int barFace=3;
  bool lateBarTalk()const{return run.challenge?run.stage().rank>=4:run.tier==4;}
  u32 tipColor=paper;
@@ -103,7 +125,9 @@ struct Game{
  }
  int kissVariant=0;
  int discardCount=0,inspectReturn=-1;
- static constexpr float burnStart=.90f,burnSpan=.65f,burnEnd=burnStart+burnSpan+.20f;
+ // Relative to ClickHand, the ignition sound starts two 30 Hz
+ // frames before the first visible flame. One threshold covers skipping.
+ static constexpr float burnSound=25.f/30.f,burnStart=.90f,burnSpan=.65f,burnEnd=burnStart+burnSpan+.20f;
  bool discarding()const{return phase==Phase::Discard&&phaseLen>0;}
  bool inspectBack=false;
  float inspectAge=0,inspectFrame=0,inspectRaise=0;
@@ -112,6 +136,7 @@ struct Game{
  u32 discardMask=0;
  bool devilCoin=false,late=false,showInfo=false,forced=false,reacted=false;
  unsigned knownBefore=0;
+ float cupLitAt[3]{};
  int beforeMultiply=0;
  // A target action first clears the hand, then cuts to the glasses.
  static constexpr float cardExit=.15f,targetCut=.60f;
@@ -193,7 +218,7 @@ struct Game{
  }
  bool paintingHint()const{return !run.challenge&&!(profile.endings&(1<<6));}
  string endName(int n){return get(fmt("END_%03d",n*10));}
- string btn(bool yes=true)const{return (yes!=(opts.swap!=0))?"×":"○";}
+ string btn(bool yes=true)const{return keyName(yes?Ok:Back);}
  bool menuInput(const Input&,int&index,int n,float x,float y,float w,float gap,bool horizontal=false);
  void label(const string&,float x,float y,float sz,u32 c=white,int align=1,float width=0,bool serif=false);
  void button(const string&,float cx,float cy,float w,float h,bool selected,bool on=true,float sz=20);
@@ -206,7 +231,7 @@ struct Game{
  void setupMarks();
  Tex padAtlas;
  void guide(const string& s,bool top=false);
- enum class NumberArt{Single,Array,Widget};
+ enum class NumberArt{Single,Array,Widget,Glass};
  void numbers(int n,float cx,float cy,float h,u32 tint=white,bool focus=false,NumberArt art=NumberArt::Single,float angle=0);
  void cash(int number,float x=17,float y=112);
  void menuIcon(bool inset=false,float opacity=1);
@@ -254,7 +279,7 @@ struct Game{
  bool picking()const{return phase==Phase::Reveal&&pickLead>0&&handClock()<-.00001f;}
  float pickupBlend()const;
  float pickupCamera()const;
- float skillFocus(bool blur=false)const;
+ float skillFocus()const;
  bool keepResult()const{return phase==Phase::DrawCards&&opts.animation&&d.drawn&&dealClock()<.055f;}
  float opponentPickupTime()const;
  void drawWicks();
@@ -282,6 +307,19 @@ struct Game{
  bool finalToast()const{return (run.finale&&run.wins==2&&d.femme*5>=d.fcap*4)||(run.challenge&&battleRound==99&&d.femme*5>=d.fcap*4);}
  static bool layeredWin(const char* clip){
   return !strcmp(clip,"pair:event0")||!strcmp(clip,"pair:fall")||!strcmp(clip,"pair:recover");
+ }
+ int roomLighting()const{return opts.effects==2&&run.look>0&&run.look<3?run.look:0;}
+ // In the default room, the regular close-up is brighter on later
+ // rounds of the PC take. Keep its first toast, other rooms and special
+ // performances at their own exposure. Both decoders use the same key.
+ int toastLighting(int base)const{
+  if(base!=4||!opts.effects||run.look||d.turn<=1||finalToast())return base;
+  return !strcmp(famMotion(FamMotion::Cheers).clip,"T_FAM_CHEERS_A_TYPEA")?6:base;
+ }
+ int scoreLighting(int base,const char* clip)const{
+  if(!opts.effects||run.look||base!=4)return base;
+  if(!strcmp(clip,"pair:judgeB"))return Art::sleeveLight;
+  return !strcmp(clip,"T_FAM_RESULT_A_TYPEA_02")?6:base;
  }
  int victoryLighting(int base)const{
   if(opts.effects&&run.look==1)return Art::secondTableLight;
@@ -342,6 +380,10 @@ struct Game{
  int priorRack[3]{},priorBudget=0,rackBalance=0;
  float boardFlip=0;
  int beforeF=0,beforeP=0,beforeEyes=0;
+ enum class SpareGlass{None,Unknown,Known};
+ SpareGlass spareGlass=SpareGlass::None;
+ SpareGlass scoreGlass()const;
+ void drawScoreGlass();
  int scoreSound=0;
  float playerScoreAt()const;
  float scoreDuration()const;
@@ -368,7 +410,7 @@ struct Game{
  void drawDeal();
  void drawBottles();
  void drawRack(float center,float y,float movement,bool selected);
- void drawGlasses(bool reveal);
+ void drawGlasses(bool includeFire);
  void drawRules(bool choose);
  bool handInput(const Input&in,float x,float y,float width,float gap);
  void drawBothHands(const string&left,const string&right,int index,int cost=-1,float move=0,bool payRight=false);
@@ -426,4 +468,3 @@ struct Game{
  bool autoRun(int scenario,int ticks);
 };
 }
-

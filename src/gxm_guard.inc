@@ -4,6 +4,9 @@ namespace pg::gpu {
 static volatile FrameTrace* trace=nullptr;
 static u32 draws=0,skips=0,highWater=0,passes=0,frames=0;
 static u32 renderWait=0,displayWait=0;
+#ifdef PGST_GXM_AUDIT
+static u32 vertexUniforms=0,fragmentUniforms=0;
+#endif
 FrameCost frameCost(){return {renderWait,displayWait,draws,skips};}
 static constexpr u32 poolSize=1024u*1024u;
 enum class Stage:u32 {Update=1,DisplayWait,Start,Draw,End,Finish,Composite,Swap,Pace};
@@ -74,12 +77,18 @@ int __real_sceGxmReserveVertexDefaultUniformBuffer(SceGxmContext*,void**);
 int __wrap_sceGxmReserveVertexDefaultUniformBuffer(SceGxmContext* c,void** p){
  int rc=pg::gpu::checked("vertex uniforms",__real_sceGxmReserveVertexDefaultUniformBuffer(c,p));
  if(!*p)pg::gpu::fault("null vertex uniforms",-1);
+#ifdef PGST_GXM_AUDIT
+ ++pg::gpu::vertexUniforms;
+#endif
  return rc;
 }
 int __real_sceGxmReserveFragmentDefaultUniformBuffer(SceGxmContext*,void**);
 int __wrap_sceGxmReserveFragmentDefaultUniformBuffer(SceGxmContext* c,void** p){
  int rc=pg::gpu::checked("fragment uniforms",__real_sceGxmReserveFragmentDefaultUniformBuffer(c,p));
  if(!*p)pg::gpu::fault("null fragment uniforms",-1);
+#ifdef PGST_GXM_AUDIT
+ ++pg::gpu::fragmentUniforms;
+#endif
  return rc;
 }
 }

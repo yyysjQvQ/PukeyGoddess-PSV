@@ -16,19 +16,24 @@ static void tables(){
   diff[i][j]=(j&8)?-v:v;nextIndex[i][j]=clamp(i+change[j&7],0,88);
  }
 }
-int Sound::Channel::needPage(int&slot)const{
- if(!id||!stream.source)return -1;
- if(pos>=frames&&!loop)return -1;
- int first=pos>=frames?0:pos/(2048/channels-7)/Blocks;
- int count=stream.pages(),want=-1;
- for(int k=0;k<Slots;k++){
-  int p=first+k;if(p>=count){if(!loop)break;p-=count;}
-  if(stream.slot(p)<0){want=p;break;}
- }
- if(want<0)return -1;
- for(int i=0;i<Slots;i++){
-  int p=stream.page[i];
-  if(p<0||(p+count-first)%count>=Slots){slot=i;return want;}
+int Sound::Channel::needPage(int&slot,int&left)const{
+ if(!id||!stream.source||(!loop&&pos>=frames))return -1;
+ const int here=pos>=frames?0:pos;
+ const int step=(2048/channels-7)*Blocks,first=here/step;
+ const int count=stream.pages(),limit=min(Slots,count);
+ for(int k=0;k<limit;k++){
+  int p=first+k;
+  if(p>=count){if(!loop)break;p-=count;}
+  if(stream.slot(p)>=0)continue;
+  // Compare time to starvation in 24 kHz samples, not in pages.
+  // The last page of a loop can contain as little as a single sample.
+  left=k==0?0:p*step+(p<first?frames:0)-here;
+  if(target==0&&ramp&&ramp<=left)return -1;
+  for(int j=0;j<limit;j++){
+   int old=stream.page[j];
+   if(old<0||(old+count-first)%count>=limit){slot=j;return p;}
+  }
+  break;
  }
  return -1;
 }
@@ -78,8 +83,10 @@ void Sound::Channel::mix(int* dst,int framesOut,int volume){
    }
    int amp=(volume*gain)>>8;
    int l=samples[0],r=samples[channels-1];samples+=channels;
-   dst[0]+=((l+tail[0])*amp)>>16;dst[1]+=((r+tail[1])*amp)>>16;
-   dst[2]+=(l*amp)>>15;dst[3]+=(r*amp)>>15;dst+=4;
+   // Several quiet, coincident effects share one channel. The widened
+   // products preserve polarity even at full volume and full sample level.
+   dst[0]+=int((int64_t(l+tail[0])*amp)>>16);dst[1]+=int((int64_t(r+tail[1])*amp)>>16);
+   dst[2]+=int((int64_t(l)*amp)>>15);dst[3]+=int((int64_t(r)*amp)>>15);dst+=4;
    tail[0]=int16_t(l);tail[1]=int16_t(r);
   }
   pos+=run;framesOut-=run*2;
@@ -93,37 +100,57 @@ void Sound::loadEffects(){
   "FocusButton","ClickButton","CancelSelected","Error",
   "MoveSlider","CheckButton","Opendialog","SwitchTab",
   "OpenInfoPanel","FocusGlass","FocusHand","ClickHand",
-  "SelectGlass","PutGlass","Drinking","ChallengeBonus",
+  "SelectGlass","PutGlass","Drinking","TrickCard_Lost",
   "Framein","TrickCardServe","SearchFocus","Memo_Open",
   "Book_Open","ArtNext","BottleChange","RotateBoard",
   "GainCoins","LoseCoins","RackDown","JudgeBottleSlotin",
   "CheersReaction","DoorIsLocked","CloseFamDoor","OpenMenu",
-  "TextNext","Soul_Interact","ClickRightHand2"
+  "TextNext","Soul_Interact","ClickRightHand2","TrickCardVanish","TrickCardError",
+  "Footstep_Bar_L","Footstep_Bar_R","Footstep_Toilet_L",
+  "Footstep_Toilet_R","ExpGauge_Stop","ExpGauge_Loop",
+  "LevelUp","StatUp","RewardKey",
+  "RoundStart","TakeTrickCard","ExtinguishLife",
+  "ClickButton_Important","YourMemoOpen","Soul_Gain",
+  "KeyReveal","Cointoss","Cointoss_Decided",
+  "Trick_Check_Ignite","Trick_DemonBlessing_Effect","Trick_Breakthrough_Shatter",
+  "Trick_MadnessBell_Fail","FemmeTrick_Bottle","FemmeTrick_Card",
+  "FemmeTrick_Rule","FemmeTrick_Combo1","FemmeTrick_Combo2",
+  "Trick_Lighter","Trick_IcePick","Trick_Bell",
+  "Trick_Hammer","Trick_HeavenHell_Spirytus","Trick_HeavenHell_Water"
  };
- static_assert(sizeof(names)/sizeof(names[0])==35);
+ static_assert(sizeof(names)/sizeof(names[0])==70);
  effectBytes=effectHits=0;
  effects.clear();
  if(!streaming)return;
  const u64 started=micros();
  vector<Bank::Entry> todo;
- for(auto name:names){
-  auto entry=bank.find(tag(name));
-  if(entry&&entry->sz>=1036&&entry->sz<=12+24*1024)todo.push_back(*entry);
+ todo.reserve(88);
+ auto add=[&](u32 id){
+  const auto* entry=bank.find(id);
+  if(entry&&entry->sz>=1036&&entry->sz<=12+42*1024)todo.push_back(*entry);
+ };
+ for(auto name:names)add(tag(name));
+ // Score sounds are selected from a signed one-digit change in either column.
+ for(int i=1;i<=9;++i){
+  add(tag(fmt("Baccuhs_NumberUp_%d",i)));
+  add(tag(fmt("Baccuhs_NumberDown_%d",i)));
  }
  std::sort(todo.begin(),todo.end(),[](auto a,auto b){return a.off<b.off;});
  effects.reserve(todo.size());
  for(const auto& entry:todo){
-  if(entry.sz+effectBytes>320u*1024u)continue;
+  if(entry.sz+effectBytes>1088u*1024u)continue;
   Effect fx;
   if(!bank.bytes(entry.id,fx.bytes))continue;
   fx.id=entry.id;effectBytes+=entry.sz;
   effects.push_back(std::move(fx));
  }
+ // Keep reads sorted by file offset, then use a binary search at playback.
+ std::sort(effects.begin(),effects.end(),[](const auto& a,const auto& b){return a.id<b.id;});
  log("Short effects: %u cached, %u bytes in %.2f ms",unsigned(effects.size()),effectBytes,elapsed(started)*1000.f);
 }
 const Bytes* Sound::effect(u32 id)const{
- for(const auto& fx:effects)if(fx.id==id)return &fx.bytes;
- return nullptr;
+ auto it=std::lower_bound(effects.begin(),effects.end(),id,[](const Effect& fx,u32 value){return fx.id<value;});
+ return it!=effects.end()&&it->id==id?&it->bytes:nullptr;
 }
 // The page reader handles live channels before any optional requests.
 // Requests are keyed by the actual bank entry. Guesses never advance a
@@ -150,7 +177,7 @@ void Sound::prepareOne(){
  auto e=pages.find(target->id);
  bool ok=false;
  if(e&&e->sz>=1036){
-  u32 n=e->sz>12+PageBytes*Slots?12+PageBytes*2:e->sz;
+  u32 n=min<u32>(e->sz,12+PageBytes*Prepared);
   target->bytes.resize(n);
   ok=pages.read(e->off,target->bytes.data(),n);
  }
@@ -172,10 +199,18 @@ const Bytes* Sound::peek(u32 id){
  unlock();return out;
 }
 void Sound::pump(){
- // Fill one page per invocation. Never hold the audio lock during a seek.
+ // One bounded read per invocation. Give the channel with the least buffered
+ // playback time priority, including dialogue over a well-buffered song.
  lock();
+ Channel* chosen=nullptr;
+ int soonest=0,p=-1,slot=-1;
  for(auto& c:track){
-  int slot=-1,p=c.needPage(slot);if(p<0)continue;
+  int dest=-1,left=0,nextPage=c.needPage(dest,left);
+  if(nextPage<0||(chosen&&left>=soonest))continue;
+  chosen=&c;soonest=left;p=nextPage;slot=dest;
+ }
+ if(chosen){
+  auto& c=*chosen;
   u32 source=c.stream.source,token=c.id,generation=c.generation;
   int n=c.stream.size(p);
   unlock();
@@ -199,15 +234,30 @@ void Sound::mix(int16_t* out,int n){
  int dst[Frames*2]{};
  n=clamp(n&~1,0,Frames);
  lock();
- int bgv=volumes[0]*(track[2].id?165:235)/100;
- bool hold=paused.load();
+ // Match the measured ratio of music, dialogue and effects. The stereo
+ // backing in the original remains steady while a voice is playing.
+ const bool hold=paused.load();
+ const int bgv=volumes[0]*284/100,voice=volumes[1]*111/100,fx=volumes[2]*256/100;
  for(int i=0;i<Voices;i++){
   if(hold&&(i==2||i==3||(i<2&&!track[i].loop)))continue;
-  track[i].mix(dst,n,i<2?(hold?bgv/2:bgv):volumes[i==2||i==4?1:2]*256/100);
+  track[i].mix(dst,n,i<2?(hold?bgv/2:bgv):((i==2||i==4)?voice:fx));
  }
  position.store(track[2].id?track[2].pos:0);
  unlock();
- for(int i=0;i<n*2;i++)out[i]=int16_t(clamp(dst[i],-32768,32767));
+ for(int i=0;i<n*2;i+=2){
+  const int left=dst[i],right=dst[i+1];
+  const int peak=max(abs(left),abs(right));
+  constexpr int knee=28672,top=32512,span=top-knee;
+  if(peak<=knee){
+   out[i]=int16_t(left);out[i+1]=int16_t(right);
+  }else{
+   // Smooth, unity-slope knee. Both channels receive the same gain.
+   // The product is bounded by top * 32768, even for coincident hits.
+   const int target=top-span*span/(peak-knee+span);
+   const int factor=(target<<15)/peak;
+   out[i]=int16_t((left*factor)>>15);out[i+1]=int16_t((right*factor)>>15);
+  }
+ }
 }
 void Sound::set(int m,int v,int e){lock();volumes[0]=clamp(m,0,100);volumes[1]=clamp(v,0,100);volumes[2]=clamp(e,0,100);unlock();}
 float Sound::play(const string& key,int kind,bool loop,int level,bool sync){
@@ -231,20 +281,25 @@ float Sound::play(const string& key,int kind,bool loop,int level,bool sync){
    if(misses++<6)log("Unknown sound %s",key.c_str());
    return 0;
   }
-  bool paged=streaming&&entry->sz>12+PageBytes*Slots;
-  const Bytes* direct=kind==2?effect(id):nullptr;
-  const Bytes* hot=nullptr;
+  // Keep the game thread's cold read at most 64 KiB plus header.
+  // A prepared start can supply twice that without touching the card.
+  bool paged=streaming&&entry->sz>12+PageBytes*Cold;
+  // Channel 3 carries the looping gauge and short skill clips.
+  const Bytes* direct=(kind==2||kind==3)?effect(id):nullptr;
+  u32 loaded=0;
   if(direct&&!paged&&direct->size()==entry->sz){
-   // The channel owns the buffer after start(). Do the small copy
-   // before taking the mixer lock and keep the streaming path intact.
    data=*direct;++effectHits;
   }else{
-   data.resize(paged?12+PageBytes*Slots:entry->sz);
-   hot=offset?nullptr:peek(id);
-   if(hot&&hot->size()==(paged?12+PageBytes*2:entry->sz))memcpy(data.data(),hot->data(),hot->size());
-   else{
-    hot=nullptr;
-    if(!bank.read(entry->off,data.data(),paged?12:entry->sz)){++misses;return 0;}
+   const u32 capacity=12+PageBytes*min<u32>(Slots,(entry->sz-12+PageBytes-1)/PageBytes);
+   data.resize(paged?capacity:entry->sz);
+   const Bytes* hot=offset?nullptr:peek(id);
+   if(hot&&hot->size()==min<u32>(12+PageBytes*Prepared,entry->sz)){
+    memcpy(data.data(),hot->data(),hot->size());loaded=u32(hot->size())-12;
+   }else{
+    // At a synchronised song change the exact offset depends on its
+    // ADPCM header. All other starts use one contiguous bank read.
+    loaded=paged?(offset?0:PageBytes*Cold):entry->sz-12;
+    if(!bank.read(entry->off,data.data(),12+loaded)){++misses;return 0;}
    }
   }
   u32 ch=get32(data.data()),count=get32(data.data()+4),size=get32(data.data()+8);
@@ -255,16 +310,17 @@ float Sound::play(const string& key,int kind,bool loop,int level,bool sync){
    if(offset>=int(count))offset=0;
    stream.source=entry->off+12;stream.blocks=int(size/1024);
    int first=offset/int(2048/ch-7)/Blocks;
-   for(int i=0;i<2;i++){
-    int p=first+i;if(p>=stream.pages()){if(!loop)break;p=0;}
-    if(!hot&&!bank.read(stream.source+u32(p*PageBytes),data.data()+12+i*PageBytes,stream.size(p))){
+   const int initial=loaded?int((loaded+PageBytes-1)/PageBytes):Cold;
+   for(int i=0;i<initial;i++){
+    int p=first+i;if(p>=stream.pages()){if(!loop)break;p-=stream.pages();}
+    if(!loaded&&!bank.read(stream.source+u32(p*PageBytes),data.data()+12+i*PageBytes,stream.size(p))){
      ++misses;return 0;
     }
     stream.page[i]=p;++reads;
    }
   }
  }
- int volume=clamp(level,0,100)*29000/100,idx=2;
+ int volume=clamp(level,0,kind==2?300:100)*29000/100,idx=2;
  lock();
  if(kind==0){
   track[bg].fade(0,7200);bg^=1;idx=bg;song=id;
@@ -370,4 +426,3 @@ void Sound::close(){
  curveBank.clear();
 }
 }
-

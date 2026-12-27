@@ -1,0 +1,29 @@
+Glass number 2175 at 480,360 blue 247 -> 252
+Glass number 2215 at 480,169 blue 242 -> 252
+Glass number 2247 at 480,360 blue 252 -> 252
+Glass number 2385 at 579,360 blue 252 -> 251
+Glass number 2391 at 480,360 blue 251 -> 252
+Glass number 2391 at 579,360 blue 252 -> 251
+Glass number 2430 at 480,259 blue 253 -> 252
+Glass number 2430 at 626,259 blue 245 -> 251
+Glass number 2490 at 606,359 blue 252 -> 251
+Glass number 2520 at 606,359 blue 244 -> 251
+Glass number 2565 at 606,359 blue 251 -> 251
+Glass number 2670 at 606,359 blue 251 -> 251
+first-fire mean of weakest channel 90.4 -> 89.0, bright 18.4% -> 17.7%
+first-ribbon mean of weakest channel 93.6 -> 90.2, bright 20.4% -> 17.9%
+last-card mean of weakest channel 93.6 -> 91.8, bright 21.1% -> 16.8%
+last-target mean of weakest channel 67.2 -> 69.3, bright 12.3% -> 10.5%
+fire mean of weakest channel 64.6 -> 56.3, bright 11.2% -> 8.1%
+ribbon mean of weakest channel 94.2 -> 85.3, bright 21.2% -> 17.2%
+check-show mean of weakest channel 94.4 -> 86.1, bright 21.1% -> 17.7%
+pick-two-centre mean of weakest channel 49.1 -> 58.0, bright 8.3% -> 5.7%
+pick-two-right mean of weakest channel 60.9 -> 60.3, bright 12.0% -> 8.3%
+take-two mean of weakest channel 71.2 -> 69.0, bright 15.9% -> 11.8%
+middle-away mean of weakest channel 81.8 -> 88.9, bright 18.5% -> 19.1%
+toast-two mean of weakest channel 90.5 -> 94.6, bright 21.8% -> 21.5%
+reaction-two mean of weakest channel 89.1 -> 88.7, bright 20.3% -> 17.4%
+coin-help ribbon rows 185..208, height 24, reference 185..208
+bonus-help ribbon rows 185..208, height 24, reference 185..208
+13 ring measurements, mean absolute deviation 4.42 on a 0-255 scale, bright area 2.60 percentage points.
+Failures: 0

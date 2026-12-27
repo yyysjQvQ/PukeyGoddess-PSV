@@ -1,0 +1,50 @@
+441 PGST90001 device diagnostic 0.9.25 CPU=444 GPU=222
+582 Solid material program available
+584 GXM fenced, pool=1048576, GPU=222 MHz, xbar=166 MHz
+1431 Battle lens 576x320, GXM render target, dedicated=1 opaque=1
+1497 Short effects: 37 cached, 338364 bytes in 4.93 ms
+1552 Mouth and glass preload: 40 cels, 337933 bytes
+1711 Content ready, 1442 text entries, 891 sounds, 85 clips
+2179 Movie preload: 46 surfaces, 37.09 MiB
+6671 Scene 62.5 MiB materials, 878 batches, counter 1, 1923 ms
+7994 Free user memory 118.0 MiB, sprite resident 39.1 MiB
+13006 COST title frames=300 main_ms=0.66 gfx_wait_ms=0.53 flip_wait_ms=15.48 max_draws=31 >25ms=1 gpuMHz=222 quality=3 sceneW=960 sceneH=544 reused=0
+13007 BENCH title frames=300 wall=5003 fps=60.0 ms50=16.60 ms95=18.06 max=25.55 >33ms=0 >50ms=0
+20003 COST intro frames=420 main_ms=0.38 gfx_wait_ms=0.69 flip_wait_ms=15.58 max_draws=32 >25ms=0 gpuMHz=222 quality=3 sceneW=960 sceneH=544 reused=0
+20003 BENCH intro frames=420 wall=6994 fps=60.0 ms50=16.58 ms95=17.76 max=18.60 >33ms=0 >50ms=0
+30036 COST counter frames=600 main_ms=1.01 gfx_wait_ms=0.69 flip_wait_ms=15.01 max_draws=142 >25ms=2 gpuMHz=222 quality=3 sceneW=960 sceneH=544 reused=0
+30037 BENCH counter frames=600 wall=10027 fps=59.8 ms50=16.58 ms95=17.82 max=48.07 >33ms=1 >50ms=0
+30037 Free user memory 91.0 MiB, sprite resident 44.0 MiB
+57035 COST duel frames=1620 main_ms=0.76 gfx_wait_ms=0.60 flip_wait_ms=15.29 max_draws=160 >25ms=0 gpuMHz=222 quality=3 sceneW=960 sceneH=544 reused=0
+57035 BENCH duel frames=1620 wall=26997 fps=60.0 ms50=16.60 ms95=17.75 max=19.42 >33ms=0 >50ms=0
+57035 Free user memory 86.0 MiB, sprite resident 48.8 MiB
+73067 COST walk frames=960 main_ms=0.69 gfx_wait_ms=0.78 flip_wait_ms=15.22 max_draws=308 >25ms=1 gpuMHz=222 quality=3 sceneW=960 sceneH=544 reused=0
+73067 BENCH walk frames=960 wall=16018 fps=59.9 ms50=16.60 ms95=17.82 max=44.17 >33ms=1 >50ms=0
+73068 Free user memory 86.0 MiB, sprite resident 48.4 MiB
+73145 Frame talk #0 phase=9 step 71.9 draw 4.2 present 0.0
+73242 Frame talk #4 phase=9 step 0.0 draw 57.3 present 0.0
+78150 COST talk frames=300 main_ms=0.85 gfx_wait_ms=0.62 flip_wait_ms=15.47 max_draws=37 >25ms=2 gpuMHz=222 quality=3 sceneW=960 sceneH=544 reused=0
+78151 BENCH talk frames=300 wall=5082 fps=59.0 ms50=16.61 ms95=17.67 max=76.12 >33ms=2 >50ms=2
+83467 Frame skills #314 phase=7 step 0.0 draw 82.7 present 0.0
+83548 Frame skills #316 phase=7 step 0.0 draw 77.5 present 0.0
+86365 Frame skills #482 phase=7 step 0.0 draw 81.1 present 0.0
+88860 Frame skills #624 phase=7 step 41.4 draw 101.7 present 0.1
+91518 Frame skills #780 phase=7 step 61.3 draw 5.8 present 0.0
+94173 Frame skills #936 phase=7 step 6.1 draw 83.5 present 0.0
+105200 COST skills frames=1560 main_ms=1.70 gfx_wait_ms=0.73 flip_wait_ms=14.90 max_draws=135 >25ms=23 gpuMHz=222 quality=3 sceneW=960 sceneH=544 reused=731
+105200 BENCH skills frames=1560 wall=27049 fps=57.7 ms50=16.60 ms95=17.99 max=143.12 >33ms=21 >50ms=19
+106157 Frame washroom #54 phase=7 step 56.4 draw 0.9 present 0.0
+120632 COST washroom frames=924 main_ms=0.49 gfx_wait_ms=0.62 flip_wait_ms=15.58 max_draws=72 >25ms=2 gpuMHz=222 quality=3 sceneW=960 sceneH=544 reused=0
+120632 BENCH washroom frames=924 wall=15430 fps=59.9 ms50=16.60 ms95=17.79 max=57.35 >33ms=1 >50ms=1
+120633 Free user memory 86.0 MiB, sprite resident 48.9 MiB
+127632 COST return frames=420 main_ms=0.75 gfx_wait_ms=0.91 flip_wait_ms=15.00 max_draws=308 >25ms=0 gpuMHz=222 quality=3 sceneW=960 sceneH=544 reused=0
+127632 BENCH return frames=420 wall=6999 fps=60.0 ms50=16.62 ms95=17.67 max=18.12 >33ms=0 >50ms=0
+127633 STRESS 7104 frames, 22 above 50 ms, 0 assertions failed
+127651 Prepared sound starts 35, used 19
+127651 Short effects: 56 memory starts
+127663 Mode report summary-960.txt saved=1
+127663 REPORT scenes=9 frames=7104 fps=59.397 >50ms=22 load=2.734 min_memory=86.0 audio_gaps=0 missing=0 errors=0 saved=1
+187688 UI missing glyphs=0
+187951 Resident graphics memory peak=25165824 left=0
+187951 GXM finished frames=8518 passes=9185 poolMax=103656 skips=0
+187981 Exit 0

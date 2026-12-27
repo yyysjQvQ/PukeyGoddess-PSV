@@ -1,0 +1,19 @@
+Three acceptances from user recording plus 13 playthrough matches
+Unchanged cues outside correction: 161 including 24 dialogue entries.
+PC 1.0.2 seconds (second click, coins, tray, glasses 1, 2, 3): 0.278, 0.811, 1.216, 2.518, 2.582, 2.987
+Playthrough seconds (second click, coins, tray, glasses 1, 2, 3): 0.277, 0.811, 1.216, 2.539, 2.603, 3.008
+Before seconds (second click, coins, tray, glasses 1, 2, 3): 0.433, 1.100, 1.367, 2.600, 2.667, 2.767
+Now seconds (second click, coins, tray, glasses 1, 2, 3): 0.300, 0.800, 1.233, 2.533, 2.600, 3.000
+Same-clip relative onset absolute errors, milliseconds: mean 151.9 -> 30.0; median 153.0 -> 20.3; max 310.5 -> 89.5
+ARM and desktop mix byte identical.
+PCM SHA256 1351435f8fc2e8c63beee299c4edf0e9074a2dacb014dadb4764dfe39e27f103
+101 seconds, 48 kHz stereo. Peak 30059/32767. No clipping.
+Changed audio window 30.833 through 34.033 s
+Changed audio window 66.767 through 69.967 s
+Changed audio window 99.733 through 102.933 s
+All other samples identical. PASS
+
+Game peak 0.9173279 DC [1.18123553e-05 1.08053755e-05] clips 0 stereo corr 0.9908000507765226
+voice 24 Vita 23 PC 20 both 20 ms PC-Vita [ 95.1  129.47 196.4  232.67 251.1 ]
+fx 153 Vita 81 PC 61 both 43 ms PC-Vita [-86.2   53.06 150.3  248.64 393.8 ]
+all 177 Vita 104 PC 81 both 63 ms PC-Vita [-86.2   59.44 167.1  241.58 393.8 ]

@@ -3,7 +3,7 @@ from pathlib import Path
 import zipfile,json,os,sys,hashlib
 from restore import BANKS,ROOT,digest
 from captures import SHOTS
-VERSION='0.9.16'
+VERSION='0.9.27'
 def manifest():
  m={}
  for key in BANKS:
@@ -15,6 +15,7 @@ def source():
  out=ROOT/'dist'/('PukeyGoddess-PSV-'+VERSION+'-source.zip')
  out.parent.mkdir(exist_ok=True)
  files=[ROOT/'README.md',ROOT/'work/stb_image.h',ROOT/'dist/安装和操作说明.txt',ROOT/'dist/PSV快速上手.html',ROOT/'dist/画面与素材核对.html',ROOT/'diagnostic/性能检查说明.txt',ROOT/'diagnostic/真机帧率查看.html']
+ files.extend(ROOT/name for name in ('.gitattributes','.gitignore') if (ROOT/name).is_file())
  files.extend(ROOT/'docs/screens'/(name+'.png') for name in SHOTS)
  files.extend(ROOT/'docs/screens/v091'/(name+'.png') for name in ('bottles','hand','locations'))
  for folder,extensions in {

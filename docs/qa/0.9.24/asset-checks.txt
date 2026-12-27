@@ -1,0 +1,20 @@
+PukeyGoddess-PSV-0.9.17.vpk all 11 asset banks match expected version
+PGST-FPS-Test-0.9.17.vpk all 11 asset banks match expected version
+PukeyGoddess-PSV-0.9.18.vpk all 11 asset banks match expected version
+PGST-FPS-Test-0.9.18.vpk all 11 asset banks match expected version
+PukeyGoddess-PSV-0.9.19.vpk all 11 asset banks match expected version
+PGST-FPS-Test-0.9.19.vpk all 11 asset banks match expected version
+PukeyGoddess-PSV-0.9.20.vpk all 11 asset banks match expected version
+PGST-FPS-Test-0.9.20.vpk all 11 asset banks match expected version
+PukeyGoddess-PSV-0.9.21.vpk all 11 asset banks match expected version
+PGST-FPS-Test-0.9.21.vpk all 11 asset banks match expected version
+PukeyGoddess-PSV-0.9.22.vpk all 11 asset banks match expected version
+PGST-FPS-Test-0.9.22.vpk all 11 asset banks match expected version
+PukeyGoddess-PSV-0.9.23.vpk all 11 asset banks match expected version
+PGST-FPS-Test-0.9.23.vpk all 11 asset banks match expected version
+PukeyGoddess-PSV-0.9.24.vpk all 11 asset banks match expected version
+PGST-FPS-Test-0.9.24.vpk all 11 asset banks match expected version
+world.bin verified: identical 4716136 bytes of full geometry followed by LOD1. The reduced index data changed, adding 154888 bytes.
+SHA256 old 5de91924056d5f9181a451b0d714137ba2f865a558642134e301e6bf204dc00b
+SHA256 new 070f6434638b06adbfaa6eaafae809be98dc2bb220b0198845937d35b4673e08
+631029539 bytes in 0.9.24. All 11 banks byte-identical to 0.9.22. No other bank, soundtrack, graphic, text, frame or movie encoding changed since 0.9.17.

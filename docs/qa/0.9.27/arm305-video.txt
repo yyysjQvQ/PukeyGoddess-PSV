@@ -1,0 +1,10 @@
+0.9.27 开发过程中的专项测试，早于最终打包。
+3335 Movie index: 85 headers and frame tables, 171360 bytes
+32783 Action quality: 1293 RGBA matches, 0 half, 1293 native, hand upload bytes 600481664 -> 369494656
+32783 Film bounds: 6467 guarded windows, 26 whole-frame restores, 230987008 saved
+74944 Long actions: no demand reads after priming, 12 seek checks.
+74952 Movie index: 85 durations without the foreground file and clocks identical
+312806 VIDEO clips=85 frames=8500 distinct=5992 seeks=1333 matched RGBA with direct decode
+312811 Hand transfers: masked=410 saved=247557248
+312974 Audio prefetch 0 pages, 0 gaps
+312974 Exit 0

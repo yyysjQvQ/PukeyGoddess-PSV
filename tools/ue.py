@@ -5,7 +5,7 @@ from pathlib import Path
 import struct,os,ctypes as ct,sys,io,collections,json,mmap,bisect
 ROOT=Path(__file__).resolve().parents[1]
 WORK=ROOT/'work'
-GAME=Path(os.environ.get('PGST_GAME',r'E:\SteamLibrary\steamapps\common\PUKEY_GODDESS_SHOT_TRICK'))
+GAME=Path(os.environ.get('PGST_GAME',ROOT.parent/'PUKEY_GODDESS_SHOT_TRICK'))
 GAMEID='PUKEY_GODDESS_SHOT_TRICK'
 PAKS=GAME/GAMEID/'Content/Paks'
 class Read(io.BytesIO):

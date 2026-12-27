@@ -1,0 +1,195 @@
+244 PGST Vita 0.9.24, check
+323 Solid material program available
+326 GXM fenced, pool=1048576, GPU=222 MHz, xbar=166 MHz
+754 Battle lens 576x320, GXM render target, dedicated=1 opaque=1
+861 Short effects: 37 cached, 338364 bytes in 13.12 ms
+939 Mouth and glass preload: 40 cels, 337933 bytes
+1086 Image sync ccfe4c45 811x465 76.26 ms
+1123 Image sync 70c67e32 820x195 35.37 ms
+1156 Content ready, 1442 text entries, 891 sounds, 85 clips
+1184 Concurrent archives and journal begin, 512 pairs
+1713 Movie preload: 46 surfaces, 37.09 MiB
+2113 Journal worker writes=512 peak_queue=8 worst_io=13.38 ms error=0
+2138 Journal recovery: 5 truncations, checksum, EOF, v3 and v4 migration, v5 rewrite passed
+2138 Concurrent archives and journal passed, 512 pairs, 512 pending, both slots read back
+4591 Scene 62.5 MiB materials, 878 batches, counter 1, 2452 ms
+4690 Image sync 1706050f 480x270 22.64 ms
+4817 Image sync 56c17cbe 480x272 23.69 ms
+4856 Image sync 571d2397 420x241 20.33 ms
+4922 Image sync 88863a97 480x270 28.24 ms
+4973 Image sync c5611fe2 420x545 41.44 ms
+5012 Image sync 4dfd29c8 420x544 26.77 ms
+5063 Image sync 04703fd0 960x540 40.85 ms
+5091 Image sync b43b6556 402x820 27.49 ms
+5614 Image unpack 2e98414e 960x540 29.20 ms
+6320 Transition story=0 cue=0 T_EVENT_000_020 2e98414e wait_frames=1 peak_ms=38.03
+7061 Transition story=0 cue=1 T_EVENT_000_020 2e98414e wait_frames=0 peak_ms=1.41
+7161 Image unpack 308b7881 960x540 90.19 ms
+7803 Transition story=0 cue=2 T_EVENT_000_040 2a893078 wait_frames=0 peak_ms=8.17
+8544 Transition story=0 cue=3 T_EVENT_000_050 308b7881 wait_frames=0 peak_ms=8.08
+8628 Render begin 0.03 cmds 28.89 end 52.86 ms
+8629 FRAME n=88 story=0 cue=4 age=0 step 0.2 draw 84.2 present 0.0 total 84.4
+9073 Transition story=0 cue=4 entry-light 1a5d31fe wait_frames=0 peak_ms=84.45
+9820 Transition story=0 cue=5 wave a9f017d4 wait_frames=0 peak_ms=9.44
+9889 Image unpack b27f7934 960x540 31.82 ms
+10562 Transition story=1 cue=0 T_FAM_BOW_A 7929dcb7 wait_frames=0 peak_ms=21.96
+11302 Transition story=1 cue=1  811c9dc5 wait_frames=0 peak_ms=7.55
+12174 Transition story=1 cue=2 first 4881d841 wait_frames=0 peak_ms=8.83
+12920 Transition story=1 cue=3 T_FAM_CHEERS_A_TYPEA f0b1c8f3 wait_frames=0 peak_ms=4.43
+13663 Transition story=1 cue=4 T_FAM_DRINK_A_TYPEA_01 1454e9fd wait_frames=0 peak_ms=5.36
+14407 Transition story=1 cue=5 T_EVENT_000_080 b27f7934 wait_frames=0 peak_ms=7.94
+14440 Image unpack b381b95e 960x540 25.09 ms
+15147 Transition story=1 cue=6 T_EVENT_010_090 1422a444 wait_frames=0 peak_ms=5.22
+15885 Transition story=1 cue=7 T_EVENT_010_090 1422a444 wait_frames=0 peak_ms=1.27
+16625 Transition story=1 cue=8 T_EVENT_010_090 1422a444 wait_frames=0 peak_ms=0.98
+17368 Transition story=1 cue=9 T_EVENT_010_090 1422a444 wait_frames=0 peak_ms=1.06
+18113 Transition story=1 cue=10 T_EVENT_010_090 1422a444 wait_frames=0 peak_ms=0.95
+18180 Image unpack 1662f255 960x540 60.66 ms
+18854 Transition story=1 cue=11 T_EVENT_000_100 22678267 wait_frames=0 peak_ms=4.77
+19595 Transition story=1 cue=12 T_EVENT_000_100 22678267 wait_frames=0 peak_ms=6.37
+20001 Transition story=2 cue=0 T_EVENT_000_120 1662f255 wait_frames=0 peak_ms=2.26
+20405 Transition story=2 cue=1 T_EVENT_000_120 1662f255 wait_frames=0 peak_ms=0.97
+20885 Transition story=2 cue=2 T_EVENT_000_120 1662f255 wait_frames=0 peak_ms=1.94
+20913 Sound bgm110 start 26.23 ms
+20953 Image unpack 1c53df21 960x540 29.58 ms
+21290 Transition story=14 cue=0 black 568f4ba4 wait_frames=0 peak_ms=30.43
+21694 Transition story=14 cue=1 black 568f4ba4 wait_frames=0 peak_ms=0.79
+21728 Image unpack 2256272a 960x540 27.19 ms
+22097 Transition story=14 cue=2 T_EVENT_040_010 1c53df21 wait_frames=0 peak_ms=5.29
+22505 Transition story=14 cue=3 T_EVENT_040_010 1c53df21 wait_frames=0 peak_ms=0.88
+22911 Transition story=14 cue=4 T_EVENT_040_020 2256272a wait_frames=0 peak_ms=4.99
+23012 Image unpack 8e5b4e5c 960x540 92.51 ms
+23314 Transition story=14 cue=5 T_EVENT_040_030 08583cd3 wait_frames=0 peak_ms=6.37
+23721 Transition story=14 cue=6 T_EVENT_040_040 8e5b4e5c wait_frames=0 peak_ms=0.90
+24154 Transition story=14 cue=7 black 568f4ba4 wait_frames=0 peak_ms=2.68
+24559 Transition story=14 cue=8 black 568f4ba4 wait_frames=0 peak_ms=0.78
+24961 Transition story=14 cue=9 lust-soul 94af3f2b wait_frames=0 peak_ms=3.31
+25368 Transition story=14 cue=10 lust-tip 79f33acd wait_frames=0 peak_ms=8.13
+25402 Image unpack d5ef84be 960x540 29.42 ms
+25470 Image unpack cfed3cb5 960x540 36.34 ms
+25773 Transition story=47 cue=0 T_EVENT_030_010 d5ef84be wait_frames=1 peak_ms=8.49
+26179 Transition story=47 cue=1 T_EVENT_030_010 d5ef84be wait_frames=0 peak_ms=0.80
+26315 Image unpack caed34d6 960x540 103.05 ms
+26585 Transition story=47 cue=2 T_EVENT_030_020 cfed3cb5 wait_frames=0 peak_ms=6.70
+26989 Transition story=47 cue=3 T_EVENT_030_020 cfed3cb5 wait_frames=0 peak_ms=0.82
+27397 Transition story=47 cue=4 black 568f4ba4 wait_frames=0 peak_ms=0.87
+27800 Transition story=47 cue=5 T_PRERENDER_CORRIDO dffa3622 wait_frames=0 peak_ms=3.37
+28205 Transition story=47 cue=6 T_PRERENDER_TITLE 730c1be8 wait_frames=0 peak_ms=2.66
+28611 Transition story=47 cue=7 black 568f4ba4 wait_frames=0 peak_ms=0.84
+28646 Image unpack c3e8aca3 960x540 27.25 ms
+29020 Transition story=47 cue=8 T_EVENT_030_030 c9eaf4ac wait_frames=0 peak_ms=6.11
+29427 Transition story=47 cue=9 T_EVENT_030_040 c3e8aca3 wait_frames=0 peak_ms=5.70
+29829 Transition story=47 cue=10 T_EVENT_030_050 5de5cd7a wait_frames=0 peak_ms=5.20
+29964 Image unpack 3919c84a 752x540 107.07 ms
+30233 Transition story=47 cue=11 T_EVENT_030_060 57e38571 wait_frames=0 peak_ms=2.99
+30639 Transition story=48 cue=0 T_EVENT_030_020 cfed3cb5 wait_frames=0 peak_ms=2.75
+31047 Transition story=48 cue=1 T_EVENT_030_020 cfed3cb5 wait_frames=0 peak_ms=0.84
+31387 Transition story=48 cue=2 black 568f4ba4 wait_frames=0 peak_ms=0.86
+31627 Transition story=48 cue=3 black 568f4ba4 wait_frames=0 peak_ms=0.87
+32032 Transition story=48 cue=4 T_PLAYER_BLOODVOMIT_A e5f7b2b9 wait_frames=0 peak_ms=3.70
+32436 Transition story=48 cue=5 T_PLAYER_BLOODVOMIT_A e5f7b2b9 wait_frames=0 peak_ms=1.75
+32840 Transition story=48 cue=6 frozen-corridor 234238a4 wait_frames=0 peak_ms=2.85
+32943 Image unpack 9f1ca773 960x540 96.42 ms
+33248 Transition story=48 cue=7 T_EVENT_030_020 cfed3cb5 wait_frames=0 peak_ms=6.66
+33655 Transition story=48 cue=8 T_EVENT_030_020 cfed3cb5 wait_frames=0 peak_ms=0.80
+34059 Transition story=48 cue=9 T_EVENT_030_020 cfed3cb5 wait_frames=0 peak_ms=0.79
+34488 Transition story=48 cue=10 T_EVENT_030_020 cfed3cb5 wait_frames=0 peak_ms=0.93
+34895 Transition story=48 cue=11 T_PRERENDER_PUKEY_CORRIDO b58dc05b wait_frames=0 peak_ms=3.53
+35297 Transition story=48 cue=12 T_PRERENDER_PUKEY_CORRIDO b58dc05b wait_frames=0 peak_ms=2.89
+35704 Transition story=48 cue=13 T_PRERENDER_PUKEY_CORRIDO b58dc05b wait_frames=0 peak_ms=2.52
+36112 Transition story=53 cue=0 keys f94a08cd wait_frames=0 peak_ms=38.58
+36524 Transition story=53 cue=1 seal-white e5553d10 wait_frames=0 peak_ms=2.15
+36932 Transition story=53 cue=2 seal-noise 3f5ad6e3 wait_frames=0 peak_ms=2.75
+37342 Transition story=53 cue=3 T_EVENT_050_030 748a063a wait_frames=0 peak_ms=6.49
+37744 Transition story=53 cue=4 T_EVENT_050_040 e6917575 wait_frames=0 peak_ms=7.98
+37845 Image unpack ec93bd7e 960x540 86.93 ms
+38147 Transition story=53 cue=5 T_EVENT_050_060 7296cf07 wait_frames=0 peak_ms=5.15
+38550 Transition story=53 cue=6 T_EVENT_050_070 ec93bd7e wait_frames=0 peak_ms=5.61
+38954 Transition story=53 cue=7 T_EVENT_050_070 ec93bd7e wait_frames=0 peak_ms=1.21
+39090 Image unpack 1d019750 960x540 102.11 ms
+39359 Transition story=53 cue=8 T_EVENT_050_080 5e741d49 wait_frames=0 peak_ms=5.23
+39443 Sound bgm170 start 82.21 ms
+39522 Sound EVE_END10_000 start 79.16 ms
+39536 FRAME n=991 story=54 cue=0 age=0 step 163.1 draw 13.2 present 0.0 total 176.4
+39637 Image unpack d82df418 960x540 100.42 ms
+39907 Transition story=54 cue=0  811c9dc5 wait_frames=0 peak_ms=176.35
+40312 Transition story=54 cue=1 black 568f4ba4 wait_frames=0 peak_ms=0.72
+40719 Transition story=54 cue=2 pain 88446d95 wait_frames=0 peak_ms=10.95
+41124 Transition story=54 cue=3 pain 88446d95 wait_frames=0 peak_ms=0.71
+41528 Transition story=54 cue=4 pain 88446d95 wait_frames=0 peak_ms=0.89
+41933 Transition story=54 cue=5 pain 88446d95 wait_frames=0 peak_ms=0.89
+42340 Transition story=54 cue=6 T_EVENT_060_020 d82df418 wait_frames=0 peak_ms=6.05
+42746 Transition story=54 cue=7 T_EVENT_060_010 4a356353 wait_frames=0 peak_ms=8.65
+42847 Image unpack dc3d04ee 960x540 80.71 ms
+43151 Transition story=54 cue=8 T_EVENT_060_030 5e3105a1 wait_frames=0 peak_ms=6.08
+43557 Transition story=54 cue=9 black 568f4ba4 wait_frames=0 peak_ms=0.85
+44299 Transition story=0 cue=0 T_EVENT_000_020 2e98414e wait_frames=1 peak_ms=8.35
+45040 Transition story=0 cue=1 T_EVENT_000_020 2e98414e wait_frames=0 peak_ms=0.95
+45782 Transition story=0 cue=2 T_EVENT_000_040 2a893078 wait_frames=0 peak_ms=5.38
+46525 Transition story=0 cue=3 T_EVENT_000_050 308b7881 wait_frames=0 peak_ms=0.81
+47000 Transition story=0 cue=4 entry-light 1a5d31fe wait_frames=0 peak_ms=9.52
+47743 Transition story=0 cue=5 wave a9f017d4 wait_frames=0 peak_ms=4.78
+47810 Image unpack b27f7934 960x540 38.07 ms
+48484 Transition story=1 cue=0 T_FAM_BOW_A 7929dcb7 wait_frames=0 peak_ms=7.48
+49228 Transition story=1 cue=1  811c9dc5 wait_frames=0 peak_ms=3.10
+49968 Transition story=1 cue=2 first 4881d841 wait_frames=0 peak_ms=1.91
+50708 Transition story=1 cue=3 T_FAM_CHEERS_A_TYPEA f0b1c8f3 wait_frames=0 peak_ms=3.24
+51452 Transition story=1 cue=4 T_FAM_DRINK_A_TYPEA_01 1454e9fd wait_frames=0 peak_ms=2.31
+52194 Transition story=1 cue=5 T_EVENT_000_080 b27f7934 wait_frames=0 peak_ms=4.59
+52939 Transition story=1 cue=6 T_EVENT_010_090 1422a444 wait_frames=0 peak_ms=7.14
+53680 Transition story=1 cue=7 T_EVENT_010_090 1422a444 wait_frames=0 peak_ms=0.98
+54420 Transition story=1 cue=8 T_EVENT_010_090 1422a444 wait_frames=0 peak_ms=1.04
+55161 Transition story=1 cue=9 T_EVENT_010_090 1422a444 wait_frames=0 peak_ms=1.03
+55902 Transition story=1 cue=10 T_EVENT_010_090 1422a444 wait_frames=0 peak_ms=1.01
+55970 Image unpack 1662f255 960x540 43.72 ms
+56642 Transition story=1 cue=11 T_EVENT_000_100 22678267 wait_frames=0 peak_ms=5.70
+57385 Transition story=1 cue=12 T_EVENT_000_100 22678267 wait_frames=0 peak_ms=1.12
+57453 Sound bgm020-1 start 60.78 ms
+57548 Movie 1454e9fd frame 61 opened 0.01 decode 80.39 ms
+57556 Battle phase 11 clip T_FAM_DRINK_A_TYPEA_01 at 2.553 prepare 2.47 scene 91.33 ms
+57572 Battle HUD phase 11 at 2.463 16.17 ms
+57576 Render begin 0.51 cmds 113.51 end 0.81 ms
+59919 Battle score at 0.033 24.89 ms
+59944 Render begin 0.04 cmds 29.57 end 25.15 ms
+61631 Score exposure pair:judgeB active=12 restored=4 foreground=0
+61632 Score take pair:judgeB grade=4 before=0 after=1 foreground=0 peak=55.05
+61666 Image unpack d4df00e6 332x354 28.60 ms
+61767 Image unpack d0f0f454 311x345 81.67 ms
+61868 Image unpack cfdcba70 332x354 77.99 ms
+61968 Image unpack cbeeadde 311x345 67.54 ms
+62035 Image unpack d2dcbf29 332x354 51.76 ms
+62135 Image unpack caeeac4b 311x345 74.05 ms
+65416 Score take pair:judgeA grade=1 before=0 after=1 foreground=0 peak=3.89
+69191 Score take pair:judgeB grade=1 before=26 after=27 foreground=0 peak=2.58
+69236 Battle phase 11 clip T_FAM_DRINK_B_TYPEA_01 at 2.553 prepare 0.08 scene 43.04 ms
+72973 Score take pair:judgeC grade=2 before=40 after=41 foreground=0 peak=2.31
+73010 Image sync b91fa96a 480x270 23.22 ms
+73013 Battle phase 11 clip T_FAM_DRINK_A_TYPEC_01 at 2.553 prepare 0.08 scene 38.18 ms
+76760 Score take pair:idle grade=4 before=5 after=6 foreground=0 peak=1.88
+80532 Score exposure T_FAM_RESULT_A_TYPEA_02 active=6 restored=4 foreground=0
+80532 Score take T_FAM_RESULT_A_TYPEA_02 grade=4 before=0 after=1 foreground=0 peak=3.70
+80532 Score checks frames=300 >33ms=2 >50ms=1 peak=55.05 foreground=0
+83937 Image unpack 02d742d5 436x187 28.90 ms
+86258 Reaction take=0 tier=1 frames=50 dialogue=22 >33ms=0 >50ms=0 peak=15.79 foreground=0
+86299 Movie 1454e9fd frame 78 opened 0.02 decode 40.30 ms
+86301 Battle phase 11 clip T_FAM_DRINK_A_TYPEA_01 at 4.023 prepare 0.07 scene 41.64 ms
+91886 Reaction take=1 tier=2 frames=50 dialogue=22 >33ms=0 >50ms=0 peak=4.32 foreground=0
+95167 Image unpack c38f648b 582x434 31.64 ms
+95201 Image unpack ceb8eb6f 565x417 25.91 ms
+95336 Image unpack 4987e8b8 577x427 40.02 ms
+97395 Reaction take=2 tier=1 frames=49 dialogue=22 >33ms=0 >50ms=0 peak=27.50 foreground=0
+98610 Image unpack 66581817 326x32 41.98 ms
+102931 Reaction take=3 tier=2 frames=50 dialogue=22 >33ms=0 >50ms=0 peak=4.84 foreground=0
+108464 Reaction take=4 tier=1 frames=50 dialogue=22 >33ms=0 >50ms=0 peak=3.30 foreground=0
+120640 Search details frames=360 offer=88 bar=72 >33ms=0 >50ms=0 peak=31.09 max_draws=417 max_tris=56211
+120641 TRANSITIONS frames=3372 wall=115.07 >33ms=11 >50ms=4 worst_ms=176.35 missing=0
+120641 Art high 51.0 MiB, misses art=0 text=0 audio=0
+120641 Prepared 263 illustrations, unavailable glyphs 0
+120641 Video frames: 143 prefetched, 9 immediate, 4 from prepared starts
+120641 Movie lighting: 34 prepared, 11 immediate
+120665 Prepared sound starts 89, used 108
+120666 Short effects: 48 memory starts
+120993 Resident graphics memory peak=25165824 left=0
+120993 GXM finished frames=3372 passes=4941 poolMax=186376 skips=0
+121036 Audio prefetch 494 pages, 0 gaps
+121036 Exit 0

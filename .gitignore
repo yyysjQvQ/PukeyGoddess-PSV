@@ -1,0 +1,10 @@
+# Build products, restored game data and local test environments
+/assets/
+/build/
+/work/*
+!/work/stb_image.h
+__pycache__/
+*.py[cod]
+*.vpk
+*.sha256
+/dist/*.zip

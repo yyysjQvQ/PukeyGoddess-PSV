@@ -1,7 +1,7 @@
-param([string]$Vpk="dist\PukeyGoddess-PSV-0.9.16.vpk",[switch]$Meter)
+param([string]$Vpk="dist\PukeyGoddess-PSV-0.9.27.vpk",[switch]$Meter)
 $appid=if($Meter){'PGST90001'}else{'PGST00001'}
 $buildMode=if($Meter){'meter'}else{'release'}
-if($Meter -and -not $PSBoundParameters.ContainsKey('Vpk')){$Vpk="diagnostic\PGST-FPS-Test-0.9.16.vpk"}
+if($Meter -and -not $PSBoundParameters.ContainsKey('Vpk')){$Vpk="diagnostic\PGST-FPS-Test-0.9.27.vpk"}
 $ErrorActionPreference='Stop'
 Set-Location -LiteralPath (Split-Path -Parent $PSScriptRoot)
 $base=(Resolve-Path work/emulator).Path
@@ -62,6 +62,14 @@ if($Meter){
     $log -notmatch 'UI missing glyphs=0' -or $log -notmatch 'Exit 0\s*$'){throw 'Diagnostic failed.'}
  $summary=Join-Path $fs "ux0\data\$appid\summary.txt"
  if(-not(Test-Path -LiteralPath $summary) -or (Get-Item -LiteralPath $summary).Length -lt 400){throw 'Missing on-device report.'}
+ $second=Join-Path $fs "ux0\data\$appid\summary-960.txt"
+ if($log -notmatch 'Mode report summary-960\.txt saved=1' -or
+    (Get-Content -LiteralPath $summary -Raw -Encoding UTF8) -notmatch '960 x 544' -or
+    (Test-Path -LiteralPath (Join-Path $fs "ux0\data\$appid\summary-fast.txt")) -or
+    (Test-Path -LiteralPath (Join-Path $fs "ux0\data\$appid\summary-balanced.txt")) -or
+    (Test-Path -LiteralPath (Join-Path $fs "ux0\data\$appid\summary-native.txt")) -or
+    -not(Test-Path -LiteralPath $second) -or
+    (Get-FileHash -LiteralPath $summary).Hash -ne (Get-FileHash -LiteralPath $second).Hash){throw 'Missing or inconsistent preset report.'}
  if(Test-Path -LiteralPath "$fs\ux0\data\PGST00001"){throw 'The diagnostic created a game directory.'}
  Write-Host "Diagnostic completed without creating a game save directory."
  Copy-Item -LiteralPath $runlog -Destination 'work/meter-run.log' -Force
@@ -89,4 +97,3 @@ try {
  Write-Host "Verified all $files installed VPK members."
 }finally{$archive.Dispose()}
 Write-Host "Installed data and executable verified."
-

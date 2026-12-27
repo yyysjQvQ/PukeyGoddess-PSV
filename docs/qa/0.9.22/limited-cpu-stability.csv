@@ -1,0 +1,13 @@
+run,pair,quality,audio pages,audio gaps,GPU skips,free memory at end (MiB),peak pool bytes
+1,1,performance,345,0,0,85.0,103928
+2,1,performance 960,342,0,0,85.0,103848
+3,2,performance 960,343,0,0,85.0,103848
+4,2,performance,342,0,0,85.0,103928
+5,3,performance 960,345,0,0,85.0,103848
+6,3,performance,339,0,0,85.0,103928
+7,4,performance,343,0,0,85.0,103928
+8,4,performance 960,343,0,0,85.0,103848
+9,5,performance 960,340,0,0,85.0,103848
+10,5,performance,341,0,0,85.0,103928
+11,6,performance,340,0,0,85.0,103928
+12,6,performance 960,344,0,0,85.0,103848

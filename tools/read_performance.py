@@ -4,7 +4,7 @@ from pathlib import Path
 import read_gpu_trace as trace
 LAYERS='无 暂停 设置 图鉴 帮助 确认 跳转 状态 对话记录 检查 挑战 链接 阅读物品'.split()
 PHASES='开始 选酒 接受 洗杯 手牌 选目标 抛硬币 使用卡牌 选杯 揭示 干杯 饮用 计分 发牌 弃牌 特写 规则 选规则 亲吻 卡牌效果 硬币结果'.split()
-LENSES='无 对焦 饮用 计分'.split()
+LENSES='无 对焦 饮用 计分 场景缩放'.split()
 assert (len(LAYERS),len(PHASES),len(LENSES))==(len(trace.LAYERS),len(trace.PHASES),len(trace.LENSES))
 SCENES='开场提示 标志 标题 难度 推门 剧情 探索 酒吧 灵魂 笔记 对局 结算 结局 制作人员'.split()
 def label(values,index):
@@ -37,6 +37,14 @@ def summary(text):
         late=sum(r['late'] for r in records)
         slow=max(records,key=lambda r:r['max_ms'])
         yield f"{cap} FPS 档　约 {duration:.1f} 秒　平均 {total/duration:.2f} FPS　超过 {1500/cap:.0f} 毫秒 {late:.0f} 帧　最慢 {slow['max_ms']:.1f} 毫秒"
+        for quality,name in enumerate(('性能','均衡','原生','性能960')):
+            selected=[r for r in records if r.get('quality')==quality and 0<r.get('sceneW',0)<=960 and 0<r.get('sceneH',0)<=544]
+            if not selected:continue
+            nf=sum(r['n'] for r in selected)
+            avg=nf/sum(r['n']/r['fps'] for r in selected)
+            dims='、'.join(sorted({f"{r['sceneW']:.0f}×{r['sceneH']:.0f}" for r in selected}))
+            hits=sum(r['reused'] for r in selected if 0<=r.get('reused',-1)<=r['n'])
+            yield f"{name}档　场景尺寸 {dims}　平均 {avg:.2f} FPS　背景复用 {hits:.0f} 帧"
         speeds=[r['gpuMHz'] for r in records if r['gpuMHz']>0]
         freq='未读到有效频率'
         if speeds:
@@ -63,4 +71,3 @@ if __name__=='__main__':
         if f.stat().st_size>8*1024*1024:raise ValueError('Run log exceeds 8 MiB')
         for line in summary(f.read_text(encoding='utf-8-sig',errors='replace')):print(line)
     except (OSError,ValueError) as err:cli.error(str(err))
-

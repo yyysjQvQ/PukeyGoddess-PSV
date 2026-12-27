@@ -4,13 +4,16 @@
 namespace pg {
 struct Sound {
  static constexpr int Frames=1024, Voices=10;
- // Four 16 KiB pages cover more than two seconds of stereo audio.
+ // A 32 KiB page covers 1.356 s of stereo, twice as much in mono.
+ // Reserve only as many pages as the recording needs, up to 384 KiB.
  // With live sound the Vita reader has its own file cursor. The mixer never
  // waits on the card. Host capture fills pages in lockstep with offline audio.
- static constexpr int Blocks=16, PageBytes=1024*Blocks, Slots=4;
+ static constexpr int Blocks=32, PageBytes=1024*Blocks, Slots=12, Cold=2, Prepared=4;
+ static_assert(Cold<=Prepared&&Prepared<=Slots);
  struct Stream{
   u32 source=0;
-  int blocks=0,page[Slots]={-1,-1,-1,-1};
+  int blocks=0,page[Slots];
+  Stream(){std::fill_n(page,Slots,-1);}
   int pages()const{return (blocks+Blocks-1)/Blocks;}
   int slot(int p)const{for(int j=0;j<Slots;j++)if(page[j]==p)return j;return -1;}
   int size(int p)const{return min(Blocks,blocks-p*Blocks)*1024;}
@@ -23,9 +26,9 @@ struct Sound {
   bool loop=false;
   u32 id=0,generation=0;
   Stream stream;
-  int gaps=0;
+  std::atomic<int> gaps{0};
   bool decode(int n);
-  int needPage(int&slot)const;
+  int needPage(int&slot,int&left)const;
   void start(Bytes&,u32 id,bool repeat,int volume,int offset);
   void fade(int to,int samples);
   void mix(int* dst,int frames,int volume);
@@ -94,4 +97,3 @@ struct Sound {
  void unlock(){locked.clear(std::memory_order_release);}
 };
 }
-

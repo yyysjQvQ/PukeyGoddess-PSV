@@ -1,0 +1,49 @@
+159 PGST Vita 0.9.17, check
+230 Solid material program available
+231 GXM fenced, pool=1048576, GPU=222 MHz, xbar=166 MHz
+570 Battle lens 576x320, GXM render target, dedicated=1 opaque=1
+634 Short effects: 35 cached, 319908 bytes in 5.28 ms
+832 Content ready, 1442 text entries, 891 sounds, 85 clips
+1403 Movie preload: 46 surfaces, 37.09 MiB
+2864 Scene 62.5 MiB materials, 878 batches, counter 1, 2010 ms
+2864 Prefetch test ready
+2865 Cache warmup 60
+3665 Cache baseline 60, 154 images
+3681 Cache replay entry-light frames=30
+4217 Cache replay wave frames=150
+6719 Cache wave hz=60 seen=28/28 synchronous=0 total=154 prepared=29
+6726 Cache replay pair:event0 frames=60
+7784 Cache replay pair:event1 frames=60
+8785 Cache replay pair:event2 frames=90
+10284 Cache story hz=60 seen=16/16 synchronous=0 total=17 prepared=45
+10289 Cache replay soul-drink frames=60
+11283 Cache replay soul-rank frames=30
+11783 Cache card hz=60 seen=4/4 synchronous=0 total=1 prepared=49
+13784 Cache spirit hz=60 seen=8/8 synchronous=0 total=5 prepared=57
+14800 Cache deal hz=60 seen=2/2 synchronous=0 total=2 prepared=59
+14801 Cache cold reset after first run
+15053 Cache warmup 30
+15841 Cache baseline 30, 154 images
+15841 Cache replay entry-light frames=15
+16346 Cache replay wave frames=75
+18876 Cache wave hz=30 seen=28/28 synchronous=0 total=154 prepared=88
+18878 Cache replay pair:event0 frames=30
+19895 Cache replay pair:event1 frames=30
+20909 Cache replay pair:event2 frames=45
+22424 Cache story hz=30 seen=16/16 synchronous=0 total=17 prepared=104
+22425 Cache replay soul-drink frames=30
+23437 Cache replay soul-rank frames=15
+23941 Cache card hz=30 seen=4/4 synchronous=0 total=1 prepared=108
+25975 Cache spirit hz=30 seen=8/8 synchronous=0 total=5 prepared=116
+26987 Cache deal hz=30 seen=2/2 synchronous=0 total=2 prepared=118
+26987 PREFETCH errors=0
+26987 Art high 49.8 MiB, misses art=0 text=0 audio=0
+26988 Prepared 118 illustrations, unavailable glyphs 0
+26988 Video frames: 0 prefetched, 0 immediate, 2 from prepared starts
+26988 Movie lighting: 0 prepared, 2 immediate
+26997 Prepared sound starts 7, used 8
+26997 Short effects: 10 memory starts
+27266 Resident graphics memory peak=25165824 left=0
+27266 GXM finished frames=990 passes=1260 poolMax=24608 skips=0
+27304 Audio prefetch 72 pages, 0 gaps
+27304 Exit 0

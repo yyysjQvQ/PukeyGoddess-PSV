@@ -1,0 +1,5 @@
+﻿shot,control,shown dx,shown dy,shown NCC,label shift px,text Dice,key colour pixels,control changed pixels
+guide,guide,-8,1,0.46644,12,1.0,128,1917
+middle-choice,return,-9,1,0.47167,9,1.0,77,809
+last-target,return,-9,1,0.46624,9,1.0,77,809
+pick-two,guide,-8,1,0.49136,12,1.0,128,1917

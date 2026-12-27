@@ -1,0 +1,37 @@
+167 Starting scene probe
+237 Solid material program available
+238 GXM fenced, pool=1048576, GPU=222 MHz, xbar=166 MHz
+242 GPU ready
+566 Battle lens 960x544, GXM render target, dedicated=1 opaque=1
+1404 Movie preload: 46 surfaces, 37.09 MiB
+2602 Scene 62.5 MiB materials, 878 batches, counter 1, 1977 ms
+2603 Font textures: 4 single channel, 5996544 bytes
+2613 Mouth and glass preload: 30 cels, 270055 bytes
+2757 Scene ready
+2764 Battle lens 576x320, GXM render target, dedicated=1 opaque=1
+2797 Frame 0, draws 166, meshes 11309
+2970 Battle lens 736x416, GXM render target, dedicated=1 opaque=1
+3144 Battle lens 960x544, GXM render target, dedicated=1 opaque=1
+3376 Battle lens 576x320, GXM render target, dedicated=1 opaque=1
+3469 Frame 30, draws 166, meshes 11309
+4962 Battle lens 736x416, GXM render target, dedicated=1 opaque=1
+8260 Battle lens 960x544, GXM render target, dedicated=1 opaque=1
+14675 Battle lens 576x320, GXM render target, dedicated=1 opaque=1
+15047 Frame 60, draws 166, meshes 11309
+18407 Battle lens 736x416, GXM render target, dedicated=1 opaque=1
+22544 Battle lens 960x544, GXM render target, dedicated=1 opaque=1
+28892 Battle lens 576x320, GXM render target, dedicated=1 opaque=1
+29238 Frame 90, draws 166, meshes 11309
+32791 Battle lens 736x416, GXM render target, dedicated=1 opaque=1
+37106 Battle lens 960x544, GXM render target, dedicated=1 opaque=1
+43457 Battle lens 576x320, GXM render target, dedicated=1 opaque=1
+43823 Frame 120, draws 166, meshes 11309
+47226 Battle lens 736x416, GXM render target, dedicated=1 opaque=1
+51240 Solid material draws: 6200
+51243 Probe 140 fps=2.89 start=0.05 draw=1.08 lens=93.91 finish=242.84 swap=2.60 ms
+51243 Burn: 80 checks, 2 surfaces
+51375 Resident graphics memory peak=25165824 left=0
+51375 GXM finished frames=140 passes=252 poolMax=60192 skips=0
+51407 GPU order: frames=140 passes=252 offscreen=112 completed=252 swaps=140 retired=140
+51407 GPU risks: pool=0 scene=0 early_swap=0 queued=0 free=0 invalid=0
+51408 Probe complete, result=PASS

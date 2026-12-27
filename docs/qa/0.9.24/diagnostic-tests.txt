@@ -1,0 +1,19 @@
+[meter-compare122]
+ARM test entry point preset to 3, 0.9.24 game and UI code unchanged. Same asset data as installed package.
+Preserved summary-fast.txt 6FEA9545D2E61DB0AF346A13C015C9F125AA2A304CCCA8E4243BBFB7D739805B
+Updated summary-960.txt and summary.txt C305CB0CEEFF2BB5FF9155144776114D1C3CB0936B43A3C86CBD78EE5AA6905D
+134070 Mode report summary-960.txt saved=1
+134070 REPORT scenes=9 frames=7104 fps=56.795 >50ms=15 load=3.228 min_memory=84.0 audio_gaps=0 missing=0 errors=0 saved=1
+194116 UI missing glyphs=0
+194495 Exit 0
+
+[host-meter121]
+Host GL NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2
+Preserved four profile reports. Latest summary verified. Unwritable, incomplete and cancelled runs checked.
+
+[check-viewer121]
+PASS versions 0.9.16 through 0.9.24, 30/60, four quality levels, 9 matched scenes, FPS changes, incomplete, untrusted, mismatched and alert reports
+
+[check-diagnostics121]
+GPU trace readers: two app IDs, four versions, bounded main stack, invalid metadata, plain and gzip passed.
+Frame reports: version accounting, weighted FPS, mixed caps, invalid clocks, incomplete windows and spikes passed.

@@ -1,0 +1,7 @@
+PASS PukeyGoddess-PSV-0.9.27.vpk size 575186852 appid PGST00001 ver 01.17 SHA256 e6c2b1cb9891c148634b1c79f0430ce83b08b33d140d97d5e43cebe98e7d5b8d
+22 VPK members installed & verified. Same eleven asset banks and notices. Changed: eboot.bin sce_sys/param.sfo
+SHA256 matches sidecar, package matches project build. No saves, configuration files or logs included.
+PASS PGST-FPS-Test-0.9.27.vpk size 575164319 appid PGST90001 ver 01.17 SHA256 590012121e57a76808e1fe68d5e574fa71b24454bc6cc629943f85a9f9721271
+22 VPK members installed & verified. Same eleven asset banks and notices. Changed: eboot.bin sce_sys/param.sfo
+SHA256 matches sidecar, package matches project build. No saves, configuration files or logs included.
+0.9.26 archive hashes unchanged. Both 0.9.27 apps checked.

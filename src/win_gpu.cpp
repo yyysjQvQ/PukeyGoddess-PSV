@@ -28,6 +28,8 @@ static LRESULT CALLBACK wnd(HWND h,UINT msg,WPARAM wp,LPARAM lp){
  }
 }
 bool init(bool visible){
+ static Vtx memory[DrawStreams::capacity*DrawStreams::slots];
+ streams={};streams.base=memory;
  WNDCLASSW c{}; c.style=CS_OWNDC;c.lpfnWndProc=wnd;c.hInstance=GetModuleHandleW(nullptr);c.hCursor=LoadCursor(nullptr,IDC_ARROW);c.lpszClassName=L"PukeyVitaPreview";
  RegisterClassW(&c);
  DWORD style=WS_CAPTION|WS_SYSMENU|WS_MINIMIZEBOX;RECT rect{0,0,W,H};AdjustWindowRect(&rect,style,FALSE);
@@ -44,38 +46,61 @@ bool init(bool visible){
 }
 static Tex lens;
 static Lens pending=Lens::None;
-void prepareLens(){
- if(lens.handle||!create(lens,W,H))return;
- glTexImage2D(GL_TEXTURE_2D,0,GL_RGB,W,H,0,GL_RGB,GL_UNSIGNED_BYTE,nullptr);
+static Work costs{};
+Work work(){return costs;}
+static void measure(float x,float y,float w,float h){
+ auto extent=[](float a,float b,float lim){return max(0.f,min(lim,max(a,b))-max(0.f,min(a,b)));};
+ double px=extent(x,x+w,W)*extent(y,y+h,H);
+ if(px==0)return;
+ if(pending!=Lens::None)px*=double(costs.width*costs.height)/(W*H);
+ costs.pixels+=px;costs.draws++;
 }
-void shutdown(){destroy(lens);wglMakeCurrent(nullptr,nullptr);wglDeleteContext(gl);ReleaseDC(window,dc);DestroyWindow(window);}
+void measureSpans(const Vtx* v,int n){
+ auto old=costs.draws;
+ for(int i=0;i<n;i+=6)measure(v[i].x,v[i].y,v[i+5].x-v[i].x,v[i+5].y-v[i].y);
+ costs.draws=old;
+}
+void prepareLens(Quality q){
+ auto size=surface(q);
+ if(lens.handle&&lens.w==size.w&&lens.h==size.h)return;
+ destroy(lens);
+ if(!create(lens,size.w,size.h))return;
+ glTexImage2D(GL_TEXTURE_2D,0,GL_RGB,size.w,size.h,0,GL_RGB,GL_UNSIGNED_BYTE,nullptr);
+}
+void shutdown(){streams.report();streams={};destroy(lens);wglMakeCurrent(nullptr,nullptr);wglDeleteContext(gl);ReleaseDC(window,dc);DestroyWindow(window);}
 void* arena(size_t n){return malloc(n);}
 void releaseArena(void* ptr){free(ptr);}
 void wait(){glFinish();}
 void finish(){assert(pending==Lens::None);glFlush();}
-void present(){SwapBuffers(dc);}
+void present(){SwapBuffers(dc);++streams.frame;}
 void end3D(){
  glDisable(GL_DEPTH_TEST);glDepthMask(GL_TRUE);
  glDisableClientState(GL_VERTEX_ARRAY);glDisableClientState(GL_TEXTURE_COORD_ARRAY);
  glMatrixMode(GL_PROJECTION);glLoadIdentity();glOrtho(0,W,H,0,-1,1);
  glMatrixMode(GL_MODELVIEW);glLoadIdentity();
 }
-void begin(Lens mode){
+void begin(Lens mode,bool blackBase,const Tex* cover){
+ costs=Work{};
  pending=lens.handle?mode:Lens::None;
- if(pending==Lens::Focus)glViewport(0,0,W/2,H/2);
- glClearColor(.055f,.025f,.055f,1);glClear(GL_COLOR_BUFFER_BIT|GL_DEPTH_BUFFER_BIT);
+ if(pending!=Lens::None){
+  costs.width=lens.w;costs.height=lens.h;
+  glViewport(0,0,costs.width,costs.height);
+ }
+ if(blackBase)glClearColor(0,0,0,1);else glClearColor(.055f,.025f,.055f,1);
+ // On the host depth is not written by 2D sprites. Keep the depth
+ // reset while testing that the opaque scene covers the entire panel.
+ glClear(GL_DEPTH_BUFFER_BIT|((cover==&lens&&lens.handle&&pending==Lens::None)?0:GL_COLOR_BUFFER_BIT));
  end3D();
 }
-Tex* resolveLens(){
+Tex* resolveLens(bool full){
  if(pending==Lens::None)return nullptr;
- auto k=pending==Lens::Focus?2:1;
  glBindTexture(GL_TEXTURE_2D,GLuint(lens.handle));
- glCopyTexSubImage2D(GL_TEXTURE_2D,0,0,0,0,0,W/k,H/k);
- glViewport(0,0,W,H);begin();
+ glCopyTexSubImage2D(GL_TEXTURE_2D,0,0,0,0,0,costs.width,costs.height);
+ glViewport(0,0,W,H);auto prior=costs;begin(Lens::None,false,full?&lens:nullptr);costs=prior;
  return &lens;
 }
 static void tint(u32 c){glColor4ub((u8)c,(u8)(c>>8),(u8)(c>>16),(u8)(c>>24));}
-bool create(Tex& t,int w,int h,bool repeat){
+bool create(Tex& t,int w,int h,bool repeat,bool){
  GLuint n;glGenTextures(1,&n);t={w,h,n};glBindTexture(GL_TEXTURE_2D,n);
  glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MAG_FILTER,GL_LINEAR);
  glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MIN_FILTER,GL_LINEAR);
@@ -86,15 +111,37 @@ bool create(Tex& t,int w,int h,bool repeat){
 }
 void upload(Tex&t,const u8* bytes,int w,int h){
  glBindTexture(GL_TEXTURE_2D,GLuint(t.handle));
- glTexSubImage2D(GL_TEXTURE_2D,0,0,0,w,h,GL_RGBA,GL_UNSIGNED_BYTE,bytes);
+ t.modified();glTexSubImage2D(GL_TEXTURE_2D,0,0,0,w,h,GL_RGBA,GL_UNSIGNED_BYTE,bytes);
+}
+bool createAlpha(Tex&t,const u8* mask,int w,int h){
+ if(!mask||!create(t,w,h,false,true))return false;
+ Bytes rgba(t.w*t.h*4,255);
+ for(int i=0;i<t.w*t.h;++i)rgba[4*i+3]=mask[i];
+ upload(t,rgba.data(),t.w,t.h);return true;
 }
 void destroy(Tex&t){GLuint n=GLuint(t.handle);if(n)glDeleteTextures(1,&n);t={};}
 void rect(float x,float y,float w,float h,u32 c){
+ measure(x,y,w,h);
  glDisable(GL_TEXTURE_2D);tint(c);glRectf(x,y,x+w,y+h);glEnable(GL_TEXTURE_2D);
 }
+void rectangles(const Fill* fills,int count){
+ if(!fills||count<1||count>32)return;
+ const auto prior=costs.draws;
+ glDisable(GL_TEXTURE_2D);glBegin(GL_QUADS);
+ for(int i=0;i<count;i++){
+  const auto& f=fills[i];
+  measure(f.x,f.y,f.w,f.h);
+  tint(f.color);
+  glVertex2f(f.x,f.y);glVertex2f(f.x+f.w,f.y);
+  glVertex2f(f.x+f.w,f.y+f.h);glVertex2f(f.x,f.y+f.h);
+ }
+ glEnd();glEnable(GL_TEXTURE_2D);
+ if(costs.draws>prior)costs.draws=prior+1;
+}
 void additive(bool enabled){glBlendFunc(enabled?GL_ONE:GL_SRC_ALPHA,enabled?GL_ONE:GL_ONE_MINUS_SRC_ALPHA);}
-void quad(Tex&t,float x,float y,float w,float h,u32 c,float a,float sx,float sy,float sw,float sh){
+void submitQuad(Tex&t,float x,float y,float w,float h,u32 c,float a,float sx,float sy,float sw,float sh){
  if(c>>24)drawn(t);
+ measure(x,y,w,h);
  glBindTexture(GL_TEXTURE_2D,GLuint(t.handle));tint(c);
  if(a!=0){glPushMatrix();glTranslatef(x+w*.5f,y+h*.5f,0);glRotatef(a/Deg,0,0,1);x=-w*.5f;y=-h*.5f;}
  glBegin(GL_QUADS);
@@ -107,9 +154,15 @@ void quad(Tex&t,float x,float y,float w,float h,u32 c,float a,float sx,float sy,
 void glyphs(Tex&t,const Vtx*v,int n,u32 c){
  // The board, table and other perspective-mapped images use this path too.
  if(n>=3&&(c>>24))drawn(t);
+ if(t.handle==lens.handle&&n>0){
+  float top=v[0].y,bottom=top;for(int i=1;i<n;i++){top=min(top,v[i].y);bottom=max(bottom,v[i].y);}
+  float l=v[0].x,r=l;for(int i=1;i<n;i++){l=min(l,v[i].x);r=max(r,v[i].x);}
+  measure(l,top,r-l,bottom-top);
+ }else costs.draws++;
  glBindTexture(GL_TEXTURE_2D,GLuint(t.handle));tint(c);
  glBegin(GL_TRIANGLES);for(int i=0;i<n;++i){glTexCoord2f(v[i].u,v[i].v);glVertex2f(v[i].x,v[i].y);}glEnd();
 }
+
 void begin3D(const Camera& c){
  glEnable(GL_DEPTH_TEST);glDepthFunc(GL_LEQUAL);glDepthMask(GL_TRUE);
  glMatrixMode(GL_PROJECTION);glLoadMatrixf(c.m);glMatrixMode(GL_MODELVIEW);glLoadIdentity();
@@ -117,6 +170,7 @@ void begin3D(const Camera& c){
 }
 void geometry(Tex&t,const Chunk& part,const Vtx*v,const u16* indices,const float*light){
  if(part.color>>24)drawn(t);
+ costs.draws++;costs.triangles+=part.ni/3;
  glDepthMask(part.flags==1?GL_FALSE:GL_TRUE);
  glBindTexture(GL_TEXTURE_2D,GLuint(t.handle));tint(part.color);
  if(light){
@@ -131,9 +185,12 @@ void geometry(Tex&t,const Chunk& part,const Vtx*v,const u16* indices,const float
   glTexEnvi(GL_TEXTURE_ENV,GL_TEXTURE_ENV_MODE,GL_MODULATE);
  }
 }
-void capture(const char *name){
- Bytes pixels(W*H*3);
+void framePixels(Bytes& pixels){
+ pixels.resize(W*H*3);
  glReadBuffer(GL_BACK);glReadPixels(0,0,W,H,GL_RGB,GL_UNSIGNED_BYTE,pixels.data());
+}
+void capture(const char *name){
+ Bytes pixels;framePixels(pixels);
  FILE *fp=fopen(name,"wb");if(!fp)return;fprintf(fp,"P6\n%d %d\n255\n",W,H);
  for(int j=H-1;j>=0;--j)fwrite(pixels.data()+j*W*3,1,W*3,fp);fclose(fp);
 }
@@ -143,9 +200,11 @@ bool desktopInput(Input& in){
  while(PeekMessageW(&m,nullptr,0,0,PM_REMOVE)){TranslateMessage(&m);DispatchMessageW(&m);}
  if(GetForegroundWindow()!=gpu::window)return !gpu::quitting;
  auto key=[](int k){return (GetAsyncKeyState(k)&0x8000)!=0;};
- const int codes[]={VK_UP,VK_DOWN,VK_LEFT,VK_RIGHT,VK_RETURN,VK_ESCAPE,'X','C','Q','E',VK_TAB,VK_SPACE};
+ // Keys feed the same raw Cross / Circle slots as the handheld.
+ // Keep Enter and Z on the default confirm button after the swap.
+ const int codes[]={VK_UP,VK_DOWN,VK_LEFT,VK_RIGHT,VK_ESCAPE,VK_RETURN,'X','C','Q','E',VK_TAB,VK_SPACE};
  for(int i=0;i<12;i++)if(key(codes[i]))in.held|=1u<<i;
- if(key('Z'))in.held|=Ok;if(key(VK_BACK))in.held|=Back;
+ if(key('Z'))in.held|=Back;if(key(VK_BACK))in.held|=Ok;
  in.lx=float(key('D')-key('A'));in.ly=float(key('S')-key('W'));
  in.rx=float(key('L')-key('J'));in.ry=float(key('K')-key('I'));
  in.tx=gpu::clickX;in.ty=gpu::clickY;gpu::clickX=gpu::clickY=-1;return !gpu::quitting;

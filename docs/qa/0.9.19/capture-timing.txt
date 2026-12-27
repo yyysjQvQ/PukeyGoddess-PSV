@@ -1,0 +1,39 @@
+[A/V offset check, opening]
+Comparing supplied intro files. No audio or game frames written.
+Audio reference time shift, correlation: [[4.0979 0.9685]
+ [4.0979 0.9655]
+ [4.0979 0.9676]
+ [4.0979 0.9725]
+ [4.0979 0.9722]
+ [4.0979 0.9607]
+ [4.0979 0.9658]
+ [4.0979 0.9665]
+ [4.0979 0.9786]]
+Unique video cuts matched 21 / 62
+Video shift 10/50/90% [3.9833 4.     4.0083]
+Audio shift 10/50/90% [4.0979 4.0979 4.0979]
+Audio after matched video in ms 10/50/90% [ 89.6  97.9 114.6]
+Packaged OP first 4 s versus PC version offset (ms), NCC 0.0 0.9977
+ClickHand peak-relative 8% first audible sample in ms 7.2
+ClickRightHand2 peak-relative 8% first audible sample in ms 0.8
+GainCoins peak-relative 8% first audible sample in ms 0.0
+PutGlass peak-relative 8% first audible sample in ms 27.5
+
+[16 hand events]
+source,event,click minus first finger ms,correlation
+PC,1,150.0,1.0
+PC,2,133.3,0.998
+PC,3,133.3,1.0
+play1,4,116.7,0.729
+play1,5,116.7,0.728
+play1,6,100.0,0.728
+play2,7,133.3,0.728
+play2,8,100.0,0.727
+play2,9,116.7,0.729
+play2,10,83.3,0.728
+play3,11,116.7,0.735
+play3,12,116.7,0.74
+play3,13,116.7,0.737
+play3,14,100.0,0.736
+play3,15,100.0,0.737
+play3,16,116.7,0.735

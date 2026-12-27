@@ -1,0 +1,20 @@
+Same 182 starts, including track switches, unchanged timestamps and IDs.
+ARM and desktop mix byte identical. 101 s at 48000 Hz, stereo, 4848000 sample frames.
+PCM SHA256 43166d61fbe374acb3db5119592a3913b103e0ea5fb562ddeb6a9ec31133c709
+     PC: peak 30668, RMS -23.41 dBFS, channel corr 0.9156, digital rail 0
+    old: peak 30059, RMS -19.95 dBFS, channel corr 0.9908, digital rail 0
+    new: peak 24763, RMS -24.60 dBFS, channel corr 0.9501, digital rail 0
+maximum: peak 30537, RMS -22.31 dBFS, channel corr 0.9251, digital rail 0
+         Music 43 windows, median  -3.25 to  -0.25 dB, mean absolute 3.24 to 0.38
+        Speech 20 windows, median  +7.29 to  -0.02 dB, mean absolute 7.31 to 0.09
+         Score 10 windows, median  -2.62 to  +0.01 dB, mean absolute 2.56 to 0.32
+          Tray  3 windows, median -12.56 to  -0.90 dB, mean absolute 12.56 to 0.90
+       Landing  9 windows, median  -5.89 to  -0.04 dB, mean absolute 5.83 to 0.18
+         Coins  3 windows, median  -7.29 to  -1.27 dB, mean absolute 5.36 to 2.41
+ Other effects 20 windows, median  +0.21 to  +0.19 dB, mean absolute 0.42 to 0.42
+Mix profile matches selected reference windows. Levels are relative to the supplied recording.
+
+Game peak 0.7557068 DC [1.3195920e-05 1.1536909e-05] clips 0 stereo corr 0.9500747606265465
+voice 24 Vita 23 PC 20 both 20 ms PC-Vita [ 95.1  129.47 196.4  232.67 251.1 ]
+fx 153 Vita 106 PC 61 both 58 ms PC-Vita [-223.5    22.9   154.    250.33  393.8 ]
+all 177 Vita 129 PC 81 both 78 ms PC-Vita [-223.5    50.88  165.15  245.24  393.8 ]

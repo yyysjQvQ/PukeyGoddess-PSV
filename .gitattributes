@@ -1,0 +1,4 @@
+# Package these files byte-for-byte on every platform.
+docs/licenses/*.txt -text whitespace=cr-at-eol
+packaging/sce_sys/livearea/contents/template.xml -text
+*.png binary

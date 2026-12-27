@@ -51,6 +51,13 @@ footer p+p{margin-top:5px}
 .switch{gap:4px;padding:4px;background:#100e11;border-radius:10px}
 .switch button{border:0;border-radius:7px;background:transparent;color:var(--dim);font-size:14px}
 .switch button[aria-pressed=true]{color:var(--fg);background:#40313c}
+.quality{margin:0 0 15px;justify-content:flex-start;width:fit-content}
+.quality button{padding:6px 12px}
+.compare .listhead{margin:14px 0 2px}
+.compare .caution{font-size:14px;margin:6px 0}
+.compare-names{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:10px;margin:13px 0}
+.compare-names div{font-weight:600;background:#29232a;border-radius:10px;padding:12px 14px;overflow-wrap:anywhere}
+.paired td.gain{color:var(--green)}.paired td.loss{color:var(--red)}
 .stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .stat{padding:16px 18px}
 .stat .val{font:600 clamp(26px,3vw,34px)/1.4 "Segoe UI",sans-serif;letter-spacing:-.02em;color:var(--fg);overflow-wrap:anywhere}
@@ -104,6 +111,13 @@ td:first-child{color:var(--fg);max-width:220px;overflow:hidden;text-overflow:ell
  .bar{gap:0;justify-content:flex-end}
  .bar span{text-align:right}
 }
+@media(max-width:670px){
+ .paired td:nth-child(2){text-align:right}
+ .paired td:nth-child(2):not(.gain):not(.loss){color:var(--fg)}
+ .paired td:nth-child(n+3){grid-column:span 2}
+ .paired td:nth-child(even){text-align:right}
+ .quality button{padding:5px 8px;font-size:13px}
+}
 @media(max-width:370px){tbody tr{grid-template-columns:repeat(2,minmax(0,1fr))}td:first-child,td:nth-child(2){grid-column:auto}td:nth-child(even){text-align:right}}
 </style>
 </head>
@@ -118,7 +132,7 @@ td:first-child{color:var(--fg);max-width:220px;overflow:hidden;text-overflow:ell
 <div class="drop">
 <svg width="46" height="42" viewBox="0 0 46 42" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 26v7q0 4 4 4h28q4 0 4-4v-7M23 4v22m-8-8 8 8 8-8"/></svg>
 <h2>把日志拖到这里</h2>
-<p class="muted">支持 run.log、run-prev.log 和 summary.txt</p>
+<p class="muted">支持游玩日志、960×544 测帧报告和旧版记录</p>
 <button id="pick" class="primary" type="button">选择文件</button>
 </div>
 </div>
@@ -131,7 +145,7 @@ td:first-child{color:var(--fg);max-width:220px;overflow:hidden;text-overflow:ell
 <section class="detail"><h3>游戏本体</h3><span class="muted">进入游戏至少 10 秒，再从下方目录取出日志。</span>
 <code class="path">ux0:/data/PGST00001/run.log</code><p>重新打开过一次游戏，请选 <code>run-prev.log</code>。0.9.14 及以前没有分段帧率记录。</p></section>
 <section class="detail"><h3>独立性能检查</h3><span class="muted">可选工具跑完 9 个场景后，打开这份报告。</span>
-<code class="path">ux0:/data/PGST90001/summary.txt</code><p>只玩本体时，直接查看游戏日志即可。</p></section>
+<code class="path">ux0:/data/PGST90001/summary.txt</code><p>0.9.27 固定测试 960 × 544。最新结果也写入同目录的 summary-960.txt。重测前请另存旧报告。</p></section>
 </div>
 <footer><p>旧档会保留帧率上限。按住 R 启动到开场提示，切到 60 FPS。按住 L 启动，回到 30 FPS。</p>
 <p>文件留在当前浏览器中。此页不会上传或保存日志，也不需要存档和崩溃转储。</p></footer>
@@ -142,7 +156,8 @@ const $=id=>document.getElementById(id);
 const scenes='开场提示 标志 标题 难度 推门 剧情 探索 酒吧 灵魂 笔记 对局 结算 结局 制作人员'.split(' ');
 const phases='开始 选酒 接受 洗杯 手牌 选目标 抛硬币 使用卡牌 选杯 揭示 干杯 饮用 计分 发牌 弃牌 特写 规则 选规则 亲吻 卡牌效果 硬币结果'.split(' ');
 const layers='无 暂停 设置 图鉴 帮助 确认 跳转 状态 对话记录 检查 挑战 链接 阅读物品'.split(' ');
-const lenses='无 对焦 饮用 计分'.split(' ');
+const lenses='无 对焦 饮用 计分 场景缩放'.split(' ');
+const levels=['性能','均衡','原生','性能960'];
 function el(tag,css,txt){
  const e=document.createElement(tag);
  if(css)e.className=css;
@@ -169,23 +184,25 @@ function parse(txt){
  const diagnostic=/性能检查\s+(\d+\.\d+\.\d+)/.exec(txt.slice(0,200));
  if(diagnostic&&/PGST90001/.test(txt.slice(0,280))){
   info.game=false;info.version=diagnostic[1];
+  info.mode=/^画质\s+(\S+)/m.exec(txt)?.[1]||'';
+  if(!/PGST90001[^\r\n]*\b60 FPS\b/.test(txt.slice(0,280)))throw Error('此页适用 60 FPS 独立检查报告。30 FPS 游戏日志可直接查看。');
   for(const s of lines){
    const f=s.trim().split('\t');
    if(f.length===11&&/^[\u4e00-\u9fa5]{1,14}$/.test(f[0])&&f.slice(1).every(v=>/^-?\d+(\.\d+)?$/.test(v)&&Number.isFinite(+v))){
     const [n,fps,p95,max,long,late,main,gfx,flip,gpu]=f.slice(1).map(Number);
-    if(!(n>0&&fps>0&&fps<10000&&n>=late&&late>=long&&long>=0&&p95>=0&&max>=0))continue;
+    if(![n,long,late].every(Number.isSafeInteger)||!(n>0&&fps>0&&fps<10000&&n>=late&&late>=long&&long>=0&&p95>=0&&max>=0))continue;
     info.rows.push({name:f[0],n,fps,p95,max,long,late,main,gfx,flip,gpu,cap:60});
    }
    if(s.startsWith('校验失败')&&s.length<92){if((s.match(/\d+/g)||[]).some(x=>Number(x)>0))info.alerts.push(s);else info.details.push(s)}
-   if(s.startsWith('采样时最低可用')&&s.length<92)info.details.push(s);
+   if((s.startsWith('采样时最低可用')||s.startsWith('画质 '))&&s.length<92)info.details.push(s);
    const match=/^合计\s+(\d+)\s*帧，([\d.]+)\s*s，平均\s*([\d.]+)\s*FPS/.exec(s);
    if(match)info.total={n:+match[1],seconds:+match[2],fps:+match[3]};
   }
-  if(info.rows.length!==9||!info.total||!info.total.seconds||!info.total.fps||info.total.n!==info.rows.reduce((s,x)=>s+x.n,0))throw Error('报告不完整。请等独立检查工具运行完毕，再选择 summary.txt。');
+  if(info.rows.length!==9||!info.total||!info.total.seconds||!info.total.fps||info.total.n!==info.rows.reduce((s,x)=>s+x.n,0))throw Error('报告不完整。请等独立检查工具运行完毕，再选择完整报告。');
  }else{
   if(!version){
-   if(txt.includes('PGST90001')||txt.includes('PGST FPS TEST'))throw Error('请改选独立性能检查工具生成的 summary.txt。');
-   throw Error('无法识别这份文件。请选择游戏的 run.log、run-prev.log 或独立检查工具的 summary.txt。');
+   if(txt.includes('PGST90001')||txt.includes('PGST FPS TEST'))throw Error('请改选独立性能检查工具生成的测帧报告。');
+   throw Error('无法识别这份文件。请选择游戏的 run.log、run-prev.log 或独立检查工具的测帧报告。');
   }
   let v=version;
   for(const s of lines){
@@ -201,7 +218,7 @@ function parse(txt){
    const n=x.frames-(v==='0.9.15'?1:0);
    if(x.late>n)continue;
    const end=parseInt(s,10);
-   info.rows.push({n,cap:x.cap,fps:x.fps,max:x.max_ms,p95:x.p95_ms,late:x.late,main:x.slow_main_ms,gfx:x.slow_gfx_ms,flip:x.slow_flip_ms,gpu:x.gpuMHz,skips:x.skips,
+   info.rows.push({n,quality:x.quality,sceneW:x.sceneW,sceneH:x.sceneH,reused:x.reused,cap:x.cap,fps:x.fps,max:x.max_ms,p95:x.p95_ms,late:x.late,main:x.slow_main_ms,gfx:x.slow_gfx_ms,flip:x.slow_flip_ms,gpu:x.gpuMHz,skips:x.skips,
     name:Number.isFinite(end)?clock(Math.max(0,end-n*1000/x.fps))+' – '+clock(end):'区间 '+(info.rows.length+1),spot:spot(x),lens:lenses[x.slow_lens]});
   }
   const skipped=info.rows.reduce((n,x)=>Math.max(n,x.skips),0);
@@ -248,12 +265,76 @@ function list(rows,game,cap){
  }
  control.onchange=()=>{page=0;fill()};fill();$('report').append(area);
 }
-function showData(info,cap){
+function selectRows(info,cap,quality){
+ return info.rows.filter(r=>r.cap===cap&&(quality===-1||quality===r.quality));
+}
+function pairRows(a,b){
+ if(a.game||b.game)throw Error('请选择第二份独立测帧报告。游戏日志的路线和时长会随操作变化。');
+ if(a.alerts.length||b.alerts.length)throw Error('有一份报告包含校验错误，请先单独查看这份报告。');
+ if(a.rows.length!==9||b.rows.length!==9||new Set(a.rows.map(x=>x.name)).size!==9)throw Error('需要两份完整的九场景报告。');
+ return a.rows.map((v,i)=>{
+  const w=b.rows[i];
+  if(v.name!==w.name||v.n!==w.n||v.cap!==w.cap)throw Error('两次测试的路线、帧数或帧率上限不同，无法逐项比较。');
+  return {a:v,b:w,delta:w.fps-v.fps};
+ });
+}
+function compareTools(first){
+ const box=el('section','compare'),head=el('div','flex listhead'),file=el('input'),out=el('div'),problem=el('p','caution');
+ file.type='file';file.hidden=true;file.accept='.txt,text/plain';
+ const choose=btn('选择对比报告',()=>file.click());
+ const clear=btn('收起对比',()=>{++sequence;out.replaceChildren();problem.textContent='';clear.hidden=true;choose.textContent='选择对比报告'});
+ clear.hidden=true;
+ const actions=el('div','flex');
+ actions.append(choose,clear);head.append(el('h2','','相同路线对比'),actions);
+ box.append(head,el('p','caption','打开一份测帧报告后，选择另一次测试的报告。两份报告需要包含相同的九个场景。'),file,problem,out);
+ $('report').append(box);
+ let sequence=0;
+ file.onchange=async()=>{
+  const f=file.files[0];file.value='';
+  if(!f)return;
+  const ticket=++sequence;problem.textContent='';
+  try{
+   const second=await readReport(f);
+   if(ticket!==sequence)return;
+   const matches=pairRows(first,second);
+   function label(i){return i.version+(i.mode?' · '+i.mode:'')+' · '+i.total.fps.toFixed(2)+' FPS';}
+   const names=el('div','compare-names');
+   names.append(el('div','','A　'+label(first)+'　'+first.fileName),el('div','','B　'+label(second)+'　'+f.name));
+   const wrap=el('div','scroll'),table=el('table','paired'),columns=el('thead'),titles=el('tr'),body=el('tbody');
+   const fields=['场景','帧率变化','A 帧率','B 帧率','P95 毫秒','超时帧数'];
+   for(const name of fields)titles.append(el('th','',name));
+   columns.append(titles);table.append(columns,body);wrap.append(table);
+   for(const {a,b,delta} of matches){
+    const tr=el('tr');
+    const change=Math.round(delta*100)/100;
+    tr.append(el('td','',a.name),el('td',change>0?'gain':change<0?'loss':'',(change>0?'+':'')+change.toFixed(2)+' FPS'),
+     el('td','',a.fps.toFixed(2)),el('td','',b.fps.toFixed(2)),
+     el('td','',a.p95.toFixed(1)+' → '+b.p95.toFixed(1)),el('td','',number(a.late)+' → '+number(b.late)));
+    Array.from(tr.cells).forEach((cell,j)=>cell.dataset.label=fields[j]);
+    body.append(tr);
+   }
+   out.replaceChildren(names,wrap,el('p','caption','帧率变化按 B 减 A 计算。箭头左侧为 A，右侧为 B。P95 耗时和超时帧数越低越好。建议在同一台掌机上用相同设置对照。'));
+   choose.textContent='更换报告 B';clear.hidden=false;
+  }catch(e){if(ticket===sequence)problem.textContent=e.message||'对比文件无法读取。';}
+ };
+}
+function showData(info,cap,quality=-1){
  const {game}=info;
- const rows=info.rows.filter(r=>r.cap===cap);
+ const rows=selectRows(info,cap,quality);
  $('report').replaceChildren();
  for(const child of $('modes').children)child.setAttribute('aria-pressed',String(child.textContent===cap+' FPS'));
  $('meta').textContent=(game?'游戏本体':'独立性能检查')+'　'+info.version+(rows.length?'　'+(game?rows.length+' 段记录':'9 个场景'):'');
+ if(game){
+  const available=levels.map((_,i)=>i).filter(i=>info.rows.some(r=>r.cap===cap&&r.quality===i));
+  if(available.length>1){
+   const filters=el('div','switch quality');filters.setAttribute('role','group');filters.setAttribute('aria-label','按画质筛选');
+   for(const i of [-1,...available]){
+    const button=btn(i<0?'全部画质':levels[i]+'档',()=>{showData(info,cap,i);$('report').querySelector('.quality [aria-pressed=true]')?.focus({preventScroll:true});});
+    button.setAttribute('aria-pressed',String(i===quality));filters.append(button);
+   }
+   $('report').append(filters);
+  }
+ }
  if(info.alerts.length)note('日志中有异常记录',info.alerts.join('　'),true);
  if(!rows.length){
   note('没有完整的帧率记录','0.9.15 起支持此功能。进入游戏后请至少运行 10 秒，再选择日志。重新启动过一次游戏，请打开 run-prev.log。');return;
@@ -275,6 +356,14 @@ function showData(info,cap){
   if(game&&worst.lens&&worst.lens!=='无')text+='　镜头效果为'+worst.lens;
   note(label,text);
  }
+ if(game)levels.forEach((level,i)=>{
+  const frames=rows.filter(r=>r.quality===i&&r.sceneW>0&&r.sceneW<=960&&r.sceneH>0&&r.sceneH<=544);
+  if(!frames.length)return;
+  const seconds=frames.reduce((s,r)=>s+r.n/r.fps,0),n=frames.reduce((s,r)=>s+r.n,0);
+  const hits=frames.reduce((s,r)=>s+(Number.isInteger(r.reused)&&r.reused<=r.n?r.reused:0),0);
+  const size=Array.from(new Set(frames.map(r=>r.sceneW+'×'+r.sceneH))).join('、');
+  $('report').append(el('p','caption',level+'档　场景缓冲 '+size+'　平均 '+(n/seconds).toFixed(2)+' FPS　背景复用 '+number(hits)+' 帧'));
+ });
  const speeds=rows.filter(r=>r.gpu>0).map(r=>r.gpu);
  let clockText='未读到有效的 GPU 频率。';
  if(speeds.length){
@@ -283,7 +372,15 @@ function showData(info,cap){
  }
  $('report').append(el('p','caption',clockText+' 显示等待包含垂直同步，不能直接当作 GPU 的运行时间。'));
  if(info.details.length)$('report').append(el('p','caption',info.details.join('　')));
+ if(!game&&!info.alerts.length)compareTools(info);
  list(rows,game,cap);
+}
+async function readReport(f){
+ if(!/\.(txt|log)$/i.test(f.name))throw Error('这里只读取 .log 或 .txt 文件。请保留存档和转储原件。');
+ if(f.size>8*1024*1024)throw Error('文件超过 8 MiB。请选取较短的日志。');
+ const info=parse(await f.text());
+ info.fileName=f.name;
+ return info;
 }
 let counter=0;
 async function loadFile(f){
@@ -291,9 +388,7 @@ async function loadFile(f){
  const token=++counter;
  let info,error;
  try{
-  if(!/\.(txt|log)$/i.test(f.name))throw Error('这里只读取 .log 或 .txt 文件。请保留存档和转储原件。');
-  if(f.size>8*1024*1024)throw Error('文件超过 8 MiB。请选取较短的日志。');
-  info=parse(await f.text());
+  info=await readReport(f);
  }catch(e){error=e.message||'读取文件失败。'}
  if(token!==counter)return;
  document.body.classList.add('loaded');$('pick').textContent='换一份文件';

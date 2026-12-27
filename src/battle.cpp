@@ -6,14 +6,23 @@
 #include "table_motion.inc"
 namespace pg {
 using P=Phase;
+// Measured from ClickHand, independently of capture latency. The median
+// PC coin onset is .811 s. Use the same threshold for skips and playback.
+static constexpr float rackCoinSound=.80f;
+// The first acceptance in the recorded duel is about 6 dB quieter.
+// Use one channel for either level, including the early-exit path.
+static int rackGain(int turn){return turn<=1?116:232;}
 static const char* skillEffects[]={"","Trick_Lighter","Trick_TwoHand","Trick_IcePick","Trick_DemonBlessing","Trick_Bell","Trick_Hammer","Trick_Doping","Cointoss","T_PLAYER_PUKEYKISS_A_SE","Trick_ResetShot"};
 static const char* skillClips[]={"","T_PLAYER_LIGHTER_A","T_PLAYER_TWOHAND_A","T_PLAYER_ICEPICK_A","T_PLAYER_PRAY_A","T_PLAYER_BELL_A","T_PLAYER_HAMMER_A","T_PLAYER_DOPING_A","T_PLAYER_COINTOSS_A_01","T_PLAYER_PUKEYKISS_A","T_PLAYER_RESETSHOT_A"};
 const char* actionMovie(int id){return skillClips[clamp(id,0,10)];}
 void Game::setPhase(P next,float seconds){
+ p.cachedScene=nullptr;
  landing=phase==P::Shuffle&&(next==P::Hand||next==P::Glass)&&opts.animation&&phaseLen>0&&pt+.00001f>=phaseLen;
  returningHand=phase==P::SkillEffect&&next==P::Hand;
+ if(next!=P::Judge)spareGlass=SpareGlass::None;
  phase=next;pt=focusTime=0;lastVoice=-1;rejectedCard=-1;discardCount=0;discardMask=0;
  bottleFocus=-1;boardIndex=1;boardFlip=0;scoreSound=0;
+ if(next==P::Shuffle)for(float& start:cupLitAt)start=time;
  if(next==P::Bottle){
   startRack();
   if(!d.changes)rackFocus[0]=rackFocus[1]=0;
@@ -48,8 +57,18 @@ void Game::setPhase(P next,float seconds){
    next==P::Reveal?"CHEERS":next==P::DrawCards||next==P::Start?"BOTTLE":nullptr;
   if(next==P::Drink&&finalDrinkLine)sound.prepare(drinkCues::finalLine);
   else if(type)sound.prepare(battleVoice(type,scratch));
-  if(next==P::BottlePick&&sel){sound.prepare("ClickRightHand2");sound.prepare("GainCoins");sound.prepare("ChallengeBonus");}
+  if(next==P::BottlePick&&sel){sound.prepare("ClickRightHand2");sound.prepare("GainCoins");sound.prepare("PutGlass");}
   if(next==P::Hand||next==P::Glass){sound.prepare("FocusGlass");sound.prepare("SelectGlass");}
+  if(next==P::Hand){
+   // The next usable skill's original sound can start before the clip
+   // gets its first frame. Queue these compressed heads while reading
+   // the hand. This is a read-only prediction and consumes no RNG.
+   for(int at=0;at<d.count;++at){
+    int id=d.cards[at].id;
+    if(id>=Check&&id<=Reset&&d.status(profile,run,at)==Usable)
+     sound.prepare(skillEffects[id]);
+   }
+  }
   if(next==P::RulesPick&&sel){
    const auto cut=famCut(d.choices[0],d.choices[1]);
    if(const char* effect=famCutSound(cut,run.stage().rank))sound.prepare(effect);
@@ -77,12 +96,16 @@ void Game::beginDuel(){
  keepFragmentPose=false;soloFragment=false;
  introBattle=0;rackRandom.value=rng.value^decor.value^0x9e3779b9u;
  bool fadeTable=opts.effects&&opts.animation&&((profile.seenHelp&1)||run.challenge);
- setScreen(Screen::Battle,fadeTable?1.35f:.4f);battleRound=run.round;lifeBefore=run.candles;
+ // A returning player can go straight from the opening to the first
+ // table. The confirmed skip and the fully visible board are 47/30 s
+ // apart. Keep other rounds and the short-effects option independent.
+ const float tableTime=fadeTable&&screen==Screen::Opening?47.f/30.f:1.35f;
+ setScreen(Screen::Battle,fadeTable?tableTime:.4f);battleRound=run.round;lifeBefore=run.candles;
  checkpoint(BeforeDuel);
  d.start(profile,run,rng);visualP=float(d.player);visualF=float(d.femme);
  stageTime=camTilt=damageTime=0;hand=0;glass=1;sel=1;actorFace=1;late=false;forced=false;showInfo=false;
  sound.hush();speakTime=0;saying.clear();bgm(true);
- setPhase(P::Start,1.35f);sound.se("RoundStart");
+ setPhase(P::Start,tableTime);sound.se("RoundStart");
  if(!(profile.seenHelp&1)&&!run.challenge){
   profile.seenHelp|=1;instructions(0);sub=99;
  }
@@ -148,7 +171,7 @@ void Game::acceptDrink(){
  rackBalance=profile.coins;
  if(sel==0){
   int expense=d.changeCost();
-  if(!profile.pay(expense)){sound.se("Error");notify("硬币不足",1.3f,blush);return;}
+  if(!profile.pay(expense)){sound.se("Error");notify(get("PSV_NO_COINS"),1.3f,blush);return;}
   d.changes++;d.spent+=expense;
   priorBudget=d.budget;memcpy(priorRack,d.bottles,sizeof(priorRack));
   // One accepted request draws once. The replacement can have the same
@@ -167,9 +190,9 @@ void Game::selectTrick(int at){
  if(at<0||at>=d.count)return;
  int can=d.status(profile,run,at);
  if(can!=Usable){
-  static const char* reason[]={"","醉酒度不足","硬币不足","受梵诡限制","被动酒诡会自动生效","所有酒杯均已查验"};
+  static const char* reason[]={"","PSV_NOT_DRUNK","PSV_NO_COINS","PSV_BLOCKED","PSV_PASSIVE","PSV_ALL_CHECKED"};
   rejectedCard=at;rejectedAt=pt;
-  notify(reason[can],1.45f,blush);sound.se("TrickCardError");return;
+  notify(get(reason[can]),1.45f,blush);sound.se("TrickCardError");return;
  }
  used=d.cards[at].id;usedLv=d.levelFor(run,d.cards[at]);usedAt=at;target=-1;
  if(used==Check||used==Multiply||used==Flip||used==Smash){
@@ -245,14 +268,17 @@ float Game::pickupCamera()const{
  if(phase!=P::Reveal||!opts.animation||d.breakCup)return 1.f;
  return ease((handClock()-.064f)/.184f);
 }
-float Game::skillFocus(bool blur)const{
+float Game::skillFocus()const{
  if(phase!=P::Skill||!opts.animation||!opts.effects||closingTarget())return 0;
  if(used!=Check)return 1;
- const auto* key=blur?tableMotion::softFocus:tableMotion::lensCurve;
+ const auto* key=tableMotion::lensCurve;
  float s=skillClock();
  return ease((s-key[0])/(key[1]-key[0]))*ease((key[3]-s)/(key[3]-key[2]));
 }
 void Game::startSkillEffect(){
+ // Each newly revealed drink starts its own rotating material. A
+ // second use of Check must leave an earlier circle at its current angle.
+ for(int i=0;i<3;i++)if(d.cups[i].known&&!(knownBefore&(1u<<i)))cupLitAt[i]=time;
  // These sounds belong to the glass action, independently of the card film.
  switch(used){
   case Check:sound.se("Trick_Check_Ignite");break;
@@ -269,7 +295,7 @@ void Game::startSkillEffect(){
 void Game::selectGlass(int index){
  if(!d.choose(index,rng))return;
  sound.se("SelectGlass");
- if(d.chosen<d.needed){glass=(index+1)%3;notify("再选一杯",1,mint);return;}
+ if(d.chosen<d.needed){glass=(index+1)%3;notify(get("PSV_SECOND"),1,mint);return;}
  // The player's choice uses the same nine Select poses as the rival.
  // Allow one 30 Hz input sample for confirmation before removing the cup.
  float bounce=opts.animation&&!d.breakCup?ceilf(flips::GLASS_A_TYPEA_SELECT.duration()*30)/30.f:0;
@@ -291,7 +317,7 @@ void Game::nextPhase(){
   // award coins until the burn ends (or is deliberately skipped).
   int need=d.count-d.handMax;
   if(need<=0||discardCount!=need)break;
-  if(pt<burnStart)sound.se("TrickCard_Lost");
+  if(pt<burnSound)sound.se("TrickCard_Lost");
   for(int i=d.count-1;i>=0;--i)if(discardMask&(1u<<i))d.drop(i);
   int coins=d.discardBonus()*need;
   int before=profile.coins;
@@ -307,7 +333,10 @@ void Game::nextPhase(){
    if(rackClock()<rackSwapSound)sound.se("BottleChange");
    sel=1;setPhase(P::Bottle);
   }
-  else{sound.se("ChallengeBonus");sound.se("GainCoins");setPhase(P::Shuffle,shuffleDuration);}
+  else{
+   if(rackClock()<rackCoinSound&&profile.coins>rackBalance)sound.se("GainCoins",rackGain(d.turn));
+   setPhase(P::Shuffle,shuffleDuration);
+  }
   break;
  case P::Shuffle:{
   setPhase(d.count?P::Hand:P::Glass);hand=0;
@@ -340,11 +369,11 @@ void Game::nextPhase(){
   // A second playable card triggers another camera descent and hand
   // entrance. Preserve the selected card without jumping to the last frame.
   if(phase==P::Hand){firstHand=true;handEnter=0;}
-  if(used==Bell)notify(d.stunned>0?"梵将喝下两杯酒":"错乱之钟失效",1.8f,d.stunned>0?mint:blush);
-  else if(used==Cool)notify(fmt("醉酒度下降    上限 %d",d.cap),1.6f,mint);
-  else if(used==Multiply)notify(fmt("所选酒杯的度数 ×%d",usedLv+1),1.4f,mint);
-  else if(used==Doping)notify("饮酒后获得恶魔之肝",1.4f,mint);
-  else if(d.extraCheck)notify("额外效果已触发",1.2f,mint);
+  if(used==Bell)notify(d.stunned>0?get("PSV_TWO"):get("PSV_BELL"),1.8f,d.stunned>0?mint:blush);
+  else if(used==Cool)notify(numberText("PSV_LOWER",d.cap),1.6f,mint);
+  else if(used==Multiply)notify(numberText("PSV_STRENGTH",usedLv+1),1.4f,mint);
+  else if(used==Doping)notify(get("PSV_LIVER"),1.4f,mint);
+  else if(d.extraCheck)notify(get("PSV_EXTRA"),1.2f,mint);
   break;
  case P::Reveal:{
   // GA_MainGameState_Cheer tests the two sides independently. Only
@@ -371,6 +400,9 @@ void Game::nextPhase(){
   if(d.kiss){sound.stopCinematic();sound.hush();}
   if(!reacted)drinkResponse();
   beforeF=d.femme;beforeP=d.player;beforeEyes=d.drinks;
+  // Judge reveals the values in the model. The glass left on the bar
+  // keeps its previous label until the table is cleared.
+  spareGlass=d.cups[2].side?SpareGlass::None:d.cups[2].known?SpareGlass::Known:SpareGlass::Unknown;
   d.judge(profile,run,rng);damageTime=0;
   reacted=false;setPhase(P::Judge,scoreDuration());
   updateScore();break;
@@ -431,11 +463,27 @@ void Game::enterSettlement(bool resume){
  // The original goes straight from the judgement camera to the
  // victory reaction. A black fade at that cut hides the first poses.
  setScreen(Screen::Result,!resume&&outcome==Victory?0.f:.22f);
+ if(outcome==Victory){
+  if(!resume){
+   sound.se("me002");
+   coinQueued=d.reward>0&&profile.coins>d.rewardStart;
+   if(!firstVictory()&&!(d.over&&finalMotion()))pendingWinLine=battleVoice("WIN",decor);
+  }
+  if(sound.readerReady){
+   sound.prepare(pendingWinLine);
+   if(run.challenge?battleRound!=99:(run.tier!=4||run.wins<3)){
+    // Predict only after the win call has used its random choice. The
+    // real dialogue still draws from the untouched stream in play().
+    Random future=decor;
+    sound.prepare("bgm130");
+    if(firstVictory())sound.prepare("EVE_010_000");
+    else if(!run.challenge&&d.over&&run.tier>=2)sound.prepare("EVE_080_000");
+    else sound.prepare(words.randomLine("BAR_F_START000_PHASE000_",future));
+   }
+  }
+ }
  if(resume)return;
  if(outcome==Victory){
-  sound.se("me002");
-  coinQueued=d.reward>0&&profile.coins>d.rewardStart;
-  if(!firstVictory()&&!(d.over&&finalMotion()))pendingWinLine=battleVoice("WIN",decor);
   advanceWinSound();
   if(d.over&&finalMotion()&&opts.animation)sound.se("LEVEL4_OVERKILL_PUKE_SE");
  }
@@ -513,12 +561,13 @@ void Game::updateBattle(const Input&in){
   }
   return;
  }
+ const float beforePhase=pt;
  stageTime+=dt;pt+=dt;damageTime+=dt;
  if(phase==P::Discard){
   duelRaise=clamp(duelRaise+(duelReady?dt:-dt)/choice::focus,0.f,1.f);
   if(discarding()){
-   if(pt>=.29f&&pt-dt<.29f)sound.se("ClickRightHand2");
-   if(pt>=burnStart&&pt-dt<burnStart)sound.se("TrickCard_Lost");
+   if(pt>=.29f&&beforePhase<.29f)sound.se("ClickRightHand2");
+   if(pt>=burnSound&&beforePhase<burnSound)sound.se("TrickCard_Lost");
    if(pt+.00001f>=phaseLen||(pt>.09f&&(in.hit(Ok|Back|Square)||in.tx>=0))||
       ((in.held&R)&&pt>.2f))nextPhase();
    return;
@@ -556,8 +605,9 @@ void Game::updateBattle(const Input&in){
   if(clock>=1.4f&&prev<1.4f)sound.se("TrickCardServe");
  }
  if(phase==P::BottlePick){
-  float sec=pt*(sel==0?rackChange:rackKeep)/phaseLen,prev=sec-dt*(sel==0?rackChange:rackKeep)/phaseLen;
-  if(sel&&sec>=.425f&&prev<.425f)sound.se("ClickRightHand2");
+  float sec=rackClock(),prev=beforePhase*(sel==0?rackChange:rackKeep)/max(.01f,phaseLen);
+  if(sel&&sec>=.28f&&prev<.28f)sound.se("ClickRightHand2");
+  if(sel&&sec>=rackCoinSound&&prev<rackCoinSound&&profile.coins>rackBalance)sound.se("GainCoins",rackGain(d.turn));
   // The replacement clinks only when the new bottles drop into view.
   if(!sel&&sec>=rackSwapSound&&prev<rackSwapSound)sound.se("BottleChange");
   float voice=sel?.857f:.065f;
@@ -565,13 +615,19 @@ void Game::updateBattle(const Input&in){
  }
  if(phase==P::Shuffle||(landing&&pt<.4f)){
   // Carry the third landing into play. A skipped shuffle has no tail.
-  const float sec=shuffleClock(),prev=sec-dt*(landing?1.f:shuffleDuration/max(.01f,phaseLen));
-  if(sec>=.246f&&prev<.246f)sound.se("PutGlass",70);
-  for(float frame:{21.f,22.875f,26.f}){
-   float at=shuffleLead+frame/30.f;
-   if(!opts.animation)at=min(at,shuffleDuration-.01f);
-   if(sec>=at&&prev<at)sound.se("PutGlass",51);
-  }
+  const float sec=shuffleClock();
+  const float prev=landing?shuffleDuration+beforePhase:shuffleDuration*beforePhase/max(.01f,phaseLen);
+  auto hit=[&](float at,int volume){
+   if(sec+.00001f>=at&&prev+.00001f<at)sound.se("PutGlass",volume);
+  };
+  // Tray at 1.216 s, then impacts around 2.53, 2.60 and 3.00 s
+  // after acceptance. The moving part of the shuffle is authored at 60 Hz.
+  // The tray attack is about 9.4 dB above one glass in the recordings.
+  // Leave a little headroom for simultaneous speech and full-volume playback.
+  hit(7.f/60,268);
+  if(opts.animation){
+   for(int frame:{39,43,67})hit(shuffleLead+frame/60.f,100);
+  }else hit(shuffleDuration-.01f,100);
  }
  bool lowered=(phase==P::Hand||phase==P::Discard);
  float want=lowered?1.f:0.f;
@@ -702,7 +758,7 @@ void Game::updateBattle(const Input&in){
    if(phase==P::Bottle){acceptDrink();return;}
    if(sel==0){
     int cost=d.ruleCost(run);
-    if(!profile.pay(cost)){notify("硬币不足",1.45f,blush);sound.se("Error");return;}
+    if(!profile.pay(cost)){notify(get("PSV_NO_COINS"),1.45f,blush);sound.se("Error");return;}
     d.spent+=cost;d.ruleChanges++;d.rollRules(run,rng);sound.se("LoseCoins");
     speakAny(d.choices[1]?"BATTLE_F-TRICK_COMBO_":string("BATTLE_F-TRICK_")+ruleNames[d.choices[0]]+"_");
    }
@@ -775,7 +831,7 @@ void Game::updateBattle(const Input&in){
   if(g>=0)glass=g;
   if(in.hit(Ok)||g>=0){
    if(phase==P::Glass){selectGlass(glass);return;}
-   if(used==Check&&d.cups[glass].known){sound.se("Error");notify("这杯已经查验过了");return;}
+   if(used==Check&&d.cups[glass].known){sound.se("Error");notify(get("PSV_KNOWN"));return;}
    activate(usedAt,glass);
   }
   return;

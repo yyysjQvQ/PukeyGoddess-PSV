@@ -51,7 +51,7 @@ inline void Rig::recorded(){
  frame(P::Bottle,3.15f,0);
  render();
  render("ref-bottles");
- check(g.keyHints&&g.padAtlas.handle&&g.padIndex(Ok)==0&&g.padIndex(Back)==1,"default key shapes");
+ check(g.keyHints&&g.padAtlas.handle&&g.padIndex(Ok)==1&&g.padIndex(Back)==0,"default key shapes");
  g.keyHints=false;render("pad-bottle-off");g.keyHints=true;
  g.sel=1;render("pad-bottle-on");g.sel=0;
  g.instructions(1);g.sub=99;g.lt=.3f;render("ref-help");g.layer=Layer::None;g.sub=0;
@@ -105,14 +105,14 @@ inline void Rig::recorded(){
  line("BATTLE_B-CHOICE_PHASE000_000",1.98f);
  frame(P::Glass,1.5f,0);g.focusTime=.02f;render("ref-glass");
  g.keyHints=false;render("pad-glass-off");g.keyHints=true;
- g.opts.swap=1;render("pad-glass-swap");g.opts.swap=0;
+ g.device.pad.assign(Ok,Ok);render("pad-glass-swap");g.device.pad=PadMap{};
  g.used=Check;g.usedAt=0;g.usedLv=1;g.target=2;
  g.glass=2;d.cups[1].known=1;g.knownBefore=2;
  g.visualF=1;g.visualP=5;
  frame(P::Target,.95f,0,"ref-target");
  g.skillDuration=g.length("T_PLAYER_LIGHTER_A");
  g.setPhase(P::Skill,g.skillDuration);g.pt=1.055f;g.camTilt=0;
- render("ref-skill");g.opts.swap=1;render("pad-skill-swap");g.opts.swap=0;
+ render("ref-skill");g.device.pad.assign(Ok,Ok);render("pad-skill-swap");g.device.pad=PadMap{};
  check(g.p.overlay.index==25,"lighter registration 76.50 s");
  g.pt=1.40f;render("ref-lit");
  d.cups[2].known=1;g.setPhase(P::SkillEffect,g.trickEffectDuration());
@@ -173,6 +173,12 @@ inline void Rig::recorded(){
  input(Ok);check(g.discarding()&&d.count==3,"discard snap before commitment");
  pass(.21f);render("ref-discard-snap");
  pass(1.f);render("ref-discard-burn");
+ const float discardTime=g.pt;
+ for(int n:{0,2,4,6,8,10,12,14,16,18}){
+  g.pt=Game::burnStart+n/30.f;
+  render(fmt("burn-stage-%02d",n).c_str());
+ }
+ g.pt=discardTime;
  check(d.count==3&&g.phase==P::Discard,"the original card is available until the burn completes");
  g.run.soul[Miser]=1;g.run.soul[Dareka]=2;g.run.soul[Charity]=1;
  g.overlay(Layer::Pause);render("ref-ghosts");g.layer=Layer::None;
@@ -184,7 +190,7 @@ inline void Rig::recorded(){
  check(g.d.ruleCost(g.run)==100,"spirit proposal costs 100");
  g.pt=1.20f;render("ref-rule-offer");
  g.sel=1;render("pad-rule-on");
- g.opts.swap=1;render("pad-rule-swap");g.opts.swap=0;
+ g.device.pad.assign(Ok,Ok);render("pad-rule-swap");g.device.pad=PadMap{};
  g.keyHints=false;render("pad-rule-off");g.keyHints=true;g.sel=0;
  line("BATTLE_F-TRICK_FIRST_000");g.speakTime=0;render("ref-cut-first");
  g.opts.speed=2;g.speakLength=4.f;g.speakTime=3.294f;render("ref-cut-writing");g.opts.speed=3;
@@ -265,20 +271,30 @@ inline void Rig::recorded(){
   g.run.tier=1;g.run.look=0;g.profile.coins=wallet;g.opts.effects=1;
   d=prior;g.visualF=d.femme;g.visualP=d.player;g.t=2.50f;
  }
+ // Driver readback and asynchronous audio can take different wall times
+ // in two test runs. Pin the mouth to the requested point in the *real*
+ // voice envelope, then restore it. Never change the live mixer clock.
+ auto voicedStill=[&](const char* key){
+  Bytes curve;curve.swap(g.sound.curve);
+  const int sample=max(0,int(g.cueTime*46.875f));
+  if(!curve.empty())g.sound.curve.assign(max(2048,int(curve.size())),sample<int(curve.size())?curve[sample]:0);
+  render(key);
+  curve.swap(g.sound.curve);
+ };
  g.afterDuel();
- g.saying=g.get("BAR_F_START000_PHASE000_060");g.cueTime=g.t=g.viewTime=1.2f;g.fully=true;render("ref-victory");
+ g.saying=g.get("BAR_F_START000_PHASE000_060");g.cueTime=g.t=g.viewTime=1.2f;g.fully=true;voicedStill("ref-victory");
  g.live=Record{};g.profile.coins=164;g.profile.xp=10;d=Duel{};d.turn=2;d.drinks=2;d.cap=15;d.fcap=d.femme=6;d.player=d.xp=10;g.visualF=6;g.visualP=10;
  check(d.drinks==2,"first victory follows two drinks");
  g.outcome=Victory;d.rewardStart=132;d.reward=32;g.setScreen(Screen::Result,0);
  g.t=.72f;g.updateBattle(Input{});
  check(g.screen==Screen::Script&&g.story==Story::FirstWin,"first line comes up over the live counter");
- g.storyTime=1.18f;g.cueTime=g.viewTime=g.t=.46f;g.fully=true;render("ref-first-win");
- g.cue(1);g.storyTime=8.f;g.cueTime=g.viewTime=g.t=1.57f;g.fully=true;render("ref-first-lean");
- g.cue(2);g.cueTime=g.viewTime=g.t=2.40f;g.fully=true;render("ref-first-dust");
+ g.storyTime=1.18f;g.cueTime=g.viewTime=g.t=.46f;g.fully=true;voicedStill("ref-first-win");
+ g.cue(1);g.storyTime=8.f;g.cueTime=g.viewTime=g.t=1.57f;g.fully=true;voicedStill("ref-first-lean");
+ g.cue(2);g.cueTime=g.viewTime=g.t=2.40f;g.fully=true;voicedStill("ref-first-dust");
  for(int i=0;i<int(g.lines.size());++i)if(g.lines[i].text=="EVE_010_060"){
-  g.cue(i);g.cueTime=g.viewTime=g.t=1.25f;g.fully=true;render("ref-first-return");
+  g.cue(i);g.cueTime=g.viewTime=g.t=1.25f;g.fully=true;voicedStill("ref-first-return");
  }
- g.cue(int(g.lines.size())-1);g.cueTime=g.viewTime=2.10f;render("ref-level");
+ g.cue(int(g.lines.size())-1);g.cueTime=g.viewTime=2.10f;voicedStill("ref-level");
  g.instructions(6);g.sub=99;render("ref-level-info");g.layer=Layer::None;
  g.live=Record{};g.opts.speed=3;g.opts.effects=1;g.opts.animation=1;g.d=Duel{};
  g.introBattle=1;g.soulId=-1;g.newTricks=g.unreadNotes=0;
@@ -288,7 +304,7 @@ inline void Rig::recorded(){
    for(int i=0;i<80&&!g.p.art.prepare(tag(still));i++){render();sleepUs(5000);}
    check(g.p.art.images.count(tag(still))!=0,"prepared reference illustration");
   }
-  render(key);
+  voicedStill(key);
  };
  g.play(Story::Intro);sample("ref-intro",1,"T_EVENT_000_020");
  g.cue(int(g.lines.size())-1);sample("ref-entry-wave",.32f);

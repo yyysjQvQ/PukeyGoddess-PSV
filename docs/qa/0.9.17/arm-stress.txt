@@ -1,0 +1,48 @@
+159 PGST Vita 0.9.17, check
+229 Solid material program available
+230 GXM fenced, pool=1048576, GPU=222 MHz, xbar=166 MHz
+569 Battle lens 576x320, GXM render target, dedicated=1 opaque=1
+636 Short effects: 35 cached, 319908 bytes in 5.21 ms
+833 Content ready, 1442 text entries, 891 sounds, 85 clips
+1394 Movie preload: 46 surfaces, 37.09 MiB
+2799 Scene 62.5 MiB materials, 878 batches, counter 1, 1943 ms
+3639 Free user memory 116.0 MiB, sprite resident 39.4 MiB
+3714 Movie 730c1be8 frame 0 opened 0.69 decode 57.51 ms
+3730 Frame title #0 phase=0 step 3.5 draw 80.5 present 0.5
+8713 COST title frames=300 main_ms=0.94 gfx_wait_ms=0.37 flip_wait_ms=15.57 max_draws=32 >25ms=1 gpuMHz=222 quality=0 sceneW=576 sceneH=320 reused=0
+8714 BENCH title frames=300 wall=5066 fps=59.2 ms50=16.62 ms95=17.68 max=84.57 >33ms=1 >50ms=1
+15710 COST intro frames=420 main_ms=0.35 gfx_wait_ms=0.38 flip_wait_ms=15.93 max_draws=33 >25ms=0 gpuMHz=222 quality=0 sceneW=576 sceneH=320 reused=0
+15710 BENCH intro frames=420 wall=6995 fps=60.0 ms50=16.61 ms95=17.92 max=18.68 >33ms=0 >50ms=0
+15770 Frame counter #0 phase=0 step 1.7 draw 51.1 present 0.0
+18590 Frame counter #166 phase=1 step 0.0 draw 80.2 present 0.0
+25793 COST counter frames=600 main_ms=1.40 gfx_wait_ms=0.92 flip_wait_ms=14.47 max_draws=152 >25ms=3 gpuMHz=222 quality=0 sceneW=576 sceneH=320 reused=0
+25793 BENCH counter frames=600 wall=10075 fps=59.6 ms50=16.60 ms95=17.93 max=80.29 >33ms=2 >50ms=2
+25793 Free user memory 89.0 MiB, sprite resident 44.3 MiB
+29155 Frame duel #192 phase=3 step 0.0 draw 160.0 present 0.0
+52925 COST duel frames=1620 main_ms=0.81 gfx_wait_ms=0.54 flip_wait_ms=15.39 max_draws=170 >25ms=1 gpuMHz=222 quality=0 sceneW=576 sceneH=320 reused=719
+52925 BENCH duel frames=1620 wall=27131 fps=59.7 ms50=16.61 ms95=17.81 max=160.07 >33ms=1 >50ms=1
+52925 Free user memory 87.0 MiB, sprite resident 45.8 MiB
+68941 COST walk frames=960 main_ms=0.97 gfx_wait_ms=0.84 flip_wait_ms=14.86 max_draws=326 >25ms=1 gpuMHz=222 quality=0 sceneW=576 sceneH=320 reused=0
+68941 BENCH walk frames=960 wall=16004 fps=60.0 ms50=16.63 ms95=17.79 max=35.69 >33ms=1 >50ms=0
+68941 Free user memory 87.0 MiB, sprite resident 46.3 MiB
+73941 COST talk frames=300 main_ms=0.41 gfx_wait_ms=0.32 flip_wait_ms=15.93 max_draws=37 >25ms=0 gpuMHz=222 quality=0 sceneW=576 sceneH=320 reused=0
+73941 BENCH talk frames=300 wall=4999 fps=60.0 ms50=16.66 ms95=17.71 max=18.52 >33ms=0 >50ms=0
+99940 COST skills frames=1560 main_ms=0.74 gfx_wait_ms=0.54 flip_wait_ms=15.38 max_draws=179 >25ms=0 gpuMHz=222 quality=0 sceneW=576 sceneH=320 reused=788
+99941 BENCH skills frames=1560 wall=25999 fps=60.0 ms50=16.59 ms95=17.80 max=18.61 >33ms=0 >50ms=0
+115339 COST endings frames=924 main_ms=0.36 gfx_wait_ms=0.33 flip_wait_ms=15.97 max_draws=12 >25ms=0 gpuMHz=222 quality=0 sceneW=576 sceneH=320 reused=0
+115339 BENCH endings frames=924 wall=15398 fps=60.0 ms50=16.63 ms95=17.66 max=18.32 >33ms=0 >50ms=0
+115340 Free user memory 85.0 MiB, sprite resident 48.6 MiB
+122339 COST return frames=420 main_ms=1.14 gfx_wait_ms=0.87 flip_wait_ms=14.65 max_draws=327 >25ms=0 gpuMHz=222 quality=0 sceneW=576 sceneH=320 reused=0
+122339 BENCH return frames=420 wall=6998 fps=60.0 ms50=16.61 ms95=17.82 max=18.35 >33ms=0 >50ms=0
+122340 STRESS 7104 frames, 4 above 50 ms, 0 assertions failed
+122340 Art high 51.0 MiB, misses art=0 text=0 audio=0
+122340 Prepared 25 illustrations, unavailable glyphs 0
+122340 Video frames: 605 prefetched, 1 immediate, 33 from prepared starts
+122340 Movie lighting: 177 prepared, 47 immediate
+122341 Journal worker writes=5 peak_queue=1 worst_io=20.82 ms error=0
+122363 Prepared sound starts 23, used 18
+122363 Short effects: 40 memory starts
+122579 Resident graphics memory peak=25165824 left=0
+122579 GXM finished frames=7104 passes=10757 poolMax=89384 skips=0
+122608 Audio prefetch 308 pages, 0 gaps
+122608 Exit 0

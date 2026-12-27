@@ -1,0 +1,28 @@
+[Timed checks]
+shot0690.ppm with and without buttons 2826 pixels 334 296 832 492
+shot1578.ppm with and without buttons 1471 pixels 467 430 833 485
+shot1707.ppm with and without buttons 1471 pixels 566 430 833 485
+shot1890.ppm with and without buttons 2826 pixels 334 296 832 492
+Capture audio 19392000 bytes 4848000 stereo sample pairs at 48 kHz, peak 30059
+PCM SHA256 1351435f8fc2e8c63beee299c4edf0e9074a2dacb014dadb4764dfe39e27f103
+Previous and current audio differ on 918876 individual channel samples
+210 selected ARM frames + 4 control variants, full 3030-frame input path.
+Shuffle 949 | black R [11, 11, 11, 11] | tint [142.   68.5  88.5] | yellow [1279, 1173, 1045, 793, 856, 1025, 1048] | panel 5690
+Shuffle 2027 | black R [11, 11, 11, 11] | tint [142.   68.5  88.5] | yellow [1252, 1104, 1034, 784, 848, 1026, 1043] | panel 5883
+Shuffle 3016 | black R [11, 11, 11, 11] | tint [142.  59.  80.] | yellow [1282, 1176, 1029, 783, 849, 1022, 1044] | panel 5997
+idle reflection RGB [149 107 120] target [146, 104, 119] max diff 3
+toast reflection RGB [151 100 125] target [153, 103, 127] max diff 3
+glass face RGB [161 103 114] target [170, 108, 118] max diff 9
+judge upper window RGB [170 113 146] target [174, 117, 151] max diff 5
+judge lower window RGB [183 147 171] target [181, 144, 167] max diff 4
+board RGB [22 17 22] target [24, 18, 23] max diff 2
+scoreboard edge RGB [40 31 35] target [36, 26, 30] max diff 5
+Bottle 423 centre 422.5 bottom 322 size 153 score 0.718
+Bottle 480 centre 480.0 bottom 323 size 155 score 0.717
+Bottle 537.5 centre 537.5 bottom 324 size 115 score 0.904
+90 turn checks, 0 failures
+
+[Full-resolution renders]
+Screens 563
+Compared 563 identical 559 different 4
+glass.ppm held-cup.ppm ref-card.ppm ref-cards.ppm

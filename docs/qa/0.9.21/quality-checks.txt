@@ -1,0 +1,31 @@
+q 0 73 shots, 101 second PCM matches, 44 timed changes, 21 walk checks.
+Different from first route 17 ['walk-entry', 'walk-fam', 'walk-opposite', 'walk-mirror', 'walk-soul', 'walk-candles', 'walk-out', 'walk-bath', 'walk-bottom', 'walk-stairs', 'walk-paintings', 'walk-return', 'walk-keys', 'walk-search-start', 'walk-silver', 'walk-gold', 'walk-fragment']
+q 1 73 shots, 101 second PCM matches, 44 timed changes, 21 walk checks.
+q 2 73 shots, 101 second PCM matches, 44 timed changes, 21 walk checks.
+q 3 73 shots, 101 second PCM matches, 44 timed changes, 21 walk checks.
+fast 73 of 73 pixel identical to .20; changes []
+balanced 73 of 73 pixel identical to .20; changes []
+native 73 of 73 pixel identical to .20; changes []
+All 21 exploration checkpoints retained their simplified geometry, 17 exploration frames saved 2 draws each and 4 script frames were pixel-identical.
+Direct redrew 20 table shots reused in scaled mode ['shot0150', 'shot0195', 'shot0451', 'shot0690', 'shot0780', 'shot0840', 'shot0960', 'shot1110', 'shot1170', 'shot1275', 'shot1390', 'shot1890', 'shot1950', 'shot2025', 'shot2130', 'shot2235', 'shot2295', 'shot2430', 'shot2625', 'shot2760']
+all fast n 73 draws 9369 tris 529222 avg/median/p90 RGB MAE and median shift 1.901 1.522 3.296 0.038 0.014 0.027
+all balanced n 73 draws 13921 tris 1277706 avg/median/p90 RGB MAE and median shift 1.096 0.935 1.722 0.005 -0.008 -0.005
+all native n 73 draws 14235 tris 2054508 avg/median/p90 RGB MAE and median shift 0.0 0.0 0.0 0.0 0.0 0.0
+all direct n 73 draws 10147 tris 612901 avg/median/p90 RGB MAE and median shift 1.021 0.183 2.131 0.009 -0.003 0.007
+battle fast n 52 draws 4877 tris 130977 avg/median/p90 RGB MAE and median shift 1.211 1.404 1.747 0.022 0.009 0.02
+battle balanced n 52 draws 6974 tris 429458 avg/median/p90 RGB MAE and median shift 0.829 0.937 1.237 0.0 -0.013 -0.008
+battle native n 52 draws 7093 tris 589834 avg/median/p90 RGB MAE and median shift 0.0 0.0 0.0 0.0 0.0 0.0
+battle direct n 52 draws 5689 tris 214656 avg/median/p90 RGB MAE and median shift 0.266 0.162 0.217 0.006 -0.003 0.006
+walk fast n 21 draws 4492 tris 398245 avg/median/p90 RGB MAE and median shift 3.611 2.145 7.562 0.69 0.273 0.436
+walk balanced n 21 draws 6947 tris 848248 avg/median/p90 RGB MAE and median shift 1.759 0.658 4.098 0.109 0.036 0.181
+walk native n 21 draws 7142 tris 1464674 avg/median/p90 RGB MAE and median shift 0.0 0.0 0.0 0.0 0.0 0.0
+walk direct n 21 draws 4458 tris 398245 avg/median/p90 RGB MAE and median shift 2.891 1.82 6.002 0.692 0.273 0.436
+Largest errors
+walk-soul fast 12.0405 -2.1475 0.3824 -1.2214
+walk-soul direct 11.84 -2.0879 0.4172 -1.1722
+walk-keys fast 9.2504 2.4681 2.3299 2.5397
+walk-search-start fast 7.5616 1.9604 1.8549 2.0443
+walk-mirror fast 7.5405 1.7765 2.5102 2.9578
+walk-soul balanced 7.4877 0.0127 0.089 0.3546
+walk-mirror direct 7.3022 1.7933 2.5206 2.9633
+walk-opposite fast 6.5681 1.3622 1.8385 1.8365

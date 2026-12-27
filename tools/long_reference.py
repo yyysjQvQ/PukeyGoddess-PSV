@@ -119,7 +119,7 @@ SAMPLES.extend([
  (13,ROOM,544,'room-reach','梵靠近镜头','对照两侧的手、梵的脸和黑色画框。',dict(art=(104,121,742,312),face=(389,120,190,152))),
  (13,ENDINGS[1][0],45,'room-chain','右侧锁链','此处原脚本放大插画并改变中心。注意链环和伸手的透视关系，双方停在不同台词。',dict(art=(102,150,728,263),chain=(681,107,165,291))),
  (13,ROOM,553.05,'soul-scene','出现的灵魂','对照紫色火焰和上方的名称。火焰是单独播放的精灵动画。',dict(soul=(390,209,187,226))),
- (13,ROOM,556,'soul-arrival','确认灵魂提示','按 ×、○ 或轻触 OK 继续。自动播放和按住 R 都会在这一步等待。',dict(panel=(244,166,463,198),ok=(378,319,204,62))),
+ (13,ROOM,556,'soul-arrival','确认灵魂提示','按 ○、× 或轻触 OK 继续。自动播放和按住 R 都会在这一步等待。',dict(panel=(244,166,463,198),ok=(378,319,204,62))),
  (14,ENDINGS[3][0],428.6,'ice-scene','掌心的蓝色火焰','比较灵魂的大小、掌心颜色和下沿的画框。',dict(art=(130,109,603,307),soul=(387,139,220,222))),
  (14,ENDINGS[3][0],432,'ice-corridor','沿走廊飘起','原走廊镜头与蓝色火焰分层播放。注意灵魂的挂点和表情。',dict(soul=(389,146,224,269),hall=(127,161,709,231))),
  (14,ENDINGS[0][0],195,'lost-start','梵托起蓝火','核对插画在画框中的留白，文字进度以各自的剧情为准。',dict(art=(239,168,473,258))),
@@ -157,6 +157,7 @@ def measure(a,b,bounds,search=14):
 def main():
  ap=argparse.ArgumentParser(description=__doc__)
  ap.add_argument('--videos',required=True,type=Path)
+ ap.add_argument('--capture',type=Path,default=RAW,help='Folder with Vita ARM renders')
  ap.add_argument('--output',type=Path,default=BASE/'实况补充对照.html')
  args=ap.parse_args()
  frames=[]; rows=[]
@@ -165,7 +166,7 @@ def main():
   if not movie.is_file():raise FileNotFoundError(movie)
   png=subprocess.check_output(['ffmpeg','-nostdin','-v','error','-ss',str(t),'-threads','3','-i',str(movie),'-an','-frames:v','1','-vf','scale=960:540:flags=area','-f','image2pipe','-c:v','png','-'])
   a=cv2.imdecode(np.frombuffer(png,np.uint8),cv2.IMREAD_COLOR)
-  ps=cv2.imdecode(np.frombuffer((RAW/(k+'.ppm')).read_bytes(),np.uint8),cv2.IMREAD_COLOR)
+  ps=cv2.imdecode(np.frombuffer((args.capture/(k+'.ppm')).read_bytes(),np.uint8),cv2.IMREAD_COLOR)
   assert ps.shape==(544,960,3) and a.shape==(540,960,3)
   b=ps[2:542].copy()
   ok,encoded=cv2.imencode('.png',b,[cv2.IMWRITE_PNG_COMPRESSION,5]);assert ok
@@ -184,12 +185,11 @@ def main():
  assert len({f['id'] for f in frames})==len(frames)
  assert {f['section'] for f in frames}==set(range(len(GROUPS)))
  assert args.output.suffix.lower()=='.html' and str(args.videos.resolve()) not in doc
- BASE.mkdir(exist_ok=True,parents=True)
- with open(BASE/'long-checks.csv','w',encoding='utf-8-sig',newline='') as stream:
+ args.output.parent.mkdir(exist_ok=True,parents=True)
+ with open(args.output.parent/'long-checks.csv','w',encoding='utf-8-sig',newline='') as stream:
   out=csv.writer(stream)
   out.writerow(['capture','file','second','region','x','y','width','height','correlation','best_within_14px','dx','dy'])
   out.writerows(rows)
- args.output.parent.mkdir(exist_ok=True,parents=True)
  args.output.write_text(doc,encoding='utf8')
  print(len(frames),'pairs from',len({f['source'] for f in frames}),'videos,',len(rows),'regions. Correlations use luma, not pixel equality.')
  print(args.output)

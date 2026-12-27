@@ -85,21 +85,15 @@ static int runApp(int argc,char**argv){
 #endif
    u64 begin=micros();
    float dt=clamp((begin-stamp)*1.e-6f,.001f,.1f);stamp=begin;
-   if(game.screen!=Screen::Explore||game.layer!=Layer::None){
-    if(input.lx<-.65f)input.held|=Left;
-    if(input.lx>.65f)input.held|=Right;
-    if(input.ly<-.65f)input.held|=Up;
-    if(input.ly>.65f)input.held|=Down;
-   }
-   rep.apply(input,dt);
-   if(game.opts.swap)input.swapConfirm();
+   game.mapInput(input,rep,dt);
    game.step(input,dt);
 #ifdef __vita__
+   u32 priorReused=game.p.reuseCount;
    gpu::markFrame(game.frame,u32(game.screen),u32(game.layer),u32(game.phase),game.p.art.bytes);
 #endif
    game.render();gpu::present();
 #ifdef __vita__
-   performance.add(begin,micros(),game.opts.fpsLimit,record);
+   performance.add(begin,micros(),game.opts.fpsLimit,record,game.device.preset(),priorReused);
 #endif
    samples++;probe+=dt;
    if(probe>=.55f){avg=samples/probe;game.fps=avg;samples=0;probe=0;}
@@ -115,6 +109,16 @@ static int runApp(int argc,char**argv){
  log("Prepared %u illustrations, unavailable glyphs %d",game.p.art.prepared,game.p.body.missing+game.p.title.missing+game.p.score.missing+game.p.price.missing);
  if(check&&(game.p.body.missing||game.p.title.missing||game.p.score.missing||game.p.price.missing)&&!code)code=8;
  log("Video frames: %d prefetched, %d immediate, %d from prepared starts",game.p.actor.hits+game.p.overlay.hits,game.p.actor.syncs+game.p.overlay.syncs,game.p.actor.prepared+game.p.overlay.prepared);
+#ifdef __vita__
+#if defined(PGST_VIDEO_TEST) || defined(PGST_STRESS) || defined(PGST_ENDURANCE) || defined(PGST_GXM_AUDIT)
+ {
+  const auto& a=game.p.actor;const auto& b=game.p.overlay;
+  log("Film transfers: uploads=%u reused=%u saved=%u shared=%u",a.writes+b.writes,a.reuses+b.reuses,a.avoided+b.avoided,a.linked+b.linked);
+  log("Hand transfers: masked=%u saved=%llu",a.trimUploads+b.trimUploads,(unsigned long long)(a.trimSaved+b.trimSaved));
+ }
+#endif
+ log("Movie lighting: %d prepared, %d immediate",game.p.actor.gradedAhead+game.p.overlay.gradedAhead,game.p.actor.gradedHere+game.p.overlay.gradedHere);
+#endif
  game.close();gpu::shutdown();
  log("Audio prefetch %d pages, %d gaps",game.sound.reads.load(),game.sound.gaps());
  log("Exit %d",code);return code;
@@ -126,4 +130,3 @@ int main(int argc,char**argv){
 #endif
  return code;
 }
-

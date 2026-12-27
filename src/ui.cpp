@@ -89,7 +89,12 @@ void Game::numbers(int n,float cx,float cy,float h,u32 tint,bool focus,NumberArt
    // WB_GlassLabel and WB_MainGame_DrinkResult_Number place the N2
    // and N3 brushes in fixed slots. The story insert keeps its own width.
    string key=string(focus?"focusDigit":"digit")+c;
-   if(art==NumberArt::Widget)p.center(key,cx-off,cy,h*(80.f/110),h,tint);
+   if(art==NumberArt::Glass&&!focus){
+    if(auto* print=p.art.get(tag(key),Art::Variant::GlassValue)){
+     const float width=h*(80.f/110);
+     gpu::quad(*print,cx-off-width*.5f,cy-h*.5f,width,h,tint,0,0,0,float(print->w),float(print->h));
+    }
+   }else if(art==NumberArt::Widget||art==NumberArt::Glass)p.center(key,cx-off,cy,h*(80.f/110),h,tint);
    else p.pic(key,cx-off,cy,h,tint);
   }
   off-=w;
@@ -101,7 +106,7 @@ void Game::menuIcon(bool inset,float opacity){
  // Replace the PC's small ESC keycap with the corresponding Vita button.
  p.rect(x+12,y-1,33,16,alpha(black,opacity));
  p.rect(x+13,y,31,14,alpha(white,opacity));
- p.text("START",x+28.5f,y,11,alpha(black,opacity),1,29);
+ p.text(keyName(Start),x+28.5f,y,11,alpha(black,opacity),1,29);
 }
 void Game::cash(int number,float x,float y){
  p.img("money",x-40,y,203,48);
@@ -138,43 +143,57 @@ void Game::femme(const string&clip,float sec,float x,float y,float w,float h,boo
  }
 }
 void Game::aura(bool drunk){
+ const int dust=frame;
+ const float ambientTime=time;
  if(opts.effects){
   if(opts.effects==2&&run.look>0&&run.look<4)
-   p.img("lookGrain",-(frame%4)*8.f,-(frame%3)*12.f,W+32,H+28,rgb(255,255,255,7));
+   p.img("lookGrain",-(dust%4)*8.f,-(dust%3)*12.f,W+32,H+28,rgb(255,255,255,7));
   bool bathroom=visit.room==1&&(screen==Screen::Explore||screen==Screen::Soul||screen==Screen::Memo||(screen==Screen::Script&&story==Story::Loss));
   if(bathroom){
    float ice=sat((-camera.pos.z+220)/460);
    p.img("iceEdge",0,0,W,H,alpha(white,ice*.49f));
    p.rect(0,0,W,H,alpha(rgb(21,62,136),ice*.16f));
   }else if(run.look==1){
-   p.img("lookSmoke",-25+12*sinf(time*.34f),-12,1010,570,alpha(pink,.20f));
+   p.img("lookSmoke",-25+12*sinf(ambientTime*.34f),-12,1010,570,alpha(pink,.20f));
   }else if(run.look==2){
    // The L3 match material uses both the moving smoke and the veins
    // of the second mask. Exploration uses its own, much darker edge.
    bool table=screen==Screen::Battle||afterMatchScene();
    if(table){
     p.img("lookScreen",0,0,W,H,alpha(rgb(251,104,121),.19f));
-    p.img("lookSmoke",-25+12*sinf(time*.34f),-12,1010,570,alpha(pink,.28f));
+    p.img("lookSmoke",-25+12*sinf(ambientTime*.34f),-12,1010,570,alpha(pink,.28f));
    }else{
     const bool roaming=screen==Screen::Explore||screen==Screen::Soul||screen==Screen::Memo;
-    p.img("lookEdge",0,0,W,H,alpha(rgb(160,88,124),.10f+.012f*sinf(time*1.6f)));
-    if(roaming)p.img("lookSmoke",-25+12*sinf(time*.34f),-12,1010,570,alpha(rgb(252,66,136),.27f));
+    p.img("lookEdge",0,0,W,H,alpha(rgb(160,88,124),.10f+.012f*sinf(ambientTime*1.6f)));
+    if(roaming)p.img("lookSmoke",-25+12*sinf(ambientTime*.34f),-12,1010,570,alpha(rgb(252,66,136),.27f));
    }
   }else if(run.look==3){
-   p.img("lookBlobs",-32+24*cosf(time*.37f),-33+20*sinf(time*.47f),1024,610,alpha(white,.45f));
+   p.img("lookBlobs",-32+24*cosf(ambientTime*.37f),-33+20*sinf(ambientTime*.47f),1024,610,alpha(white,.45f));
   }
  }
+ bool fixedEdge=false;
  if(screen==Screen::Battle||afterMatchScene()){
-  p.img("vignette",0,0,W,H,rgb(3,0,4,255));
   bool score=screen==Screen::Battle&&phase==Phase::Judge&&opts.effects;
-  p.center("shade",119,272,548,240,rgb(1,0,6,214),.5f*Pi);
-  p.center("shade",score?826:841,272,548,score?270:240,rgb(1,0,6,score?232:218),-.5f*Pi);
   bool red=run.look==2&&opts.effects;
-  p.img("shade",0,114,W,-114,rgb(0,0,0,red?98:218));
-  float border=score?66:122;
-  p.img("shade",0,H-border,W,border,rgb(0,0,0,red?135:score?155:203));
-  if(red)p.img("lookEdge",0,0,W,H,alpha(rgb(226,168,188),.226f+.022f*sinf(time*1.6f)));
-  if(screen==Screen::Battle&&opts.effects&&phase!=Phase::Judge){
+  if(p.world.quality!=Quality::Native){
+   // Derived from the five masks and tint constants below. Keep all
+   // time-varying smoke, reflected light and drink effects independent.
+   static const char* edges[]={"stageEdge0","stageEdge1","stageEdge2","stageEdge3"};
+   auto& edge=p.art.tableEdge;
+   if(edge.handle&&screen==Screen::Battle&&opts.effects&&!red&&phase!=Phase::Judge&&
+      phase!=Phase::Hand&&phase!=Phase::Discard&&phase!=Phase::Glass&&pickupCamera()==1.f){
+    gpu::quad(edge,0,0,W,H,white,0,0,0,edge.w,edge.h);fixedEdge=true;
+   }else p.img(edges[int(score)*2+int(red)],0,0,W,H);
+  }else{
+   p.img("vignette",0,0,W,H,rgb(3,0,4,255));
+   p.center("shade",119,272,548,240,rgb(1,0,6,214),.5f*Pi);
+   p.center("shade",score?826:841,272,548,score?270:240,rgb(1,0,6,score?232:218),-.5f*Pi);
+   p.img("shade",0,114,W,-114,rgb(0,0,0,red?98:218));
+   float border=score?66:122;
+   p.img("shade",0,H-border,W,border,rgb(0,0,0,red?135:score?155:203));
+  }
+  if(red)p.img("lookEdge",0,0,W,H,alpha(rgb(226,168,188),.226f+.022f*sinf(ambientTime*1.6f)));
+  if(!fixedEdge&&screen==Screen::Battle&&opts.effects&&phase!=Phase::Judge){
    bool low=(phase==Phase::Hand||phase==Phase::Discard)&&!seeTable();
    if(!low){
     float depth=phase==Phase::Glass&&!seeTable()?intoGlass():1-pickupCamera();
@@ -185,7 +204,7 @@ void Game::aura(bool drunk){
    }
   }
  }else p.img("vignette",0,0,W,H,rgb(7,0,11,screen==Screen::Explore?165:194));
- p.img("shade",0,H-142,W,142,rgb(16,0,12,41));
+ if(!fixedEdge)p.img("shade",0,H-142,W,142,rgb(16,0,12,41));
  if(opts.effects&&drunk){
   float r=sat(float(d.player)/max(1,d.cap));
   if(r>.5f)p.img("pcDrunkShade",0,0,W,H,alpha(white,(r-.5f)*(.64f+.12f*sinf(time*1.8f))));
@@ -202,21 +221,11 @@ bool Game::sipActive()const{
  return opts.effects&&phase==Phase::Drink&&d.sidePower(1)>=4&&pt>.70001f&&pt<61.f/30;
 }
 void Game::drawWicks(){
- // Centres of the three wax cylinders in each SM_Candle1 group in Prop.
- constexpr Vec wick[]={{-104,-148.5f,128.2f},{-100,-150,124.4f},{-100,-146,120.4f},
-                       {67.45f,-129.8f,128.1f},{70.5f,-127.3f,124.3f},{66.4f,-125.9f,120.3f}};
- gpu::begin3D(camera);
- for(int i=0;i<6;i++){
-  float x,y,z;
-  if(!camera.project(wick[i],x,y,z)||x< -32||x>992||y<0||y>690)continue;
-  float side=i%3==0?22.f:i%3==1?16.f:13.f;
-  if(opts.effects){
-   float glow=run.look==2?4.f:run.look==1?1.8f:1.f;
-   p.upright("soft",camera,wick[i]+Vec{0,0,3.8f},side*.87f,side,alpha(pink,glow*(.08f+.024f*sinf(time*9+i*2))));
-  }
-  p.upright(flips::FIRE_A_TYPEA_LOOP.at(time+i*.24f,true),camera,wick[i]+Vec{0,0,side*.44f},side,side);
- }
- gpu::end3D();
+ // The original candle sheet is sampled at 24 Hz, with two frames per
+ // cel. Keep the lamp's pulse on the same tick in performance mode.
+ float t=screen==Screen::Battle&&device.quality==Quality::Fast?
+         floorf(time*24.f)*(1.f/24.f):time;
+ p.wicks(camera,t,opts.effects!=0,run.look);
 }
 void Game::drawTableGlow(){
  float x,y,k;
@@ -236,6 +245,7 @@ void Game::backdropScene(float tilt,int face,const string&clip,float playAt,bool
  float w=699*distance+89*tilt,cx=480-sway*3.2f;
  float top=mix(448+46*zoom,248,tilt)-w*.5625f;
  bool resultView=screen==Screen::Battle&&phase==Phase::Judge;
+ const bool scoreLight=resultView&&scoreLighting(p.actor.grade,clip.c_str())!=p.actor.grade;
  bool firstWin=screen==Screen::Script&&story==Story::FirstWin;
  bool winPose=(firstWin&&clip.compare(0,10,"pair:event")==0)||
                (screen==Screen::Result&&layeredWin(clip.c_str()));
@@ -291,12 +301,15 @@ void Game::backdropScene(float tilt,int face,const string&clip,float playAt,bool
   }
   // Match the projected idle pose without moving the mat, rack or board.
   if(!resultView&&phase!=P::Bottle&&phase!=P::BottlePick)top+=1.3f*sat(1-fabsf(w-800.f)/94.f);
-  p.world.drawTable(camera,min(3,run.paintings+1),opts.effects?run.look:0,shot);
+  p.table(camera,min(3,run.paintings+1),opts.effects?run.look:0,shot);
   if(resultView&&opts.effects){
-   // The window behind the score board and behind the hair. Put both
-   // pools on the far plane so they cannot wash over either foreground.
-   p.center("soft",424,99,409,231,rgb(255,185,225,133));
-   p.center("soft",430,506,424,191,rgb(255,211,240,215));
+   // Upper pane behind the portrait. The two normal-room takes need
+   // a narrower light and a separate reflection inside the bottom pane.
+   if(scoreLight)p.center("soft",382,88,320,184,rgb(255,185,225,223));
+   else{
+    p.center("soft",424,99,409,231,rgb(255,185,225,133));
+    p.center("soft",430,506,424,191,rgb(255,211,240,215));
+   }
   }
   drawWicks();
   if(!resultView)drawTableGlow();
@@ -307,6 +320,7 @@ void Game::backdropScene(float tilt,int face,const string&clip,float playAt,bool
  }
  float h=w*.5625f,cy=top+h*.5f;
  p.center("soft",480,198-191*tilt,682,537,rgb(255,66,164,match?20:45));
+ // Portrait layers retain their original registration on the panel.
  if(face>=0){
   // Face and mouth share the same light. The source layers stay intact.
   u32 light=match&&opts.effects&&p.actor.grade!=4?rgb(254,216,222):white;
@@ -330,6 +344,13 @@ void Game::backdropScene(float tilt,int face,const string&clip,float playAt,bool
   else if(camera.project({0,-173,120},a,b,s))p.actor.bottom=b+1;
   if(match&&opts.effects&&baseGrade==4&&camera.pos.y>=36.f&&camera.pitch>=-5.f&&
      actor.find("T_FAM_STANDBY_")==0)p.actor.grade=p.art.grade=6;
+  if(screen==Screen::Battle&&((phase==Phase::Reveal&&!d.breakCup)||
+     phase==Phase::Cheers||phase==Phase::Drink))
+   p.actor.grade=p.art.grade=toastLighting(baseGrade);
+  if(scoreLight){
+   p.actor.grade=p.art.grade=scoreLighting(baseGrade,clip.c_str());
+   if(clip!="pair:judgeB")light=rgb(255,249,245);
+  }
   if(actor=="T_FAM_STANDBY_A_TYPEC_05"||actor=="T_FAM_STANDBY_A_TYPEC_06"){
    // These two authored takes contain just a sleeve, hand and flyaway cork.
    // Keep the matching slumped pose behind the gesture, clear of the rack.
@@ -391,7 +412,7 @@ void Game::backdropScene(float tilt,int face,const string&clip,float playAt,bool
    float spread=close?557.f:h*.676f;
    float cut=sat((p.actor.bottom-y)/spread);
    auto* tex=p.art.get(tag("soft"));
-   if(cut>0&&tex)gpu::quad(*tex,x,y,w*.68f,spread*cut,close?rgb(255,176,208,115):low?rgb(134,108,124,39):rgb(184,130,157,53),0,0,0,float(tex->w),tex->h*cut);
+   if(cut>0&&tex)gpu::quad(*tex,x,y,w*.68f,spread*cut,close?rgb(255,176,208,scoreLight?88:115):low?rgb(134,108,124,39):rgb(184,130,157,53),0,0,0,float(tex->w),tex->h*cut);
    if(!close&&tex&&(toast||!low||phase==Phase::Glass)){
     // Reflected light is strongest on the hem beside the bar. Crop
     // this pass as well so the black playing mat stays unobstructed.
@@ -403,12 +424,30 @@ void Game::backdropScene(float tilt,int face,const string&clip,float playAt,bool
   p.actor.grade=p.art.grade=baseGrade;
   p.actor.bottom=H;
  }
+ // Grain, moving smoke and reflected light keep their full cadence.
+ if(screen==Screen::Battle&&opts.effects&&run.look)p.finishTable();
  aura(screen==Screen::Battle);
  if(resultView&&opts.effects){
   // The score camera sees the dark top of the portrait and the last
   // illuminated row behind the counter. Draw before the score digits.
-  p.center("soft",156,2,825,414,rgb(0,0,4,153));
-  p.center("soft",418,499,367,130,rgb(253,209,240,147));
+  if(scoreLight){
+   const bool sleeve=clip=="pair:judgeB";
+   if(sleeve)p.center("soft",125,2,825,355,rgb(0,0,4,193));
+   else p.center("soft",166,2,810,398,rgb(0,0,1,181));
+   // Move the existing lower light above the vignette. Sample only
+   // the visible span between the silhouette and the dark window post.
+   if(auto* tex=p.art.get(tag("soft"))){
+    const float left=sleeve?489.f:314.f,width=512.f-left;
+    const float mid=sleeve?500.f:440.f,span=sleeve?250.f:800.f;
+    const float height=sleeve?57.f:76.f,center=sleeve?487.f:490.f;
+    float u=.5f+(left-mid)/span;
+    gpu::quad(*tex,left,center-height*.5f,width,height,rgb(253,209,240,sleeve?253:250),
+              0,u*tex->w,0,width*tex->w/span,float(tex->h));
+   }
+  }else{
+   p.center("soft",156,2,825,414,rgb(0,0,4,153));
+   p.center("soft",418,499,367,130,rgb(253,209,240,147));
+  }
  }
 }
 void Game::subtitle(const string& s,float y,bool ready,float size,float width,float centerX){
@@ -417,24 +456,15 @@ void Game::subtitle(const string& s,float y,bool ready,float size,float width,fl
  // Reserve the entire line width while the characters are typing.
  const string& full=screen==Screen::Script&&!saying.empty()&&s.size()<=saying.size()&&
                     saying.compare(0,s.size(),s)==0?saying:s;
- size_t begin=0;float used=0;int rows=0;
- while(begin<full.size()){
-  auto stop=full.find('\n',begin);
-  float span=p.body.width(full.substr(begin,stop-begin),size);
-  used=max(used,span);rows+=max(1,int(ceilf(span/width)));
-  if(stop==string::npos)break;
-  begin=stop+1;
- }
- used=min(used+1,width);
- if(rows>4)size*=.9f;
+ auto block=p.body.layout(full,size,width,7);
+ float used=min(width,block.width+1);size=block.size;
  bool comic=comicCue()||(screen==Screen::Script&&story==Story::End4);
- float x=centerX-used*.5f,advance=comic?22.f:size*1.22f;
- // The default comic slot is bottom-aligned. Dialogue with a scripted
- // offset uses a fixed top, independent of the number of printed lines.
- if(y<0)y=max(83.f,117.f-(rows-1)*advance);
+ float x=centerX-used*.5f,advance=comic?min(22.f,size*1.375f):size*1.22f;
+ if(y<0)y=max(35.f,117.f-(block.count-1)*advance);
+ y=min(y,H-12-size-(block.count-1)*advance);
  float shear=comic?.18f:0;
- p.paragraph(s,x+1,y+1.6f,size,used,7,rgb(0,0,0,222),0,advance/size,shear);
- int n=p.paragraph(s,x,y,size,used,7,white,0,advance/size,shear);
+ p.body.drawBlock(full,block,x+1,y+1.6f,used,rgb(0,0,0,222),0,advance,shear,s.size());
+ int n=p.body.drawBlock(full,block,x,y,used,white,0,advance,shear,s.size());
  if(ready&&n>0)p.pic("wait",min(896.f,x+used+13.f),y+(n-1)*advance+size*.7f+1.8f*sinf(time*4),comic?9.f:14.f,white,Pi);
 }
 void Game::barPortrait(int face,const string& movie,float seconds){
@@ -458,11 +488,11 @@ void Game::caption(const string&text,const string&speaker,bool waiting,float y){
  p.img("shade",0,y-96,W,544-y+96,rgb(8,3,11,162));
  box(480-w/2,y,w,h);
  if(!speaker.empty()){
-  titleStrip(speaker,233,y+2,248,speaker=="梵·醺儿"?pink:mint,20);
+  titleStrip(speaker,233,y+2,248,speaker==get("SYS_MEMO_040_TITLE")?pink:mint,20);
  }
- float size=21;
- if(p.body.width(text,size)>1920)size=18;
- p.paragraph(text,140,y+25,size,684,3,paper,0,1.30f);
+ const string& full=screen==Screen::Script&&!saying.empty()&&saying.compare(0,text.size(),text)==0?saying:text;
+ bool longLine=p.body.width(full,21)>1920;
+ p.paragraph(text,140,y+25,longLine?18.f:21.f,684,longLine?4:3,paper,0,1.25f,0,&full);
  if(waiting){
   p.pic("wait",824,y+101+sinf(time*4)*3,15);
   if(layer==Layer::None&&!opts.autoText)padMark(Ok,796,y+101,23);
@@ -488,4 +518,3 @@ void Game::hint(){
  label(tip,480,y-10,18,tipColor,1,w-42);
 }
 }
-

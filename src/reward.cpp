@@ -93,7 +93,7 @@ void Game::drawSoulResult(){
   btnY=y+144;
  }
  button(menu(60),480,btnY,191,28,bookDetail<0,true,16);
- label("□  详情",100,463,14,white,0,180);
+ label(keyName(Square)+"  "+get("PSV_DETAILS"),100,463,14,white,0,180);
 }
 
 }
@@ -209,4 +209,3 @@ void Game::drawItemGet(int n){
  if(!reviewing&&opts.animation&&opts.effects&&n!=2&&viewTime<.30f)p.rect(0,0,W,H,alpha(black,1-ease(viewTime/.30f)));
 }
 }
-

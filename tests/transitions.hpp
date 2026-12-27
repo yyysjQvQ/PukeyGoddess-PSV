@@ -1,5 +1,7 @@
 #pragma once
 #include "game.hpp"
+#include "flipbooks.inc"
+#include "journal_io.hpp"
 namespace pg {
 // Exercise the illustrations and effects skipped by the fast campaign tests.
 // The fixtures use normal game steps, decoding, rendering and presentation.
@@ -11,6 +13,9 @@ struct Transitions {
  int frames=0,slow=0,worst=0,late=0,missing=0;
  int run(){
   using S=Story;
+#ifdef __vita__
+  if(!concurrentJournal())return 71;
+#endif
   if(!g.p.world.load())return 2;
   g.p.art.warm(true);
 #ifndef __vita__
@@ -23,10 +28,35 @@ struct Transitions {
    if(!split.readGeometry(1437)||split.geometryRead!=1437||split.bindGeometry(1)||split.data)++missing;
    if(!split.readGeometry(0xffffffffu)||!split.bindGeometry(prefix)||split.data||
       !split.bindGeometry(3000)||!split.outlinesReady||
-      split.scannedItems!=original.items.size()||split.scannedBytes!=original.geometrySize||
+      split.scannedItems!=original.items.size()||split.scannedBytes!=original.baseBytes||
+      split.baseBytes!=original.baseBytes||split.geometrySize!=original.geometrySize||
+      split.geometrySize<=split.baseBytes||split.batches.size()!=93||split.batches.size()!=original.batches.size()||
       split.foreground.size()!=original.foreground.size()||
       memcmp(split.geometryData,original.data,original.geometrySize))++missing;
+   // The geometry cursor ends at the original 878 ranges. The detail
+   // suffix is bound once after it, including on an exact final prefix.
+   if(split.items.size()!=original.items.size()||!split.bindGeometry(1)){
+    ++missing;split.close();continue;
+   }
+   // The current LOD1 bank packs 340 opaque parts into 93 local batches.
+   // Count bindings too, so a missing member cannot hide behind an unchanged group count.
+   size_t packed=0;
+   for(size_t i=0;i<split.items.size();i++){
+    const auto& a=original.items[i];const auto& b=split.items[i];
+    if(b.batch)++packed;
+    if(a.metal!=b.metal)++missing;
+    if(bool(a.batch)!=bool(b.batch)||(a.batch&&b.batch&&
+       a.batch-original.batches.data()!=b.batch-split.batches.data()))++missing;
+    for(int q=0;q<2;q++){
+     if(a.metalFirst[q]!=b.metalFirst[q])++missing;
+     auto p=a.detail[q],r=b.detail[q];
+     if(p.count!=r.count||(p.count&&memcmp(p.ptr,r.ptr,sizeof(u16)*p.count)))++missing;
+    }
+   }
+   if(packed!=340)++missing;
    for(int k=0;k<23;k++){
+    for(int q=0;q<2;q++)if(original.rims[k][q].ids!=split.rims[k][q].ids||
+       original.rims[k][q].indices!=split.rims[k][q].indices)++missing;
     const auto& a=original.shapes[k];const auto& b=split.shapes[k];
     if(a.head.ni!=b.head.ni||a.head.nv!=b.head.nv||
        (a.head.ni&&memcmp(a.ind,b.ind,sizeof(u16)*a.head.ni))||
@@ -93,6 +123,20 @@ struct Transitions {
    }
    auto actual=g.famMotion(g.resultStrong()?FamMotion::ResultStrong:FamMotion::ResultWeak).clip;
    if(g.phase!=Phase::Judge||d.femme!=k.points+1||strcmp(k.clip,actual)||(g.p.art.worker&&strcmp(k.clip,g.nextResult)))++missing;
+   if(k.tier==1){
+    int expected=k.power==5?6:Art::sleeveLight;
+    if(g.scoreLighting(4,actual)!=expected||g.p.actor.grade!=4||g.p.art.grade!=4)++missing;
+    if(k.power==5){
+     const auto& movie=g.p.overlay.clip==tag(k.clip)?g.p.overlay:g.p.actor;
+     if(movie.clip!=tag(k.clip)||movie.loadedGrade!=expected)++missing;
+    }else{
+     for(const auto* sheet:{&flips::FAM_RESULT_A_TYPEB_01_BACK,&flips::FAM_RESULT_A_TYPEB_01_FRONT}){
+      u32 id=tag(sheet->at(g.scoreClock(),true));
+      if(!g.p.art.images.count(id^(u32(expected)*0x3c6ef365u)))++missing;
+     }
+    }
+    log("Score exposure %s active=%d restored=%d foreground=%u",actual,expected,g.p.art.grade,g.p.art.resultLoads-before);
+   }
    log("Score take %s grade=%d before=%d after=%d foreground=%u peak=%.2f",actual,g.p.art.grade,k.points,d.femme,g.p.art.resultLoads-before,peak*.001f);
   }
   log("Score checks frames=%d >33ms=%d >50ms=%d peak=%.2f foreground=%u",scores,scoreLate,scoreSlow,scorePeak*.001f,g.p.art.resultLoads);

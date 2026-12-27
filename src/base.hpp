@@ -28,7 +28,7 @@ inline float mix(float a,float b,float t){return a+(b-a)*t;}
 constexpr u32 rgb(int r,int g,int b,int a=255){return u32(r)|u32(g)<<8|u32(b)<<16|u32(a)<<24;}
 constexpr u32 white=0xffffffffu,black=0xff000000u,paper=rgb(255,244,225),mint=rgb(3,237,165),pink=rgb(249,1,86),blush=rgb(255,130,172),gold=rgb(248,192,109),muted=rgb(187,167,182),ink=rgb(29,15,28);
 inline u32 alpha(u32 c,float k){return (c&0xffffffu)|u32(sat(k)*float(c>>24)+.5f)<<24;}
-inline u32 tag(const char* txt){
+constexpr u32 tag(const char* txt){
  u32 h=2166136261u;
  while(*txt){unsigned ch=(u8)*txt++; if(ch>='A'&&ch<='Z')ch+=32;h=(h^ch)*16777619u;}
  return h;
@@ -56,6 +56,13 @@ constexpr const char* userdir="ux0:data/PGST00001/";
 constexpr const char* content="assets/";
 constexpr const char* userdir="build/save/";
 #endif
+#if defined(__vita__) && defined(PGST_ENDURANCE)
+struct IoTiming {
+ u64 bank=0,logTime=0;
+ u32 reads=0,bytes=0,messages=0;
+};
+IoTiming& mainTiming();
+#endif
 void log(const char *s,...);
 u64 micros();
 inline float elapsed(u64 before){return float(micros()-before)*.000001f;}
@@ -79,15 +86,42 @@ struct FramePacer {
   if(due>now+700)sleepUs(unsigned(due-now-390));
  }
 };
+// Each reader owns its handle. On Vita the journal, media and streaming
+// workers bypass the process-wide C descriptor table. Positional reads
+// also avoid a separate seek for each archive request.
+class FileReader{
+#ifdef __vita__
+ int file=-1;
+#else
+ FILE* file=nullptr;
+#endif
+public:
+ FileReader()=default;
+ FileReader(const FileReader&)=delete;
+ FileReader& operator=(const FileReader&)=delete;
+ ~FileReader(){close();}
+ void swap(FileReader&other){std::swap(file,other.file);}
+ explicit operator bool()const{
+#ifdef __vita__
+  return file>=0;
+#else
+  return file!=nullptr;
+#endif
+ }
+ bool open(const string&);
+ void close();
+ bool read(u32 at,void* ptr,u32 n)const;
+ int64_t size()const;
+};
+bool writeFileExact(const string& path,const void* ptr,u32 n);
 struct Bank {
  struct Entry{u32 id,off,sz;};
- FILE* file=nullptr;vector<Entry> list;
+ FileReader file;vector<Entry> list;
  bool open(const char *name);
  const Entry *find(u32 id)const;
  bool read(u32 at,void* ptr,u32 n);
  bool bytes(u32 id,Bytes& out);
- void close(){if(file){fclose(file);file=nullptr;}list.clear();}
- ~Bank(){close();}
+ void close(){file.close();list.clear();}
 };
 bool decompress(const u8* src,size_t len,u8* dest,size_t size);
 struct Vec {float x=0,y=0,z=0;
@@ -106,13 +140,9 @@ struct Camera{
 };
 enum Key:u32{Up=1,Down=2,Left=4,Right=8,Ok=16,Back=32,Square=64,Tri=128,L=256,R=512,Start=1024,Select=2048};
 struct Input{
- u32 pressed=0,held=0;
+ u32 pressed=0,held=0,raw=0;
  float lx=0,ly=0,rx=0,ry=0;
  int tx=-1,ty=-1,dragX=0,dragY=0;
- void swapConfirm(){
-  auto swapKeys=[](u32 keys){return (keys&~(Ok|Back))|((keys&Ok)<<1)|((keys&Back)>>1);};
-  held=swapKeys(held);pressed=swapKeys(pressed);
- }
  bool hit(u32 buttons)const{return (pressed&buttons)!=0;}
  bool tap(int x,int y,int w,int h)const{return tx>=x&&tx<x+w&&ty>=y&&ty<y+h;}
  int vertical()const{return int(hit(Down))-int(hit(Up));}
@@ -149,6 +179,5 @@ struct Repeat{
  }
 };
 inline int cycle(int v,int d,int n){return n?(v+d+n)%n:0;}
-constexpr char appVersion[]="0.9.16";
+constexpr char appVersion[]="0.9.27";
 }
-

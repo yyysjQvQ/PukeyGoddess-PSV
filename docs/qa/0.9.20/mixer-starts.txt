@@ -1,0 +1,6 @@
+Timed comparison: 3030 frames, 44 automatic/input transitions, 0 failures
+RAWMIX n=4848000 peak=24763 overflow=0
+Exit 0
+Timed comparison: 3030 frames, 44 automatic/input transitions, 0 failures
+RAWMIX n=4848000 peak=32296 overflow=0
+Exit 0

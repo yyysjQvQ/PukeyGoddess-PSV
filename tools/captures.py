@@ -19,6 +19,7 @@ SHOTS.extend('ref-win-count ref-win-dust'.split())
 SHOTS.extend('ref-recover-lean ref-recover-rest'.split())
 SHOTS.extend('ref-cut-writing ref-cut-first ref-cut-sudden ref-cut-endtimes ref-cut-chaos ref-cut-fog ref-cut-limit ref-cut-tax ref-cut-double ref-cut-bottle-card ref-cut-rule-rule ref-cut-bottle-rule ref-cut-rule-bottle ref-cut-rule-card ref-cut-bottle-bottle ref-cut-card-card ref-cut-movie'.split())
 SHOTS.extend('pad-bottle-off pad-bottle-on pad-rule-on pad-rule-swap pad-rule-off pad-glass-off pad-glass-swap pad-skill-swap pad-inspect-off ref-glass'.split())
+SHOTS.extend('input-map input-changed input-wait language-picker lang-00-opening lang-02-opening lang-03-opening lang-00-pad lang-00-main lang-00-direct lang-01-title lang-02-title lang-03-main lang-14-lines'.split())
 assert len(SHOTS)==len(set(SHOTS))
 def main():
  target=ROOT/'docs/screens';target.mkdir(parents=True,exist_ok=True)

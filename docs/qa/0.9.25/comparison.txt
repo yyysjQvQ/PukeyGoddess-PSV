@@ -1,0 +1,29 @@
+[ARM and audio captures]
+Fresh ARM sample count {'check': 273, 'recorded': 176, 'i18n': 114, 'probe': 15, 'samples': 215}
+SHA256 matches 652 of 793 . Changed 141 ['colour-settings.ppm', 'difficulty.ppm', 'drink-result.ppm', 'glass.ppm', 'input-changed.ppm', 'input-map.ppm']
+101-second game PCM identical to verified desktop render of 0.9.25. Changed coin levels only.
+
+[Layout]
+Rows 420 errors 0 least horizontal separation [(27, 'es-419', 'direct', 2), (49, 'ru', 'direct', 2), (53, 'ru', 'main', 2), (63, 'fr', 'pad', 4)]
+
+[Regions]
+Regions with correlation >= 0 185 captures 95
+Vita minus PC median dR dG dB d(max RGB-min RGB) [-1.06 -0.98 -0.47  0.01]
+Median absolute error of regional means [2.42 2.23 2.03 1.3 ]
+Regional mean differences, 90th pct absolute [8.67 7.26 7.92 3.61]
+Highly desaturated where PC mean channel spread >=20 0
+hold-card duel 0.8698 [155.4 102.  121.9  53.7] -> [152.1 107.6 125.3  44.7]
+return-hand gesture 0.8714 [144.3  93.8 112.9  50.7] -> [142.5  99.3 116.6  43.3]
+bounce-end rest 0.9012 [138.6  69.7  98.1  69. ] -> [138.   75.9 101.3  62.1]
+judge2 power L 0.983 [104.8  84.1  86.9  25.1] -> [96.2 81.4 82.3 18.7]
+duel-rest duel 0.862 [140.5  95.8 112.9  45. ] -> [138.9 100.6 116.2  38.8]
+Regions with correlation >= 0.85 129 captures 80
+Vita minus PC median dR dG dB d(max RGB-min RGB) [-0.37 -0.22 -0.05  0.09]
+Median absolute error of regional means [2.24 1.8  1.93 1.  ]
+Regional mean differences, 90th pct absolute [7.27 6.92 7.75 3.85]
+Highly desaturated where PC mean channel spread >=20 0
+hold-card duel 0.8698 [155.4 102.  121.9  53.7] -> [152.1 107.6 125.3  44.7]
+return-hand gesture 0.8714 [144.3  93.8 112.9  50.7] -> [142.5  99.3 116.6  43.3]
+bounce-end rest 0.9012 [138.6  69.7  98.1  69. ] -> [138.   75.9 101.3  62.1]
+judge2 power L 0.983 [104.8  84.1  86.9  25.1] -> [96.2 81.4 82.3 18.7]
+duel-rest duel 0.862 [140.5  95.8 112.9  45. ] -> [138.9 100.6 116.2  38.8]

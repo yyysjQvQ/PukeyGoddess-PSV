@@ -1,0 +1,508 @@
+[Passed]
+unit
+visibility
+suite
+locales
+workload
+films
+focus
+cardlight
+reuse
+portals
+walk
+walkTest
+roam
+motion
+flow
+longcheck
+transitions
+lipcheck
+recorded
+lighting
+pairs
+preview
+journals
+ending-0
+ending-1
+ending-2
+ending-3
+ending-4
+ending-5
+ending-6
+ending-7
+ending-8
+ending-9
+ending-10
+
+[suite]
+PGST Vita 0.9.22, check
+Host GL NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2
+Short effects: 37 cached, 338364 bytes in 1.17 ms
+Mouth and glass preload: 40 cels, 337933 bytes
+Content ready, 1442 text entries, 891 sounds, 85 clips
+Scene 62.5 MiB materials, 878 batches, counter 1, 162 ms
+336 story cues inspected
+Reward audit: 54 soul rows, 52 rejected payments, 24 card results, 28 stat results, 2 hand reveals, 22 icon selectors
+Coverage 32820 checks, 0 failed
+Art high 54.7 MiB, misses art=0 text=0 audio=0
+Prepared 0 illustrations, unavailable glyphs 0
+Video frames: 0 prefetched, 180 immediate, 0 from prepared starts
+Short effects: 2508 memory starts
+Audio prefetch 1326 pages, 0 gaps
+Exit 0
+
+[locales]
+PGST Vita 0.9.22, check
+Host GL NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2
+Short effects: 37 cached, 338364 bytes in 1.37 ms
+Mouth and glass preload: 40 cels, 337933 bytes
+Content ready, 1442 text entries, 891 sounds, 85 clips
+Locale zh-hans: 1442 IDs, font 2048x1272 / 2048x1488, missing 0
+Locale zh-hant: 1442 IDs, font 2048x1272 / 2048x1392, missing 0
+Locale ja: 1442 IDs, font 2048x1048 / 2048x1072, missing 0
+Locale en: 1442 IDs, font 2048x712 / 1024x360, missing 0
+Locale ko: 1442 IDs, font 2048x1040 / 2048x944, missing 0
+Locale fr: 1442 IDs, font 2048x712 / 1024x368, missing 0
+Locale de: 1442 IDs, font 2048x712 / 1024x360, missing 0
+Locale es: 1442 IDs, font 2048x712 / 1024x368, missing 0
+Locale es-419: 1442 IDs, font 2048x712 / 1024x368, missing 0
+Locale it: 1442 IDs, font 2048x712 / 1024x360, missing 0
+Locale pl: 1442 IDs, font 2048x712 / 1024x368, missing 0
+Locale ru: 1442 IDs, font 2048x752 / 1024x448, missing 0
+Locale pt-br: 1442 IDs, font 2048x712 / 1024x368, missing 0
+Locale tr: 1442 IDs, font 2048x712 / 1024x368, missing 0
+Locale th: 1442 IDs, font 2048x864 / 1024x1000, missing 0
+Device integration 321 frames, 0 errors
+Art high 9.4 MiB, misses art=0 text=0 audio=0
+Prepared 0 illustrations, unavailable glyphs 0
+Video frames: 0 prefetched, 33 immediate, 0 from prepared starts
+Short effects: 85 memory starts
+Audio prefetch 62 pages, 0 gaps
+Exit 0
+
+[cardlight]
+PGST Vita 0.9.22, check
+Host GL NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2
+Short effects: 37 cached, 338364 bytes in 1.26 ms
+Mouth and glass preload: 40 cels, 337933 bytes
+Content ready, 1442 text entries, 891 sounds, 85 clips
+Card light factor=0.5 components=78480 mean=0.265 above3=0
+Card light factor=0.2 components=78480 mean=0.264 above3=0
+Glass white ink 308 pixels, fire overlap 47/0
+Cup check sampled intensity 0 -> 19216 -> 39411, draws 9 -> 10
+Art high 5.6 MiB, misses art=0 text=0 audio=0
+Prepared 0 illustrations, unavailable glyphs 0
+Video frames: 0 prefetched, 0 immediate, 0 from prepared starts
+Short effects: 0 memory starts
+Audio prefetch 0 pages, 0 gaps
+Exit 0
+
+[workload]
+PGST Vita 0.9.22, check
+Host GL NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2
+Short effects: 37 cached, 338364 bytes in 1.39 ms
+Mouth and glass preload: 40 cels, 337933 bytes
+Content ready, 1442 text entries, 891 sounds, 85 clips
+Mouth and glass preload: 40 cels, 337933 bytes
+Glass labels: 10 / 10 distinct from score digits with file detached
+Small art: 150 / 150 mouth and shuffle images ready with file detached
+Scene 62.5 MiB materials, 878 batches, counter 1, 156 ms
+LOAD bottles q=3 size=960x544 triangles=5525 draws=141 world=25 quads=4.77
+LOAD bottles q=2 size=960x544 triangles=13280 draws=170 world=50 quads=5.68
+LOAD bottles q=1 size=736x416 triangles=9998 draws=167 world=50 quads=4.46
+LOAD bottles q=0 size=576x320 triangles=5525 draws=142 world=25 quads=3.72
+LOAD hand q=3 size=960x544 triangles=4487 draws=112 world=25 quads=3.19
+LOAD hand q=2 size=960x544 triangles=12242 draws=141 world=50 quads=4.55
+LOAD hand q=1 size=736x416 triangles=8960 draws=138 world=50 quads=3.27
+LOAD hand q=0 size=576x320 triangles=4487 draws=113 world=25 quads=2.75
+Table hand light=0 draws=134 -> 113 identical=1
+Table hand light=1 draws=136 -> 115 identical=1
+Table hand light=2 draws=138 -> 117 identical=1
+Table hand light=3 draws=136 -> 115 identical=1
+Table hand light=4 draws=134 -> 113 identical=1
+LOAD glass q=3 size=960x544 triangles=3712 draws=99 world=26 quads=4.16
+LOAD glass q=2 size=960x544 triangles=10338 draws=118 world=41 quads=4.95
+LOAD glass q=1 size=736x416 triangles=7246 draws=115 world=41 quads=3.66
+LOAD glass q=0 size=576x320 triangles=3712 draws=100 world=26 quads=2.82
+Table glass light=0 draws=112 -> 100 identical=1
+Table glass light=1 draws=114 -> 102 identical=1
+Table glass light=2 draws=116 -> 104 identical=1
+Table glass light=3 draws=114 -> 102 identical=1
+Table glass light=4 draws=112 -> 100 identical=1
+LOAD skill q=3 size=480x272 triangles=4650 draws=131 world=28 quads=3.75
+LOAD skill q=2 size=480x272 triangles=12811 draws=220 world=53 quads=7.45
+LOAD skill q=1 size=480x272 triangles=9271 draws=216 world=53 quads=7.26
+LOAD skill q=0 size=480x272 triangles=4650 draws=131 world=28 quads=3.75
+Table skill light=0 draws=152 -> 131 identical=1
+Table skill light=1 draws=154 -> 133 identical=1
+Table skill light=2 draws=157 -> 136 identical=1
+Table skill light=3 draws=154 -> 133 identical=1
+Table skill light=4 draws=152 -> 131 identical=1
+LOAD toast q=3 size=960x544 triangles=4487 draws=85 world=25 quads=3.89
+LOAD toast q=2 size=960x544 triangles=12242 draws=114 world=50 quads=4.69
+LOAD toast q=1 size=736x416 triangles=8960 draws=111 world=50 quads=3.46
+LOAD toast q=0 size=576x320 triangles=4487 draws=86 world=25 quads=2.65
+LOAD sip q=3 size=576x320 triangles=4487 draws=89 world=25 quads=6.10
+LOAD sip q=2 size=960x544 triangles=12242 draws=118 world=50 quads=9.25
+LOAD sip q=1 size=736x416 triangles=8960 draws=114 world=50 quads=6.95
+LOAD sip q=0 size=576x320 triangles=4487 draws=89 world=25 quads=6.10
+LOAD score q=3 size=576x320 triangles=412 draws=61 world=3 quads=3.36
+LOAD score q=2 size=960x544 triangles=1508 draws=71 world=3 quads=12.39
+LOAD score q=1 size=736x416 triangles=832 draws=64 world=3 quads=7.22
+LOAD score q=0 size=576x320 triangles=412 draws=61 world=3 quads=3.36
+LOAD board q=3 size=960x544 triangles=412 draws=74 world=3 quads=3.98
+LOAD board q=2 size=960x544 triangles=1508 draws=78 world=3 quads=4.70
+LOAD board q=1 size=736x416 triangles=832 draws=75 world=3 quads=3.54
+LOAD board q=0 size=576x320 triangles=412 draws=75 world=3 quads=2.72
+LOAD discard q=3 size=960x544 triangles=4487 draws=104 world=25 quads=4.21
+LOAD discard q=2 size=960x544 triangles=12242 draws=133 world=50 quads=5.57
+LOAD discard q=1 size=736x416 triangles=8960 draws=130 world=50 quads=4.30
+LOAD discard q=0 size=576x320 triangles=4487 draws=105 world=25 quads=3.78
+Discard: two burns 105 draws, finished 103
+LOAD walk00 q=3 size=960x544 triangles=28526 draws=272 world=233 quads=1.53
+LOAD walk00 q=2 size=960x544 triangles=109148 draws=463 world=424 quads=1.53
+LOAD walk00 q=1 size=736x416 triangles=61994 draws=433 world=393 quads=2.00
+LOAD walk00 q=0 size=576x320 triangles=28526 draws=273 world=233 quads=1.71
+LOAD walk01 q=3 size=960x544 triangles=26356 draws=243 world=204 quads=1.53
+LOAD walk01 q=2 size=960x544 triangles=103358 draws=308 world=269 quads=1.53
+LOAD walk01 q=1 size=736x416 triangles=57014 draws=269 world=229 quads=2.00
+LOAD walk01 q=0 size=576x320 triangles=26356 draws=244 world=204 quads=1.71
+LOAD walk02 q=3 size=960x544 triangles=28646 draws=291 world=264 quads=1.50
+LOAD walk02 q=2 size=960x544 triangles=105185 draws=412 world=385 quads=1.50
+LOAD walk02 q=1 size=736x416 triangles=59172 draws=382 world=354 quads=1.98
+LOAD walk02 q=0 size=576x320 triangles=28646 draws=292 world=264 quads=1.68
+LOAD walk03 q=3 size=960x544 triangles=16586 draws=162 world=141 quads=1.50
+LOAD walk03 q=2 size=960x544 triangles=63185 draws=292 world=271 quads=1.50
+LOAD walk03 q=1 size=736x416 triangles=36719 draws=262 world=240 quads=1.98
+LOAD walk03 q=0 size=576x320 triangles=16586 draws=163 world=141 quads=1.68
+LOAD walk04 q=3 size=960x544 triangles=15755 draws=148 world=127 quads=1.50
+LOAD walk04 q=2 size=960x544 triangles=69197 draws=192 world=171 quads=1.50
+LOAD walk04 q=1 size=736x416 triangles=36674 draws=170 world=148 quads=1.98
+LOAD walk04 q=0 size=576x320 triangles=15755 draws=149 world=127 quads=1.68
+LOAD walk05 q=3 size=960x544 triangles=14764 draws=106 world=86 quads=1.50
+LOAD walk05 q=2 size=960x544 triangles=67538 draws=141 world=121 quads=1.50
+LOAD walk05 q=1 size=736x416 triangles=35561 draws=119 world=98 quads=1.98
+LOAD walk05 q=0 size=576x320 triangles=14764 draws=107 world=86 quads=1.68
+LOAD walk06 q=3 size=960x544 triangles=2345 draws=28 world=11 quads=1.50
+LOAD walk06 q=2 size=960x544 triangles=4882 draws=28 world=11 quads=1.50
+LOAD walk06 q=1 size=736x416 triangles=2804 draws=29 world=11 quads=1.98
+LOAD walk06 q=0 size=576x320 triangles=2345 draws=29 world=11 quads=1.68
+LOAD walk07 q=3 size=960x544 triangles=22360 draws=252 world=237 quads=1.50
+LOAD walk07 q=2 size=960x544 triangles=105911 draws=703 world=688 quads=1.50
+LOAD walk07 q=1 size=736x416 triangles=65138 draws=704 world=688 quads=1.98
+LOAD walk07 q=0 size=576x320 triangles=22360 draws=253 world=237 quads=1.68
+LOAD walk08 q=3 size=960x544 triangles=4351 draws=75 world=54 quads=3.50
+LOAD walk08 q=2 size=960x544 triangles=18052 draws=77 world=56 quads=3.50
+LOAD walk08 q=1 size=736x416 triangles=9468 draws=78 world=56 quads=3.15
+LOAD walk08 q=0 size=576x320 triangles=4351 draws=76 world=54 quads=2.39
+LOAD walk09 q=3 size=960x544 triangles=224 draws=24 world=7 quads=3.50
+LOAD walk09 q=2 size=960x544 triangles=1309 draws=28 world=11 quads=3.50
+LOAD walk09 q=1 size=736x416 triangles=721 draws=29 world=11 quads=3.15
+LOAD walk09 q=0 size=576x320 triangles=224 draws=25 world=7 quads=2.39
+Walk sample mean 10 views q=0 triangles=15991 submissions=161.1
+Walk sample mean 10 views q=1 triangles=36526 submissions=247.5
+Walk sample mean 10 views q=2 triangles=64776 submissions=264.4
+Walk sample mean 10 views q=3 triangles=15991 submissions=160.1
+Workload 153 frames, 0 errors
+Art high 21.1 MiB, misses art=0 text=0 audio=0
+Prepared 0 illustrations, unavailable glyphs 0
+Video frames: 0 prefetched, 7 immediate, 0 from prepared starts
+Short effects: 3 memory starts
+Audio prefetch 4 pages, 0 gaps
+Exit 0
+
+[portals]
+PGST Vita 0.9.22, check
+Host GL NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2
+Short effects: 37 cached, 338364 bytes in 0.97 ms
+Mouth and glass preload: 40 cels, 337933 bytes
+Content ready, 1442 text entries, 891 sounds, 85 clips
+Scene 62.5 MiB materials, 878 batches, counter 1, 162 ms
+Room 0 submissions 27738 -> 26280
+Room 1 submissions 19445 -> 13188
+Room 2 submissions 31621 -> 22881
+Portals 684 cameras, peak RGB mean=0.0118, max pixels >12 = 149 view 242, 0 discrepancies
+Art high 7.6 MiB, misses art=0 text=0 audio=0
+Prepared 0 illustrations, unavailable glyphs 0
+Video frames: 0 prefetched, 0 immediate, 0 from prepared starts
+Short effects: 22 memory starts
+Audio prefetch 2 pages, 0 gaps
+Exit 0
+
+[reuse]
+PGST Vita 0.9.22, check
+Host GL NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2
+Short effects: 37 cached, 338364 bytes in 0.97 ms
+Mouth and glass preload: 40 cels, 337933 bytes
+Content ready, 1442 text entries, 891 sounds, 85 clips
+Scene 62.5 MiB materials, 878 batches, counter 1, 174 ms
+Backdrop reuse: 490 samples, 287 hits, submissions 51486 -> 39253
+Art high 23.1 MiB, misses art=0 text=0 audio=0
+Prepared 0 illustrations, unavailable glyphs 0
+Video frames: 0 prefetched, 20 immediate, 0 from prepared starts
+Short effects: 0 memory starts
+Audio prefetch 2 pages, 0 gaps
+Exit 0
+
+[focus]
+PGST Vita 0.9.22, check
+Host GL NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2
+Short effects: 37 cached, 338364 bytes in 1.32 ms
+Mouth and glass preload: 40 cels, 337933 bytes
+Content ready, 1442 text entries, 891 sounds, 85 clips
+Scene 62.5 MiB materials, 878 batches, counter 1, 157 ms
+Focus id=1 rate=60 held=13 draws=5538 -> 4147 worst mean=0.00036
+Focus id=2 rate=60 held=23 draws=5549 -> 3042 worst mean=0.00769
+Focus id=3 rate=60 held=24 draws=5712 -> 3024 worst mean=0.01050
+Focus id=4 rate=60 held=24 draws=5586 -> 2970 worst mean=0.00992
+Focus id=5 rate=60 held=24 draws=5628 -> 2988 worst mean=0.48296
+Focus id=6 rate=40 held=17 draws=5586 -> 3733 worst mean=0.00537
+Focus id=7 rate=30 held=9 draws=5711 -> 4703 worst mean=0.02035
+Focus id=8 rate=23 held=0 draws=5586 -> 5586 worst mean=0.00000
+Focus id=10 rate=60 held=0 draws=9144 -> 9144 worst mean=0.00000
+Focus id=1 rate=60 held=0 draws=5597 -> 5597 worst mean=0.00000
+Focus 420 frames, held 134, submissions 59637 -> 44934, peak 0.48296/255, channels over 24 at worst 2269
+Art high 14.7 MiB, misses art=0 text=0 audio=0
+Prepared 0 illustrations, unavailable glyphs 0
+Video frames: 0 prefetched, 282 immediate, 0 from prepared starts
+Short effects: 0 memory starts
+Audio prefetch 2 pages, 0 gaps
+Exit 0
+
+[films]
+PGST Vita 0.9.22, check
+Host GL NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2
+Short effects: 37 cached, 338364 bytes in 1.24 ms
+Mouth and glass preload: 40 cels, 337933 bytes
+Content ready, 1442 text entries, 891 sounds, 85 clips
+Film T_PLAYER_BELL_A fragments 57.8%
+Film T_PLAYER_BLOODVOMIT_A fragments 85.3%
+Film T_PLAYER_COINTOSS_A_01 fragments 44.2%
+Film T_PLAYER_DOPING_A fragments 46.0%
+Film T_PLAYER_HAMMER_A fragments 39.7%
+Film T_PLAYER_ICEPICK_A fragments 55.4%
+Film T_PLAYER_LIGHTER_A fragments 49.5%
+Film T_PLAYER_PRAY_A fragments 81.5%
+Film T_PLAYER_PRAY_SOUL_A fragments 47.2%
+Film T_PLAYER_PUKEYKISS_A fragments 89.8%
+Film T_PLAYER_RESETSHOT_A fragments 46.3%
+Film T_PLAYER_TWOHAND_A fragments 50.8%
+Films 764 samples, 514 trimmed, coverage 64.85%, max mean=0.005211 peak=2, 0 failures
+Art high 4.3 MiB, misses art=0 text=0 audio=0
+Prepared 0 illustrations, unavailable glyphs 0
+Video frames: 0 prefetched, 764 immediate, 0 from prepared starts
+Short effects: 0 memory starts
+Audio prefetch 0 pages, 0 gaps
+Exit 0
+
+[visibility]
+Host GL NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2
+Visibility: 8640 views including camera cache, 47526 interactive batches kept, 717628 -> 650883 batches, 128337281 -> 118018357 triangles
+Prop culling: 4753 offscreen parts, 484 full brass triangles, aligned silhouettes
+
+[roam]
+PGST Vita 0.9.22, check
+Host GL NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2
+Short effects: 37 cached, 338364 bytes in 1.18 ms
+Mouth and glass preload: 40 cels, 337933 bytes
+Content ready, 1442 text entries, 891 sounds, 85 clips
+Scene 62.5 MiB materials, 878 batches, counter 1, 165 ms
+Target 01 room=0 kind=1 slot=-1 交谈 at 7.0,-150.0,153.0 walked=27.0 cm frames=20 maxStep=3.49 cm PASS
+Target 02 room=0 kind=14 slot=-1 白银之魂 at -8.0,106.0,230.0 walked=54.9 cm frames=88 maxStep=3.77 cm PASS
+Target 03 room=0 kind=15 slot=0 傲慢之魂Ⅰ at -283.2,-100.1,200.0 walked=258.2 cm frames=81 maxStep=3.77 cm PASS
+Target 04 room=0 kind=15 slot=1 怠惰之魂Ⅰ at -260.0,106.0,240.0 walked=261.4 cm frames=144 maxStep=3.77 cm PASS
+Target 05 room=0 kind=15 slot=2 色欲之魂Ⅰ at 274.2,-398.6,162.0 walked=744.2 cm frames=240 maxStep=3.77 cm PASS
+Target 06 room=0 kind=15 slot=3 愤怒之魂Ⅰ at 347.0,106.0,187.6 walked=336.8 cm frames=162 maxStep=3.77 cm PASS
+Target 07 room=0 kind=15 slot=4 贪婪之魂Ⅰ at -283.0,-99.8,55.3 walked=247.0 cm frames=97 maxStep=3.77 cm PASS
+Target 08 room=0 kind=15 slot=5 嫉妒之魂Ⅰ at -96.7,-128.6,148.3 walked=102.6 cm frames=42 maxStep=3.77 cm PASS
+Target 09 room=0 kind=16 slot=-1 笔记 at 310.1,-149.4,163.0 walked=788.2 cm frames=291 maxStep=3.77 cm PASS
+Target 10 room=0 kind=7 slot=-1 丰饶女神 at 340.0,-487.7,218.0 walked=779.9 cm frames=232 maxStep=3.77 cm PASS
+Target 11 room=0 kind=3 slot=-1 厕所 at -425.3,25.1,117.0 walked=307.1 cm frames=122 maxStep=3.77 cm PASS
+Target 12 room=0 kind=5 slot=-1 梵的房间 at -222.8,-298.7,117.0 walked=1189.3 cm frames=384 maxStep=3.77 cm PASS
+Target 13 room=0 kind=2 slot=-1 酒吧入口 at 690.0,-115.0,110.0 walked=594.1 cm frames=184 maxStep=3.77 cm PASS
+Target 14 room=1 kind=4 slot=-1 打开门，走上楼梯 at -1360.3,-504.8,-435.0 walked=85.3 cm frames=90 maxStep=3.77 cm PASS
+Target 15 room=1 kind=14 slot=-1 受诅咒之魂Ⅰ at -1468.9,-605.5,-425.0 walked=24.9 cm frames=40 maxStep=3.41 cm PASS
+Target 16 room=1 kind=7 slot=-1 腐败 at -1298.9,-604.9,-412.0 walked=75.7 cm frames=68 maxStep=3.77 cm PASS
+Target 17 room=2 kind=6 slot=-1 返回酒吧 at -279.0,-331.6,117.0 walked=65.4 cm frames=70 maxStep=3.77 cm PASS
+Target 18 room=2 kind=13 slot=-1 梵·醺儿 at -557.0,-307.0,136.0 walked=227.9 cm frames=131 maxStep=3.77 cm PASS
+Target 19 room=2 kind=7 slot=-1 酒魔 at -790.5,-441.1,190.0 walked=382.5 cm frames=154 maxStep=3.77 cm PASS
+Target 20 room=2 kind=12 slot=-1 梵·醺儿的笔记 at -755.9,-403.8,81.6 walked=330.4 cm frames=137 maxStep=3.77 cm PASS
+Target 21 room=2 kind=9 slot=-1 房间里的资料 at -711.9,-369.4,81.6 walked=329.1 cm frames=148 maxStep=3.77 cm PASS
+Target 22 room=0 kind=11 slot=-1 换个气氛 at -283.2,-100.1,200.0 walked=243.9 cm frames=80 maxStep=3.77 cm PASS
+Target 23 room=0 kind=10 slot=-1 黑兔子 at -135.0,-128.0,146.0 walked=152.6 cm frames=57 maxStep=3.77 cm PASS
+Target 24 room=0 kind=10 slot=-1 黑兔子 at -298.0,-136.0,45.0 walked=300.7 cm frames=111 maxStep=3.77 cm PASS
+Target 25 room=0 kind=10 slot=-1 黑兔子 at -250.0,-245.0,26.0 walked=1182.2 cm frames=395 maxStep=3.77 cm PASS
+Target 26 room=0 kind=10 slot=-1 黑兔子 at 120.0,-215.0,26.0 walked=902.9 cm frames=335 maxStep=3.77 cm PASS
+Target 27 room=0 kind=10 slot=-1 黑兔子 at 469.0,-449.0,132.0 walked=775.5 cm frames=240 maxStep=3.77 cm PASS
+Target 28 room=1 kind=10 slot=-1 黑兔子 at -1455.7,-507.8,-535.0 walked=54.9 cm frames=86 maxStep=3.77 cm PASS
+Target 29 room=2 kind=10 slot=-1 黑兔子 at -726.8,-445.9,103.0 walked=391.0 cm frames=165 maxStep=3.77 cm PASS
+Target 30 room=0 kind=10 slot=-1 黑兔子 at 348.0,-418.0,103.0 walked=734.1 cm frames=231 maxStep=3.77 cm PASS
+Roam 30 targets including 8 rabbit locations: walked=11949.8 cm frames=4625 errors=0
+Art high 11.6 MiB, misses art=0 text=0 audio=0
+Prepared 0 illustrations, unavailable glyphs 0
+Video frames: 0 prefetched, 0 immediate, 0 from prepared starts
+Short effects: 97 memory starts
+Audio prefetch 10 pages, 0 gaps
+Exit 0
+
+[motion]
+PGST Vita 0.9.22, check
+Host GL NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2
+Short effects: 37 cached, 338364 bytes in 1.32 ms
+Mouth and glass preload: 40 cels, 337933 bytes
+Content ready, 1442 text entries, 891 sounds, 85 clips
+Scene 62.5 MiB materials, 878 batches, counter 1, 166 ms
+Battle dialogue: 139 different original lines, 35 groups, 9 scripts
+Checked 94 actor rows at both alcohol limits, including challenge tenth rounds
+Tabletop motion: all ten actions, 12 cut-in combinations, 12 bottles, eight illustrated rules
+Tour motion: waving hand, candle extinction, smoke and 22 soul offers
+Bar talk: 200 voiced lines, 12 poses, 400 mouth samples, 80 negative checks
+Motion audit: 5322 rendered frames, 0 failures
+Art high 54.0 MiB, misses art=0 text=0 audio=0
+Prepared 0 illustrations, unavailable glyphs 0
+Video frames: 0 prefetched, 1036 immediate, 0 from prepared starts
+Short effects: 96 memory starts
+Audio prefetch 302 pages, 0 gaps
+Exit 0
+
+[lipcheck]
+PGST Vita 0.9.22, check
+Host GL NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2
+Short effects: 37 cached, 338364 bytes in 1.37 ms
+Mouth and glass preload: 40 cels, 337933 bytes
+Content ready, 1442 text entries, 891 sounds, 85 clips
+Lip comparison: 24 pairs with matched actor frame and mouth pose
+Journey finished, 142 rendered, 1328 ms, 0 assertions failed
+Art high 7.8 MiB, misses art=0 text=0 audio=0
+Prepared 0 illustrations, unavailable glyphs 0
+Video frames: 0 prefetched, 15 immediate, 0 from prepared starts
+Short effects: 0 memory starts
+Audio prefetch 0 pages, 0 gaps
+Exit 0
+
+[transitions]
+PGST Vita 0.9.22, check
+Host GL NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2
+Short effects: 37 cached, 338364 bytes in 1.43 ms
+Mouth and glass preload: 40 cels, 337933 bytes
+Content ready, 1442 text entries, 891 sounds, 85 clips
+Scene 62.5 MiB materials, 878 batches, counter 1, 165 ms
+Room binding: 5 partial starts, 878 batches, 0 errors
+FRAME n=1 story=0 cue=0 age=1 step 0.0 draw 0.0 present 328.2 total 328.2
+Transition story=0 cue=0 T_EVENT_000_020 2e98414e wait_frames=0 peak_ms=328.18
+Transition story=0 cue=1 T_EVENT_000_020 2e98414e wait_frames=0 peak_ms=7.36
+Transition story=0 cue=2 T_EVENT_000_040 2a893078 wait_frames=0 peak_ms=9.31
+Transition story=0 cue=3 T_EVENT_000_050 308b7881 wait_frames=0 peak_ms=7.64
+Transition story=0 cue=4 entry-light 1a5d31fe wait_frames=0 peak_ms=24.29
+Transition story=0 cue=5 wave a9f017d4 wait_frames=0 peak_ms=7.92
+Transition story=1 cue=0 T_FAM_BOW_A 7929dcb7 wait_frames=0 peak_ms=28.81
+Transition story=1 cue=1  811c9dc5 wait_frames=0 peak_ms=20.55
+Transition story=1 cue=2 first 4881d841 wait_frames=0 peak_ms=10.53
+Transition story=1 cue=3 T_FAM_CHEERS_A_TYPEA f0b1c8f3 wait_frames=0 peak_ms=9.28
+Transition story=1 cue=4 T_FAM_DRINK_A_TYPEA_01 1454e9fd wait_frames=0 peak_ms=10.86
+Transition story=1 cue=5 T_EVENT_000_080 b27f7934 wait_frames=0 peak_ms=8.36
+Transition story=1 cue=6 T_EVENT_010_090 1422a444 wait_frames=0 peak_ms=7.46
+Transition story=1 cue=7 T_EVENT_010_090 1422a444 wait_frames=0 peak_ms=7.72
+Transition story=1 cue=8 T_EVENT_010_090 1422a444 wait_frames=0 peak_ms=7.62
+Transition story=1 cue=9 T_EVENT_010_090 1422a444 wait_frames=0 peak_ms=7.62
+Transition story=1 cue=10 T_EVENT_010_090 1422a444 wait_frames=0 peak_ms=7.42
+Transition story=1 cue=11 T_EVENT_000_100 22678267 wait_frames=0 peak_ms=7.59
+Transition story=1 cue=12 T_EVENT_000_100 22678267 wait_frames=0 peak_ms=7.63
+Transition story=2 cue=0 T_EVENT_000_120 1662f255 wait_frames=0 peak_ms=7.39
+Transition story=2 cue=1 T_EVENT_000_120 1662f255 wait_frames=0 peak_ms=7.24
+Transition story=2 cue=2 T_EVENT_000_120 1662f255 wait_frames=0 peak_ms=7.27
+Transition story=14 cue=0 black 568f4ba4 wait_frames=0 peak_ms=7.30
+Transition story=14 cue=1 black 568f4ba4 wait_frames=0 peak_ms=7.48
+Transition story=14 cue=2 T_EVENT_040_010 1c53df21 wait_frames=0 peak_ms=7.63
+Transition story=14 cue=3 T_EVENT_040_010 1c53df21 wait_frames=0 peak_ms=7.45
+Transition story=14 cue=4 T_EVENT_040_020 2256272a wait_frames=0 peak_ms=7.57
+Transition story=14 cue=5 T_EVENT_040_030 08583cd3 wait_frames=0 peak_ms=7.59
+Transition story=14 cue=6 T_EVENT_040_040 8e5b4e5c wait_frames=0 peak_ms=8.45
+Transition story=14 cue=7 black 568f4ba4 wait_frames=0 peak_ms=7.48
+Transition story=14 cue=8 black 568f4ba4 wait_frames=0 peak_ms=7.40
+Transition story=14 cue=9 lust-soul 94af3f2b wait_frames=0 peak_ms=7.43
+Transition story=14 cue=10 lust-tip 79f33acd wait_frames=0 peak_ms=7.77
+Transition story=47 cue=0 T_EVENT_030_010 d5ef84be wait_frames=0 peak_ms=7.69
+Transition story=47 cue=1 T_EVENT_030_010 d5ef84be wait_frames=0 peak_ms=8.07
+Transition story=47 cue=2 T_EVENT_030_020 cfed3cb5 wait_frames=0 peak_ms=7.53
+Transition story=47 cue=3 T_EVENT_030_020 cfed3cb5 wait_frames=0 peak_ms=7.18
+Transition story=47 cue=4 black 568f4ba4 wait_frames=0 peak_ms=7.46
+Transition story=47 cue=5 T_PRERENDER_CORRIDO dffa3622 wait_frames=0 peak_ms=7.32
+Transition story=47 cue=6 T_PRERENDER_TITLE 730c1be8 wait_frames=0 peak_ms=7.41
+Transition story=47 cue=7 black 568f4ba4 wait_frames=0 peak_ms=7.83
+Transition story=47 cue=8 T_EVENT_030_030 c9eaf4ac wait_frames=0 peak_ms=9.59
+Transition story=47 cue=9 T_EVENT_030_040 c3e8aca3 wait_frames=0 peak_ms=7.59
+Transition story=47 cue=10 T_EVENT_030_050 5de5cd7a wait_frames=0 peak_ms=9.49
+Transition story=47 cue=11 T_EVENT_030_060 57e38571 wait_frames=0 peak_ms=7.77
+Transition story=48 cue=0 T_EVENT_030_020 cfed3cb5 wait_frames=0 peak_ms=7.50
+Transition story=48 cue=1 T_EVENT_030_020 cfed3cb5 wait_frames=0 peak_ms=7.29
+Transition story=48 cue=2 black 568f4ba4 wait_frames=0 peak_ms=7.44
+Transition story=48 cue=3 black 568f4ba4 wait_frames=0 peak_ms=7.21
+Transition story=48 cue=4 T_PLAYER_BLOODVOMIT_A e5f7b2b9 wait_frames=0 peak_ms=7.65
+Transition story=48 cue=5 T_PLAYER_BLOODVOMIT_A e5f7b2b9 wait_frames=0 peak_ms=7.43
+Transition story=48 cue=6 frozen-corridor 234238a4 wait_frames=0 peak_ms=7.40
+Transition story=48 cue=7 T_EVENT_030_020 cfed3cb5 wait_frames=0 peak_ms=8.39
+Transition story=48 cue=8 T_EVENT_030_020 cfed3cb5 wait_frames=0 peak_ms=7.19
+Transition story=48 cue=9 T_EVENT_030_020 cfed3cb5 wait_frames=0 peak_ms=7.47
+Transition story=48 cue=10 T_EVENT_030_020 cfed3cb5 wait_frames=0 peak_ms=7.13
+Transition story=48 cue=11 T_PRERENDER_PUKEY_CORRIDO b58dc05b wait_frames=0 peak_ms=7.39
+Transition story=48 cue=12 T_PRERENDER_PUKEY_CORRIDO b58dc05b wait_frames=0 peak_ms=30.91
+Transition story=48 cue=13 T_PRERENDER_PUKEY_CORRIDO b58dc05b wait_frames=0 peak_ms=22.50
+Transition story=53 cue=0 keys f94a08cd wait_frames=0 peak_ms=9.32
+Transition story=53 cue=1 seal-white e5553d10 wait_frames=0 peak_ms=7.51
+Transition story=53 cue=2 seal-noise 3f5ad6e3 wait_frames=0 peak_ms=7.35
+Transition story=53 cue=3 T_EVENT_050_030 748a063a wait_frames=0 peak_ms=7.99
+Transition story=53 cue=4 T_EVENT_050_040 e6917575 wait_frames=0 peak_ms=7.80
+Transition story=53 cue=5 T_EVENT_050_060 7296cf07 wait_frames=0 peak_ms=7.24
+Transition story=53 cue=6 T_EVENT_050_070 ec93bd7e wait_frames=0 peak_ms=8.03
+Transition story=53 cue=7 T_EVENT_050_070 ec93bd7e wait_frames=0 peak_ms=7.75
+Transition story=53 cue=8 T_EVENT_050_080 5e741d49 wait_frames=0 peak_ms=11.31
+Transition story=54 cue=0  811c9dc5 wait_frames=0 peak_ms=7.59
+Transition story=54 cue=1 black 568f4ba4 wait_frames=0 peak_ms=7.24
+Transition story=54 cue=2 pain 88446d95 wait_frames=0 peak_ms=7.53
+Transition story=54 cue=3 pain 88446d95 wait_frames=0 peak_ms=7.64
+Transition story=54 cue=4 pain 88446d95 wait_frames=0 peak_ms=7.37
+Transition story=54 cue=5 pain 88446d95 wait_frames=0 peak_ms=7.30
+Transition story=54 cue=6 T_EVENT_060_020 d82df418 wait_frames=0 peak_ms=7.88
+Transition story=54 cue=7 T_EVENT_060_010 4a356353 wait_frames=0 peak_ms=7.27
+Transition story=54 cue=8 T_EVENT_060_030 5e3105a1 wait_frames=0 peak_ms=7.45
+Transition story=54 cue=9 black 568f4ba4 wait_frames=0 peak_ms=7.37
+Transition story=0 cue=0 T_EVENT_000_020 2e98414e wait_frames=0 peak_ms=7.59
+Transition story=0 cue=1 T_EVENT_000_020 2e98414e wait_frames=0 peak_ms=7.36
+Transition story=0 cue=2 T_EVENT_000_040 2a893078 wait_frames=0 peak_ms=9.18
+Transition story=0 cue=3 T_EVENT_000_050 308b7881 wait_frames=0 peak_ms=8.10
+Transition story=0 cue=4 entry-light 1a5d31fe wait_frames=0 peak_ms=10.79
+Transition story=0 cue=5 wave a9f017d4 wait_frames=0 peak_ms=7.78
+Transition story=1 cue=0 T_FAM_BOW_A 7929dcb7 wait_frames=0 peak_ms=8.98
+Transition story=1 cue=1  811c9dc5 wait_frames=0 peak_ms=9.85
+Transition story=1 cue=2 first 4881d841 wait_frames=0 peak_ms=9.07
+Transition story=1 cue=3 T_FAM_CHEERS_A_TYPEA f0b1c8f3 wait_frames=0 peak_ms=10.25
+Transition story=1 cue=4 T_FAM_DRINK_A_TYPEA_01 1454e9fd wait_frames=0 peak_ms=9.57
+Transition story=1 cue=5 T_EVENT_000_080 b27f7934 wait_frames=0 peak_ms=11.46
+Transition story=1 cue=6 T_EVENT_010_090 1422a444 wait_frames=0 peak_ms=7.84
+Transition story=1 cue=7 T_EVENT_010_090 1422a444 wait_frames=0 peak_ms=7.73
+Transition story=1 cue=8 T_EVENT_010_090 1422a444 wait_frames=0 peak_ms=7.48
+Transition story=1 cue=9 T_EVENT_010_090 1422a444 wait_frames=0 peak_ms=7.42
+Transition story=1 cue=10 T_EVENT_010_090 1422a444 wait_frames=0 peak_ms=7.64
+Transition story=1 cue=11 T_EVENT_000_100 22678267 wait_frames=0 peak_ms=10.07
+Transition story=1 cue=12 T_EVENT_000_100 22678267 wait_frames=0 peak_ms=7.41
+Score take pair:judgeB grade=4 before=0 after=1 foreground=0 peak=34.46
+Score take pair:judgeA grade=1 before=0 after=1 foreground=0 peak=8.86
+Score take pair:judgeB grade=1 before=26 after=27 foreground=0 peak=9.04
+Score take pair:judgeC grade=2 before=40 after=41 foreground=0 peak=8.79
+Score take pair:idle grade=4 before=5 after=6 foreground=0 peak=9.09
+Score take T_FAM_RESULT_A_TYPEA_02 grade=4 before=0 after=1 foreground=0 peak=10.48
+Score checks frames=300 >33ms=1 >50ms=0 peak=34.46 foreground=0
+Reaction take=0 tier=1 frames=50 dialogue=22 >33ms=0 >50ms=0 peak=26.46 foreground=0
+Reaction take=1 tier=2 frames=50 dialogue=22 >33ms=0 >50ms=0 peak=9.98 foreground=0
+Reaction take=2 tier=1 frames=49 dialogue=22 >33ms=0 >50ms=0 peak=11.60 foreground=0
+Reaction take=3 tier=2 frames=50 dialogue=22 >33ms=0 >50ms=0 peak=10.93 foreground=0
+Reaction take=4 tier=1 frames=50 dialogue=22 >33ms=0 >50ms=0 peak=10.56 foreground=0
+Search details frames=360 offer=88 bar=72 >33ms=0 >50ms=0 peak=30.63 max_draws=418 max_tris=56213
+TRANSITIONS frames=3372 wall=23.75 >33ms=2 >50ms=1 worst_ms=328.18 missing=0
+Art high 51.6 MiB, misses art=0 text=0 audio=0
+Prepared 0 illustrations, unavailable glyphs 0
+Video frames: 0 prefetched, 157 immediate, 0 from prepared starts
+Short effects: 48 memory starts
+Audio prefetch 128 pages, 0 gaps
+Exit 0

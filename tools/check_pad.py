@@ -27,6 +27,8 @@ def verify(folder):
         assert not mask.any(),(a,b,int(mask.sum()),np.argwhere(mask)[:5])
         print(a,b,'active pixels',hits,'outside controls',int(mask.sum()))
 
+    if (folder/'input-side-on.ppm').is_file():
+        change('input-side-on','input-side-off',(200,253,24,24))
     change('ref-bottles','pad-bottle-off',(800,251,29,29),(590,307,28,27),(56,412,30,30),(803,424,30,30))
     change('pad-rule-on','pad-rule-off',(800,251,29,29),(821,397,30,30),(55,402,30,30))
     change('pad-rule-on','pad-rule-swap',(825,401,22,22))
@@ -43,9 +45,9 @@ def verify(folder):
         assert (diff>32).sum()>=60 and (diff< -32).sum()<45,(name,x,y,blue)
     for default,swapped,x,y in [('pad-rule-on','pad-rule-swap',835,411),
                                 ('ref-glass','pad-glass-swap',453,479)]:
-        face(default,x,y,True)
-        face(swapped,x,y,False)
-    face('pad-bottle-on',817,438,True)
+        face(default,x,y,False)
+        face(swapped,x,y,True)
+    face('pad-bottle-on',817,438,False)
     print('Inline pad icons verified in seven pairs. Confirm colour follows the button swap.')
 
 if __name__=='__main__':

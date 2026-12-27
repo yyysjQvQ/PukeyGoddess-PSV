@@ -1,0 +1,52 @@
+159 PGST Vita 0.9.18, check
+230 Solid material program available
+232 GXM fenced, pool=1048576, GPU=222 MHz, xbar=166 MHz
+570 Battle lens 576x320, GXM render target, dedicated=1 opaque=1
+634 Short effects: 37 cached, 338364 bytes in 5.20 ms
+684 Mouth and glass preload: 30 cels, 270055 bytes
+842 Content ready, 1442 text entries, 891 sounds, 85 clips
+881 Mouth and glass preload: 30 cels, 270055 bytes
+1125 Small art: 150 / 150 mouth and shuffle images ready with file detached
+1386 Movie preload: 46 surfaces, 37.09 MiB
+3355 Scene 62.5 MiB materials, 878 batches, counter 1, 2171 ms
+3356 Prefetch test ready
+3357 Cache warmup 60
+4230 Cache baseline 60, 154 images
+4253 Cache replay entry-light frames=30
+4798 Cache replay wave frames=150
+7299 Cache wave hz=60 seen=28/28 synchronous=0 total=154 prepared=29
+7304 Cache replay pair:event0 frames=60
+8330 Cache replay pair:event1 frames=60
+9330 Cache replay pair:event2 frames=90
+10833 Cache story hz=60 seen=16/16 synchronous=0 total=17 prepared=45
+10837 Cache replay soul-drink frames=60
+11830 Cache replay soul-rank frames=30
+12331 Cache card hz=60 seen=4/4 synchronous=0 total=1 prepared=49
+14331 Cache spirit hz=60 seen=8/8 synchronous=0 total=5 prepared=57
+15347 Cache deal hz=60 seen=2/2 synchronous=0 total=2 prepared=59
+15347 Cache cold reset after first run
+15594 Cache warmup 30
+16364 Cache baseline 30, 154 images
+16365 Cache replay entry-light frames=15
+16868 Cache replay wave frames=75
+19403 Cache wave hz=30 seen=28/28 synchronous=0 total=154 prepared=88
+19403 Cache replay pair:event0 frames=30
+20423 Cache replay pair:event1 frames=30
+21441 Cache replay pair:event2 frames=45
+22957 Cache story hz=30 seen=16/16 synchronous=0 total=17 prepared=104
+22957 Cache replay soul-drink frames=30
+23969 Cache replay soul-rank frames=15
+24475 Cache card hz=30 seen=4/4 synchronous=0 total=1 prepared=108
+26503 Cache spirit hz=30 seen=8/8 synchronous=0 total=5 prepared=116
+27516 Cache deal hz=30 seen=2/2 synchronous=0 total=2 prepared=118
+27517 PREFETCH errors=0
+27517 Art high 49.8 MiB, misses art=0 text=0 audio=0
+27518 Prepared 118 illustrations, unavailable glyphs 0
+27518 Video frames: 0 prefetched, 0 immediate, 2 from prepared starts
+27518 Movie lighting: 0 prepared, 2 immediate
+27527 Prepared sound starts 7, used 8
+27527 Short effects: 10 memory starts
+27748 Resident graphics memory peak=25165824 left=0
+27748 GXM finished frames=990 passes=1260 poolMax=24608 skips=0
+27777 Audio prefetch 72 pages, 0 gaps
+27777 Exit 0

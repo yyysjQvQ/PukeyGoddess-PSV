@@ -7,12 +7,13 @@ struct FrameLog {
  Sample last{},worst{};
  u64 first=0,previous=0,work=0,wait=0,queue=0;
  unsigned count=0,tardy=0,peakUs=0,peakDraws=0,peakPool=0,intervals[201]{};
- int prevCap=0;
- void add(u64 begin,u64 end,int cap,const volatile gpu::FrameTrace& state){
+ int prevCap=0,prevQuality=-1;
+ u32 firstReused=0;
+ void add(u64 begin,u64 end,int cap,const volatile gpu::FrameTrace& state,int level,u32 reused){
   const auto cost=gpu::frameCost();
-  if(cap!=prevCap||begin<previous){
-   *this={};first=begin;prevCap=cap;
-   log("Limit %d fps, screen=%u",cap,state.screen);
+  if(cap!=prevCap||level!=prevQuality||begin<previous){
+   *this={};first=begin;prevCap=cap;prevQuality=level;firstReused=reused;
+   log("Limit %d fps, quality=%d screen=%u",cap,level,state.screen);
   }else{
    // Record the preceding frame including its wait for the next input.
    // Keep the sample at a window boundary as the next window's first.
@@ -26,11 +27,12 @@ struct FrameLog {
     unsigned p95=0,n=0;
     while(p95<200&&(n+=intervals[p95])*100<count*95)++p95;
     const double unit=.001/count;
-    log("Perf cap=%d fps=%.2f frames=%u p95_ms=%u max_ms=%.1f late=%u main_ms=%.2f gfx_wait_ms=%.2f flip_wait_ms=%.2f drawMax=%u poolMax=%u skips=%u screen=%u phase=%u gpuMHz=%d slow_screen=%u slow_layer=%u slow_phase=%u slow_lens=%u slow_main_ms=%.2f slow_gfx_ms=%.2f slow_flip_ms=%.2f",
+    log("Perf cap=%d fps=%.2f frames=%u p95_ms=%u max_ms=%.1f late=%u main_ms=%.2f gfx_wait_ms=%.2f flip_wait_ms=%.2f drawMax=%u poolMax=%u skips=%u screen=%u phase=%u gpuMHz=%d slow_screen=%u slow_layer=%u slow_phase=%u slow_lens=%u slow_main_ms=%.2f slow_gfx_ms=%.2f slow_flip_ms=%.2f quality=%d sceneW=%d sceneH=%d reused=%u",
         cap,count*1000000./double(begin-first),count,p95,peakUs*.001,tardy,
         work*unit,wait*unit,queue*unit,peakDraws,peakPool,cost.skips,last.screen,last.phase,scePowerGetGpuClockFrequency(),
-        worst.screen,worst.layer,worst.phase,worst.lens,worst.main*.001,worst.gfx*.001,worst.flip*.001);
-    *this={};first=begin;prevCap=cap;
+        worst.screen,worst.layer,worst.phase,worst.lens,worst.main*.001,worst.gfx*.001,worst.flip*.001,level,
+        level==DevicePrefs::directPreset?W:gpu::targetSize().w,level==DevicePrefs::directPreset?H:gpu::targetSize().h,reused-firstReused);
+    *this={};first=begin;prevCap=cap;prevQuality=level;firstReused=reused;
    }
   }
   previous=begin;
@@ -39,4 +41,3 @@ struct FrameLog {
   last={state.screen,state.layer,state.phase,state.lens,cost.draws,state.used,main,cost.renderWait,cost.displayWait};
  }
 };
-

@@ -478,12 +478,31 @@ inline void Rig::walkTest(){
  render("pause-souls");input(Right);input(Right);
  check(g.pauseSoul==1&&g.layer==Layer::Pause,"switch soul details");render("pause-soul-read");
  input(Start);check(g.layer==Layer::None&&g.screen==Screen::Explore,"close and walk");
- g.title();g.overlay(Layer::Settings);g.row=10;g.t=1;g.transition=0;render("colour-settings");
+ g.title();g.overlay(Layer::Settings);g.row=6;g.t=1;g.transition=0;render("colour-settings");
 }
 #ifdef PGST_VIDEO_TEST
 int verifyVideo(Paint& paint);
 #endif
+}
+#if !defined(__vita__) || defined(PGST_LOCALES)
+#include "locales.hpp"
+#ifndef __vita__
+#include "workload.hpp"
+#endif
+#endif
+namespace pg {
 static int journey(Game&g,int argc,char**argv){
+#if defined(PGST_LOCALES)
+ return verifyDevice(g);
+#elif !defined(__vita__)
+ if(argc>1&&strcmp(argv[1],"--locales")==0)return verifyDevice(g);
+ if(argc>1&&strcmp(argv[1],"--reuse")==0)return checkReuse(g);
+ if(argc>1&&strcmp(argv[1],"--portals")==0)return portalSweep(g);
+ if(argc>1&&strcmp(argv[1],"--workload")==0)return workload(g);
+ if(argc>1&&strcmp(argv[1],"--films")==0)return checkFilms(g);
+ if(argc>1&&strcmp(argv[1],"--cardlight")==0)return checkCardLight(g);
+ if(argc>1&&strcmp(argv[1],"--focus")==0)return checkFocus(g);
+#endif
 #ifdef PGST_PREFETCH_TEST
  return checkPrefetch(g);
 #endif

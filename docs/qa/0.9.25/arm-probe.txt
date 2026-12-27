@@ -1,0 +1,39 @@
+422 Starting scene probe
+547 Solid material program available
+550 GXM fenced, pool=1048576, GPU=222 MHz, xbar=166 MHz
+558 GPU ready
+1463 Battle lens 960x544, GXM render target, dedicated=1 opaque=1
+4321 Movie preload: 46 surfaces, 37.09 MiB
+7035 Scene 62.5 MiB materials, 878 batches, counter 1, 5136 ms
+7038 Font textures: 4 single channel, 5996544 bytes
+7503 Mouth and glass preload: 40 cels, 337933 bytes
+8045 Mask textures: 6 exact, 522304 pixels, 522304 bytes instead of 2089216
+8046 Scene ready
+8063 Battle lens 576x320, GXM render target, dedicated=1 opaque=1
+8153 Frame 0, draws 153, meshes 12306
+8376 Battle lens 736x416, GXM render target, dedicated=1 opaque=1
+8606 Battle lens 960x544, GXM render target, dedicated=1 opaque=1
+8891 Battle lens 576x320, GXM render target, dedicated=1 opaque=1
+9051 Frame 30, draws 153, meshes 12306
+10389 Battle lens 736x416, GXM render target, dedicated=1 opaque=1
+12012 Battle lens 960x544, GXM render target, dedicated=1 opaque=1
+14666 Battle lens 576x320, GXM render target, dedicated=1 opaque=1
+14812 Frame 60, draws 153, meshes 12306
+16231 Battle lens 736x416, GXM render target, dedicated=1 opaque=1
+17998 Battle lens 960x544, GXM render target, dedicated=1 opaque=1
+20117 Battle lens 576x320, GXM render target, dedicated=1 opaque=1
+20242 Frame 90, draws 153, meshes 12306
+21614 Battle lens 736x416, GXM render target, dedicated=1 opaque=1
+23404 Battle lens 960x544, GXM render target, dedicated=1 opaque=1
+25667 Battle lens 576x320, GXM render target, dedicated=1 opaque=1
+25786 Frame 120, draws 153, meshes 12306
+27231 Battle lens 736x416, GXM render target, dedicated=1 opaque=1
+29045 Solid material draws: 5550
+29045 Opaque composite draws: 40
+29050 Probe 140 fps=6.67 start=0.08 draw=2.25 lens=40.36 finish=90.81 swap=2.25 ms
+29051 Burn: 80 checks, 2 surfaces
+29328 Resident graphics memory peak=25165824 left=0
+29329 GXM finished frames=140 passes=252 poolMax=60192 skips=0
+29378 GPU order: frames=140 passes=252 offscreen=112 completed=252 swaps=140 retired=140
+29378 GPU risks: pool=0 scene=0 early_swap=0 queued=0 free=0 invalid=0
+29379 Probe complete, result=PASS

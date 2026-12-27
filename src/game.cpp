@@ -2,16 +2,27 @@
 namespace pg {
 bool Game::init(bool output,bool test){
  testing=test;
+ clipTimes.clear();
  FILE* route=fopen((string(content)+"nav.bin").c_str(),"rb");
  if(!route)return false;
  nav.resize(1220*570);
  bool valid=fread(nav.data(),1,nav.size(),route)==nav.size();fclose(route);
  if(!valid)return false;
  disk.enabled=!testing;
- if(!words.load()||!p.init()||!sound.init(output))return false;
+ bool first=!disk.readDevice(device);
+ if(first&&!testing)device.language=initialLanguage();
+ p.world.quality=Quality::Fast;
+ if(!words.load(device.language)||!p.init(device.language)||!sound.init(output))return false;
  setupMarks();
  p.art.warm(false);const bool restored=disk.read(saved);live=saved.current;keyHints=priorHints=disk.readHints();
- if(!testing)log("Settings: saved=%d cap=%d swap=%d prompts=%d icons=%d",int(restored),opts.fpsLimit,opts.swap,int(keyHints),int(padAtlas.handle!=0));
+ // The journal still carries the original two-button setting for older versions.
+ // On upgrade both the old default and the old alternate map become Circle.
+ opts.swap=device.pad.physical(Ok)==Back;
+ loadedCap=opts.fpsLimit;
+ if(!testing){
+  if(first){deviceDirty=true;saveDevice();}
+  log("Settings: saved=%d cap=%d swap=%d prompts=%d icons=%d confirm=%s quality=%d language=%s",int(restored),opts.fpsLimit,opts.swap,int(keyHints),int(padAtlas.handle!=0),btn().c_str(),device.preset(),languageCode(device.language));
+ }
  sounds();
  decor.value=testing?412765u:u32(micros());initialized=true;
  log("Content ready, %d text entries, %d sounds, %d clips",int(words.keys.size()),int(sound.bank.list.size()),int(p.movies.list.size()));
@@ -29,12 +40,14 @@ void Game::sounds(){
  sound.set(opts.music*opts.master/100,opts.speech*opts.master/100,opts.fx*opts.master/100);
 }
 void Game::setScreen(Screen s,float fade){
+ p.cachedScene=nullptr;
  if(menuVoiceTime>0){sound.stopReplay();menuVoiceTime=0;}
  screen=s;t=0;lt=0;transition=fade;layer=previous=Layer::None;gallery=-1;cleanView=false;
  tipTime=0;touchChoice=false;focusTime=0;
  inspectAge=inspectFrame=inspectRaise=0;inspectBack=false;
 }
 void Game::overlay(Layer v,int index){
+ if(v==Layer::Settings){panel=SettingsPanel::Main;bindingTime=0;cursor=0;}
  if(v==Layer::Book)bookDetail=-1;
  if(v==Layer::Pause)pauseSoul=-1;
  if(v==Layer::Inspect){inspectAge=0;inspectBack=d.count==0;inspectRaise=0;}
@@ -53,7 +66,7 @@ void Game::notify(const string&s,float sec,u32 c){
 bool Game::save(){
  saved.shareUnlocks();
  if(disk.request(saved)){saveInd=saveSpan=1.35f;return true;}
- log("Save failed");notify("存档写入失败，请检查存储空间。",4,blush);return false;
+ log("Save failed");notify(get("PSV_SAVE_ERROR"),4,blush);return false;
 }
 void Game::checkpoint(int id,bool write){
  live.checkpoint=id;saved.current=live;if(write)save();
@@ -68,10 +81,20 @@ void Game::mergeProgress(){
 }
 void Game::title(){
  if(!introBattle&&(screen==Screen::Explore||screen==Screen::Bar))checkpoint(InBar);
- else if(screen!=Screen::Title){mergeProgress();if(saved.writes||live.checkpoint!=Empty)save();}
+ else if(screen!=Screen::Title){
+  // Finishing or skipping the movie does not advance either campaign.
+  // Leave the fallback slot intact unless L/R changed the saved cap.
+  const bool boot=screen==Screen::Logo||screen==Screen::Notice;
+  if(!boot)mergeProgress();
+  if((!boot||opts.fpsLimit!=loadedCap)&&(saved.writes||live.checkpoint!=Empty))save();
+ }
  sound.stopCinematic();sound.hush();saying.clear();speakTime=0;sound.music("bgm010");
  saved.shareUnlocks();live=saved.current;introBattle=0;
  menu=live.checkpoint!=Empty?(run.challenge?2:1):0;titleTime=0;setScreen(Screen::Title,0);
+#ifdef __vita__
+ // Fill the existing request queue while the menu fades in.
+ if(p.overlay.decoder)p.overlay.prime(p.movies,tag("T_PRERENDER_TITLE"),0,0,false,device.quality==Quality::Fast);
+#endif
 }
 void Game::newGame(bool challenge,bool hard){
  pendingGrowth=false;
@@ -127,12 +150,20 @@ void Game::resume(bool retry){
   default:title();break;
  }
 }
+void Game::timeText(){
+ if(device.language==Language::Hans){revealRate=1;return;}
+ int length=0;
+ for(auto q=saying.c_str();*q;++length)utf(q);
+ bool east=device.language==Language::Hant||device.language==Language::Korean||device.language==Language::Japanese;
+ revealRate=max(east?1.f:2.1f,length*.1f/max(1.f,speakLength-.20f));
+}
 void Game::speak(const string& key,float minimum){
+ sayingKey=key;
  if(key.empty()){saying.clear();speakTime=speakLength=0;sound.hush();return;}
  saying=get(key);
  float v=sound.has(key)?sound.voice(key):0;
  if(!v)sound.hush();
- speakLength=max(minimum,v);speakTime=speakLength;lipElapsed=0;
+ speakLength=max(minimum,v);speakTime=speakLength;lipElapsed=0;timeText();
  if(!saying.empty()){
   if(history.size()>=48)history.erase(history.begin());
   if(history.empty()||history.back()!=key)history.push_back(key);
@@ -156,9 +187,12 @@ string Game::cardText(int id,int level,int detail){
  return get(fmt("SYS_00TRK_%02d_%02d",id,detail?level:0));
 }
 float Game::length(const string&key){
- auto e=p.movies.find(tag(key));Movie::Header h{};
- if(!e||!p.movies.read(e->off,&h,sizeof(h))||!h.rate)return 0;
- return h.count*1000.f/h.rate;
+ const u32 id=tag(key);
+ auto it=clipTimes.find(id);
+ if(it!=clipTimes.end())return it->second;
+ float seconds=Movie::duration(p.movies,id);
+ if(seconds>0)clipTimes.emplace(id,seconds);
+ return seconds;
 }
 void Game::step(const Input&in,float seconds){
  held=in.held;
@@ -171,7 +205,7 @@ void Game::step(const Input&in,float seconds){
   else if(in.tx>=0)touchBattle=true;
  }
  if(!disk.poll(saved)){
-  saveInd=0;endingSaved=false;log("Background write failed");notify("存档写入失败，请检查存储空间。",4,blush);
+  saveInd=0;endingSaved=false;log("Background write failed");notify(get("PSV_SAVE_ERROR"),4,blush);
  }
  if(disk.pending())saveInd=max(saveInd,.6f);
  if(leaving){exitDelay-=seconds;if(exitDelay<=0||in.hit(Ok|Start|Back))running=false;return;}
@@ -200,7 +234,7 @@ void Game::step(const Input&in,float seconds){
  if(screen==Screen::Difficulty&&opts.animation&&p.actor.clip!=tag("T_PRERENDER_DOOR_OPEN"))
   p.actor.prime(p.movies,tag("T_PRERENDER_DOOR_OPEN"));
  if(loadPending){
-  if(!p.world.load()){notify("无法加载酒吧数据",10,blush);log("World failed");running=false;return;}
+  if(!p.world.load()){notify(get("PSV_LOAD_ERROR"),10,blush);log("World failed");running=false;return;}
   p.art.warm(true);
   loadPending=false;
  }
@@ -264,25 +298,46 @@ void Game::step(const Input&in,float seconds){
 }
 void Game::render(){
  // The fourth backdrop uses a desaturated LUT. The filmed character and cards retain their paint.
- int grade=opts.effects==2&&run.look>0&&run.look<3?run.look:0;
+ int grade=roomLighting();
  if(opts.effects&&!grade&&(screen==Screen::Battle||afterMatchScene()))grade=4;
  p.art.grade=p.actor.grade=grade;
 #if defined(PGST_ENDURANCE) || defined(PGST_TRANSITIONS)
  u64 begin=micros();
 #endif
+ // Native panel throughout play, including trick selection, use and
+ // return. The drink and score transitions still need a colour target.
  auto lens=gpu::Lens::None;
  if(!loadPending&&opts.effects&&screen==Screen::Battle&&layer==Layer::None){
-  if(phase==Phase::Skill&&!closingTarget())lens=gpu::Lens::Focus;
-  else if(sipActive())lens=gpu::Lens::Sip;
+  if(sipActive())lens=gpu::Lens::Sip;
   else if(phase==Phase::Judge&&scoreClock()<.34f)lens=gpu::Lens::Score;
  }
- p.begin(lens);
+ // On these screens an opaque full-panel black layer used to be
+ // the first draw after the clear. Supply the same colour to the
+ // clear itself. Fades, overlays and in-scene shading stay separate.
+ const bool title=screen==Screen::Title||screen==Screen::Difficulty;
+ const bool titleFilm=(screen==Screen::Difficulty||!opts.animation||t>=.2f)&&
+                      p.overlay.clip==tag("T_PRERENDER_TITLE")&&p.overlay.index>=0;
+ const bool blackBase=loadPending||screen==Screen::Ending||showingLevel()||
+    screen==Screen::Notice||screen==Screen::Logo||screen==Screen::Opening||
+    screen==Screen::Credits||(title&&!titleFilm);
+ // Cache only a full-size, stable table. The final test compares all
+ // submitted layers, including the actor's actual pose and lip motion.
+ // Moving smoke is drawn after the saved backdrop. A changing camera
+ // or a lens effect draws directly, with no cache.
+ const bool eligible=!loadPending&&screen==Screen::Battle&&layer==Layer::None&&lens==gpu::Lens::None&&
+    p.allowReuse&&p.world.data&&(!opts.effects||d.player*2<=d.cap);
+ // Never hold a frame based on timing. Predict only whether a new
+ // render target could pay off before the next 24 Hz candle tick.
+ const float interval=opts.fpsLimit==30?max(dt,1.f/30.f):dt;
+ const bool keep=eligible&&floorf(time*24.f)==floorf((time+interval)*24.f);
+ const bool table=keep||(eligible&&p.cachedScene);
+ p.begin(table?gpu::Lens::Scene:lens,table,blackBase,keep);
 #if defined(PGST_ENDURANCE) || defined(PGST_TRANSITIONS)
  u64 painted=micros();
 #endif
  if(loadPending){
-  p.rect(0,0,W,H,black);p.pic("logo",480,234,130);
-  p.text("正在进入万魔殿……",480,369,19,muted,1);
+  p.pic(titleArt(device.language),480,234,130);
+  p.text(get("PSV_LOADING"),480,369,19,muted,1);
  }else{
   switch(screen){
   case Screen::Script:drawScript();break;
@@ -292,6 +347,7 @@ void Game::render(){
   case Screen::Ending:drawEnding();break;
   default:drawMenu();break;
   }
+  p.finishTable();
   if(layer!=Layer::None)drawLayer();
   else if(screen==Screen::Battle&&inspectFrame>0&&opts.animation&&opts.effects)drawInspectFrame();
   if(transition>0){
@@ -336,4 +392,3 @@ void Game::render(){
 #endif
 }
 }
-

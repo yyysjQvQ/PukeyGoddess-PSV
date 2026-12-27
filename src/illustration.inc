@@ -8,7 +8,7 @@ struct IllustrationWorker {
  Bytes packed,pixels;
  int w=0,h=0,light=0;
  std::atomic<u32> requested{0};
- bool started=false,ok=false,art=false;
+ bool started=false,ok=false,art=false,solid=false;
 #if defined(PGST_TRANSITIONS) || defined(PGST_ENDURANCE)
  float unpackMs=0;
 #endif
@@ -45,7 +45,9 @@ struct IllustrationWorker {
   pixels.resize(w*h*4);
   if(!decompress(packed.data()+8,packed.size()-8,pixels.data(),pixels.size()))return false;
   if(art)lightMouth(requested,pixels.data(),w,h);
+  else cabinetLight(requested,pixels.data(),w,h);
   if(light)applyActorLUT(pixels.data(),w*h,light);
+  solid=!art&&Tex::opaquePixels(pixels.data(),w*h);
   return true;
  }
  void submit(u32 id,int stage=0){
@@ -94,8 +96,9 @@ void Art::update(){
   if(job->ok){
    Sprite& s=images[key];
    if(uploadImage(s.t,id,job->pixels.data(),job->w,job->h,get32(job->packed.data()+4),false)){
+    s.keepCard(id,job->pixels);
     s.last=frame;bytes+=s.t.w*s.t.h*4;peak=max(peak,bytes);prepared++;
-   }else{images.erase(key);failed=key;}
+   }else{forget();images.erase(key);failed=key;}
   }else failed=key;
  }
 #if defined(PGST_TRANSITIONS) || defined(PGST_ENDURANCE)

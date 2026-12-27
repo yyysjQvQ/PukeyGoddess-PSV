@@ -27,7 +27,14 @@ struct FrameStarts{
   // free-memory margin. Devices with tighter budgets keep streaming.
   u32 mb=mem.size_user/(1024*1024);
   limit=(mb>=199?min(38u,mb-175u):10u)*1024*1024;
-  block=sceKernelAllocMemBlock("PGST.motion",SCE_KERNEL_MEMBLOCK_TYPE_USER_RW,limit,nullptr);
+  // Leave room for the six streaming textures and the optional pose
+  // cache. On tighter devices use only space left in the existing block.
+  if(mb>=240){
+   constexpr u32 extra=5*1024u*1024u;
+   block=sceKernelAllocMemBlock("PGST.motion",SCE_KERNEL_MEMBLOCK_TYPE_USER_RW,limit+extra,nullptr);
+   if(block>=0)limit+=extra;
+  }
+  if(block<0)block=sceKernelAllocMemBlock("PGST.motion",SCE_KERNEL_MEMBLOCK_TYPE_USER_RW,limit,nullptr);
   void* ptr=nullptr;
   if(block<0||sceKernelGetMemBlockBase(block,&ptr)<0)return false;
   storage=static_cast<u8*>(ptr);
@@ -43,7 +50,6 @@ struct FrameStarts{
   Bank::Entry source;
   Movie::Header header{};
   vector<Movie::Frame> entries;
-  bool canStream=false;
  };
  vector<Clip> directory;
  std::atomic<bool> published{false};
@@ -65,19 +71,6 @@ struct FrameStarts{
    Clip item{};item.source=file;item.header=h;
    item.entries.resize(h.count);
    if(!input.read(file.off+sizeof(h),item.entries.data(),table))continue;
-   // Non-looping toasts and drinks already have a three-frame decoder
-   // queue. Allow it to read the compressed data incrementally. For
-   // loops, bypass the full clip read only if every frame is resident.
-   for(auto name:{"T_FAM_CHEERS_A_TYPEA","T_FAM_CHEERS_A_TYPEB","T_FAM_CHEERS_A_TYPEC_01",
-                  "T_FAM_CHEERS_A_TYPEC_02","T_FAM_DRINK_A_TYPEA_01","T_FAM_DRINK_B_TYPEA_01"})
-    if(file.id==tag(name))item.canStream=true;
-   if(!item.canStream){
-    item.canStream=true;
-    for(const auto& f:item.entries){
-     if(!f.w||!f.h||f.w>768||f.h>432||f.offset>=file.sz-prefix||
-        !get(file.off+prefix+f.offset,u32(f.w)*f.h*4)){item.canStream=false;break;}
-    }
-   }
    bytes+=prefix;
    directory.push_back(std::move(item));
   }
@@ -91,13 +84,14 @@ struct FrameStarts{
   if(!input.open("movie"))return;
   Bytes jpeg,rgba,mask;
   vector<Movie::Frame> frames;
-  auto warm=[&](const char* name,bool all=false){
+  auto warm=[&](const char* name,bool all=false,int extra=0){
+   const bool compact=extra&&tag(name)==tag("T_PRERENDER_TITLE");
    auto file=input.find(tag(name));
    Movie::Header h{};
    if(!file||stop.load()||!input.read(file->off,&h,sizeof(h))||!h.count||h.count>4096)return;
    u32 prefix=16+h.count*20;
    if(prefix>=file->sz)return;
-   frames.resize(all?h.count:1);
+   frames.resize((all||extra)?h.count:1);
    if(!input.read(file->off+16,frames.data(),frames.size()*20))return;
    for(const auto&f:frames){
     int i=count.load(std::memory_order_relaxed);
@@ -105,14 +99,18 @@ struct FrameStarts{
     if(!f.w||!f.h||f.w>768||f.h>432||f.offset>=file->sz-prefix)return;
     u32 available=file->sz-prefix-f.offset;
     if(f.jpeg>available||f.mask>available-f.jpeg)return;
-    u32 pos=file->off+prefix+f.offset,n=u32(f.w)*f.h*4;
+    // One full first picture per action is already resident. Extra
+    // slots prefer the rapid hand changes without reducing resolution.
+    if(extra&&h.keyed&&f.offset==frames[0].offset)continue;
+    u32 pos=file->off+prefix+f.offset,n=u32(f.w)*f.h*(compact?1u:4u);
     if(n>limit-used||get(pos,n))continue;
     jpeg.resize(f.jpeg+f.mask);
-    if(!input.read(pos,jpeg.data(),jpeg.size())||!decodePicture(jpeg.data(),f,rgba,mask))continue;
+    if(!input.read(pos,jpeg.data(),jpeg.size())||!decodePicture(jpeg.data(),f,rgba,mask,compact!=0))continue;
     memcpy(storage+used,rgba.data(),n);
     slots[i]={pos,used,n};used+=n;
     count.store(i+1,std::memory_order_release);
     sceKernelDelayThread(2000);
+    if(extra&&--extra==0)break;
    }
   };
   for(auto name:{"T_FAM_YES_A_TYPEA","T_PRERENDER_DOOR_OPEN","T_FAM_STANDBY_A_TYPEA_MABATAKI",
@@ -127,8 +125,18 @@ struct FrameStarts{
   for(auto name:{"T_PLAYER_TWOHAND_A","T_PLAYER_PRAY_A",
       "T_PLAYER_BELL_A","T_PLAYER_HAMMER_A","T_PLAYER_DOPING_A","T_PLAYER_COINTOSS_A_01",
       "T_PLAYER_PUKEYKISS_A","T_PLAYER_RESETSHOT_A"})warm(name);
-  log("Movie preload: %d surfaces, %.2f MiB",count.load(),used/1048576.f);
   indexMovies(input);
+  const int whole=count.load();
+  if(limit-used>=384u*216*4){
+   // The double-hand cut changes five times in its first quarter second.
+   // Warm the high-frequency starts after publishing the movie directory.
+   warm("T_PLAYER_TWOHAND_A",false,5);
+   warm("T_PRERENDER_TITLE",false,5);
+   for(auto name:{"T_PLAYER_LIGHTER_A","T_PLAYER_ICEPICK_A","T_PLAYER_PRAY_A",
+       "T_PLAYER_BELL_A","T_PLAYER_HAMMER_A","T_PLAYER_DOPING_A",
+       "T_PLAYER_COINTOSS_A_01","T_PLAYER_RESETSHOT_A"})warm(name,false,1);
+  }
+  log("Movie preload: %d surfaces, %.2f MiB, extra=%d",count.load(),used/1048576.f,count.load()-whole);
  }
  static int run(SceSize,void* arg){(**static_cast<FrameStarts**>(arg)).load();return 0;}
  ~FrameStarts(){
@@ -138,12 +146,12 @@ struct FrameStarts{
  }
 };
 static FrameStarts* starts=nullptr;
-static bool preparedPicture(u32 pos,const Movie::Frame& f,Bytes& pixels){
+static bool preparedPicture(u32 pos,const Movie::Frame& f,Movie::Pixels& pixels,bool half){
  if(!starts)return false;
- u32 size=u32(f.w)*f.h*4;
+ u32 size=u32(f.w)*f.h*(half?1u:4u);
  auto* src=starts->get(pos,size);
  if(!src)return false;
- pixels.resize(size);memcpy(pixels.data(),src,size);return true;
+ pixels={src,size};return true;
 }
 #endif
 void Movie::prepareShared(){

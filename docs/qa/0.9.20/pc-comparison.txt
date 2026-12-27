@@ -1,0 +1,42 @@
+[PC 1.0.2 with prologue]
+Counter foreground, 30 consecutive frames: maximum mean RGB change 0.0
+Four control labels verified with icons on and off.
+Card colour checks: 12 passed on the aligned card faces.
+Drink strength regions: 6 worst registration delta 0 px
+Settlement numeric regions: 9 worst registration delta 0 px
+first-fire Dice 0.9579
+first-ribbon Dice 0.8813
+fire Dice 0.9537
+flame-peak Dice 0.9533
+ribbon Dice 0.9032
+Verified 230 regions in 119 paired scenes.
+
+[PC 1.0.0]
+117 pairs from 21 videos, 285 regions. Correlations use luma, not pixel equality.
+
+[Colour]
+Regions with correlation >= 0 185 captures 95
+Vita minus PC median dR dG dB d(max RGB-min RGB) [-1.26 -1.02 -0.56 -0.02]
+Median absolute error of regional means [2.44 2.19 2.12 1.18]
+Regional mean differences, 90th pct absolute [9.03 7.73 9.23 3.61]
+Highly desaturated where PC mean channel spread >=20 0
+hold-card duel 0.8698 [155.4 102.  121.9  53.7] -> [152.1 107.6 125.3  44.7]
+check-show power 0.8559 [152.4 108.  123.3  46.9] -> [124.4  86.3  98.2  38.8]
+judge2 power L 0.9823 [104.8  84.1  86.9  25.1] -> [96.  82.7 84.1 17.3]
+return-hand gesture 0.8714 [144.3  93.8 112.9  50.7] -> [142.5  99.3 116.6  43.3]
+bounce-end rest 0.9012 [138.6  69.7  98.1  69. ] -> [138.   75.9 101.3  62.1]
+Regions with correlation >= 0.85 132 captures 81
+Vita minus PC median dR dG dB d(max RGB-min RGB) [-0.67 -0.42 -0.11  0.01]
+Median absolute error of regional means [2.32 1.79 1.96 0.97]
+Regional mean differences, 90th pct absolute [8.91 7.87 9.61 4.03]
+Highly desaturated where PC mean channel spread >=20 0
+hold-card duel 0.8698 [155.4 102.  121.9  53.7] -> [152.1 107.6 125.3  44.7]
+check-show power 0.8559 [152.4 108.  123.3  46.9] -> [124.4  86.3  98.2  38.8]
+judge2 power L 0.9823 [104.8  84.1  86.9  25.1] -> [96.  82.7 84.1 17.3]
+return-hand gesture 0.8714 [144.3  93.8 112.9  50.7] -> [142.5  99.3 116.6  43.3]
+bounce-end rest 0.9012 [138.6  69.7  98.1  69. ] -> [138.   75.9 101.3  62.1]
+
+[Timed card cues]
+brightness 1.000, coverage 846, colour [230 126  54], columns 449/272/125, centre 48.68 60.88, heat Dice 1.000
+brightness 0.385, coverage 1599, colour [228 109  31], columns 810/758/31, centre 42.87 70.95, heat Dice 0.090
+brightness 0.611, coverage 874, colour [222 126  54], columns 356/381/137, centre 55.20 53.53, heat Dice 0.248

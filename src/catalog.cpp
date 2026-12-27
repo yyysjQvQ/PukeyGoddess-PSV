@@ -81,11 +81,11 @@ void Game::drawNotes(){
   noteButton("→",480+tips::pageGap,tips::backY,tips::pageWidth,tips::backH,false,18);
   p.text(list.extra()?"2 / 2":"1 / 2",480,tips::backY-11,tips::pageTextSize,paper,1,80);
  }
- label(page>=16&&noteSeen(page)?"L  R  分类     □  原画":"L  R  分类",113,443,14,white,0,262);
+ label(page>=16&&noteSeen(page)?controlsText("PSV_TABS")+"     "+keyName(Square)+"  "+get("PSV_ART"):controlsText("PSV_TABS"),113,443,14,white,0,262);
  if(bookDetail>=0){
   p.rect(0,0,W,H,rgb(0,0,0,190));
   memoBox(bookDetail);
-  if(bookDetail>=16)label("□  原画",480,471,15,white);
+  if(bookDetail>=16)label(keyName(Square)+"  "+get("PSV_ART"),480,471,15,white);
  }
 }
 bool Game::trickUnlocked(int id)const{
@@ -143,9 +143,9 @@ void Game::drawTrickGrid(int at,bool received){
  }
  button(get("SYS_05BTN_MNU_060"),480,451,191,28,false,true,16);
  if(bookDetail<0)padMark(received?Ok:Back,437,451,23);
- if(received)label("□  详情",100,463,14,white,0,232);
- else label("L  R  分类",100,463,14,white,0,220);
- if(!received)label("□  特殊牌",852,463,14,paper,2,195);
+ if(received)label(keyName(Square)+"  "+get("PSV_DETAILS"),100,463,14,white,0,232);
+ else label(controlsText("PSV_TABS"),100,463,14,white,0,220);
+ if(!received)label(keyName(Square)+"  "+get("PSV_SPECIAL"),852,463,14,paper,2,195);
  if(bookDetail>=0)drawTrickInfo(bookDetail+1);
 }
 bool Game::receivedCard()const{
@@ -232,4 +232,3 @@ bool Game::useCatalog(const Input&in){
  return true;
 }
 }
-

@@ -1,0 +1,18 @@
+Counter foreground, 30 consecutive frames: maximum mean RGB change 0.0
+Four control labels verified with icons on and off.
+Card colour checks: 12 passed on the aligned card faces.
+Drink strength regions: 6 worst registration delta 0 px
+Settlement numeric regions: 9 worst registration delta 0 px
+first-fire Dice 0.9579
+first-ribbon Dice 0.8815
+fire Dice 0.954
+flame-peak Dice 0.953
+ribbon Dice 0.9017
+Verified 230 regions in 119 paired scenes.
+Main 119 matched scenes with 230 regions. Updated registration offsets 5 of 230
+Correlation changes 75 improved 49 decreased 26
+Largest decreases [('third-early', 'score', -0.2231), ('count3', 'board', -0.1002), ('count3', 'limits', -0.064), ('count3', 'YOU', -0.0447), ('skip-lighter', 'lighter', -0.0362), ('skill', 'lighter', -0.0297)]
+Largest increases [('inspect-back', 'lower', 0.0163), ('toast-start', 'fingers', 0.0064), ('toast-lift', 'toast', 0.0062), ('third-early', 'face', 0.0061), ('offer-in', 'incoming', 0.0059), ('judge', 'left', 0.0057)]
+117 pairs from 21 early videos, 285 luminance regions evaluated. Different progress and camera shots. No frame identity expected.
+Changed by > 0.00001: 59 improved 24 decreased 35
+Min / max delta ('ref-soul', 'soul', -0.02653) ('ref-first-win', 'actor', 0.00954)

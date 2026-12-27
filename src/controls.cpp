@@ -1,18 +1,40 @@
 #include "game.hpp"
 namespace pg {
-int Game::padIndex(u32 action)const{
- if(!keyHints||cleanView||leaving||loadPending)return -1;
- switch(action){
- case Ok:return opts.swap?1:0;
- case Back:return opts.swap?0:1;
- case Square:return 2;
- case Tri:return 3;
- case Left:return 4;
- case Right:return 5;
- case Up:return 6;
- case Down:return 7;
- default:return -1;
+void Game::mapInput(Input&in,Repeat& rep,float dt){
+ const u32 raw=in.held&4095u;
+ if(waitForRelease){
+  rep=Repeat{};in.held=in.pressed=in.raw=0;
+  if(!raw)waitForRelease=false;
+  return;
  }
+ in.raw=raw;
+ if(bindingTime>0){rep=Repeat{};in.held=in.pressed=0;return;}
+ in.held=device.pad.decode(raw);
+ // Navigate with the left stick even if the D-pad was reassigned.
+ if(screen!=Screen::Explore||layer!=Layer::None){
+  if(in.lx<-.65f)in.held|=Left;
+  if(in.lx>.65f)in.held|=Right;
+  if(in.ly<-.65f)in.held|=Up;
+  if(in.ly>.65f)in.held|=Down;
+ }
+ rep.apply(in,dt);
+}
+static int tileOf(u32 key){
+ switch(key){
+  case Ok:return 0;case Back:return 1;case Square:return 2;case Tri:return 3;
+  case Left:return 4;case Right:return 5;case Up:return 6;case Down:return 7;
+  case L:return 8;case R:return 9;case Start:return 10;case Select:return 11;
+  default:return -1;
+ }
+}
+string Game::keyName(u32 action)const{
+ static const char* const legend[]={"×","○","□","△","←","→","↑","↓","L","R","START","SELECT"};
+ int tile=tileOf(device.pad.physical(action));
+ return tile<0?"?":legend[tile];
+}
+int Game::padIndex(u32 action)const{
+ if((!keyHints&&panel!=SettingsPanel::Bindings)||cleanView||leaving||loadPending)return -1;
+ return tileOf(device.pad.physical(action));
 }
 u32 Game::palmKey(int side)const{
  if(!keyHints||cleanView||leaving||loadPending||layer!=Layer::None)return 0;
@@ -79,13 +101,20 @@ void Game::setupMarks(){
 void Game::padMark(u32 action,float cx,float cy,float size,float opacity){
  const int tile=padIndex(action);
  if(tile<0||opacity<=0)return;
+ if(tile>=8){
+  // Short rectangular keycaps remain legible on either palm.
+  float w=tile<=9?size:1.55f*size,h=.76f*size;
+  p.rect(cx-w*.5f,cy-h*.5f,w,h,alpha(paper,opacity));
+  p.rect(cx-w*.5f+1,cy-h*.5f+1,w-2,h-2,alpha(ink,opacity));
+  const float z=tile<=9?size*.57f:size*.39f;
+  p.text(keyName(action),cx,cy-z*.56f,z,alpha(white,opacity),1,w-2);
+  return;
+ }
  if(!padAtlas.handle){
-  static const char* const legend[]={"×","○","□","△","←","→","↑","↓"};
-  label(legend[tile],cx,cy-size*.48f,size*.83f,alpha(white,opacity),1,size);
+  label(keyName(action),cx,cy-size*.48f,size*.83f,alpha(white,opacity),1,size);
   return;
  }
  float x=floorf(cx-size*.5f+.5f),y=floorf(cy-size*.5f+.5f);
  gpu::quad(padAtlas,x,y,size,size,alpha(white,opacity),0,tile*pitch,0,pitch,pitch);
 }
 }
-

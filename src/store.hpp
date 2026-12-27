@@ -1,5 +1,6 @@
 #pragma once
 #include "rules.hpp"
+#include "device.hpp"
 #include "search_props.inc"
 #include <unordered_map>
 namespace pg {
@@ -7,7 +8,7 @@ struct Options{
  int master=90,music=70,speech=100,fx=88;
  int speed=2,sensitivity=5,invert=0,effects=2,fov=int(entry::fov),pace=5;
  // Keep the 32-bit cap in the original journal slot.
- int swap=0,autoText=0,animation=1,fpsLimit=60,showFps=0;
+ int swap=1,autoText=0,animation=1,fpsLimit=60,showFps=0;
 };
 enum Checkpoint:int {Empty,BeforeDuel,InBar,FinalQuestion,LastChoice,OpenStory,PostDuel};
 struct Record{
@@ -46,6 +47,9 @@ struct Storage{
  bool request(Save&);bool poll(Save&);bool pending()const;bool close();
  string directory=userdir;
  bool enabled=true;
+ string devicePath(int slot)const{return directory+(slot?"device-b.cfg":"device-a.cfg");}
+ bool readDevice(DevicePrefs&)const;
+ bool saveDevice(DevicePrefs&)const;
  bool readHints()const;
  bool saveHints(bool enabled)const;
  bool read(Save&);
@@ -57,10 +61,9 @@ struct Texts{
  std::unordered_map<string,string> data;
  vector<string> keys;
  int misses=0;
- bool load();
+ bool load(Language locale=Language::Hans);
  const string& get(const string& key);
  string randomLine(const string& prefix,Random &r)const;
  vector<string> matching(const string& prefix)const;
 };
 }
-

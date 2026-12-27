@@ -19,8 +19,7 @@ void Game::turnText(const string&s,float y,float opacity){
 static bool closeUp(P phase){return phase==P::Cheers||phase==P::Drink||phase==P::Judge;}
 static bool onTable(P phase){return phase==P::Hand||phase==P::Glass||phase==P::Target||phase==P::Discard||phase==P::Shuffle||phase==P::Reveal||phase==P::DrawCards||phase==P::Skill||phase==P::FlipCoin;}
 string Game::roundTitle(){
-  return run.challenge?get("SYS_05BTN_TTL_005")+fmt("   轮 %d",run.displayRound()):
-   fmt("等级 %d   轮 %d",run.tier,run.displayRound());
+  return (run.challenge?get("SYS_05BTN_TTL_005"):numberText("SYS_05BTN_TURN_000",run.tier))+"   "+numberText("SYS_05BTN_TURN_010",run.displayRound());
 }
 Game::CoinDisplay Game::coinDisplay(int before,int after,float age){
  // Only the presentation is timed. Payment is committed exactly once by
@@ -55,7 +54,7 @@ void Game::drawWallet(int before,int after,float age,float dx,float opacity,bool
               choice::coinSize,alpha(tint,fade),1,112);
 }
 void Game::drawHud(){
- if(phase==P::Judge){drawBoard(555,273,1.79f);return;}
+ if(phase==P::Judge){drawScoreGlass();drawBoard(555,273,1.79f);return;}
  if(phase==P::Rules||phase==P::RulesPick||phase==P::Cutin){
   drawBoard(713,256,.9f);
   if((phase==P::Rules&&!ruleIntro())||(phase==P::RulesPick&&(!sel||pt<.92f))){
@@ -102,7 +101,7 @@ void Game::drawHud(){
  if(d.rules[0]){
   for(int i=0;i<2&&d.rules[i];++i){
    float base=oy+47+i*40;
-   if(!i)label("梵诡",ox+150,base-29,15,white,1,193,true);
+   if(!i)label(get("SYS_05BTN_ING_060"),ox+150,base-29,15,white,1,193,true);
    p.center("pink",ox+150,base+2,249,21);
    p.text(ruleText(d.rules[i]),ox+148,base-11,20,black,1,153,true);
    p.pic("helpIcon",ox+242,base+1,19);
@@ -386,7 +385,7 @@ void Game::drawBottles(){
   p.price.draw(fmt("%d",display.bonus),665,413+dy,24,tint,1,51);
  }
  // The confirming hand passes in front of the plate and its amount.
- drawBothHands("更改","就是它了",focus,rackPrice(),u);
+ drawBothHands(get("SYS_05BTN_ING_050"),get("SYS_05BTN_ING_001"),focus,rackPrice(),u);
 }
 // The glass material and the emissive digits have different responses
 // to the same scalar from LS_GlassShuffle. Map the original curve into
@@ -418,7 +417,27 @@ static void glassLight(float brightness,bool falling,u32&body,u32&letter){
  if(falling)c=c*(1.f-.34f*sat((.27f-brightness)/.22f)*sat((brightness-.0065f)/.032f));
  body=rgb(c.x,c.y,c.z);letter=rgb(ink.x,ink.y,ink.z);
 }
-void Game::drawGlasses(bool /*reveal*/){
+// Rotate in the plane of the table, then apply the two projection scales.
+// Rotating an already flattened sprite would tip its long axis upright.
+static void cupCircle(Tex& tex,float x,float y,float h,float angle,float strength,float growth,bool seated){
+ const float close=sat((h-66.f)/11.f);
+ // Both measured rings breathe on a five-second cycle, including on the
+ // cut from the close camera to the wider pickup and toast cameras.
+ const float pulse=sinf(angle*1.25663706f);
+ const float projection=seated?mix(.217f,.128f,close):mix(.175f,.128f,close);
+ const float scale=h*(80.f/56.f)*growth*(.966f+.047f*pulse);
+ strength*=mix(.967f,.884f,close);
+ const float rx=scale*.60f,ry=scale*projection;
+ const float co=cosf(angle),si=sinf(angle);
+ x+=.375f;y-=seated?3.f:2.42f+.58f*close;
+ auto point=[&](float u,float v){
+  return Vtx{x+rx*(co*u-si*v),y+ry*(si*u+co*v),.5f,(u+1)*.5f,(v+1)*.5f};
+ };
+ auto a=point(-1,-1),b=point(1,-1),c=point(-1,1),d=point(1,1);
+ const Vtx vertices[]={a,b,c,c,b,d};
+ gpu::glyphs(tex,vertices,6,alpha(white,strength));
+}
+void Game::drawGlasses(bool includeFire){
  const bool peek=seeTable();
  const bool handView=(phase==P::Hand||leavingHand())&&!peek;
  const bool glassView=phase==P::Glass&&!peek;
@@ -434,7 +453,7 @@ void Game::drawGlasses(bool /*reveal*/){
  float brightness=mix(shuffleBrightness[fi],shuffleBrightness[fi+1],tick-fi);
  u32 glassTone=white,inkTone=rgb(255,255,234);
  if(shuffling)glassLight(sat(brightness),tick<22,glassTone,inkTone);
- float circle=shuffling?ease((sec-.33f)/.27f)*(1-ease((tick-27)/7.f)):0.f;
+ float circle=shuffling?1.f-ease((tick-27)/7.f):0.f;
  const float highlight=shuffling?.70f*sat((brightness-.0065f)/.048f)*(1-ease((brightness-.20f)/.23f)):0.f;
  float step=handView?108.f:glassView?146.f:seated?126.f:99.f;
  float base=handView?277.f:glassView?410.f:seated?487.f:461.f;
@@ -471,7 +490,9 @@ void Game::drawGlasses(bool /*reveal*/){
   bool active=pickedByMe||opponent||(!peek&&!leavingHand()&&((phase==P::Glass&&intoGlass()>.9f)||(phase==P::Target&&!touchBattle)||closingTarget())&&glass==i);
   // Until a trick or the scoring camera reveals a drink, even a spectator
   // sees only the question mark. The public rack stays in its original order.
-  bool showing=phase==P::SkillEffect&&used==Check&&pt<.72f&&!(knownBefore&(1u<<i));
+  // Both front views in the recording clear the target's question mark
+  // immediately. The value comes through the fire on frame 18 at 30 Hz.
+  bool showing=phase==P::SkillEffect&&used==Check&&c.known&&pt+.00001f<.60f&&!(knownBefore&(1u<<i));
   bool known=c.known&&!shuffling&&!showing;
   Vec pose=shufflePose[fi][i]*(fi+1-tick)+shufflePose[fi+1][i]*(tick-fi);
   float x=480+pose.x*(step/26);
@@ -480,11 +501,16 @@ void Game::drawGlasses(bool /*reveal*/){
   if(c.side&&!beforePick&&!seated)lift+=12;
   float bottom=base-lift;
   p.center("shadow",x,bottom,1.3f*h,h*.25f,alpha(rgb(0,0,0,184),1-sat(lift/32)));
-  if((known||circle>0)&&opts.effects){
-   float a=known?1.f:circle;
-   p.center("soft",x,bottom,h*1.83f,h*.65f,alpha(rgb(255,235,255,162),a));
-   p.center("circleMat",x,bottom-1,h*1.14f,h*.35f,alpha(white,a));
-   if(shuffling)p.center("soft",x,bottom,h*1.62f,h*.38f,alpha(white,.79f*a));
+  if(opts.effects&&(circle>0||(c.known&&!shuffling))){
+   // The two recorded checks rotate independently at about one radian
+   // per second. During the shuffle the material starts five ticks later.
+   const bool fresh=phase==P::SkillEffect&&used==Check&&!(knownBefore&(1u<<i));
+   float age=max(0.f,shuffling?sec-5.f/30:fresh?pt:time-cupLitAt[i]);
+   float light=(shuffling||fresh)?ease((age-.246f)/.18f):1.f;
+   float a=(shuffling||fresh)?ease((age-.245f)/.112f):1.f;
+   if(shuffling)a*=circle;
+   if(a>0)if(auto* ring=p.art.get(tag("circleMat")))
+    cupCircle(*ring,x,bottom,h,opts.animation?age:0.f,a,.67f+.33f*light,seated);
   }
   if(c.side&&!seated&&!beforePick)p.center("soft",x,bottom-h*.5f,131,144,alpha(c.side==1?mint:pink,.55f+.18f*cosf(time*6)));
   auto key=flips::GLASS_A_TYPEA_LOOP.at(time+i*.125f,true);
@@ -503,15 +529,27 @@ void Game::drawGlasses(bool /*reveal*/){
    float px=h*slide/555.f;
    const float left=x+(bounds.x-599)*px,top=bottom+(bounds.y-1028)*px;
    p.img(key,left,top,bounds.w*px,bounds.h*px,glassTone);
-   if(highlight>0)if(auto* glint=p.art.get(id,true))
+   if(highlight>0)if(auto* glint=p.art.get(id,Art::Variant::GlassGlint))
     gpu::quad(*glint,left,top,bounds.w*px,bounds.h*px,alpha(white,highlight),0,0,0,float(glint->w),float(glint->h));
    break;
   }
-  if(slide>.85f){
+  // Preserve the sorting seen on the two recorded checks. The blue
+  // ribbon crosses the centre number but passes behind the side label.
+  const bool ignite=includeFire&&c.known&&!(knownBefore&(1u<<i));
+  auto fire=[&](){
+   float clock=pt+1.f/30+.00001f;
+   p.center(flips::TRICKEFFECT_FIRE_A.at(clock),480+99*(i-1),321,456,342);
+  };
+  if(ignite&&i!=1)fire();
+  if(slide>.85f&&!showing){
    float y=labelY-lift;
    bool charging=phase==P::SkillEffect&&used==Multiply&&i==target&&pt<.48f;
-   if(known)numbers(charging?beforeMultiply:c.power,x,y,size*(active?1.13f:1),active?white:rgb(252,253,231),active,NumberArt::Widget);
-   else if(shuffling&&tick<25){
+   if(known){
+    float labelSize=active?size*1.13f:size*1.025f;
+    float adjust=active?0.f:3.f*sat((h-66.f)/11.f)-(handView?2.f:0.f);
+    numbers(charging?beforeMultiply:c.power,x+(active?0:.375f),y+adjust,labelSize,
+            active?white:rgb(253,253,252),active,NumberArt::Glass);
+   }else if(shuffling&&tick<25){
     // The rack feeds centre, right, then left on the mat. Never expose
     // the already shuffled drink identities on these introductory frames.
     int id=d.bottles[(i+2)%3];
@@ -520,6 +558,7 @@ void Game::drawGlasses(bool /*reveal*/){
    }else p.pic(active?"ink21":"ink10",x,y,size*(active?1.10f:1),active?white:inkTone);
    if(!charging&&c.factor>1&&!known)label(fmt("×%d",c.factor),x+32,y+6,18,gold);
   }
+  if(ignite&&i==1)fire();
  }
 }
 void Game::drawCard(int at,float x,float y,float height,float angle,bool selected,bool concealed,float opacity){
@@ -529,9 +568,19 @@ void Game::drawCard(int at,float x,float y,float height,float angle,bool selecte
  float w=.565f*height;
  if(selected)p.center("soft",x,y,w*2.35f,height*1.6f,alpha(mint,.64f*opacity));
  p.center("shadow",x+5,y+6,w*1.24f,height*1.24f,alpha(black,.82f*opacity),angle);
- // The illustrations already include their borders. Inactive cards keep the
- // same colour as the selected card. Requirements are in the caption below.
- p.center(key,x,y,w,height,alpha(white,opacity),angle);
+ // The PC widget dims an unusable card even when it has focus.
+ // Never disclose a blind card by tinting the back.
+ // The deal overlay shows the original prints. Its cups still belong
+ // to the completed round until turnStart() resets them.
+ const bool showPrint=concealed||phase==P::Discard||phase==P::DrawCards;
+ int state=showPrint?Usable:d.status(profile,run,at);
+ if(state==Usable)p.center(key,x,y,w,height,alpha(white,opacity),angle);
+ else if(auto* face=p.art.dimCard(tag(key),state==NeedDrunk)){
+  gpu::quad(*face,x-w*.5f,y-height*.5f,w,height,alpha(white,opacity),angle,0,0,float(face->w),float(face->h));
+ }else{
+  const int light=state==NeedDrunk?178:113;
+  p.center(key,x,y,w,height,alpha(rgb(light,light,light),opacity),angle);
+ }
  if(!concealed&&c.banned)p.pic("ruleicon",x,y-38,42,alpha(white,opacity));
  if(c.ttl&&!concealed)label(fmt("%d",c.ttl),x,y-28,22,alpha(c.id==Liver?mint:blush,opacity));
 }
@@ -578,31 +627,18 @@ void Game::showCardInfo(int at,bool discard,float opacity){
  }
 }
 void Game::drawDiscardFire(int index,float x,float y,float a,float progress){
- // WB_CardBurnFX uses the original T_FireNoise texture. Cut the actual
- // tilted card into vertical slices and advance from the upper right.
  if(progress>=1.f)return;
  const auto& c=d.cards[index];
- auto*tex=p.art.get(tag(fmt("card%d_%d",c.id,d.levelFor(run,c))));if(!tex)return;
+ const u32 id=tag(fmt("card%d_%d",c.id,d.levelFor(run,c)));
  constexpr float w=panelLayout::handCardW,h=panelLayout::handCardH;
- if(!opts.effects){drawCard(index,x,y,h,a,false,false,1.f-ease(progress));return;}
- float co=cosf(a),si=sinf(a);
- for(int j=0;j<16;++j){
-  float n=p.art.fire[(int(progress*24)+index)%12][j]/255.f;
-  float u=(j+.5f)/16.f;
-  float edge=sat(progress*1.78f-.73f+.62f*u+(n-.5f)*.24f);
-  if(edge>=1.f)continue;
-  float px=w*(u-.5f),py=h*edge*.5f;
-  float cx=x+px*co-py*si,cy=y+px*si+py*co;
-  float dx=w/16.f+.36f,dy=h*(1-edge);
-  gpu::quad(*tex,cx-dx*.5f,cy-dy*.5f,dx,dy,white,a,tex->w*j/16.f,edge*tex->h,tex->w/16.f,tex->h*(1-edge));
-  if(edge<=0)continue;
-  float bx=cx+si*dy*.5f,by=cy-co*dy*.5f;
-  float flame=9.f+21.f*n;
-  p.center("soft",bx,by-flame*.26f,32,flame*2,alpha(rgb(255,87,6),.74f));
-  p.center("shadow",bx,by-flame*.35f,dx+2,flame*1.5f,rgb(255,100,21),a);
-  p.center("shadow",bx,by,dx+1,flame*.65f,rgb(255,222,94),a);
-  if(n>.47f)p.center("shadow",bx+4,by-26-14*n,3,7,rgb(255,158,57),a);
+ if(opts.effects){
+  if(auto* tex=p.art.burnCard(id,progress)){
+   // Include the flame fringe without changing the card's original pivot.
+   float dx=w*Art::burnW/Art::cardW,dy=h*Art::burnH/Art::cardH;
+   gpu::quad(*tex,x-dx*.5f,y-dy*.5f,dx,dy,white,a,0,0,tex->w,tex->h);return;
+  }
  }
+ drawCard(index,x,y,h,a,false,false,1.f-ease(progress));
 }
 void Game::discardHand(){
  namespace l=panelLayout;
@@ -802,11 +838,11 @@ void Game::drawRules(bool choose){
  if(!choose||ruleIntro())return;
  bool combo=d.choices[1]!=0;
  if(phase==P::RulesPick&&sel&&pt>=.92f)return;
- drawBothHands("更改","接受",sel,d.ruleCost(run),phase==P::RulesPick?sat(pt/min(1.f,phaseLen)):0);
+ drawBothHands(get("SYS_05BTN_ING_050"),get("SYS_05BTN_ING_051"),sel,d.ruleCost(run),phase==P::RulesPick?sat(pt/min(1.f,phaseLen)):0);
  for(int i=0;i<(combo?2:1);++i){
   int id=d.choices[i];float y=combo?222+122*i:343;
   box(234,y,492,121);
-  label("更改规则",480,y+9,13,white,1,240,true);
+  label(get("SYS_05BTN_ING_040"),480,y+9,13,white,1,240,true);
   p.pic("helpIcon",698,y+22,23);
   p.center("pink",480,y+38,282,22);
   p.text(ruleText(id),480,y+25,21,black,1,254,true);
@@ -823,17 +859,24 @@ void Game::drawBurn(){
  float progress=sat(pt/duration),f=1-progress;
  float h=169.f,w=h*.565f;
  float x=clamp(cardX(usedAt),113.f,830.f)-w*.5f,top=322-41*progress;
- constexpr float opacity=1.f;
- p.center("soft",x+w*.5f,top+h*f,188,86,alpha(rgb(254,85,54),.58f*f*opacity));
+ const float opacity=sat(f*3);
+ if(!(alpha(white,opacity)>>24))return;
+ const u32 paperTint=alpha(white,opacity),redEdge=alpha(rgb(249,84,45),opacity),hotEdge=alpha(gold,opacity);
+ p.center("soft",x+w*.5f,top+h*f,188,86,alpha(rgb(254,85,54),.58f*f));
  for(int i=0;i<16;++i){
   float n=p.art.fire[int(pt*24)%12][i]/255.f;
   float edge=sat(f*1.30f-.15f+(n-.5f)*.38f);
   if(edge<=0)continue;
   float l=x+w*i/16.f,dx=w/16.f;
-  gpu::quad(*t,l,top,dx+.5f,h*edge,alpha(white,opacity*sat(f*3)),0,t->w*i/16.f,0,t->w/16.f,t->h*edge);
+  gpu::quad(*t,l,top,dx+.5f,h*edge,paperTint,0,t->w*i/16.f,0,t->w/16.f,t->h*edge);
   float thick=min(9.f,edge*h)*(.36f+n);
-  p.rect(l,top+h*edge-thick,dx+.3f,thick,alpha(rgb(249,84,45),opacity*sat(f*3)));
-  p.rect(l,top+h*edge-2,dx+.3f,2,alpha(gold,opacity*sat(f*3)));
+  // Adjacent strips overlap. Keep their order, but submit the red
+  // edge and its gold tip as one coloured triangle list.
+  const gpu::Fill rim[]={
+   {l,top+h*edge-thick,dx+.3f,thick,redEdge},
+   {l,top+h*edge-2,dx+.3f,2,hotEdge}
+  };
+  gpu::rectangles(rim,2);
  }
 }
 float Game::coinOffsetAt(float age){
@@ -890,15 +933,18 @@ void Game::actionButton(const string& s,float x,float cy,u32 action){
  // WB_Common_SkipButton and WB_Common_TrickCancelButton use a plain
  // Slate border. The ornate pause button has a different silhouette.
  const u32 line=rgb(255,255,255,123);
- p.rect(x-54,cy-13,108,27,rgb(0,0,0,216));
- p.rect(x-53,cy-14,106,1,line);p.rect(x-53,cy+14,106,1,line);
- p.rect(x-55,cy-12,1,25,line);p.rect(x+54,cy-12,1,25,line);
- p.rect(x-54,cy-13,1,1,line);p.rect(x+53,cy-13,1,1,line);
- p.rect(x-54,cy+13,1,1,line);p.rect(x+53,cy+13,1,1,line);
+ const gpu::Fill border[]={
+  {x-54,cy-13,108,27,rgb(0,0,0,216)},
+  {x-53,cy-14,106,1,line},{x-53,cy+14,106,1,line},
+  {x-55,cy-12,1,25,line},{x+54,cy-12,1,25,line},
+  {x-54,cy-13,1,1,line},{x+53,cy-13,1,1,line},
+  {x-54,cy+13,1,1,line},{x+53,cy+13,1,1,line}
+ };
+ gpu::rectangles(border,int(sizeof(border)/sizeof(border[0])));
  const bool storySkip=screen==Screen::Script&&!showingLevel();
  const bool show=keyHints&&layer==Layer::None&&!cleanView&&!leaving;
  if(show&&storySkip){
-  p.rect(x-48,cy-8,39,16,paper);p.text("START",x-28.5f,cy-7,12,ink,1,35);
+  p.rect(x-48,cy-8,39,16,paper);p.text(keyName(Start),x-28.5f,cy-7,12,ink,1,35);
  }else if(show){
   padMark(action,x-27,cy,23);
  }
@@ -907,13 +953,7 @@ void Game::actionButton(const string& s,float x,float cy,u32 action){
 void Game::drawSkillEffect(){
  using namespace flips;
  float cx=target<0?480:480+99*(target-1);
- if(used==Check){
-  // The flame starts one display tick before the front view is visible.
-  // Read its original held cells at 24 Hz, including after Skip.
-  const float fireClock=pt+1.f/30+.00001f;
-  for(int j=0;j<3;j++)if(d.cups[j].known&&!(knownBefore&(1u<<j)))
-   p.center(TRICKEFFECT_FIRE_A.at(fireClock),480+99*(j-1),321,456,342);
- }else if(used==Multiply)p.center(TRICKEFFECT_THUNDER_A.at(pt),cx,321,456,342);
+ if(used==Multiply)p.center(TRICKEFFECT_THUNDER_A.at(pt),cx,321,456,342);
  else if(used==Smash)p.center(TRICKEFFECT_HAMMER_A.at(pt),cx,305,456,342);
  else if(used==Flip)p.center(TRICKEFFECT_SMOKE_A.at(pt),cx,321,456,342);
  else if(used==Bell)p.pic(TRICKEFFECT_CONFUSE_A.at(pt),480,217,247);
@@ -958,14 +998,14 @@ void nextCells(Art&art,const flips::Sheet&back,float sec,const flips::Sheet* fro
 // Hold both layers of each unique pose until the entire score sequence
 // ends. A missed texture must not stop later already-resident poses
 // from having their LRU time refreshed during the first long hold.
-void prepareResult(Art& art,const string& clip){
+void prepareResult(Art& art,const string& clip,int grade){
  using namespace flips;
  auto layers=[&](const Sheet& back,const Sheet& front){
   u32 lastBack=0,lastFront=0;
   for(int j=0;j<back.size;j++){
    u32 bk=tag(back.cells[j]),fg=tag(front.cells[j%front.size]);
-   if(lastBack!=bk)art.anticipate(bk,art.grade);
-   if(lastFront!=fg)art.anticipate(fg,art.grade);
+   if(lastBack!=bk)art.anticipate(bk,grade);
+   if(lastFront!=fg)art.anticipate(fg,grade);
    lastBack=bk;lastFront=fg;
   }
  };
@@ -982,26 +1022,14 @@ size_t Game::battleEnd()const{
 void Game::battleCaption(float y,float maxWidth){
  size_t end=battleEnd();
  if(!end)return;
- // WB_MainGame_DialogueText uses a sheared face with an outline. Its
- // original line advances by about 16.1 pixels per CJK character.
- constexpr float size=16.3f;
- // The first proposal and draw lines have a hard break in the PC text.
- // Measure the full block once, then keep both baselines at its left edge.
- const auto br=saying.find('\n');
- float natural=br==string::npos?p.body.width(saying,size):
-  max(p.body.width(saying.substr(0,br),size),p.body.width(saying.substr(br+1),size));
- const float w=min(maxWidth,natural),x=480-w*.5f+(br==string::npos?0.f:.8f),sz=size*w/max(1.f,natural);
- auto row=[&](const string&visible,float top){
-  auto line=[&](float dx,float dy,u32 tint){
-   p.body.draw(visible,x+dx,top+dy,sz,tint,0,0,1,choice::shear);
-  };
-  line(-.83f,-.5f,rgb(5,1,10,190));line(.87f,1.3f,rgb(5,1,10,232));line(0,0,white);
+ // Wrap against the whole spoken line so the typewriter never moves
+ // completed words when a longer translation fills the next row.
+ auto block=p.body.layout(saying,16.3f,maxWidth,3);
+ float x=480.f-block.width*.5f+(block.count>1?.8f:0.f),top=y-(block.count-1)*7.f;
+ auto layerText=[&](float dx,float dy,u32 tint){
+  p.body.drawBlock(saying,block,x+dx,top+dy,maxWidth,tint,0,22.f,choice::shear,end);
  };
- if(br==string::npos)row(saying.substr(0,end),y);
- else{
-  row(saying.substr(0,min(br,end)),y-7.f);
-  if(end>br+1)row(saying.substr(br+1,end-br-1),y+15.f);
- }
+ layerText(-.83f,-.5f,rgb(5,1,10,190));layerText(.87f,1.3f,rgb(5,1,10,232));layerText(0,0,white);
 }
 void Game::drawBattle(){
 #if defined(PGST_ENDURANCE) || defined(PGST_TRANSITIONS)
@@ -1019,18 +1047,38 @@ void Game::drawBattle(){
   int id=d.cards[hand].id;
   if(id>=Check&&id<=Reset){
    u32 movie=tag(actionMovie(id));
-   if(p.overlay.clip!=movie)p.overlay.prime(p.movies,movie);
+   if(p.overlay.clip!=movie||p.overlay.preferSmall)
+    p.overlay.prime(p.movies,movie,0,-1,true);
   }
  }
  if(p.art.worker&&(phase==P::Reveal||phase==P::Rules||(phase==P::DrawCards&&d.ruleDue()))){
   u32 next=tag(phase==P::Reveal?(finalToast()?"T_FAM_CHEERS_A_TYPEC_02":famMotion(F::Cheers).clip):
                famMotion(phase==P::Rules?F::SuggestYes:F::Suggest).clip);
-  if(p.overlay.clip!=next)p.overlay.prime(p.movies,next,next==tag("T_FAM_CHEERS_A_TYPEA")?23:0);
+  const int light=phase==P::Reveal?toastLighting(p.actor.grade):p.actor.grade;
+  if(p.overlay.clip!=next)p.overlay.prime(p.movies,next,next==tag("T_FAM_CHEERS_A_TYPEA")?23:0,light);
+ }
+ // The first second of the regular toast uses seven hand-painted
+ // poses. The default light is resident. Other looks need their own
+ // upload before each cel appears, even on a return to the same table.
+ if(p.art.worker&&(phase==P::Reveal||(phase==P::Cheers&&pt<1.f))&&
+    !finalToast()&&!strcmp(famMotion(F::Cheers).clip,"T_FAM_CHEERS_A_TYPEA")){
+  static constexpr auto poses=[]{
+   std::array<u32,flips::FAM_CHEERS_A_TYPEA.size> result{};
+   int count=0;
+   for(const char* cell:flips::FAM_CHEERS_A_TYPEA_cells){
+    const u32 key=tag(cell);
+    if(!count||key!=result[count-1])result[count++]=key;
+   }
+   return result;
+  }();
+  // There is one worker slot. Revisit the next missing pose next frame.
+  const int light=toastLighting(p.art.grade);
+  for(u32 key:poses)if(!key||!p.art.anticipate(key,light))break;
  }
  if(phase==P::Cheers&&p.art.worker){
   u32 incoming=tag(drinkClip());
   u32 toast=tag(finalToast()?"T_FAM_CHEERS_A_TYPEC_02":famMotion(F::Cheers).clip);
-  if(p.overlay.clip==toast&&p.actor.clip!=incoming)p.actor.prime(p.movies,incoming);
+  if(p.overlay.clip==toast&&p.actor.clip!=incoming)p.actor.prime(p.movies,incoming,0,toastLighting(p.actor.grade));
  }
  // GA_MainGameState_ShuffleDrinksOnBoard asks the chooser for Idle.
  // Keep the sitting pose playing through the shuffle.
@@ -1069,13 +1117,13 @@ void Game::drawBattle(){
  }
  if(p.art.worker){
   if(phase==P::Judge){
-   prepareResult(p.art,clip);
+   prepareResult(p.art,clip,scoreLighting(p.art.grade,clip.c_str()));
    if(d.result!=Continue&&phaseLen-pt<2.1f)prepareReaction(d.result);
   }
   else if((phase==P::Drink||phase==P::KissAction)&&phaseLen-pt<2.1f&&nextResult[0]){
-   if(!strncmp(nextResult,"pair:",5))prepareResult(p.art,nextResult);
+   if(!strncmp(nextResult,"pair:",5))prepareResult(p.art,nextResult,scoreLighting(p.art.grade,nextResult));
    else if(phase==P::Drink&&!d.kiss&&p.overlay.clip!=tag(nextResult))
-    p.overlay.prime(p.movies,tag(nextResult),!strcmp(nextResult,"T_FAM_RESULT_A_TYPEA_02")?1:0);
+    p.overlay.prime(p.movies,tag(nextResult),!strcmp(nextResult,"T_FAM_RESULT_A_TYPEA_02")?1:0,scoreLighting(p.actor.grade,nextResult));
   }
  }
  // Faces can change level after the score is applied. Use the interval
@@ -1091,6 +1139,7 @@ void Game::drawBattle(){
    if(!p.art.anticipate(image,p.art.grade))break;
   }
  }
+
  if(phase==P::RulesPick&&finalMotion()&&phaseLen>0)ht=pt*.79f/phaseLen;
  if(phaseLen>0&&!opts.animation)ht*=max(1.f,2.4f/phaseLen);
  float zoom=closeUp(phase)?1.32f:1.f;
@@ -1099,6 +1148,7 @@ void Game::drawBattle(){
  u64 traceScene=micros();u32 traceLoads=p.art.foregroundLoads;
 #endif
  backdropScene(camTilt,actorFace,clip,ht,looping,zoom);
+ p.finishTable();
 #if defined(PGST_ENDURANCE) || defined(PGST_TRANSITIONS)
  u64 traceTable=micros();
  if(phase==P::Judge&&clip.compare(0,5,"pair:")==0&&traceLoads!=p.art.foregroundLoads){
@@ -1180,7 +1230,7 @@ void Game::drawBattle(){
   }
   float opacity=opts.animation?ease((pt-duelLead+.016f)/choice::guideIn):1;
   p.center("dialogueMain",480,479,336,47,alpha(white,opacity));
-  string msg=d.needed==2?fmt("选择两杯酒    %d / 2",d.chosen):get("SYS_BATTLE_GRASSCHOSEN");
+  string msg=d.needed==2?numberText("PSV_CHOOSE_TWO",d.chosen):get("SYS_BATTLE_GRASSCHOSEN");
   const bool show=layer==Layer::None&&keyHints;
   label(msg,show?492.f:480.f,469,18,alpha(white,opacity),1,show?202.f:313.f);
   if(show){
@@ -1203,7 +1253,7 @@ void Game::drawBattle(){
   break;
  }
  case P::Reveal:{
-  drawGlasses(true);
+  drawGlasses(false);
   // GA_MainGameState_SelectGlassPlayer holds the glass between choosing
   // a cup and the first frame of the toast. Keep the unclaimed cup visible.
   if(!d.breakCup){
@@ -1220,10 +1270,22 @@ void Game::drawBattle(){
  }
  case P::FlipCoin:case P::CoinResult:case P::Skill:
   drawGlasses(false);
-  if(phase==P::Skill&&!closingTarget()&&opts.effects&&layer==Layer::None)p.compose(0,skillFocus(),skillFocus(true));
+  if(phase==P::Skill&&!closingTarget()&&opts.effects&&layer==Layer::None){
+   // Shade the edges in place. Do not blur, warp or re-sample the
+   // bartender, board and glasses under the action.
+   float strength=skillFocus();
+   // During a fade the two alphas have separate curves. Only combine
+   // them at full strength, bypassing the transparent-centre mesh.
+   auto& shade=p.art.trickShade;
+   if(strength==1.f&&shade.handle)gpu::quad(shade,0,0,W,H,white,0,0,0,shade.w,shade.h);
+   else if(strength>0){
+    p.rect(0,0,W,H,alpha(rgb(0,0,10,53),strength));
+    p.img("focusEdge",0,0,W,H,alpha(white,strength));
+   }
+  }
   drawSkill();break;
  case P::SkillEffect:
-  drawGlasses(false);drawSkillEffect();
+  drawGlasses(used==Check);drawSkillEffect();
   if(fadeFromSkill&&used!=Flip&&opts.effects&&opts.animation&&pt<.32f)
    p.rect(0,0,W,H,alpha(black,used==Check?sat(1.f-(pt+.02f)/.315f):.72f*(1-ease(pt/.32f))));
   break;
@@ -1243,7 +1305,7 @@ void Game::drawBattle(){
  case P::Judge:{
   if(opts.effects&&layer==Layer::None&&scoreClock()<.34f)
    p.compose(-max(.001f,1-ease(scoreClock()/.34f)));
-  if(d.over)turnText("超醉加成",496,1);
+  if(d.over)turnText(get("SYS_05BTN_ING_070"),496,1);
   drawDrinkResult();
 #if defined(PGST_ENDURANCE) || defined(PGST_TRANSITIONS)
   if(elapsed(traceHud)>.016f)log("Battle score at %.3f %.2f ms",pt,elapsed(traceHud)*1000.f);
@@ -1350,7 +1412,7 @@ void Game::prepareReaction(int result,float age){
  else if(!strcmp(action,"pair:recover"))stage(FAM_PUKE_A_02_BACK,FAM_PUKE_A_02_FRONT);
  else if(!strcmp(action,"pair:event0"))stage(FAM_PUKE_A_02_BACK_Event_010_00,FAM_PUKE_A_02_FRONT_Event_010_00);
  else if(!strcmp(action,"pair:win"))stage(FAM_WIN_A_TYPEA_BACK,FAM_WIN_A_TYPEA_FRONT);
- else if(!strcmp(action,"T_FAM_STANDBY_A_TYPEC_04"))prepareResult(p.art,"pair:idle");
+ else if(!strcmp(action,"T_FAM_STANDBY_A_TYPEC_04"))prepareResult(p.art,"pair:idle",p.art.grade);
 }
 void Game::drawResult(){
  float at=t;
@@ -1383,7 +1445,6 @@ void Game::drawResult(){
  if(t>=resultLead())p.pic("wait",885,484+3*sinf(time*4),15);
 }
 void Game::drawExperience(bool retry){
- p.rect(0,0,W,H,black);
  const float end=experienceEnd(),age=opts.animation?cueTime:end+1;
  const bool ready=age>=end+.16f;
  const Experience s=experience(age);

@@ -1,6 +1,7 @@
 #pragma once
 #include "game.hpp"
 #include "flipbooks.inc"
+#include "board_motion.hpp"
 namespace pg {
 const char* actionMovie(int);
 struct MotionAudit{
@@ -218,6 +219,16 @@ struct MotionAudit{
    auto it=g.p.art.images.find(tag(key));
    return it!=g.p.art.images.end()&&it->second.last==g.p.art.frame;
   };
+  // GlassValue is a separately lit copy. Verify that this frame used
+  // the glass brush and not the cream-coloured score digit of the same name.
+  auto glassDigit=[this](int value){
+   const u32 id=tag(fmt("digit%d",value));
+   for(const auto& entry:g.p.art.images){
+    const auto& sprite=entry.second;
+    if(sprite.last==g.p.art.frame&&sprite.t.sourceID==id&&entry.first!=id)return true;
+   }
+   return false;
+  };
   g.setPhase(P::Glass);g.camTilt=1;
   for(int i=0;i<48;i++){
    g.time=g.pt=g.focusTime=(i+.1f)/30.f;
@@ -228,7 +239,7 @@ struct MotionAudit{
    if(i>=18){
     check(visible("dialogueMain"),"SelectGlassGuide brush");
     check(visible(fmt("focusDigit%d",i%10)),"focused revealed glass");
-    check(visible(fmt("digit%d",(i+1)%10)),"neutral revealed glass");
+    check(glassDigit((i+1)%10),"neutral revealed glass");
    }
   }
   g.d.needed=1;g.d.chosen=1;g.setPhase(P::Reveal,1.28f);
@@ -419,7 +430,59 @@ struct MotionAudit{
   int n=0;while(poses){++n;poses&=poses-1;}
   log("Bar talk: %d voiced lines, %d poses, %d mouth samples, 80 negative checks",int(seen.size()),n,lips);
  }
+ void scoreImpact(){
+  using boardMotion::impact;
+  auto rest=[&](float t,int n){
+   auto p=impact(t,n,.21f);
+   check(p.angle==0&&p.liftZ==0,"quiet score board");
+  };
+  rest(.1f,0);rest(-.01f,1);rest(.4f,1);rest(1.27f,5);
+  for(int hz:{30,60,120}){
+   float peak=0;
+   for(int f=0;f<=hz;f++){
+    auto p=impact(float(f)/hz,1,.21f);
+    check(p.angle>=0&&p.angle<=3.f*Deg+.00001f,"clockwise board limits");
+    if(f*5>=hz*2)check(p.angle==0&&p.liftZ==0,"impact settled");
+    peak=max(peak,p.angle);
+   }
+   check(fabsf(peak-3.f*Deg)<.00001f,"same board peak at all refresh rates");
+  }
+  for(int i=0;i<5;++i){
+   const float restart=i*(13.f/60.f);
+   const auto at=impact(restart,5,.21f);
+   check(at.angle<.00001f&&fabsf(at.liftZ)<.00001f,"repeated board trigger");
+   const auto peak=impact(restart+2.f/60.f,5,.21f);
+   check(fabsf(peak.angle-3.f*Deg)<.00001f,"point impact amplitude");
+  }
+  check(fabsf(impact(.08233267f,1,.21f).liftZ-.1850934f)<.00001f,"board lift");
+  check(fabsf(impact(.11905533f,1,.21f).liftZ+.08895534f)<.00001f,"board return");
+  check(impact(.21f,1,.21f).liftZ==0,"vertical curve holds its final key");
+  check(impact(.99f+1.f/60.f,100,.01f).angle>0&&impact(1.4f,100,.01f).angle==0,"large point count");
+ }
+ void scoreExposures(){
+  const auto run=g.run;
+  const auto settings=g.opts;
+  for(int fx:{0,1,2})for(int room=0;room<=3;room++){
+   g.opts.effects=fx;g.run.look=room;
+   for(int base:{0,1,2,4,5,6}){
+    const bool change=fx&&room==0&&base==4;
+    check(g.scoreLighting(base,"pair:judgeB")== (change?Art::sleeveLight:base),"sleeve light isolation");
+    check(g.scoreLighting(base,"T_FAM_RESULT_A_TYPEA_02")== (change?6:base),"score film light isolation");
+    for(auto* clip:{"pair:idle","pair:judgeA","pair:judgeC","T_FAM_CHEERS_A_TYPEA"})
+     check(g.scoreLighting(base,clip)==base,"unrelated lights unchanged");
+   }
+  }
+  g.run=run;g.opts=settings;
+  const u8 source[]={0,0,0,0,42,42,45,19,162,154,132,174,237,222,223,255};
+  const u8 expected[]={0,0,0,0,24,34,33,19,150,139,113,174,255,248,248,255};
+  u8 graded[sizeof(source)];
+  applyActorLUT(graded,4,Art::sleeveLight,source);
+  check(!memcmp(graded,expected,sizeof(source)),"score colour landmarks and unchanged alpha");
+  memcpy(graded,source,sizeof(source));applyActorLUT(graded,4,Art::sleeveLight);
+  check(!memcmp(graded,expected,sizeof(source)),"same score colour for decoded layers");
+ }
  int run(){
+  scoreImpact();scoreExposures();
   if(!g.p.world.load())return 9;
   g.title();g.t=g.titleTime=2.f;g.held=Ok;render("title-hold");g.held=0;
   battleSpeech();cardErrors();reactions();tabletop();tour();dialogue();
@@ -429,4 +492,3 @@ struct MotionAudit{
  }
 };
 }
-

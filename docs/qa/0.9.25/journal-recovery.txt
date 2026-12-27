@@ -1,0 +1,45 @@
+PS Vita ARM code under a private Vita3K instance. Only disposable progress files used.
+Context: an incomplete 0.9.23 session reported an invalid read in the file-position path at first entry. Not proven related to the hardware GPU crash. The two shorter workloads below both passed, including the original implementation, so they cannot establish causation.
+Isolated file tests. One pair submits one journal update and reopens the materials archive. Pending counts are observations at the time of submission. Both slots checked.
+
+0.9.23 control
+Run 1, pending 512/512. Journal worker writes=512 peak_queue=8 worst_io=21.07 ms error=0
+Run 2, pending 512/512. Journal worker writes=512 peak_queue=8 worst_io=20.53 ms error=0
+Run 3, pending 512/512. Journal worker writes=512 peak_queue=8 worst_io=21.78 ms error=0
+Run 4, pending 512/512. Journal worker writes=512 peak_queue=8 worst_io=21.89 ms error=0
+Run 5, pending 512/512. Journal worker writes=512 peak_queue=8 worst_io=22.06 ms error=0
+Run 6, pending 512/512. Journal worker writes=512 peak_queue=8 worst_io=20.61 ms error=0
+Run 7, pending 512/512. Journal worker writes=512 peak_queue=8 worst_io=19.87 ms error=0
+Run 8, pending 512/512. Journal worker writes=512 peak_queue=8 worst_io=21.13 ms error=0
+Run 9, pending 512/512. Journal worker writes=512 peak_queue=8 worst_io=84.21 ms error=0
+
+Vita file handles prototype
+Run 1, pending 512/512. Journal worker writes=512 peak_queue=8 worst_io=12.33 ms error=0
+Run 2, pending 512/512. Journal worker writes=512 peak_queue=8 worst_io=8.29 ms error=0
+Run 3, pending 512/512. Journal worker writes=512 peak_queue=8 worst_io=12.50 ms error=0
+Run 4, pending 512/512. Journal worker writes=512 peak_queue=8 worst_io=9.01 ms error=0
+Run 5, pending 512/512. Journal worker writes=512 peak_queue=8 worst_io=8.86 ms error=0
+Run 6, pending 512/512. Journal worker writes=512 peak_queue=8 worst_io=9.13 ms error=0
+Run 7, pending 512/512. Journal worker writes=512 peak_queue=8 worst_io=8.58 ms error=0
+Run 8, pending 512/512. Journal worker writes=512 peak_queue=8 worst_io=9.54 ms error=0
+Run 9, pending 512/512. Journal worker writes=512 peak_queue=8 worst_io=8.86 ms error=0
+
+Prototype, first entry with live rendering
+Pass 1 completed 10800 frames, 2 updates verified. Journal worker writes=2 peak_queue=1 worst_io=9.61 ms error=0
+Pass 2 completed 10800 frames, 2 updates verified. Journal worker writes=2 peak_queue=1 worst_io=8.64 ms error=0
+Pass 3 completed 10800 frames, 2 updates verified. Journal worker writes=2 peak_queue=1 worst_io=8.50 ms error=0
+
+0.9.24 integration candidate, 512 pairs and Journal recovery: 5 truncations, checksum, EOF, v3 and v4 migration, v5 rewrite passed
+
+0.9.25 test executables. Check the per-test ARM logs for the complete results.
+Game transitions, 512/512 pending. Journal worker writes=512 peak_queue=8 worst_io=8.92 ms error=0
+Journal recovery: 5 truncations, checksum, EOF, v3 and v4 migration, v5 rewrite passed
+TRANSITIONS frames=3372 wall=121.20 >33ms=6 >50ms=5 worst_ms=200.26 missing=0
+Default completed 108000 frames in 1800.59 s, final journal read back after 45 updates. Journal worker writes=45 peak_queue=1 worst_io=8.78 ms error=0
+Performance 960 completed 108000 frames in 1802.79 s, final journal read back after 45 updates. Journal worker writes=45 peak_queue=1 worst_io=9.10 ms error=0
+
+Related coverage for reduced effects
+Action quality: 1293 RGBA matches, 884 half, 409 native, hand upload bytes 600481664 -> 159078368
+VIDEO clips=85 frames=8500 distinct=5992 seeks=1333 matched RGBA with direct decode
+native Action burn: 54 poses, 2278 -> 1536 draws
+asan Action burn: 54 poses, 2278 -> 1536 draws

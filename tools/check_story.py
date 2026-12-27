@@ -75,6 +75,26 @@ def check(folder):
     burn=img('ref-discard-burn')[305:422,436:580].astype('int16')
     assert ((burn[:,:,0]>181)&(burn[:,:,0]-burn[:,:,1]>27)&(burn[:,:,1]-burn[:,:,2]>32)).sum()>350
     assert mark('ref-discard-burn')[0]<32
+    # The fire enters on the right, breaks through the face, and
+    # extinguishes. Reject a row of disconnected dots or a stale card.
+    fronts=[]
+    for tick in range(0,20,2):
+        rgb=img(f'burn-stage-{tick:02d}')[295:419,450:579].astype('int16')
+        r,g,b=rgb.transpose(2,0,1)
+        hot=(r>180)&(g>52)&(g>b+23)&(r>g+18)
+        fronts.append([int(hot[:,i:i+43].sum()) for i in (0,43,86)])
+    assert fronts[1][2]>190 and fronts[1][0]<65,fronts
+    assert min(fronts[4])>65 and fronts[5][0]>195,fronts
+    assert sum(fronts[-1])<35 and fronts[-2][1]>105,fronts
+    print('Discard hot pixels (left, centre, right):',fronts)
+    # The warning depends on the active card requirement.
+    for key,red in [('ref-hand',True),('ref-inspect',True),('ref-hand-double',False),('ref-hand-tax',False)]:
+        rgb=img(key)[511:534,424:538].astype('int16')
+        r,g,b=rgb.transpose(2,0,1)
+        a=((r>85)&(r>g+55)&(b<70)).sum()
+        w=((r>140)&(g>140)&(b>140)).sum()
+        assert (a>130 and w<5) if red else (w>130 and a<5),(key,a,w)
+    print('Two unmet and two met card requirements use the reference colours.')
     card=img('ref-trick-book')
     for key,x,y in [('card1_1',162,164.75),('cardback',798,335.25)]:
         art=bank.pic(key)[:,:,:3]
@@ -160,4 +180,3 @@ if __name__=='__main__':
     ap.add_argument('--vita',action='store_true')
     args=ap.parse_args()
     check(ROOT/('work/emulator/portable/fs/ux0/data/PGST00001' if args.vita else 'build/screens'))
-

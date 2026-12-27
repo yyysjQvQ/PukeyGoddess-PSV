@@ -47,7 +47,29 @@ struct Comparison {
   if(capture){
    g.render();string name=dest+fmt("/shot%04d.ppm",frame);
 #ifdef __vita__
-   gpu::present();gpu::capture(name.c_str());
+   gpu::present();
+#ifdef PGST_TAKE_SAMPLES
+   // Keep the entire timed path and PCM while avoiding 4.7 GB of PPM
+   // output. These frame numbers also drive the RGB and button checks.
+   static constexpr int selected[]={
+    555,564,568,574,577,690,720,735,758,825,874,885,900,930,939,
+    940,942,945,946,947,948,949,950,951,960,965,975,979,980,981,
+    982,983,984,985,986,987,988,989,990,991,992,993,994,995,996,
+    997,999,1027,1050,1080,1140,1186,1215,1230,1245,1260,1265,1275,1290,1306,
+    1320,1342,1343,1344,1345,1346,1347,1348,1349,1350,1351,1352,1353,1354,1355,
+    1356,1357,1358,1359,1360,1361,1362,1363,1364,1365,1366,1367,1368,1369,1370,
+    1371,1380,1425,1440,1485,1500,1515,1530,1540,1560,1561,1575,1620,1640,1650,
+    1655,1680,1710,1725,1740,1770,1815,1834,1930,1950,1995,2024,2025,2026,2027,
+    2028,2029,2035,2036,2037,2038,2040,2045,2059,2060,2061,2062,2063,2064,2065,
+    2066,2067,2068,2069,2070,2071,2072,2073,2074,2075,2085,2093,2118,2145,2175,
+    2182,2205,2215,2219,2247,2250,2295,2310,2370,2380,2385,2391,2430,2490,2520,
+    2565,2610,2670,2775,2790,2800,2835,2865,2970,3013,3014,3015,3016,3017,3018,
+    3024,3025,3026,3027,3034,3048,3049,3050,3051,3052,3053,3054,3055,3056,3057,
+    3058,3059,3060,3061,3062,3063,3064,3075,3090,3165,3300,3420,3480,3510,3540,
+   };
+   if(std::binary_search(std::begin(selected),std::end(selected),src))
+#endif
+   gpu::capture(name.c_str());
    if(src==1230||src==2118||src==2247||src==2430){
     // PC has no Vita key caps. Keep the primary take as the player
     // sees it, then draw the same state again with key hints hidden.
@@ -75,7 +97,12 @@ struct Comparison {
   dry=checkOnly;
   using P=Phase;
 #ifdef __vita__
-  dest=string(userdir)+"comparison";sceIoMkdir(dest.c_str(),0777);
+#ifdef PGST_TAKE_SAMPLES
+  dest=string(userdir)+"samples";
+#else
+  dest=string(userdir)+"comparison";
+#endif
+  sceIoMkdir(dest.c_str(),0777);
   sceIoMkdir((dest+"/plain").c_str(),0777);
 #else
   dest="build/pairs";
@@ -183,6 +210,7 @@ struct Comparison {
    if(n==1380)expect(g.phase==P::Cheers&&g.saying==g.get("BATTLE_CHEERS_PHASE000_040"),"cheers voice");
    if(n==1425||n==1440)expect(g.phase==P::Drink&&g.sipActive(),"strong drink lens and warm tail");
    if(n==1467)expect(g.phase==P::Drink&&!g.sipActive(),"clear view after sip");
+   if(n==1560)expect(g.scoreGlass()==Game::SpareGlass::None,"no marker after the right glass was taken");
    if(n==1560)expect(g.phase==P::Judge&&g.visualF==1&&g.visualP==0,"early left score");
    if(n==1620)expect(g.phase==P::Judge&&d.player==5&&d.femme==1&&g.visualP==5&&d.drinks==1,"first reading");
    if(n==1680)expect(g.phase==P::DrawCards&&d.count==2&&d.cards[1].id==Check,"second card");
@@ -213,13 +241,18 @@ struct Comparison {
    if(n==3118)expect(g.saying==g.get("BATTLE_B-CHOICE_PHASE000_040"),"third invitation interrupts the idle line");
    if(n==2410)expect(g.phase==P::Glass&&d.count==0,"check restored choice");
    if(n==2446)expect(g.picking()&&g.glass==0&&d.cups[1].side==2,"keep middle for Femme");
+   if(n==2730||n==2765)expect(g.scoreGlass()==Game::SpareGlass::Known&&d.cups[2].power==5,"previously checked right glass retains its value");
+   if(n==2775)expect(g.scoreGlass()==Game::SpareGlass::None,"cleared right glass after the long count");
    if(n==2790)expect(g.phase==P::Judge&&d.femme==2&&d.player==10&&d.drinks==2,"second reading");
+   if(n==2855)expect(g.spareGlass==Game::SpareGlass::None,"no stale right label after next deal");
    if(n==2855)expect(g.phase==P::DrawCards&&d.count==1&&g.dealExit()>.02f,"short close preserves the dealt card");
    if(n==2864)expect(g.phase==P::Start&&d.count==1&&d.turn==3,"exit after second card returns to idle");
    if(n==2945)expect(g.phase==P::Bottle&&d.turn==3&&d.bottles[0]==2&&d.bottles[1]==1&&d.bottles[2]==1&&d.count==1&&d.cards[0].id==DoubleDrink,"third round 5/1/1 with double drink");
    if(n==3069)expect(g.phase==P::Hand&&g.duelReady&&g.seatTilt()<.55f&&g.duelRaise>.4f,"change focus while the camera is moving");
    if(n==3120)expect(g.phase==P::Glass&&g.glass==1&&d.cups[2].kind==2&&g.profile.coins==252,"select the centre glass without using the card");
    if(n==3134)expect(g.picking()&&d.cups[0].side==2&&d.cups[1].side==1&&!d.cups[2].side,"Femme chooses left, leaving strong right glass");
+   if(n==3420||n==3440)expect(g.scoreGlass()==Game::SpareGlass::Unknown&&d.cups[2].known,"unseen glass keeps the question mark through judgment");
+   if(n==3450)expect(g.scoreGlass()==Game::SpareGlass::None,"cleared question mark after the short count");
    if(n==3479)expect(g.phase==P::Judge&&d.femme==3&&d.player==11&&d.drinks==3,"third reading");
    if(n==3550)expect(g.phase==P::DrawCards&&d.count==2&&d.cards[0].id==DoubleDrink&&d.cards[1].id==Check,"third deal");
   }
@@ -229,4 +262,3 @@ struct Comparison {
  }
 };
 }
-

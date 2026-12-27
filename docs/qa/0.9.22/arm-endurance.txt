@@ -1,0 +1,150 @@
+210 PGST Vita 0.9.22, check
+304 Solid material program available
+305 GXM fenced, pool=1048576, GPU=222 MHz, xbar=166 MHz
+703 Battle lens 576x320, GXM render target, dedicated=1 opaque=1
+785 Short effects: 37 cached, 338364 bytes in 19.98 ms
+855 Mouth and glass preload: 40 cels, 337933 bytes
+974 Image sync ccfe4c45 811x465 61.81 ms
+1000 Image sync 70c67e32 820x195 25.59 ms
+1033 Content ready, 1442 text entries, 891 sounds, 85 clips
+1101 Image unpack ef92fe2b 340x340 31.54 ms
+1268 Image unpack 1706050f 480x270 27.33 ms
+1385 Image unpack 842efc33 480x270 27.34 ms
+1555 Movie preload: 46 surfaces, 37.09 MiB
+1578 Movie index: 85 headers and frame tables, 171360 bytes
+1903 Image unpack 88863a97 480x270 33.28 ms
+2051 Image unpack c5611fe2 420x545 28.46 ms
+2147 Render begin 0.04 cmds 0.28 end 77.40 ms
+2149 IO frame=61 reads=0 bytes=0 bank_ms=0.000 log_lines=1 log_ms=0.164
+2149 LONG FRAME n=61 screen=0 phase=0 story=0 cue=0 view=- duration_ms=79.56 step=0.57 draw=78.97 swap=0.02
+2185 Image unpack 4dfd29c8 420x544 26.56 ms
+2318 Image unpack 04703fd0 960x540 35.97 ms
+3679 Render begin 0.04 cmds 0.20 end 225.98 ms
+3679 IO frame=141 reads=0 bytes=0 bank_ms=0.000 log_lines=1 log_ms=0.169
+3679 LONG FRAME n=141 screen=0 phase=0 story=0 cue=0 view=- duration_ms=227.52 step=0.96 draw=226.54 swap=0.02
+6989 Menu prepare world=20.76 art=0.00 ms
+50129 Scene preloaded 146 textures before play
+50135 Prepared 878/878 geometry ranges before entering
+50164 Scene 62.5 MiB materials, 878 batches, counter 1, 34 ms
+61350 Minute 1 fps=59.71 max_ms=227.52 free=84.0 art=48.6 wins=0 losses=0 saves=1 round=1 turn=0 scene=5
+79350 Render begin 0.08 cmds 25.85 end 25.79 ms
+79350 IO frame=4678 reads=1 bytes=43161 bank_ms=0.134 log_lines=1 log_ms=0.161
+79351 LONG FRAME n=4678 screen=5 phase=0 story=0 cue=4 view=entry-light duration_ms=52.08 step=0.15 draw=51.91 swap=0.02
+82964 Image unpack b27f7934 960x540 29.06 ms
+110513 Image unpack b381b95e 960x540 29.34 ms
+121380 Minute 2 fps=59.97 max_ms=52.08 free=84.0 art=49.0 wins=0 losses=0 saves=1 round=1 turn=0 scene=5
+149045 Image unpack 1662f255 960x540 48.10 ms
+181394 Minute 3 fps=59.99 max_ms=48.33 free=84.0 art=48.7 wins=0 losses=0 saves=2 round=1 turn=1 scene=10
+183194 Campaign match mode=0 steps=10908 round=1 tier=1 wins=0 xp=Lv1/0 gold=100 candle=0 cap=15 key=0 lust=0
+184572 Sound BATTLE_BOTTLE_PHASE000_000 start 23.94 ms
+241408 Minute 4 fps=59.99 max_ms=45.39 free=84.0 art=48.9 wins=0 losses=0 saves=2 round=1 turn=3 scene=10
+259089 Movie 79ef64ff frame 36 opened 0.00 decode 62.40 ms
+259090 Render begin 0.03 cmds 64.06 end 0.76 ms
+259090 IO frame=15458 reads=1 bytes=67916 bank_ms=0.124 log_lines=2 log_ms=0.298
+259090 LONG FRAME n=15458 screen=5 phase=12 story=4 cue=3 view=first-rise duration_ms=65.04 step=0.02 draw=65.00 swap=0.02
+301440 Minute 5 fps=59.97 max_ms=65.04 free=84.0 art=48.8 wins=1 losses=0 saves=7 round=2 turn=3 scene=5
+340971 Campaign match mode=0 steps=20372 round=2 tier=1 wins=1 xp=Lv1/11 gold=78 candle=0 cap=25 key=0 lust=0
+361437 Minute 6 fps=60.00 max_ms=23.68 free=84.0 art=48.8 wins=1 losses=0 saves=10 round=2 turn=2 scene=10
+421434 Minute 7 fps=60.00 max_ms=27.47 free=84.0 art=48.7 wins=1 losses=0 saves=10 round=2 turn=4 scene=10
+481431 Minute 8 fps=60.00 max_ms=18.64 free=84.0 art=48.9 wins=2 losses=0 saves=16 round=3 turn=4 scene=5
+500115 Campaign match mode=0 steps=29921 round=3 tier=1 wins=2 xp=Lv1/23 gold=118 candle=0 cap=30 key=0 lust=0
+541429 Minute 9 fps=60.00 max_ms=18.87 free=84.0 art=48.6 wins=2 losses=0 saves=18 round=3 turn=2 scene=10
+575996 Image unpack 6f7cc224 746x420 27.18 ms
+601426 Minute 10 fps=60.00 max_ms=19.43 free=84.0 art=49.0 wins=2 losses=0 saves=18 round=3 turn=4 scene=10
+661425 Minute 11 fps=60.00 max_ms=18.93 free=84.0 art=48.6 wins=3 losses=0 saves=23 round=4 turn=5 scene=5
+713404 Movie 0cec7ad1 frame 4 opened 0.02 decode 45.34 ms
+721438 Minute 12 fps=59.99 max_ms=49.16 free=84.0 art=48.7 wins=3 losses=0 saves=23 round=4 turn=5 scene=5
+764287 Image unpack 3a6e61c1 256x256 75.69 ms
+764371 Image unpack 104ca7ad 256x256 69.11 ms
+764508 Image sync e70b4e55 256x256 86.90 ms
+764509 Render begin 0.03 cmds 87.66 end 0.78 ms
+764509 IO frame=45780 reads=1 bytes=36278 bank_ms=82.902 log_lines=2 log_ms=0.270
+764510 LONG FRAME n=45780 screen=5 phase=12 story=37 cue=3 view=soul-result duration_ms=88.61 step=0.02 draw=88.57 swap=0.02
+764510 Image unpack a5981d05 256x256 131.65 ms
+780726 Image sync 3a346278 134x274 20.51 ms
+781503 Minute 13 fps=59.94 max_ms=88.61 free=84.0 art=48.7 wins=3 losses=0 saves=26 round=4 turn=5 scene=8
+782978 Image sync b43b6556 402x820 23.44 ms
+796169 Campaign match mode=0 steps=47680 round=4 tier=2 wins=0 xp=Lv2/10 gold=198 candle=0 cap=41 key=1 lust=0
+801453 Image unpack be75a557 410x417 27.58 ms
+822908 Image sync 4b54d4b3 256x256 21.35 ms
+841501 Minute 14 fps=60.00 max_ms=28.40 free=84.0 art=48.8 wins=3 losses=0 saves=28 round=4 turn=2 scene=10
+873066 Image unpack c1297d4c 739x412 26.83 ms
+901498 Minute 15 fps=60.00 max_ms=18.67 free=84.0 art=49.0 wins=3 losses=0 saves=28 round=4 turn=5 scene=10
+935096 Image unpack 340d0b9f 675x396 25.09 ms
+961496 Minute 16 fps=60.00 max_ms=29.85 free=84.0 art=48.9 wins=3 losses=0 saves=28 round=4 turn=7 scene=10
+1021494 Minute 17 fps=60.00 max_ms=18.64 free=84.0 art=49.0 wins=4 losses=0 saves=29 round=5 turn=8 scene=5
+1033866 Image sync b43b6556 402x820 21.67 ms
+1074808 Campaign match mode=0 steps=64399 round=5 tier=2 wins=1 xp=Lv2/24 gold=99 candle=0 cap=46 key=1 lust=0
+1081491 Minute 18 fps=60.00 max_ms=31.94 free=84.0 art=48.9 wins=4 losses=0 saves=36 round=5 turn=1 scene=10
+1141489 Minute 19 fps=60.00 max_ms=18.59 free=84.0 art=48.6 wins=4 losses=0 saves=36 round=5 turn=3 scene=10
+1201486 Minute 20 fps=60.00 max_ms=18.70 free=84.0 art=48.3 wins=4 losses=0 saves=36 round=5 turn=6 scene=10
+1220652 Image unpack c010269a 710x412 28.87 ms
+1220702 Image unpack 340d0b9f 675x396 29.98 ms
+1220735 Image unpack c214a6ee 714x422 25.36 ms
+1223052 Image unpack bc149d7c 754x450 47.34 ms
+1223102 Image unpack c0126531 758x450 26.90 ms
+1243469 Movie 44a3d58a frame 1 opened 0.01 decode 101.39 ms
+1243471 Battle phase 13 clip T_FAM_STANDBY_A_TYPEB_02 at 168.576 prepare 0.05 scene 102.92 ms
+1243473 Render begin 0.03 cmds 104.34 end 0.65 ms
+1243473 IO frame=74514 reads=1 bytes=72150 bank_ms=82.506 log_lines=3 log_ms=0.571
+1243473 LONG FRAME n=74514 screen=10 phase=13 story=37 cue=3 view=- duration_ms=105.28 step=0.01 draw=105.25 swap=0.03
+1243660 Movie 44a3d58a frame 4 opened 0.00 decode 187.21 ms
+1243661 Battle phase 13 clip T_FAM_STANDBY_A_TYPEB_02 at 168.676 prepare 0.04 scene 188.41 ms
+1243663 Render begin 0.02 cmds 189.30 end 0.36 ms
+1243663 IO frame=74515 reads=0 bytes=0 bank_ms=0.000 log_lines=3 log_ms=0.450
+1243663 LONG FRAME n=74515 screen=10 phase=13 story=37 cue=3 view=- duration_ms=189.87 step=0.01 draw=189.84 swap=0.02
+1261734 Minute 21 fps=59.75 max_ms=189.87 free=84.0 art=48.2 wins=4 losses=0 saves=36 round=5 turn=8 scene=10
+1298550 Image unpack a6c6f6bc 418x412 26.68 ms
+1321749 Minute 22 fps=59.99 max_ms=33.82 free=84.0 art=49.0 wins=4 losses=0 saves=36 round=5 turn=10 scene=10
+1381746 Minute 23 fps=60.00 max_ms=22.60 free=84.0 art=48.9 wins=5 losses=0 saves=37 round=6 turn=12 scene=5
+1386501 Image sync ec3f9e70 340x16 55.33 ms
+1386507 Render begin 0.02 cmds 60.60 end 0.47 ms
+1386507 IO frame=83083 reads=2 bytes=43715 bank_ms=54.480 log_lines=2 log_ms=0.373
+1386507 LONG FRAME n=83083 screen=5 phase=12 story=5 cue=1 view=level duration_ms=61.39 step=0.06 draw=61.30 swap=0.03
+1386512 Image unpack 0bca3b56 201x410 61.78 ms
+1386695 Image unpack b43b6556 402x820 175.94 ms
+1386796 Image unpack 3a346278 134x274 80.00 ms
+1395101 Image sync b43b6556 402x820 21.60 ms
+1441777 Minute 24 fps=59.97 max_ms=61.39 free=84.0 art=48.7 wins=5 losses=0 saves=44 round=6 turn=1 scene=10
+1501775 Minute 25 fps=60.00 max_ms=18.59 free=84.0 art=49.0 wins=5 losses=0 saves=44 round=6 turn=3 scene=10
+1561772 Minute 26 fps=60.00 max_ms=18.79 free=84.0 art=49.0 wins=5 losses=0 saves=44 round=6 turn=6 scene=10
+1579955 Image unpack 717cc54a 739x412 25.01 ms
+1621769 Minute 27 fps=60.00 max_ms=20.59 free=85.0 art=48.2 wins=5 losses=0 saves=44 round=6 turn=8 scene=10
+1658935 Image unpack 7ba7d85d 675x396 26.28 ms
+1661301 Image unpack 6ba58096 754x450 25.55 ms
+1681767 Minute 28 fps=60.00 max_ms=19.55 free=84.0 art=48.9 wins=5 losses=0 saves=44 round=6 turn=10 scene=10
+1711183 Image unpack 4d2ed6de 666x372 39.39 ms
+1711233 Image unpack 4b2ed3b8 629x364 42.04 ms
+1711282 Image unpack 4f2c9b6d 684x380 37.40 ms
+1711630 Image sync 5c760450 116x68 34.75 ms
+1711664 Image sync 43b27471 304x64 33.62 ms
+1711666 Render begin 0.04 cmds 81.68 end 1.24 ms
+1711666 IO frame=102590 reads=4 bytes=72932 bank_ms=66.591 log_lines=3 log_ms=0.523
+1711666 LONG FRAME n=102590 screen=10 phase=16 story=37 cue=3 view=- duration_ms=83.29 step=0.02 draw=83.25 swap=0.03
+1713565 Image unpack c1297d4c 739x412 27.27 ms
+1713633 Image unpack c3298072 746x420 35.78 ms
+1741814 Minute 29 fps=59.95 max_ms=83.29 free=84.0 art=48.9 wins=5 losses=0 saves=44 round=6 turn=12 scene=10
+1756981 Image unpack 3df7682e 380x285 36.92 ms
+1757114 Image unpack 3bf76508 380x285 36.61 ms
+1757197 Image unpack 41f76e7a 380x285 32.74 ms
+1766797 Image unpack ec748f15 332x354 38.51 ms
+1799430 Image unpack 8cf63f6a 432x256 27.47 ms
+1801812 Minute 30 fps=60.00 max_ms=20.49 free=84.0 art=49.0 wins=6 losses=0 saves=45 round=7 turn=14 scene=5
+1801813 ENDURANCE frames=108000 seconds=1800.76 actions=607 W/L/D=6/0/0 f_battle=70647 f_walk=1796 f_script=28461 f_speech=53939
+1801813 ENDURANCE fps=59.975 >33ms=14 >50ms=9 max_ms=227.52
+1801813 Frames over 25 ms: 29
+1801813 Processing + swap ceil ms p50=17 p95=18 p99=19 (>500 grouped in 501)
+1801813 Score foreground loads: 0
+1801814 Main frame IO: 3804 bank reads max_frame_ms=82.902, 68 log lines max_frame_ms=0.571
+1801818 Final endurance journal read back, 45 updates
+1801818 Art high 52.4 MiB, misses art=0 text=0 audio=0
+1801818 Prepared 1533 illustrations, unavailable glyphs 0
+1801818 Video frames: 9901 prefetched, 24 immediate, 143 from prepared starts
+1801818 Movie lighting: 6092 prepared, 353 immediate
+1801819 Journal worker writes=45 peak_queue=1 worst_io=21.67 ms error=0
+1801835 Prepared sound starts 367, used 532
+1801835 Short effects: 1290 memory starts
+1802102 Resident graphics memory peak=25165824 left=0
+1802102 GXM finished frames=108000 passes=176688 poolMax=108800 skips=0
+1802138 Audio prefetch 1883 pages, 0 gaps
+1802138 Exit 0

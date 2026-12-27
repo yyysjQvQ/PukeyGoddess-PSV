@@ -56,5 +56,5 @@ def audit(scenarios):
    print('%s submitted: %d / %d'%(FILES[kind],n,len(labels[kind])))
 if __name__=='__main__':
  arg=argparse.ArgumentParser(description=__doc__)
- arg.add_argument('scenarios',nargs='*',default=['suite','screens','walk','walkTest','roam','motion','transitions','longcheck','flow','recorded','lipcheck','lighting','pairs dry'])
+ arg.add_argument('scenarios',nargs='*',default=['suite','screens','locales','workload','walk','walkTest','roam','motion','transitions','longcheck','flow','recorded','lipcheck','lighting','pairs dry'])
  audit(arg.parse_args().scenarios)

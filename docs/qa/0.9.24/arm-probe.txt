@@ -1,0 +1,38 @@
+165 Starting scene probe
+242 Solid material program available
+243 GXM fenced, pool=1048576, GPU=222 MHz, xbar=166 MHz
+247 GPU ready
+614 Battle lens 960x544, GXM render target, dedicated=1 opaque=1
+1573 Movie preload: 46 surfaces, 37.09 MiB
+2843 Scene 62.5 MiB materials, 878 batches, counter 1, 2170 ms
+2844 Font textures: 4 single channel, 5996544 bytes
+2865 Mouth and glass preload: 40 cels, 337933 bytes
+3018 Scene ready
+3029 Battle lens 576x320, GXM render target, dedicated=1 opaque=1
+3071 Frame 0, draws 153, meshes 12306
+3264 Battle lens 736x416, GXM render target, dedicated=1 opaque=1
+3482 Battle lens 960x544, GXM render target, dedicated=1 opaque=1
+3841 Battle lens 576x320, GXM render target, dedicated=1 opaque=1
+4104 Frame 30, draws 153, meshes 12306
+7262 Battle lens 736x416, GXM render target, dedicated=1 opaque=1
+11037 Battle lens 960x544, GXM render target, dedicated=1 opaque=1
+17116 Battle lens 576x320, GXM render target, dedicated=1 opaque=1
+17422 Frame 60, draws 153, meshes 12306
+20946 Battle lens 736x416, GXM render target, dedicated=1 opaque=1
+25030 Battle lens 960x544, GXM render target, dedicated=1 opaque=1
+31396 Battle lens 576x320, GXM render target, dedicated=1 opaque=1
+31730 Frame 90, draws 153, meshes 12306
+35345 Battle lens 736x416, GXM render target, dedicated=1 opaque=1
+39367 Battle lens 960x544, GXM render target, dedicated=1 opaque=1
+45713 Battle lens 576x320, GXM render target, dedicated=1 opaque=1
+46070 Frame 120, draws 153, meshes 12306
+49545 Battle lens 736x416, GXM render target, dedicated=1 opaque=1
+53613 Solid material draws: 5550
+53613 Opaque composite draws: 40
+53615 Probe 140 fps=2.77 start=0.05 draw=1.10 lens=90.87 finish=254.21 swap=2.73 ms
+53616 Burn: 80 checks, 2 surfaces
+53747 Resident graphics memory peak=25165824 left=0
+53747 GXM finished frames=140 passes=252 poolMax=60192 skips=0
+53781 GPU order: frames=140 passes=252 offscreen=112 completed=252 swaps=140 retired=140
+53782 GPU risks: pool=0 scene=0 early_swap=0 queued=0 free=0 invalid=0
+53782 Probe complete, result=PASS

@@ -1,0 +1,15 @@
+[Control without new preloading]
+47773 Cache toast hz=60 seen=7/7 synchronous=7 total=7 prepared=46
+48911 Victory audio hz=60 ready=0/2 same line and random state=1
+49939 Cache bar return hz=60 seen=3/3 synchronous=3 total=3 prepared=59
+65251 Cache toast hz=30 seen=7/7 synchronous=7 total=7 prepared=118
+66286 Victory audio hz=30 ready=0/2 same line and random state=1
+67331 Cache bar return hz=30 seen=3/3 synchronous=3 total=3 prepared=134
+
+[With new preloading]
+18735 Cache toast hz=60 seen=7/7 synchronous=0 total=0 prepared=66
+19737 Victory audio hz=60 ready=2/2 same line and random state=1
+20734 Cache bar return hz=60 seen=3/3 synchronous=0 total=0 prepared=85
+36004 Cache toast hz=30 seen=7/7 synchronous=0 total=0 prepared=151
+37023 Victory audio hz=30 ready=2/2 same line and random state=1
+38036 Cache bar return hz=30 seen=3/3 synchronous=0 total=0 prepared=170

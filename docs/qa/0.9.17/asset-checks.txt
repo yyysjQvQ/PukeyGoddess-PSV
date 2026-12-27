@@ -1,0 +1,83 @@
+[Bank validation]
+art            888 valid entries
+materials      152 valid entries
+Cards        48 original prints, 96 distinct light variants
+sound          891 valid entries
+speech         709 valid entries
+movie           85 valid entries
+Video         8500 frames, 5992 distinct JPEG images, 1605 alpha masks
+Batches        279 parts -> 80, max base tint delta 4/255
+Detail       51331 fast, 90328 balanced, 155810 native triangles
+Geometry       878 batches, 155810 triangles, 187445 vertices, 3 navigation zones
+fonts           32 valid entries
+strings         15 valid entries
+Text         15 locales, each 1442 strings, 111 PSV labels, both credit rolls covered
+All asset checks passed.
+
+[Original 0.9.16 versus 0.9.17]
+art 881 -> 888 unchanged 881 removed 0
+credits unchanged
+credits2 unchanged
+fonts multilingual bank update
+materials 148 -> 152 unchanged 148 removed 0
+movie 83 -> 85 unchanged 83 removed 0
+nav unchanged
+sound 891 -> 891 unchanged 891 removed 0
+speech 709 -> 709 unchanged 709 removed 0
+strings multilingual bank update
+world all 4716136 original bytes unchanged + 1341056 performance data
+Source VPK 0.9.16 vs current banks: PASS
+
+[PC art]
+art            888 valid entries
+651 art entries identical to resized PC RGBA
+Original greyscale ending art: ['T_ENDING_000', 'T_ENDING_010', 'T_ENDING_020', 'T_ENDING_030', 'T_ENDING_040', 'T_ENDING_050', 'T_ENDING_070', 'T_ENDING_080']
+Original colour ending art: ['T_ENDING_060', 'T_ENDING_090', 'T_ENDING_100']
+
+[Layers]
+art            888 valid entries
+character with PC lighting 85
+colour cut-in 73
+coverage-weighted distance copy 2
+first-person action 20
+generated lighting 4
+hand pose 15
+ink layer 24
+material mask 4
+projected PC mesh 5
+static focus composite 1
+static light composite 4
+237 additional layer checks passed with original animation offsets.
+Checked 888/888 total entries with colour-audit.csv.
+
+[Colour]
+art            888 valid entries
+T_ENDING_ 11 originals, 3 non-grey.
+T_EVENT_ 37 originals, 37 non-grey.
+T_SPECIALART_ 3 originals, 3 non-grey.
+Source plates with maximum RGB channel range <= 4: T_ENDING_000, T_ENDING_010, T_ENDING_020, T_ENDING_030, T_ENDING_040, T_ENDING_050, T_ENDING_070, T_ENDING_080
+51 plates. Exact resized RGBA verified. No changes in colour classification.
+
+[Movies]
+Verified 85 original MP4 inputs, 69 keyed, 8500 frames, 5992 compressed samples.
+All rebuilt Vita entries match movie.bin byte for byte.
+
+[Draws]
+suite 527 drawn, cumulative 527
+screens 291 drawn, cumulative 577
+locales 32 drawn, cumulative 581
+workload 206 drawn, cumulative 593
+walk 172 drawn, cumulative 600
+walkTest 373 drawn, cumulative 647
+roam 159 drawn, cumulative 651
+motion 831 drawn, cumulative 1079
+transitions 371 drawn, cumulative 1080
+longcheck 436 drawn, cumulative 1083
+flow 373 drawn, cumulative 1083
+recorded 331 drawn, cumulative 1083
+lipcheck 46 drawn, cumulative 1085
+lighting 68 drawn, cumulative 1095
+pairs dry 172 drawn, cumulative 1095
+art submitted: 860 / 888
+movie submitted: 83 / 85
+materials submitted: 152 / 152

@@ -1,0 +1,11 @@
+Compared 7104 frames, reference 313 trial 314 mode 3 flags 31
+title changed pixels 0 ppm 0.0 over one 0 max 0 MAE 0.00000000
+intro changed pixels 0 ppm 0.0 over one 0 max 0 MAE 0.00000000
+counter changed pixels 59093204 ppm 188588.912 over one 41454 max 2 MAE 0.08200401
+duel changed pixels 144090846 ppm 170314.351 over one 135881 max 2 MAE 0.07485006
+walk changed pixels 0 ppm 0.0 over one 0 max 0 MAE 0.00000000
+talk changed pixels 0 ppm 0.0 over one 0 max 0 MAE 0.00000000
+skills changed pixels 100950300 ppm 123911.862 over one 1108031 max 3 MAE 0.05409894
+endings changed pixels 0 ppm 0.0 over one 0 max 0 MAE 0.00000000
+return changed pixels 0 ppm 0.0 over one 0 max 0 MAE 0.00000000
+total changed pixels 304134350 ppm 81977.069 over one 1285366 max 3 MAE 0.03587470

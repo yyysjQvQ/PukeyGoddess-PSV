@@ -83,7 +83,7 @@ def verify(path,mode="release"):
   assert all(not n.startswith('/') and '\\' not in n and '..' not in Path(n).parts for n in names)
   sfo=z.read('sce_sys/param.sfo')
   app_id,title=(b'PGST90001\0','酒鬼女神 性能检查') if mode=='meter' else (b'PGST00001\0','酒鬼女神的酒诡')
-  assert sfo.startswith(b'\0PSF') and app_id in sfo and title.encode() in sfo
+  assert sfo.startswith(b'\0PSF') and app_id in sfo and title.encode() in sfo and b'01.17\0' in sfo
   if mode=='meter':
    exe=z.read('eboot.bin')
    assert b'PGST00001' not in sfo and b'PGST00001' not in exe
@@ -102,10 +102,10 @@ def package(mode='release'):
  app=build/mode/'app'
  livearea(mode)
  dest=ROOT/'dist';dest.mkdir(exist_ok=True)
- out=dest/('PukeyGoddess-PSV-0.9.16.vpk' if mode=='release' else 'test-'+mode+'.vpk')
+ out=dest/('PukeyGoddess-PSV-0.9.27.vpk' if mode=='release' else 'test-'+mode+'.vpk')
  if mode=='meter':
   dest=ROOT/'diagnostic';dest.mkdir(exist_ok=True)
-  out=dest/'PGST-FPS-Test-0.9.16.vpk'
+  out=dest/'PGST-FPS-Test-0.9.27.vpk'
  temp=build/(out.name+'.tmp')
  with zipfile.ZipFile(temp,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=5,allowZip64=False) as z:
   files=[(f,f.relative_to(app).as_posix())for f in app.rglob('*')if f.is_file()and (f.name=='eboot.bin'or 'sce_sys' in f.parts)]

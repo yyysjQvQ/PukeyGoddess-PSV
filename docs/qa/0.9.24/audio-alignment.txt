@@ -1,0 +1,21 @@
+Old in audio-profile is the pre-mix control. For the previous release, see coin-gain.csv.
+The last three intervals list start, length and changed stereo sample frames on the 48 kHz timeline.
+Same 182 starts, including track switches, unchanged timestamps and IDs.
+ARM and desktop mix byte identical. 101 s at 48000 Hz, stereo, 4848000 sample frames.
+PCM SHA256 5be3fac45244f02db61c98b5ae68d223ac22da63458fdca271d0887df68ecb35
+     PC: peak 30668, RMS -23.41 dBFS, channel corr 0.9156, digital rail 0
+    old: peak 30059, RMS -19.95 dBFS, channel corr 0.9908, digital rail 0
+    new: peak 25153, RMS -24.60 dBFS, channel corr 0.9501, digital rail 0
+maximum: peak 30660, RMS -22.31 dBFS, channel corr 0.9251, digital rail 0
+         Music 43 windows, median  -3.25 to  -0.25 dB, mean absolute 3.24 to 0.38
+        Speech 20 windows, median  +7.29 to  -0.02 dB, mean absolute 7.31 to 0.09
+         Score 10 windows, median  -2.62 to  +0.01 dB, mean absolute 2.56 to 0.32
+          Tray  3 windows, median -12.56 to  -0.90 dB, mean absolute 12.56 to 0.90
+       Landing  9 windows, median  -5.89 to  -0.04 dB, mean absolute 5.83 to 0.18
+         Coins  3 windows, median  -7.29 to  -0.08 dB, mean absolute 5.36 to 0.08
+ Other effects 20 windows, median  +0.21 to  +0.19 dB, mean absolute 0.42 to 0.42
+Mix profile matches selected reference windows. Levels are relative to the supplied recording.
+All sample changes confined to the three coin intervals. [[640000, 72002, 71646], [2364800, 72002, 69362], [3947200, 72002, 69362]]
+Three coin gains relative to PC in dB: [-0.1267, 0.0239, -0.0821]
+PCM105 5be3fac45244f02db61c98b5ae68d223ac22da63458fdca271d0887df68ecb35
+No additional cue, no change to voice, sound ID or position, no other gain adjustments.

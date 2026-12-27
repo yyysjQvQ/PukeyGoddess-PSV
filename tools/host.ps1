@@ -18,7 +18,7 @@ foreach($path in $src){
  $s=Get-Item -LiteralPath $path
  $o="$obj/$($s.BaseName).obj"
  $objs+=$o
- if($Fresh -or -not(Test-Path -LiteralPath $o) -or ($s.BaseName -in 'main','meter_preview' -and (Get-Item -LiteralPath $o).LastWriteTimeUtc -lt $testHeaders) -or (Get-Item -LiteralPath $o).LastWriteTimeUtc -lt $s.LastWriteTimeUtc -or (Get-Item -LiteralPath $o).LastWriteTimeUtc -lt $headers){$todo+=$s.FullName}
+ if($Fresh -or -not(Test-Path -LiteralPath $o) -or ($s.BaseName -in 'main','unit','meter_preview' -and (Get-Item -LiteralPath $o).LastWriteTimeUtc -lt $testHeaders) -or (Get-Item -LiteralPath $o).LastWriteTimeUtc -lt $s.LastWriteTimeUtc -or (Get-Item -LiteralPath $o).LastWriteTimeUtc -lt $headers){$todo+=$s.FullName}
 }
 $extra=if($Asan){@('/fsanitize=address','/Zi','/Od','/MD')}else{@('/O2','/MT')}
 if($todo.Count -gt 0){

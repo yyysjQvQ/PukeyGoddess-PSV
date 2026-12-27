@@ -1,0 +1,41 @@
+[Isolated ARM comparison. Time on Vita3K in microseconds, not Vita hardware]
+Each kernel trial uses one frame from each of the 85 clips, 69 of which have an alpha mask.
+decode8 measures JPEG time, alpha8 the selected eight-pixel mask, and lutPacked the colour transform.
+alpha16 is a rejected alternative.
+bench42
+decode8 85 mean us 9576.79 9538.38 wins 44 median % -0.0 sum % -0.4
+alpha8 69 mean us 668.72 163.31 wins 69 median % -76.9 sum % -75.6
+alpha16 69 mean us 668.72 754.74 wins 0 median % 11.8 sum % 12.9
+lutPacked 85 mean us 1174.43 1103.04 wins 83 median % -6.8 sum % -6.1
+85 frames, 69 alpha masks, 18153088 pixels
+bench42b
+decode8 85 mean us 9619.4 9618.64 wins 44 median % -0.1 sum % -0.0
+alpha8 69 mean us 675.44 182.65 wins 69 median % -73.5 sum % -73.0
+alpha16 69 mean us 675.44 761.75 wins 1 median % 11.9 sum % 12.8
+lutPacked 85 mean us 1193.21 1117.56 wins 82 median % -7.2 sum % -6.3
+85 frames, 69 alpha masks, 18153088 pixels
+
+[Title video. A/B tests against the native 768 px wide background]
+42 frames per run. Timed CPU decode and texture fill. 384 is used only for the loop in the performance preset.
+The trial with 576 pixels was not selected. This test excludes UI and GPU compositing.
+bench51
+Title quality 3 frames=42 MAE=1.0724 worst=1.1222 high=0.0225% worst=0.0289%
+Title quality 2 frames=42 MAE=0.6991 worst=0.7318 high=0.1171% worst=0.1565%
+decode 768 mean us 8441.5 med us 8427.5 total % 0.0 wins 0
+decode 576 mean us 8913 med us 8912.5 total % 5.6 wins 0
+decode 384 mean us 5816.5 med us 5820.5 total % -31.1 wins 42
+upload 768 mean us 122.8 med us 122.5 total % 0.0 wins 0
+upload 576 mean us 135.8 med us 131.0 total % 10.6 wins 3
+upload 384 mean us 75.7 med us 75.0 total % -38.3 wins 42
+bench51b
+Title quality 3 frames=42 MAE=1.0724 worst=1.1222 high=0.0225% worst=0.0289%
+Title quality 2 frames=42 MAE=0.6991 worst=0.7318 high=0.1171% worst=0.1565%
+decode 768 mean us 8476.6 med us 8471.5 total % 0.0 wins 0
+decode 576 mean us 8910.3 med us 8862.0 total % 5.1 wins 0
+decode 384 mean us 5862.4 med us 5842.5 total % -30.8 wins 42
+upload 768 mean us 130.1 med us 131.5 total % 0.0 wins 0
+upload 576 mean us 150.7 med us 151.0 total % 15.9 wins 3
+upload 384 mean us 79.7 med us 78.5 total % -38.8 wins 42
+
+[Independent size selection and output check]
+1988 Title quality: 112 samples, 100 half, 12 native, all pixels equal to independent decode

@@ -1,0 +1,9 @@
+0.9.27 开发过程中的专项测试，早于最终打包。
+136434 STRESS 7104 frames, 121 above 50 ms, 0 assertions failed
+136438 Hand transfers: masked=242 saved=119939968
+137061 GXM finished frames=7104 passes=8707 poolMax=65280 skips=0
+137170 GPU risks: pool=0 scene=0 early_swap=0 queued=0 free=0 invalid=0
+137175 GPU memory: maps=462 unmaps=462 live=0 peak=415 draws=533594 texture=516001 color=12199 clear=5394 indices=91369414
+137181 GPU bounds and lifetime: PASS
+137182 Audio prefetch 349 pages, 0 gaps
+137183 Exit 0

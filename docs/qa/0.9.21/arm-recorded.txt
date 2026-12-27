@@ -1,0 +1,25 @@
+160 PGST Vita 0.9.21, check
+233 Solid material program available
+235 GXM fenced, pool=1048576, GPU=222 MHz, xbar=166 MHz
+575 Battle lens 576x320, GXM render target, dedicated=1 opaque=1
+641 Short effects: 37 cached, 338364 bytes in 5.54 ms
+694 Mouth and glass preload: 40 cels, 337933 bytes
+854 Content ready, 1442 text entries, 891 sounds, 85 clips
+1395 Movie preload: 46 surfaces, 37.09 MiB
+2972 Scene 62.5 MiB materials, 878 batches, counter 1, 2096 ms
+18552 Reference result clock 0.700 channel=overlay clip=ae19aa1b frame=4
+18934 Reference result clock 1.200 channel=overlay clip=ae19aa1b frame=2
+19284 Reference result clock 2.700 channel=overlay clip=ae19aa1b frame=11
+20384 Reference result clock 2.400 channel=overlay clip=ae19aa1b frame=4
+75448 Reference match: 3 adjudications, 2 deck rewards, side order and half-turn board covered
+75449 Journey finished, 204 rendered, 74573 ms, 0 assertions failed
+75449 Art high 54.1 MiB, misses art=0 text=0 audio=0
+75449 Prepared 49 illustrations, unavailable glyphs 0
+75449 Video frames: 11 prefetched, 24 immediate, 6 from prepared starts
+75449 Movie lighting: 8 prepared, 28 immediate
+75464 Prepared sound starts 34, used 28
+75464 Short effects: 49 memory starts
+75678 Resident graphics memory peak=25165824 left=0
+75678 GXM finished frames=204 passes=308 poolMax=81416 skips=0
+75705 Audio prefetch 211 pages, 0 gaps
+75705 Exit 0

@@ -83,12 +83,12 @@ void Game::refreshPoints(){
   points.push_back(a);
  };
  if(climbing(visit)){
-  put(K::Bar,"推门回到酒吧",{-445,22,116},-512,-17,1);
-  put(K::Return,"返回厕所",searchSpot[15],-1280,-460,1);
+  put(K::Bar,get("PSV_OPEN_BAR"),{-445,22,116},-512,-17,1);
+  put(K::Return,get("PSV_BACK_WC"),searchSpot[15],-1280,-460,1);
   return;
  }
  if(visit.room==0){
-  put(K::Femme,introBattle?"梵·醺儿":visit.rest?"吧台":"和梵交谈",searchSpot[1],0,12);
+  put(K::Femme,introBattle?get("SYS_MEMO_040_TITLE"):visit.rest?get("PSV_COUNTER"):get("SYS_BAR_FEMME"),searchSpot[1],0,12);
   if(introBattle)return;
   // Some root markers on the wall are behind its visible surface. Move their
   // attached flipbook only as far forward as the painted face of the frame.
@@ -98,7 +98,7 @@ void Game::refreshPoints(){
    if(i==9)v.z-=28.f;
    return v;
   };
-  if(visit.key>=0)put(K::Mirror,visit.key==Silver?"白银之魂":"黄金之魂",soulAt(6),-17,-14,visit.key);
+  if(visit.key>=0)put(K::Mirror,visit.key==Silver?get("SOULS_SPECIAL_SILVER01_NAME"):get("SOULS_SPECIAL_GOLD01_NAME"),soulAt(6),-17,-14,visit.key);
   constexpr float standAt[][2]={{-256,-3},{-257,-10},{408,-338},{335,2},{-245,4},{-17,-14}};
   for(int i=0;i<6;i++)if(visit.offers[i]>=0&&!(visit.used&(1<<i))){
    int id=visit.offers[i],spot=regularSpots[i];
@@ -107,32 +107,32 @@ void Game::refreshPoints(){
   }
   // DA_InteractPoint_BookPile opens CS_Search_Tips. It never grants a soul.
   put(K::Notebook,get("SYS_BAR_TIPS"),searchSpot[5]+Vec{5,-37,-16},226,-261,-1,-1,5);
-  if(run.paintings>=2)put(K::Picture,"丰饶女神",paintingSpot[2],326,-358,2);
-  put(K::Toilet,"厕所",searchSpot[0],-307,23);
-  put(K::Room,"梵的房间",searchSpot[16],-157,-269);
-  put(K::Door,"酒吧入口",{690,-115,110},590,-42);
+  if(run.paintings>=2)put(K::Picture,get("SYS_DIALOGUE_FEMMEART_03_TITLE"),paintingSpot[2],326,-358,2);
+  put(K::Toilet,get("SYS_MEMO_030_TITLE"),searchSpot[0],-307,23);
+  put(K::Room,get("PSV_ROOM"),searchSpot[16],-157,-269);
+  put(K::Door,get("PSV_ENTRY"),{690,-115,110},590,-42);
   for(int i=0;i<3;i++)if(run.hasKey(i)){
    const auto& spot=itemLayout::display[i];
    put(K::KeyItem,get(fmt("SYS_00KEY_%02d_00",i+1)),{spot.x,spot.y,spot.z},spot.x,-11.f,i,i);
   }
   if(visit.offers[0]<0||(visit.used&1))put(K::Gramophone,get("SYS_05BTN_CHO_99"),searchSpot[2],-242,-3);
  }else if(visit.room==1){
-  put(K::Bar,"打开门，走上楼梯",searchSpot[15],-1413,-653);
+  put(K::Bar,get("PSV_STAIRS"),searchSpot[15],-1413,-653);
   if(run.ice<3&&!(visit.used&64))put(K::Mirror,get(run.soulKey(Ice)+"_NAME"),searchSpot[14]+Vec{24,13,0},-1396,-584,Ice);
-  if(run.paintings>=1)put(K::Picture,"腐败",paintingSpot[1],-1400,-642,1);
+  if(run.paintings>=1)put(K::Picture,get("SYS_DIALOGUE_FEMMEART_02_TITLE"),paintingSpot[1],-1400,-642,1);
  }else{
-  put(K::Return,"返回酒吧",searchSpot[17],-376,-392);
-  if(visit.rest==1)put(K::Lover,"梵·醺儿",{-557,-307,136},-530,-447);
-  put(K::Picture,"酒魔",paintingSpot[0],-666,-522,0);
+  put(K::Return,get("EVE_090_033"),searchSpot[17],-376,-392);
+  if(visit.rest==1)put(K::Lover,get("SYS_MEMO_040_TITLE"),{-557,-307,136},-530,-447);
+  put(K::Picture,get("SYS_DIALOGUE_FEMMEART_01_TITLE"),paintingSpot[0],-666,-522,0);
   // Two usable seats beside the chair where the rabbit can appear.
-  put(K::Diary,"梵的笔记",{-755.9f,-403.8f,81.6f},-636,-457,13);
-  put(K::Note,"房间里的资料",{-711.9f,-369.4f,81.6f},-626,-480);
+  put(K::Diary,get("SYS_MEMO_130_TITLE"),{-755.9f,-403.8f,81.6f},-636,-457,13);
+  put(K::Note,get("PSV_RECORDS"),{-711.9f,-369.4f,81.6f},-626,-480);
  }
  if(visit.rabbit){
   constexpr float go[][2]={{-146,-9},{-296,-23},{-139,-258},{116,-312},{389,-367},{-1437,-619},{-673,-525},{334,-312}};
   int id=clamp(visit.rabbit-1,0,7);
   int room=id==5?1:id==6?2:0;
-  if(room==visit.room)put(K::Rabbit,"黑兔子",rabbitSpot[id],go[id][0],go[id][1]);
+  if(room==visit.room)put(K::Rabbit,get("PSV_RABBIT"),rabbitSpot[id],go[id][0],go[id][1]);
  }
 }
 void Game::locate(){
@@ -256,7 +256,7 @@ void Game::walk(const Input&in){
   if(focus<0&&near>=0&&in.tap(310,330,340,143))focus=near;
   if(focus>=0){
    if(focus==near||points[focus].dist<193)interact(focus);
-   else notify("再走近一点",1.25f);
+   else notify(get("PSV_CLOSER"),1.25f);
    return;
   }
  }
@@ -310,8 +310,8 @@ void Game::interact(int index){
    if(rabbitEffect){sound.se("TrickCardVanish");setScreen(Screen::Memo,0);}
    else{sound.se("GainCoins");if(readId>=0){setScreen(Screen::Memo,0);sound.se("Memo_Open");}}
    checkpoint(InBar);
-   if(readId>=0)notify(get("SYS_BAR_DISCOVERYUSAGI")+"    硬币 +50",2.5f,gold);
-   else if(!rabbitEffect)notify("硬币 +50",2.f,gold);
+   if(readId>=0)notify(get("SYS_BAR_DISCOVERYUSAGI")+"    "+get("HELP_030_TITLE")+" +50",2.5f,gold);
+   else if(!rabbitEffect)notify(get("HELP_030_TITLE")+" +50",2.f,gold);
    break;
   }
   case K::KeyItem:
@@ -335,7 +335,7 @@ void Game::collect(int id,int slot){
  if(!rank){sound.se("Error");return;}
  string k=run.soulKey(id,rank);
  readSoulStats(beforeSoul);
- if(!run.gainSoul(id,profile)){sound.se("Error");notify("硬币不足",1.35f,blush);return;}
+ if(!run.gainSoul(id,profile)){sound.se("Error");notify(get("PSV_NO_COINS"),1.35f,blush);return;}
  acquiredRank=rank;
  if(id==Ice)visit.remember(6);
  else if(slot>=0&&slot<6)visit.remember(slot);
@@ -343,7 +343,7 @@ void Game::collect(int id,int slot){
  checkpoint(InBar);soulId=id;topic=k;refreshPoints();locate();
  if(id==Silver||id==Gold){play(id==Silver?Story::SilverSoul:Story::GoldSoul);return;}
  if(opts.animation)play(Story::AcquireSoul);
- else{sound.se("Soul_Gain");openBar();speak(k+"_020");notify("已喝下"+get(k+"_NAME"),2,mint);}
+ else{sound.se("Soul_Gain");openBar();speak(k+"_020");notify(get("PSV_DRANK")+" "+get(k+"_NAME"),2,mint);}
 }
 void Game::startBar(){
  setScreen(Screen::Bar);sel=0;sub=0;
@@ -355,8 +355,8 @@ void Game::startBar(){
 void Game::startNext(int step){
  if(run.challenge){
   int expense=run.byeCost(step);
-  if(run.round-1+step>99){notify("已接近第 99 轮");return;}
-  if(!profile.pay(expense)){notify("硬币不足",1.4f,blush);sound.se("Error");return;}
+  if(run.round-1+step>99){notify(get("PSV_ROUND_LIMIT"));return;}
+  if(!profile.pay(expense)){notify(get("PSV_NO_COINS"),1.4f,blush);sound.se("Error");return;}
   run.round+=step-1;
  }
  beginDuel();
@@ -368,11 +368,11 @@ static vector<string> barChoices(Game& g){
   for(int i=1;i<=5;i++)a.push_back(g.get(fmt("SYS_05BTN_CHO_99_LEVEL%d",i)));
   a.push_back(g.get("SYS_05BTN_SET_052"));return a;
  }
- if(g.visit.rest)return {"进入房间",g.get("SYS_05BTN_CHO_000"),g.get("SYS_05BTN_CHO_010")};
+ if(g.visit.rest)return {g.get("BAR_F_NEXTBATTLE_PHASE000_135"),g.get("SYS_05BTN_CHO_000"),g.get("SYS_05BTN_CHO_010")};
  vector<string>a={g.get("SYS_05BTN_CHO_000"),g.get("SYS_05BTN_CHO_010")};
  if(!g.visit.drank)a.push_back(g.get("SYS_05BTN_CHO_020"));
  if(g.run.challenge)a.push_back(g.get("SYS_05BTN_CHO_99"));
- else if(g.run.recovered())a.push_back("关于钥匙");
+ else if(g.run.recovered())a.push_back(g.get("SYS_MEMO_110_TITLE"));
  return a;
 }
 static float barTop(int n){return 263.f-(n-1)*24.f;}
@@ -381,7 +381,7 @@ void Game::updateExplore(const Input&in){
  if(screen==Screen::Memo&&rabbitEffect){
   if(t>=.50f&&t-dt<.50f)sound.se("GainCoins");
   if(readId<0){
-   if(t>=.75f||in.hit(Ok|Back)||in.tx>=0){openBar();notify("硬币 +50",2.f,gold);}
+   if(t>=.75f||in.hit(Ok|Back)||in.tx>=0){openBar();notify(get("HELP_030_TITLE")+" +50",2.f,gold);}
    return;
   }
   if(t>=.75f&&t-dt<.75f)sound.se("Memo_Open");
@@ -415,12 +415,12 @@ void Game::updateExplore(const Input&in){
    }
    sub=0;sel=0;return;
   }
-  if(a[sel]==get("SYS_05BTN_CHO_010")){openBar();return;}
+  if((sub==1&&sel==3)||(!sub&&sel==(visit.rest?2:1))){openBar();return;}
   if(sub==1){startNext(sel==0?1:sel==1?5:10);return;}
-  if(a[sel]=="进入房间"){enterRoom();return;}
-  if(a[sel]==get("SYS_05BTN_CHO_020")){play(Story::DrinkTogether);return;}
-  if(a[sel]==get("SYS_05BTN_CHO_99")){sel=clamp(run.look,0,4);sub=2;return;}
-  if(a[sel]=="关于钥匙"||(!run.challenge&&run.recovered())){play(Story::Escape);return;}
+  if(visit.rest&&!sel){enterRoom();return;}
+  if(!visit.rest&&!visit.drank&&sel==2){play(Story::DrinkTogether);return;}
+  if(run.challenge&&!visit.rest&&sel==size-1){sel=clamp(run.look,0,4);sub=2;return;}
+  if(!run.challenge&&run.recovered()){play(Story::Escape);return;}
   if(run.challenge){sel=0;sub=1;return;}
   startNext();
  }
@@ -550,7 +550,7 @@ void Game::viewExplore(){
   if(soulId>=Dareka&&soulId<=Blessed)cold|=1u<<active;
  }
  p.world.draw(camera,min(3,run.paintings+1),opts.effects?run.look:0,introBattle!=0,
-              hints,cold,active,.5f+.5f*sinf(time*3.1f));
+              hints,cold,active,.5f+.5f*sinf(time*3.1f),screen==Screen::Script?-1:visit.room);
 
  if(!visit.room&&camera.pos.y> -164&&camera.pos.y<300)drawWicks();
  gpu::begin3D(camera);
@@ -627,7 +627,7 @@ void Game::viewExplore(){
   if(walked<325.f&&t<9.f){
    float opacity=clamp(min(325.f-walked,(9.f-t)*145.f)/63.f,0.f,1.f);
    p.center("box",480,469,248,33,alpha(white,opacity));
-   label("左摇杆  移动",480,459,16,alpha(white,opacity),1,191);
+   label(get("PSV_MOVE"),480,459,16,alpha(white,opacity),1,191);
   }
   return;
  }
@@ -647,9 +647,9 @@ void Game::viewExplore(){
  else if((walked<155&&t<7.f)||t<1.6f){
   float opacity=min(clamp((7.f-t)*2,0.f,1.f),max(clamp((1.6f-t)*2,0.f,1.f),clamp((155-walked)/48.f,0.f,1.f)));
   p.img("shade",0,450,W,94,alpha(black,opacity*.84f));
-  p.text("SELECT  地点",21,507,16,alpha(paper,opacity),0,146);
-  p.text("左摇杆  移动      右摇杆  视角      "+btn()+"  调查",480,503,19,alpha(white,opacity),1,515,true);
-  p.text(visit.room==1?btn(false)+"  快速返回":visit.room==2?btn(false)+"  离开":"△  收藏",937,507,16,alpha(paper,opacity),2,195);
+  p.text(keyName(Select)+"  "+get("PSV_PLACES"),21,507,16,alpha(paper,opacity),0,146);
+  p.text(get("PSV_MOVE")+"      "+get("PSV_LOOK")+"      "+btn()+"  "+get("SYS_05BTN_INT_000"),480,503,19,alpha(white,opacity),1,515,true);
+  p.text(visit.room==1?btn(false)+"  "+get("SYS_05BTN_INT_010"):visit.room==2?btn(false)+"  "+get("SYS_05BTN_SET_052"):keyName(Tri)+"  "+get("PSV_BOOK"),937,507,16,alpha(paper,opacity),2,195);
  }
  if(!introBattle&&walked<140&&t<4.2f){
   if(t>1.3f)cash(profile.coins,20,51);
@@ -687,14 +687,14 @@ void Game::drawSoul(){
 }
 void Game::drawMap(){
  box(545,12,409,516,true);
- titleStrip(visit.room==0?"酒吧":visit.room==1?"厕所":"梵的房间",750,46,297,pink,21);
+ titleStrip(visit.room==0?get("PSV_BAR"):visit.room==1?get("SYS_MEMO_030_TITLE"):get("PSV_ROOM"),750,46,297,pink,21);
  for(int i=0;i<int(points.size());i++){
   bool active=i==row;float y=89+jumpSpacing()*i;
   if(active)p.center("green",750,y,322,min(27.f,jumpSpacing()-1));
   p.text(points[i].name,750,y-11,18,active?black:paper,1,295);
  }
- label("选择要靠近的地点",266,221,26,white,1,420,true);
- label(btn()+"  确定       "+btn(false)+"  返回",266,279,18,muted);
+ label(get("PSV_CHOOSE_PLACE"),266,221,26,white,1,420,true);
+ label(btn()+"  "+get("SYS_05BTN_SET_051")+"       "+btn(false)+"  "+get("SYS_05BTN_SET_052"),266,279,18,muted);
 }
 void Game::drawExplore(){
  if(screen==Screen::Bar){drawBar();return;}

@@ -1,0 +1,25 @@
+Fixed action sequences. Counts refer to application file reads, not physical card accesses or frames lost.
+Before uses the .24 loader with counters. After uses the .25 ARM game tests under Vita3K.
+Columns: clip / requests to satisfy decoding before / after / cache hits before / after.
+
+Quick
+T_PLAYER_LIGHTER_A 56 1 0 55
+T_PLAYER_TWOHAND_A 59 1 0 58
+T_PLAYER_ICEPICK_A 52 1 0 51
+T_PLAYER_PRAY_A 67 1 0 66
+T_PLAYER_BELL_A 47 1 0 46
+T_PLAYER_HAMMER_A 48 1 0 47
+T_PLAYER_DOPING_A 51 1 0 50
+T_PLAYER_RESETSHOT_A 54 1 0 53
+T_PLAYER_PUKEYKISS_A 231 1 0 230
+Demand reads 665 -> 9. New worker reads made after delivering a frame: 264.
+
+Long
+T_PLAYER_PRAY_A 31 0 34 65
+T_PLAYER_PUKEYKISS_A 179 0 50 229
+Demand reads 210 -> 0. New worker reads made after delivering a frame: 95.
+
+Real wait times and flash traffic depend on the device.
+The lead window shares the 3 MiB selection buffer. Large read-ahead is bounded, not free.
+arm-gxmcheck Overlay bindings: white=52244 black=1227
+arm-direct-gxmcheck Overlay bindings: white=61943 black=1227

@@ -6,13 +6,13 @@ reader does not upload data or read unrelated process memory or system notes.
 from pathlib import Path
 import argparse, gzip, struct
 
-MAGIC = (b'PGST-GXM-14\0',b'PGST-GXM-15\0',b'PGST-GXM-16\0')
+MAGIC = (b'PGST-GXM-14\0',b'PGST-GXM-15\0',b'PGST-GXM-16\0',b'PGST-GXM-17\0')
 RECORD = struct.Struct('<12s11I')
 LIMIT = 48 << 20
 SCREENS = 'Notice Logo Title Difficulty Opening Script Explore Bar Soul Memo Battle Result Ending Credits'.split()
 LAYERS = 'None Pause Settings Book Guide Confirm Jump Status Backlog Inspect Challenge Link ItemRead'.split()
 PHASES = 'Start Bottle BottlePick Shuffle Hand Target FlipCoin Skill Glass Reveal Cheers Drink Judge DrawCards Discard Cutin Rules RulesPick KissAction SkillEffect CoinResult'.split()
-LENSES = 'None Focus Sip Score'.split()
+LENSES = 'None Focus Sip Score Scene'.split()
 STAGES = 'Init Update DisplayWait Start Draw End Finish Composite Swap Pace'.split()
 
 def records(raw):
@@ -87,4 +87,3 @@ if __name__=='__main__':
         parser.error(str(error))
     if not info:print('No live PGST trace. Builds before 0.9.14 have no marker.')
     for record in info:print(line(record))
-

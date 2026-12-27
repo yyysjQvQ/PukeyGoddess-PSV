@@ -1,0 +1,278 @@
+159 PGST Vita 0.9.19, check
+229 Solid material program available
+231 GXM fenced, pool=1048576, GPU=222 MHz, xbar=166 MHz
+591 Battle lens 576x320, GXM render target, dedicated=1 opaque=1
+662 Short effects: 37 cached, 338364 bytes in 9.88 ms
+717 Mouth and glass preload: 30 cels, 270055 bytes
+821 Image sync ccfe4c45 811x465 56.25 ms
+846 Image sync 70c67e32 820x195 24.67 ms
+875 Content ready, 1442 text entries, 891 sounds, 85 clips
+946 Image unpack ef92fe2b 340x340 34.95 ms
+1046 Image unpack bb203a29 256x256 39.15 ms
+1129 Image unpack 1706050f 480x270 27.09 ms
+1263 Image unpack 842efc33 480x270 35.77 ms
+1347 Image unpack d99e163c 480x272 33.43 ms
+1430 Image unpack db9e1962 480x272 32.33 ms
+1452 Movie preload: 46 surfaces, 37.09 MiB
+1468 Movie index: 85 headers and frame tables, 171360 bytes
+1480 Image unpack dc9e1af5 480x272 25.50 ms
+1830 Image unpack 88863a97 480x270 46.24 ms
+1980 Image unpack c5611fe2 420x545 29.22 ms
+2063 Image unpack 4dfd29c8 420x544 28.63 ms
+2196 Image unpack 04703fd0 960x540 44.91 ms
+2246 Image unpack b43b6556 402x820 30.37 ms
+3424 Render begin 0.52 cmds 0.15 end 75.72 ms
+3425 LONG FRAME n=148 screen=0 phase=0 story=0 cue=0 view=- duration_ms=77.90 step=0.49 draw=77.39 swap=0.02
+4646 Image unpack edab1123 277x410 27.98 ms
+5196 Image unpack bc75a231 414x409 34.53 ms
+6887 Menu prepare world=23.77 art=0.00 ms
+47020 Movie 730c1be8 frame 0 opened 0.44 decode 57.20 ms
+47025 Render begin 0.02 cmds 61.94 end 1.08 ms
+47025 LONG FRAME n=2762 screen=2 phase=0 story=0 cue=0 view=- duration_ms=64.33 step=1.01 draw=63.30 swap=0.02
+49834 Scene preloaded 146 textures before play
+49842 Prepared 878/878 geometry ranges before entering
+49870 Scene 62.5 MiB materials, 878 batches, counter 1, 35 ms
+61011 Minute 1 fps=59.89 max_ms=77.90 free=84.0 art=48.9 wins=0 losses=0 saves=1 round=1 turn=0 scene=5
+82642 Image unpack b27f7934 960x540 29.16 ms
+108491 Image unpack 22678267 960x540 31.29 ms
+121024 Minute 2 fps=59.99 max_ms=49.05 free=84.0 art=49.0 wins=0 losses=0 saves=1 round=1 turn=0 scene=5
+148740 Image unpack 1662f255 960x540 48.61 ms
+181040 Minute 3 fps=59.99 max_ms=38.32 free=86.0 art=47.0 wins=0 losses=0 saves=2 round=1 turn=1 scene=10
+182889 Campaign match mode=0 steps=10911 round=1 tier=1 wins=0 xp=Lv1/0 gold=100 candle=0 cap=15 key=0 lust=0
+241036 Minute 4 fps=60.00 max_ms=19.66 free=84.0 art=48.6 wins=0 losses=0 saves=2 round=1 turn=3 scene=10
+301034 Minute 5 fps=60.00 max_ms=21.69 free=84.0 art=48.5 wins=1 losses=0 saves=7 round=2 turn=3 scene=5
+311917 Image unpack d085b411 210x201 31.36 ms
+340716 Campaign match mode=0 steps=20381 round=2 tier=1 wins=1 xp=Lv1/11 gold=78 candle=0 cap=25 key=0 lust=0
+361031 Minute 6 fps=60.00 max_ms=18.72 free=84.0 art=49.0 wins=1 losses=0 saves=10 round=2 turn=2 scene=10
+412979 Image unpack 717cc54a 739x412 29.54 ms
+421030 Minute 7 fps=60.00 max_ms=18.73 free=85.0 art=47.9 wins=1 losses=0 saves=10 round=2 turn=4 scene=10
+481027 Minute 8 fps=60.00 max_ms=18.90 free=84.0 art=48.9 wins=2 losses=0 saves=16 round=3 turn=4 scene=5
+499943 Campaign match mode=0 steps=29935 round=3 tier=1 wins=2 xp=Lv1/23 gold=118 candle=0 cap=30 key=0 lust=0
+541023 Minute 9 fps=60.00 max_ms=27.51 free=84.0 art=48.8 wins=2 losses=0 saves=18 round=3 turn=2 scene=10
+601022 Minute 10 fps=60.00 max_ms=22.07 free=84.0 art=48.5 wins=2 losses=0 saves=18 round=3 turn=4 scene=10
+661020 Minute 11 fps=60.00 max_ms=20.19 free=84.0 art=48.6 wins=3 losses=0 saves=23 round=4 turn=5 scene=5
+721017 Minute 12 fps=60.00 max_ms=24.01 free=84.0 art=49.0 wins=3 losses=0 saves=23 round=4 turn=5 scene=5
+781015 Minute 13 fps=60.00 max_ms=23.27 free=84.0 art=49.0 wins=3 losses=0 saves=26 round=4 turn=5 scene=8
+782728 Image sync b43b6556 402x820 27.24 ms
+795931 Campaign match mode=0 steps=47695 round=4 tier=2 wins=0 xp=Lv2/10 gold=198 candle=0 cap=41 key=1 lust=0
+804000 Image sync be75a557 410x417 40.09 ms
+804004 Battle phase 10 clip T_FAM_CHEERS_A_TYPEA at 0.000 prepare 0.14 scene 42.24 ms
+804134 Image sync b9759d78 410x415 34.41 ms
+804136 Battle phase 10 clip T_FAM_CHEERS_A_TYPEA at 0.139 prepare 0.03 scene 36.95 ms
+804259 Image sync bc75a231 414x409 35.22 ms
+804261 Battle phase 10 clip T_FAM_CHEERS_A_TYPEA at 0.263 prepare 0.03 scene 37.55 ms
+804365 Image sync c377ebcd 412x407 20.27 ms
+804451 Image sync c177e8a7 405x410 26.54 ms
+804561 Image sync bf77e581 404x412 43.41 ms
+804562 Battle phase 10 clip T_FAM_CHEERS_A_TYPEA at 0.557 prepare 0.03 scene 45.12 ms
+804685 Image sync bc77e0c8 400x413 42.77 ms
+804687 Battle phase 10 clip T_FAM_CHEERS_A_TYPEA at 0.682 prepare 0.04 scene 45.49 ms
+841230 Minute 14 fps=59.79 max_ms=47.67 free=84.0 art=48.6 wins=3 losses=0 saves=28 round=4 turn=2 scene=10
+872828 Image unpack c1297d4c 739x412 27.93 ms
+901226 Minute 15 fps=60.00 max_ms=20.55 free=85.0 art=48.2 wins=3 losses=0 saves=28 round=4 turn=5 scene=10
+934925 Image unpack c214a6ee 714x422 25.31 ms
+961224 Minute 16 fps=60.00 max_ms=19.78 free=84.0 art=48.7 wins=3 losses=0 saves=28 round=4 turn=7 scene=10
+1017625 Sound BAR_F_START000_PHASE000_030 start 35.81 ms
+1018631 LONG FRAME n=60983 screen=5 phase=12 story=5 cue=0 view= duration_ms=1042.01 step=1037.17 draw=4.81 swap=0.03
+1022239 Minute 17 fps=59.00 max_ms=1042.01 free=84.0 art=48.9 wins=4 losses=0 saves=29 round=5 turn=8 scene=5
+1032453 Image sync 0bca3b56 201x410 114.17 ms
+1032454 Render begin 0.02 cmds 116.08 end 0.30 ms
+1032455 LONG FRAME n=61807 screen=6 phase=12 story=5 cue=1 view=- duration_ms=116.64 step=0.06 draw=116.57 swap=0.02
+1034714 Image sync b43b6556 402x820 21.88 ms
+1075637 Campaign match mode=0 steps=64398 round=5 tier=2 wins=1 xp=Lv2/24 gold=99 candle=0 cap=46 key=1 lust=0
+1082336 Minute 18 fps=59.90 max_ms=116.64 free=84.0 art=48.9 wins=4 losses=0 saves=36 round=5 turn=1 scene=10
+1142333 Minute 19 fps=60.00 max_ms=18.76 free=84.0 art=48.8 wins=4 losses=0 saves=36 round=5 turn=3 scene=10
+1202331 Minute 20 fps=60.00 max_ms=18.76 free=84.0 art=49.0 wins=4 losses=0 saves=36 round=5 turn=6 scene=10
+1221384 Sound BATTLE_F-TRICK_COMBO_050 start 36.49 ms
+1223997 Image unpack bc149d7c 754x450 175.75 ms
+1224081 Image unpack c0126531 758x450 72.25 ms
+1225384 Sound BATTLE_BOTTLE_PHASE010_020 start 20.19 ms
+1262379 Minute 21 fps=59.95 max_ms=49.26 free=84.0 art=48.5 wins=4 losses=0 saves=36 round=5 turn=8 scene=10
+1322377 Minute 22 fps=60.00 max_ms=26.50 free=85.0 art=48.4 wins=4 losses=0 saves=36 round=5 turn=10 scene=10
+1382374 Minute 23 fps=60.00 max_ms=22.53 free=84.0 art=49.0 wins=5 losses=0 saves=37 round=6 turn=12 scene=5
+1395815 Image sync b43b6556 402x820 22.39 ms
+1442373 Minute 24 fps=60.00 max_ms=25.83 free=84.0 art=48.8 wins=5 losses=0 saves=44 round=6 turn=1 scene=10
+1502371 Minute 25 fps=60.00 max_ms=19.40 free=84.0 art=48.8 wins=5 losses=0 saves=44 round=6 turn=3 scene=10
+1508161 Movie ae19aa1b frame 3 opened 0.01 decode 34.41 ms
+1508163 Battle phase 13 clip T_FAM_RESULT_A_TYPEA_02 at 2.863 prepare 0.11 scene 36.76 ms
+1508221 Movie 74ef5d20 frame 12 opened 26.87 decode 4.00 ms
+1508223 Battle phase 13 clip T_FAM_STANDBY_A_TYPEA_01 at 70.534 prepare 0.07 scene 33.02 ms
+1510927 Image unpack 4d2ed6de 666x372 51.37 ms
+1510989 Image unpack 4b2ed3b8 629x364 52.11 ms
+1511066 Image unpack 4f2c9b6d 684x380 47.58 ms
+1511326 Image sync 225e036d 622x51 22.63 ms
+1513306 Image unpack c1297d4c 739x412 49.49 ms
+1513354 Image unpack c3298072 746x420 42.01 ms
+1514806 Image sync 225e036d 622x51 20.03 ms
+1514807 Battle HUD phase 1 at 0.000 21.50 ms
+1527613 Image sync be75a557 410x417 33.57 ms
+1527615 Battle phase 10 clip T_FAM_CHEERS_A_TYPEA at 0.000 prepare 0.50 scene 36.05 ms
+1527724 Image sync b9759d78 410x415 20.30 ms
+1527865 Image sync bc75a231 414x409 36.35 ms
+1527867 Battle phase 10 clip T_FAM_CHEERS_A_TYPEA at 0.251 prepare 0.03 scene 38.40 ms
+1528014 Image sync c377ebcd 412x407 30.23 ms
+1528016 Battle phase 10 clip T_FAM_CHEERS_A_TYPEA at 0.405 prepare 0.03 scene 32.91 ms
+1528161 Image sync bf77e581 404x412 34.24 ms
+1528162 Battle phase 10 clip T_FAM_CHEERS_A_TYPEA at 0.547 prepare 0.17 scene 36.61 ms
+1528285 Image sync bc77e0c8 400x413 33.71 ms
+1528287 Battle phase 10 clip T_FAM_CHEERS_A_TYPEA at 0.673 prepare 0.06 scene 36.32 ms
+1538640 Image sync 225e036d 622x51 26.68 ms
+1538641 Battle HUD phase 1 at 0.000 27.78 ms
+1545338 Image sync be75a557 410x417 32.35 ms
+1545340 Battle phase 10 clip T_FAM_CHEERS_A_TYPEA at 0.000 prepare 0.10 scene 34.43 ms
+1545478 Image sync b9759d78 410x415 31.32 ms
+1545479 Battle phase 10 clip T_FAM_CHEERS_A_TYPEA at 0.141 prepare 0.04 scene 33.23 ms
+1545600 Image sync bc75a231 414x409 29.85 ms
+1545602 Battle phase 10 clip T_FAM_CHEERS_A_TYPEA at 0.265 prepare 0.03 scene 32.06 ms
+1545721 Image sync c377ebcd 412x407 22.77 ms
+1545886 Image sync bf77e581 404x412 33.45 ms
+1545888 Battle phase 10 clip T_FAM_CHEERS_A_TYPEA at 0.547 prepare 0.03 scene 35.40 ms
+1546009 Image sync bc77e0c8 400x413 31.07 ms
+1546011 Battle phase 10 clip T_FAM_CHEERS_A_TYPEA at 0.672 prepare 0.03 scene 33.33 ms
+1563894 Minute 26 fps=58.51 max_ms=41.96 free=84.0 art=48.9 wins=5 losses=0 saves=44 round=6 turn=6 scene=10
+1566077 Image sync be75a557 410x417 21.52 ms
+1566355 Image sync bc75a231 414x409 35.66 ms
+1566357 Battle phase 10 clip T_FAM_CHEERS_A_TYPEA at 0.263 prepare 0.03 scene 37.60 ms
+1566477 Image sync c377ebcd 412x407 34.21 ms
+1566479 Battle phase 10 clip T_FAM_CHEERS_A_TYPEA at 0.387 prepare 0.03 scene 36.42 ms
+1566559 Image sync c177e8a7 405x410 37.22 ms
+1566560 Battle phase 10 clip T_FAM_CHEERS_A_TYPEA at 0.466 prepare 0.03 scene 39.28 ms
+1566651 Image sync bf77e581 404x412 35.21 ms
+1566652 Battle phase 10 clip T_FAM_CHEERS_A_TYPEA at 0.559 prepare 0.05 scene 37.38 ms
+1575669 Movie ae19aa1b frame 3 opened 0.01 decode 35.72 ms
+1575671 Battle phase 13 clip T_FAM_RESULT_A_TYPEA_02 at 2.863 prepare 0.16 scene 37.88 ms
+1575730 Movie 76ef6046 frame 0 opened 31.09 decode 3.98 ms
+1575731 Battle phase 13 clip T_FAM_STANDBY_A_TYPEA_03 at 138.039 prepare 0.08 scene 37.24 ms
+1578423 Image unpack 65783538 666x372 49.54 ms
+1578485 Image unpack 6778385e 629x364 49.45 ms
+1578561 Image unpack df7fb10b 684x380 50.30 ms
+1580795 Image unpack 717cc54a 739x412 52.23 ms
+1580858 Image unpack 6f7cc224 746x420 49.46 ms
+1582296 Battle HUD phase 1 at 0.000 22.45 ms
+1595111 Image sync be75a557 410x417 32.47 ms
+1595113 Battle phase 10 clip T_FAM_CHEERS_A_TYPEA at 0.000 prepare 0.11 scene 34.62 ms
+1595248 Image sync b9759d78 410x415 29.93 ms
+1595250 Battle phase 10 clip T_FAM_CHEERS_A_TYPEA at 0.140 prepare 0.03 scene 32.28 ms
+1595370 Image sync bc75a231 414x409 28.67 ms
+1595372 Battle phase 10 clip T_FAM_CHEERS_A_TYPEA at 0.263 prepare 0.02 scene 30.45 ms
+1595500 Image sync c377ebcd 412x407 32.16 ms
+1595501 Battle phase 10 clip T_FAM_CHEERS_A_TYPEA at 0.389 prepare 0.02 scene 34.03 ms
+1595593 Image sync c177e8a7 405x410 30.58 ms
+1595600 Battle phase 10 clip T_FAM_CHEERS_A_TYPEA at 0.485 prepare 0.03 scene 37.29 ms
+1595670 Image sync bf77e581 404x412 29.12 ms
+1595672 Battle phase 10 clip T_FAM_CHEERS_A_TYPEA at 0.563 prepare 0.04 scene 31.83 ms
+1595776 Image sync bc77e0c8 400x413 29.30 ms
+1595778 Battle phase 10 clip T_FAM_CHEERS_A_TYPEA at 0.669 prepare 0.15 scene 31.54 ms
+1605591 Battle HUD phase 1 at 0.000 19.09 ms
+1614270 Image sync be75a557 410x417 31.39 ms
+1614272 Battle phase 10 clip T_FAM_CHEERS_A_TYPEA at 0.000 prepare 0.07 scene 33.49 ms
+1614400 Image sync b9759d78 410x415 31.35 ms
+1614402 Battle phase 10 clip T_FAM_CHEERS_A_TYPEA at 0.130 prepare 0.03 scene 33.52 ms
+1614530 Image sync bc75a231 414x409 36.58 ms
+1614533 Battle phase 10 clip T_FAM_CHEERS_A_TYPEA at 0.255 prepare 0.03 scene 39.29 ms
+1614651 Image sync c377ebcd 412x407 24.83 ms
+1614830 Image sync bf77e581 404x412 31.55 ms
+1614831 Battle phase 10 clip T_FAM_CHEERS_A_TYPEA at 0.559 prepare 0.04 scene 33.46 ms
+1625455 Minute 27 fps=58.48 max_ms=44.98 free=85.0 art=48.1 wins=5 losses=0 saves=44 round=6 turn=8 scene=10
+1644110 Battle HUD phase 8 at 0.000 18.70 ms
+1647506 Image sync be75a557 410x417 31.69 ms
+1647508 Battle phase 10 clip T_FAM_CHEERS_A_TYPEA at 0.000 prepare 0.28 scene 34.07 ms
+1647635 Image sync b9759d78 410x415 36.38 ms
+1647637 Battle phase 10 clip T_FAM_CHEERS_A_TYPEA at 0.126 prepare 0.02 scene 38.53 ms
+1647766 Image sync bc75a231 414x409 40.67 ms
+1647767 Battle phase 10 clip T_FAM_CHEERS_A_TYPEA at 0.252 prepare 0.04 scene 42.87 ms
+1647993 Image sync c177e8a7 405x410 37.40 ms
+1647995 Battle phase 10 clip T_FAM_CHEERS_A_TYPEA at 0.483 prepare 0.17 scene 40.02 ms
+1648053 Image sync bf77e581 404x412 32.39 ms
+1648055 Battle phase 10 clip T_FAM_CHEERS_A_TYPEA at 0.548 prepare 0.03 scene 34.58 ms
+1648177 Image sync bc77e0c8 400x413 35.38 ms
+1648179 Battle phase 10 clip T_FAM_CHEERS_A_TYPEA at 0.669 prepare 0.03 scene 37.68 ms
+1659820 Image unpack e8aac28b 653x370 29.62 ms
+1659886 Image unpack e7aac0f8 710x412 59.90 ms
+1659970 Image unpack 7ba7d85d 675x396 65.62 ms
+1660050 Image unpack 75a59054 714x422 62.45 ms
+1662289 Image unpack 6ba58096 754x450 64.76 ms
+1662358 Image unpack 6fa3484b 758x450 57.58 ms
+1663780 Battle HUD phase 1 at 0.000 26.40 ms
+1673392 Image sync 225e036d 622x51 20.65 ms
+1673393 Battle HUD phase 8 at 0.000 22.23 ms
+1676785 Image sync be75a557 410x417 32.53 ms
+1676787 Battle phase 10 clip T_FAM_CHEERS_A_TYPEA at 0.000 prepare 0.07 scene 34.87 ms
+1676917 Image sync b9759d78 410x415 32.30 ms
+1676919 Battle phase 10 clip T_FAM_CHEERS_A_TYPEA at 0.132 prepare 0.03 scene 34.48 ms
+1677033 Image sync bc75a231 414x409 29.13 ms
+1677034 Battle phase 10 clip T_FAM_CHEERS_A_TYPEA at 0.251 prepare 0.03 scene 31.25 ms
+1677172 Image sync c377ebcd 412x407 28.89 ms
+1677174 Battle phase 10 clip T_FAM_CHEERS_A_TYPEA at 0.390 prepare 0.04 scene 30.96 ms
+1677252 Image sync c177e8a7 405x410 28.34 ms
+1677254 Battle phase 10 clip T_FAM_CHEERS_A_TYPEA at 0.471 prepare 0.03 scene 30.46 ms
+1677329 Image sync bf77e581 404x412 28.78 ms
+1677331 Battle phase 10 clip T_FAM_CHEERS_A_TYPEA at 0.548 prepare 0.02 scene 30.71 ms
+1677452 Image sync bc77e0c8 400x413 28.32 ms
+1677454 Battle phase 10 clip T_FAM_CHEERS_A_TYPEA at 0.671 prepare 0.04 scene 30.67 ms
+1687583 Minute 28 fps=57.95 max_ms=46.24 free=84.0 art=48.8 wins=5 losses=0 saves=44 round=6 turn=10 scene=10
+1698212 Image sync be75a557 410x417 31.96 ms
+1698214 Battle phase 10 clip T_FAM_CHEERS_A_TYPEA at 0.000 prepare 0.12 scene 34.20 ms
+1698355 Image sync b9759d78 410x415 33.74 ms
+1698357 Battle phase 10 clip T_FAM_CHEERS_A_TYPEA at 0.141 prepare 0.04 scene 36.42 ms
+1698469 Image sync bc75a231 414x409 37.87 ms
+1698471 Battle phase 10 clip T_FAM_CHEERS_A_TYPEA at 0.251 prepare 0.03 scene 40.96 ms
+1698588 Image sync c377ebcd 412x407 32.00 ms
+1698591 Battle phase 10 clip T_FAM_CHEERS_A_TYPEA at 0.376 prepare 0.23 scene 35.28 ms
+1698696 Image sync c177e8a7 405x410 36.31 ms
+1698697 Battle phase 10 clip T_FAM_CHEERS_A_TYPEA at 0.479 prepare 0.04 scene 39.13 ms
+1698768 Image sync bf77e581 404x412 31.07 ms
+1698769 Battle phase 10 clip T_FAM_CHEERS_A_TYPEA at 0.557 prepare 0.03 scene 33.18 ms
+1709462 Movie dbe2f4a8 frame 7 opened 0.01 decode 41.48 ms
+1709464 Battle phase 13 clip T_FAM_RESULT_A_TYPEB_02 at 4.650 prepare 0.10 scene 43.80 ms
+1709526 Movie 44a3d58a frame 7 opened 9.35 decode 34.29 ms
+1709527 Battle phase 13 clip T_FAM_STANDBY_A_TYPEB_02 at 271.826 prepare 0.08 scene 45.84 ms
+1712219 Image unpack 4d2ed6de 666x372 51.61 ms
+1712281 Image unpack 4b2ed3b8 629x364 50.72 ms
+1712330 Image unpack 4f2c9b6d 684x380 41.27 ms
+1714590 Image unpack c1297d4c 739x412 47.54 ms
+1714650 Image unpack c3298072 746x420 45.70 ms
+1715376 Movie 44a3d58a frame 4 opened 0.01 decode 40.24 ms
+1715378 Battle phase 15 clip T_FAM_STANDBY_A_TYPEB_02 at 277.679 prepare 1.48 scene 42.68 ms
+1745991 Movie 44a3d58a frame 7 opened 0.01 decode 37.26 ms
+1745993 Battle phase 13 clip T_FAM_STANDBY_A_TYPEB_02 at 308.298 prepare 0.08 scene 39.69 ms
+1749787 Minute 29 fps=57.87 max_ms=48.02 free=84.0 art=48.9 wins=5 losses=0 saves=44 round=6 turn=13 scene=10
+1759446 Battle HUD phase 4 at 0.000 16.78 ms
+1759473 Render begin 0.20 cmds 50.04 end 1.34 ms
+1759474 LONG FRAME n=104953 screen=10 phase=4 story=37 cue=3 view=- duration_ms=52.15 step=0.19 draw=51.93 swap=0.03
+1772533 Movie 44a3d58a frame 8 opened 0.01 decode 40.69 ms
+1772535 Battle phase 13 clip T_FAM_STANDBY_A_TYPEB_02 at 334.837 prepare 0.04 scene 42.76 ms
+1786005 Battle HUD phase 4 at 0.000 16.97 ms
+1798051 Image unpack 90f8844d 357x365 28.46 ms
+1798089 Image unpack 8af87adb 358x364 25.10 ms
+1798128 Image unpack f5fb61e3 347x378 26.79 ms
+1798190 Image unpack f6fb6376 324x408 26.88 ms
+1798257 Image unpack fafb69c2 354x401 28.63 ms
+1798322 Image unpack 84f3f43b 358x402 26.80 ms
+1798364 Image unpack 88f3fa87 406x388 27.81 ms
+1800419 Image unpack 7cf3e7a3 443x311 25.15 ms
+1812770 Image sync 4b54d4b3 256x256 21.99 ms
+1812775 LONG FRAME n=107900 screen=6 phase=12 story=5 cue=1 view=- duration_ms=52.25 step=8.78 draw=43.43 swap=0.03
+1813764 Image sync 9dcfdedc 774x98 28.88 ms
+1814080 Image sync b43b6556 402x820 57.74 ms
+1814101 Image sync cb619ce5 256x249 20.49 ms
+1814104 Render begin 0.03 cmds 84.04 end 0.46 ms
+1814104 LONG FRAME n=107962 screen=6 phase=12 story=5 cue=1 view=- duration_ms=86.21 step=1.37 draw=84.81 swap=0.03
+1814813 Minute 30 fps=55.36 max_ms=86.21 free=84.0 art=49.0 wins=6 losses=0 saves=48 round=7 turn=14 scene=9
+1814815 ENDURANCE frames=108000 seconds=1813.92 actions=631 W/L/D=6/0/0 f_battle=70038 f_walk=1864 f_script=28979 f_speech=53994
+1814816 ENDURANCE fps=59.540 >33ms=206 >50ms=7 max_ms=1042.01
+1814816 Frames over 25 ms: 2180
+1814816 Processing + swap ceil ms p50=17 p95=19 p99=30 (>500 grouped in 501)
+1814817 Score foreground loads: 0
+1814826 Final endurance journal read back, 48 updates
+1814828 Art high 52.5 MiB, misses art=0 text=0 audio=0
+1814829 Prepared 1351 illustrations, unavailable glyphs 0
+1814829 Video frames: 9924 prefetched, 25 immediate, 144 from prepared starts
+1814830 Movie lighting: 6123 prepared, 342 immediate
+1814831 Journal worker writes=48 peak_queue=1 worst_io=3174.09 ms error=0
+1814851 Prepared sound starts 356, used 519
+1814852 Short effects: 1310 memory starts
+1815458 Resident graphics memory peak=25165824 left=0
+1815458 GXM finished frames=108000 passes=176134 poolMax=94256 skips=0
+1815547 Audio prefetch 3108 pages, 0 gaps
+1815547 Exit 0

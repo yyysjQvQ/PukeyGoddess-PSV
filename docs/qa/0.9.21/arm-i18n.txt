@@ -1,0 +1,34 @@
+158 PGST Vita 0.9.21, check
+232 Solid material program available
+233 GXM fenced, pool=1048576, GPU=222 MHz, xbar=166 MHz
+584 Battle lens 576x320, GXM render target, dedicated=1 opaque=1
+660 Short effects: 37 cached, 338364 bytes in 14.53 ms
+722 Mouth and glass preload: 40 cels, 337933 bytes
+886 Content ready, 1442 text entries, 891 sounds, 85 clips
+1374 Movie preload: 46 surfaces, 37.09 MiB
+5808 Locale zh-hans: 1442 IDs, font 2048x1272 / 2048x1488, missing 0
+13477 Locale zh-hant: 1442 IDs, font 2048x1272 / 2048x1392, missing 0
+21055 Locale ja: 1442 IDs, font 2048x1048 / 2048x1072, missing 0
+28505 Locale en: 1442 IDs, font 2048x712 / 1024x360, missing 0
+36378 Locale ko: 1442 IDs, font 2048x1040 / 2048x944, missing 0
+43963 Locale fr: 1442 IDs, font 2048x712 / 1024x368, missing 0
+51662 Locale de: 1442 IDs, font 2048x712 / 1024x360, missing 0
+59260 Locale es: 1442 IDs, font 2048x712 / 1024x368, missing 0
+66914 Locale es-419: 1442 IDs, font 2048x712 / 1024x368, missing 0
+74521 Locale it: 1442 IDs, font 2048x712 / 1024x360, missing 0
+82154 Locale pl: 1442 IDs, font 2048x712 / 1024x368, missing 0
+89589 Locale ru: 1442 IDs, font 2048x752 / 1024x448, missing 0
+97186 Locale pt-br: 1442 IDs, font 2048x712 / 1024x368, missing 0
+105041 Locale tr: 1442 IDs, font 2048x712 / 1024x368, missing 0
+112606 Locale th: 1442 IDs, font 2048x864 / 1024x1000, missing 0
+112862 Device integration 321 frames, 0 errors
+112864 Art high 15.5 MiB, misses art=0 text=0 audio=0
+112864 Prepared 16 illustrations, unavailable glyphs 0
+112864 Video frames: 2 prefetched, 31 immediate, 0 from prepared starts
+112864 Movie lighting: 0 prepared, 0 immediate
+112878 Prepared sound starts 0, used 0
+112878 Short effects: 85 memory starts
+112946 Resident graphics memory peak=22282240 left=0
+112946 GXM finished frames=321 passes=321 poolMax=72088 skips=0
+112972 Audio prefetch 445 pages, 0 gaps
+112972 Exit 0

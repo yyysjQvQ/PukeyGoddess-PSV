@@ -544,6 +544,7 @@ focusDigit6
 focusDigit7
 focusDigit8
 focusDigit9
+focusEdge
 focusOld
 fontShade
 frame
@@ -839,8 +840,14 @@ soulMenu9_4
 soulMenu9_5
 soulMenu9_6
 soulMenu9_7
+stageEdge0
+stageEdge1
+stageEdge2
+stageEdge3
 stand
 stand1
+standFar
+standHalf
 staticNoise
 statusFill
 threeL

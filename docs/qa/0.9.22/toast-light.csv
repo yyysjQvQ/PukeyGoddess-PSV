@@ -1,0 +1,76 @@
+phase,region,scope,frames,mean pixel error,absolute channel shift of region means,frames with pixel error reduced by more than 0.03,frames with pixel error increased by more than 0.03
+control,actor,cabinet only,46,16.4057,4.7056,0,0
+control,actor,cabinet and actor exposure,46,16.4057,4.7056,0,0
+control,actor,cabinet and additional glow,46,16.4057,4.7056,0,0
+control,face,cabinet only,46,20.4619,6.447,0,0
+control,face,cabinet and actor exposure,46,20.4619,6.447,0,0
+control,face,cabinet and additional glow,46,20.4619,6.447,0,0
+control,front,cabinet only,46,17.4002,5.0718,0,0
+control,front,cabinet and actor exposure,46,17.4002,5.0718,0,0
+control,front,cabinet and additional glow,46,17.4002,5.0718,0,0
+control,background,cabinet only,46,17.4422,5.1298,0,0
+control,background,cabinet and actor exposure,46,17.4422,5.1298,0,0
+control,background,cabinet and additional glow,46,17.4422,5.1298,0,0
+control,all,cabinet only,46,13.2639,1.7347,0,0
+control,all,cabinet and actor exposure,46,13.2639,1.7347,0,0
+control,all,cabinet and additional glow,46,13.2639,1.7347,0,0
+take,actor,cabinet only,28,20.3527,7.2057,0,0
+take,actor,cabinet and actor exposure,28,18.6102,3.8112,21,7
+take,actor,cabinet and additional glow,28,19.7132,4.1243,22,6
+take,face,cabinet only,28,26.575,9.6286,0,0
+take,face,cabinet and actor exposure,28,23.4828,4.9447,26,2
+take,face,cabinet and additional glow,28,26.1308,8.4109,22,6
+take,front,cabinet only,28,20.9154,9.2017,0,0
+take,front,cabinet and actor exposure,28,18.3937,5.2892,22,6
+take,front,cabinet and additional glow,28,19.8387,4.8503,21,6
+take,background,cabinet only,28,18.4376,7.6989,0,0
+take,background,cabinet and actor exposure,28,18.4414,7.6415,0,6
+take,background,cabinet and additional glow,28,18.4429,7.5849,2,3
+take,all,cabinet only,28,14.4414,2.5086,0,0
+take,all,cabinet and actor exposure,28,14.0556,2.2029,20,7
+take,all,cabinet and additional glow,28,14.3046,2.2699,21,6
+cheers,actor,cabinet only,20,18.8206,7.4908,0,0
+cheers,actor,cabinet and actor exposure,20,17.0663,2.9898,16,4
+cheers,actor,cabinet and additional glow,20,17.9563,3.1505,18,2
+cheers,face,cabinet only,20,25.2355,8.3682,0,0
+cheers,face,cabinet and actor exposure,20,21.7989,3.4749,18,2
+cheers,face,cabinet and additional glow,20,23.2085,4.5626,20,0
+cheers,front,cabinet only,20,20.3681,8.5039,0,0
+cheers,front,cabinet and actor exposure,20,17.9145,3.3648,20,0
+cheers,front,cabinet and additional glow,20,19.1191,2.8387,16,4
+cheers,background,cabinet only,20,17.9513,8.0211,0,0
+cheers,background,cabinet and actor exposure,20,17.9532,8.0153,0,0
+cheers,background,cabinet and additional glow,20,17.961,7.9286,0,0
+cheers,all,cabinet only,20,13.1878,2.59,0,0
+cheers,all,cabinet and actor exposure,20,12.7755,1.7363,15,4
+cheers,all,cabinet and additional glow,20,12.9876,1.7965,17,2
+drink,actor,cabinet only,41,16.3053,8.2425,0,0
+drink,actor,cabinet and actor exposure,41,14.1185,3.2246,38,2
+drink,actor,cabinet and additional glow,41,15.174,3.4908,37,3
+drink,face,cabinet only,41,20.4137,9.9822,0,0
+drink,face,cabinet and actor exposure,41,16.8787,3.248,39,2
+drink,face,cabinet and additional glow,41,18.6424,6.0756,41,0
+drink,front,cabinet only,41,17.4385,9.8248,0,0
+drink,front,cabinet and actor exposure,41,14.0801,3.4523,41,0
+drink,front,cabinet and additional glow,41,15.3683,2.3735,40,1
+drink,background,cabinet only,41,17.4208,7.2097,0,0
+drink,background,cabinet and actor exposure,41,17.4185,7.2022,0,0
+drink,background,cabinet and additional glow,41,17.4332,7.1169,0,0
+drink,all,cabinet only,41,13.1063,2.5734,0,0
+drink,all,cabinet and actor exposure,41,12.5924,1.7779,33,5
+drink,all,cabinet and additional glow,41,12.8382,1.8194,34,2
+changed,actor,cabinet only,89,18.1439,7.7474,0,0
+changed,actor,cabinet and actor exposure,89,16.1941,3.3564,75,13
+changed,actor,cabinet and additional glow,89,17.2273,3.6136,77,11
+changed,face,cabinet only,89,23.4357,9.5083,0,0
+changed,face,cabinet and actor exposure,89,20.0621,3.8328,83,6
+changed,face,cabinet and additional glow,89,22.0244,6.4703,83,6
+changed,front,cabinet only,89,19.1907,9.3319,0,0
+changed,front,cabinet and actor exposure,89,16.2988,4.0105,83,6
+changed,front,cabinet and additional glow,89,17.6176,3.2573,77,11
+changed,background,cabinet only,89,17.8599,7.5459,0,0
+changed,background,cabinet and actor exposure,89,17.8605,7.5231,0,6
+changed,background,cabinet and additional glow,89,17.8695,7.4465,2,3
+changed,all,cabinet only,89,13.5446,2.5568,0,0
+changed,all,cabinet and actor exposure,89,13.0939,1.9022,68,16
+changed,all,cabinet and additional glow,89,13.3331,1.956,72,10

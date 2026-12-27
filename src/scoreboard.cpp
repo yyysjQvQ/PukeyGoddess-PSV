@@ -1,6 +1,7 @@
 #include "game.hpp"
 #include "panel_layout.inc"
 #include "board_mesh.inc"
+#include "board_motion.hpp"
 namespace pg {
 using P=Phase;
 #include "board.inc"
@@ -42,25 +43,52 @@ struct Board {
   float py=(y-200.f)*k*zoom;
   return {cx+px-rock*py,cy+py+rock*px,.5f,u,v};
  }
+ void vertices(Vtx* v,float l,float t,float r,float b,float u,float top,float right,float bottom)const{
+  v[0]=point(l,t,u,top);v[1]=point(r,t,right,top);v[2]=point(r,b,right,bottom);
+  v[3]=v[0];v[4]=v[2];v[5]=point(l,b,u,bottom);
+ }
  void area(const char* key,float l,float t,float r,float b,u32 tint,
            float u=0,float v=0,float right=1,float bottom=1){
   if(!(tint>>24)||b<=t||r<=l)return;
   auto* tex=p.art.get(tag(key));if(!tex)return;
-  Vtx a=point(l,t,u,v),q=point(r,t,right,v),d=point(r,b,right,bottom),s=point(l,b,u,bottom);
-  Vtx verts[]={a,q,d,a,d,s};
+  Vtx verts[6];vertices(verts,l,t,r,b,u,v,right,bottom);
   gpu::glyphs(*tex,verts,6,tint);
+ }
+ void both(const char* key,const float (&centres)[2],float half,float top,float bottom,u32 tint,bool solid=false){
+  auto* tex=p.art.get(tag(key));if(!tex)return;
+  Vtx v[12];
+  const float a=solid?.48f:0.f,b=solid?.52f:1.f;
+  for(int i=0;i<2;++i){
+   const float x=centres[i];
+   vertices(v+6*i,x-half,top,x+half,bottom,a,a,b,b);
+  }
+  gpu::glyphs(*tex,v,12,tint);
  }
  void dark(float l,float t,float r,float b,u32 tint){
   // The white centre of the game's BoardTube bake is also a solid mask.
   area("tube",l,t,r,b,tint,.48f,.48f,.52f,.52f);
  }
+ void panel(u32 tint){
+  auto* tex=p.art.get(tag("tube"));if(!tex)return;
+  Vtx v[18];
+  vertices(v,43,100,131,301,.48f,.48f,.52f,.52f);
+  vertices(v+6,131,115,173,301,.48f,.48f,.52f,.52f);
+  vertices(v+12,173,100,261,301,.48f,.48f,.52f,.52f);
+  gpu::glyphs(*tex,v,18,tint);
+ }
  void wood(bool dark=false,bool warm=false){
   // Follow the same perspective on the wood and the carving. A second
   // full-width overlay previously doubled the edges of the eye sockets.
-  for(int j=0;j<8;j++){
-   float u=j*.125f,r=u+.125f;
-   area("meterHead",u*304,0,r*304,116,dark?rgb(4,2,4):warm?rgb(40,8,32):rgb(71,47,75),u,0,r,116.f/120.f);
-   area("meter",u*304,116,r*304,400,dark?rgb(5,2,4):warm?rgb(34,3,11):rgb(74,46,66),u,.29f,r,1);
+  for(int i=0;i<2;i++){
+   auto* tex=p.art.get(tag(i?"meter":"meterHead"));if(!tex)continue;
+   Vtx v[48];
+   for(int j=0;j<8;j++){
+    float u=j*.125f,r=u+.125f;
+    vertices(v+6*j,u*304,i?116.f:0.f,r*304,i?400.f:116.f,u,i?.29f:0.f,r,i?1.f:116.f/120.f);
+   }
+   u32 tint=i?(dark?rgb(5,2,4):warm?rgb(34,3,11):rgb(74,46,66)):
+               (dark?rgb(4,2,4):warm?rgb(40,8,32):rgb(71,47,75));
+   gpu::glyphs(*tex,v,48,tint);
   }
  }
 };
@@ -76,30 +104,67 @@ void Game::updateScore(){
  for(int i=0;i<2;++i){
   if((scoreSound&(1<<i))||(i&&seconds<playerAt))continue;
   scoreSound|=1<<i;
-  if(i?d.drinkP:d.drinkF)sound.se("JudgeBottleSlotin",70);
+  if(i?d.drinkP:d.drinkF)sound.se("JudgeBottleSlotin",95);
   int delta=i?d.player-beforeP:d.femme-beforeF;
-  if(delta)sound.se(fmt(delta>0?"Baccuhs_NumberUp_%d":"Baccuhs_NumberDown_%d",clamp(abs(delta),1,9)),72);
+  if(delta)sound.se(fmt(delta>0?"Baccuhs_NumberUp_%d":"Baccuhs_NumberDown_%d",clamp(abs(delta),1,9)),96);
  }
 }
-void Game::boardNumber(int value,float cx,float cy,float height,float width,bool glow,u32 tint,float sx,float angle){
- string s=fmt("%d",value);
- float sz=height*(4.f/3);
- float maxw=width;
- float fit=min(1.f,width/max(1.f,p.score.width(s,sz)));
- // Keep the cap and the current value on their own baselines. When a
- // third digit arrives, only the horizontal bearings need tightening.
- if(glow&&value>=100){sx*=fit;maxw=0;}else sz*=fit;
- float y=cy-sz*.5f;
- if(glow&&opts.effects){
-  float spread=max(.75f,sz*.026f);
-  p.center("soft",cx,cy,width*1.36f*sx,sz*1.5f,rgb(255,244,251,20));
-  u32 halo=rgb(255,248,255,36);
-  for(float sign:{-1.f,1.f}){
-   p.score.draw(s,cx+sign*spread*sx,y,sz,halo,1,maxw,sx,0,angle);
-   p.score.draw(s,cx,y+sign*spread,sz,halo,1,maxw,sx,0,angle);
-  }
+namespace {
+struct Readout{
+ string text;
+ float cx,cy,width,sz,maxw,sx,angle;
+ void layout(Paint& p,int value,float x,float y,float height,float w,bool glow,float stretch,float rotation){
+  text=fmt("%d",value);
+  cx=x;cy=y;width=w;sz=height*(4.f/3);maxw=w;sx=stretch;angle=rotation;
+  float fit=min(1.f,w/max(1.f,p.score.width(text,sz)));
+  // Leave the cap and the current value on their own baselines.
+  if(glow&&value>=100){sx*=fit;maxw=0;}else sz*=fit;
  }
- p.score.draw(s,cx,y,sz,tint,1,maxw,sx,0,angle);
+ Font::Run run(bool halo)const{
+  return {&text,cx,cy-sz*.5f,sz,maxw,sx,angle,halo?max(.75f,sz*.026f):0.f};
+ }
+};
+template<int count>
+void drawReadouts(Paint& p,const Readout (&digits)[count],bool glow,u32 tint,bool turning=false){
+ // At a grazing angle the projected near-side glow can reach the far
+ // digits. Preserve column order for the rotating three-dimensional prop.
+ const int step=turning&&glow?1:count;
+ Font::Run row[count];
+ for(int first=0;first<count;first+=step){
+  if(glow){
+   for(int i=0;i<step;++i){
+    const auto& v=digits[first+i];
+    p.center("soft",v.cx,v.cy,v.width*1.36f*v.sx,v.sz*1.5f,rgb(255,244,251,20));
+    row[i]=v.run(true);
+   }
+   p.score.drawRuns(row,step,rgb(255,248,255,36));
+  }
+  for(int i=0;i<step;++i)row[i]=digits[first+i].run(false);
+  p.score.drawRuns(row,step,tint);
+ }
+}
+} // namespace
+void Game::boardNumber(int value,float cx,float cy,float height,float width,bool glow,u32 tint,float sx,float angle){
+ Readout digit[1];digit[0].layout(p,value,cx,cy,height,width,glow,sx,angle);
+ drawReadouts(p,digit,glow&&opts.effects,tint);
+}
+Game::SpareGlass Game::scoreGlass()const{
+ // Only the label of the rightmost unclaimed glass projects into the
+ // lower left of the score camera. It goes away when the table clears.
+ if(screen!=Screen::Battle||phase!=P::Judge||d.cups[2].side||
+    scoreClock()>=scoreDuration()-1.25f)return SpareGlass::None;
+ return spareGlass;
+}
+void Game::drawScoreGlass(){
+ auto state=scoreGlass();
+ if(state==SpareGlass::None)return;
+ bool known=state==SpareGlass::Known;
+ float settle=opts.animation?1.f-ease(scoreClock()/1.10f):0.f;
+ float cx=(known?177.f:174.f)+8.f*settle;
+ float cy=(known?525.f:524.f)+3.f*settle;
+ u32 tint=rgb(182,223,155,79);
+ if(known)numbers(d.cups[2].power,cx,cy,96.f,tint,false,NumberArt::Array);
+ else p.pic("ink10",cx,cy,92.f,tint);
 }
 void Game::drawBoard(float cx,float cy,float scale,float preview,const Camera* mesh,float angle){
  namespace l=panelLayout;
@@ -124,10 +189,19 @@ void Game::drawBoard(float cx,float cy,float scale,float preview,const Camera* m
   cy+=judging?1.6f:phase==Phase::Hand&&!seeTable()?2.35f:mix(.8f,4.f,nearShot);
  }
  if(judging&&opts.effects&&opts.animation){
-  float beat=right>=0?right:seconds;
-  int points=abs(right>=0?d.player-beforeP:d.femme-beforeF);
-  float limit=min(1.25f,points*scoreInterval(points)+.12f);
-  if(beat<limit)rock=sinf(beat*Pi*9.5f)*.029f*sat((limit-beat)*4);
+  // The left side is already in view when the first impact starts.
+  // The player's impact begins with the arriving drink slot.
+  bool player=right>=-.032f;
+  int points=abs(player?d.player-beforeP:d.femme-beforeF);
+  float elapsed=player?right+.032f:seconds-2.f/60.f;
+  auto pose=boardMotion::impact(elapsed,points,scoreInterval(points));
+  angle=pose.angle;
+  // Project rotation about the mounting pin and the local vertical
+  // curve. The carved frame, glyphs and divider turn about one pivot.
+  float shift=sinf(angle);
+  cx+=28.5f*shift;
+  cy+=7.f*shift-pose.liftZ/.153f;
+  rock=tanf(angle);k*=cosf(angle);
  }
  // During a turn the board mesh has already been drawn. Project the
  // two labels, cap, icon and tubes onto that same moving surface.
@@ -140,10 +214,22 @@ void Game::drawBoard(float cx,float cy,float scale,float preview,const Camera* m
  // UI sits behind the carved nose. Keep its silhouette instead of
  // drawing the entire black field over the bottom of the skull.
  u32 backing=redResult?black:warmResult?rgb(8,0,2,254):rgb(8,5,10,250);
- board.dark(43,100,131,301,backing);
- board.dark(131,115,173,301,backing);
- board.dark(173,100,261,301,backing);
+ board.panel(backing);
  board.area("barDivide",149.5f,116,154.5f,284,white);
+ static const string text[2]={"FEMME","YOU"};
+ Font::Run strokes[4],labels[2];Readout current[2],limits[2];float lineX[2];
+ // The left and right tube cavities have disjoint projections. Submit
+ // their common backing and glass before either fill or any text.
+ const float tilt=result?sat(angle/.249f):0.f;
+ float tubeX[2];
+ for(int i=0;i<2;++i){
+  float x=result?(i?274.5f:18.f):judging?(i?283.4f:25.f):(i?281.f:23.f);
+  x+=tilt*(i?-2.5f:2.f);
+  tubeX[i]=x;
+ }
+ board.both("tube",tubeX,9,88,368,rgb(11,5,11),true);
+ board.both("tube",tubeX,7.5f,90,366,redResult?black:rgb(54,36,39),true);
+ board.both("tube",tubeX,10,81,373,redResult?rgb(5,3,6,150):rgb(58,38,44,183));
  for(int i=0;i<2;++i){
   float q=preview>=0?preview:i?visualP:visualF;
   int lim=preview>=0?(i?run.maxDrunk(profile):run.famLimit()):i?d.cap:d.fcap;
@@ -162,16 +248,10 @@ void Game::drawBoard(float cx,float cy,float scale,float preview,const Camera* m
    }
   }
   float progress=sat(level/max(1,lim));
-  float x=result?(i?274.5f:18.f):judging?(i?283.4f:25.f):(i?281.f:23.f);
-  float tilt=result?sat(angle/.249f):0.f;
-  x+=tilt*(i?-2.5f:2.f);
+  const float x=tubeX[i];
   float base=result?(i?354.f:363.f):judging?356.f:357.f;
   const float span=result?(i?254.f:263.f):judging?(i?258.5f:264.f):265.f;
   float top=base-progress*span;
-  // Recesses run the full height of both wooden side pieces.
-  board.dark(x-9,88,x+9,368,rgb(11,5,11));
-  board.dark(x-7.5f,90,x+7.5f,366,redResult?black:rgb(54,36,39));
-  board.area("tube",x-10,81,x+10,373,redResult?rgb(5,3,6,150):rgb(58,38,44,183));
   if(progress>.001f){
    // The second table's result camera clips the white in both tubes.
    // Preserve the original material and compensate its exposure here.
@@ -221,18 +301,29 @@ void Game::drawBoard(float cx,float cy,float scale,float preview,const Camera* m
   float z=(angle?scale/1.8f:k)*(i?1.025f:.984f);
   auto labelAt=board.point(gx+tilt*2.7f,result?128.f:129.f);
   auto now=board.point(gx+tilt*(i?.7f:1.75f),179.6f),cap=board.point(gx,result&&!i?256.9f:255.7f);
-  const char* text=i?"YOU":"FEMME";
   float labelScale=sx*(result?.947f:1.f);
   if(opts.effects){
-   for(float d:{-.85f,.85f})p.title.draw(text,labelAt.x+d*z*sx,labelAt.y-10.1f*z,l::sideSize*z,rgb(255,255,255,150),1,76*z,labelScale,0,angle);
+   for(int j=0;j<2;++j)strokes[2*i+j]={&text[i],labelAt.x+(j?.85f:-.85f)*z*sx,labelAt.y-10.1f*z,l::sideSize*z,76*z,labelScale,angle};
   }
-  p.title.draw(text,labelAt.x,labelAt.y-10*z,l::sideSize*z,white,1,76*z,labelScale,0,angle);
+  labels[i]={&text[i],labelAt.x,labelAt.y-10*z,l::sideSize*z,76*z,labelScale,angle};
   float size=q>=99.5f?l::boxW*1.358f:91.f;
-  boardNumber(int(q+.5f),now.x,now.y,l::scoreSize*.75f*z*(1+pulse),size*z,true,white,sx,angle);
-  const float lineW=mesh?70.f:l::lineW;
-  board.area("barLine",gx-lineW*.5f,mesh?219:220,gx+lineW*.5f,mesh?231:220+l::lineH,redResult&&!i?rgb(255,154,168):white);
-  boardNumber(lim,cap.x,cap.y,l::limitSize*.75f*z,82*z,true,white,sx,angle);
+  current[i].layout(p,int(q+.5f),now.x,now.y,l::scoreSize*.75f*z*(1+pulse),size*z,true,sx,angle);
+  limits[i].layout(p,lim,cap.x,cap.y,l::limitSize*.75f*z,82*z,true,sx,angle);
+  lineX[i]=gx;
  }
+ // Draw each layer for both columns together. Keep the two sets of
+ // numbers separated by the wooden divider and their own glow passes.
+ if(opts.effects)p.title.drawRuns(strokes,4,rgb(255,255,255,150));
+ p.title.drawRuns(labels,2,white);
+ drawReadouts(p,current,opts.effects,white,mesh!=nullptr);
+ const float lineW=mesh?70.f:l::lineW;
+ if(redResult){
+  for(int i=0;i<2;++i){
+   float gx=lineX[i];
+   board.area("barLine",gx-lineW*.5f,mesh?219:220,gx+lineW*.5f,mesh?231:220+l::lineH,i?white:rgb(255,154,168));
+  }
+ }else board.both("barLine",lineX,lineW*.5f,mesh?219:220,mesh?231:220+l::lineH,white);
+ drawReadouts(p,limits,opts.effects,white,mesh!=nullptr);
  // BP_Board subscribes to OnFamRuleGaugeChanged. The three eye sockets
  // light in order right, left, centre. A new rule clears the gauge.
  bool offer=live&&(phase==P::Rules||phase==P::RulesPick||phase==P::Cutin);

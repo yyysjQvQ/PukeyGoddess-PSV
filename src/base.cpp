@@ -1,5 +1,20 @@
 #include "base.hpp"
+#ifdef __vita__
+#include <psp2/io/fcntl.h>
+#endif
+#if defined(__vita__) && defined(PGST_ENDURANCE)
+#include <vitasdk.h>
+#endif
 namespace pg {
+#if defined(__vita__) && defined(PGST_ENDURANCE)
+// Construct the owner ID on the first startup log, before creating any
+// worker threads. A worker cannot access the frame counters.
+IoTiming& mainTiming(){static IoTiming costs;return costs;}
+static bool onMainThread(){
+ static const auto owner=sceKernelGetThreadId();
+ return owner==sceKernelGetThreadId();
+}
+#endif
 #if defined(__vita__) && !defined(PGST_CHECK) && !defined(PGST_METER)
 static FILE* openRunLog(){
  const char* current="ux0:data/PGST00001/run.log";
@@ -26,19 +41,94 @@ void log(const char *s,...){
 #else
  static FILE *f=openRunLog();
 #endif
+#if defined(__vita__) && defined(PGST_ENDURANCE)
+ const bool main=onMainThread();
+ const u64 stamp=main?micros():0;
+#endif
  if(f){fprintf(f,"%llu %s\n",(unsigned long long)(micros()/1000),msg);fflush(f);}
+#if defined(__vita__) && defined(PGST_ENDURANCE)
+ if(main){auto& io=mainTiming();io.logTime+=micros()-stamp;++io.messages;}
+#endif
 #else
  fprintf(stderr,"%s\n",msg);fflush(stderr);
 #endif
 }
+bool FileReader::open(const string&path){
+ close();
+#ifdef __vita__
+ file=sceIoOpen(path.c_str(),SCE_O_RDONLY,0);
+#else
+ file=fopen(path.c_str(),"rb");
+#endif
+ return bool(*this);
+}
+void FileReader::close(){
+ if(!*this)return;
+#ifdef __vita__
+ sceIoClose(file);file=-1;
+#else
+ fclose(file);file=nullptr;
+#endif
+}
+bool FileReader::read(u32 at,void* ptr,u32 n)const{
+ if(!*this||(!ptr&&n))return false;
+ if(!n)return true;
+#ifdef __vita__
+ auto* out=static_cast<u8*>(ptr);
+ SceOff offset=at;
+ while(n){
+  int done=sceIoPread(file,out,n,offset);
+  if(done<=0||u32(done)>n)return false;
+  n-=done;out+=done;offset+=done;
+ }
+ return true;
+#else
+ return fseek(file,long(at),SEEK_SET)==0&&fread(ptr,1,n,file)==n;
+#endif
+}
+int64_t FileReader::size()const{
+ if(!*this)return -1;
+#ifdef __vita__
+ return sceIoLseek(file,0,SCE_SEEK_END);
+#else
+ if(fseek(file,0,SEEK_END))return -1;
+ return ftell(file);
+#endif
+}
+bool writeFileExact(const string&path,const void* ptr,u32 n){
+ if(!ptr||!n)return false;
+#ifdef __vita__
+ SceUID file=sceIoOpen(path.c_str(),SCE_O_WRONLY|SCE_O_CREAT|SCE_O_TRUNC,0666);
+ if(file<0)return false;
+ const auto* src=static_cast<const u8*>(ptr);
+ while(n){
+  int done=sceIoWrite(file,src,n);
+  if(done<=0||u32(done)>n)break;
+  n-=done;src+=done;
+ }
+ return sceIoClose(file)>=0&&!n;
+#else
+ FILE*f=fopen(path.c_str(),"wb");if(!f)return false;
+ bool ok=fwrite(ptr,1,n,f)==n&&fflush(f)==0;
+ return fclose(f)==0&&ok;
+#endif
+}
 bool Bank::open(const char* name){
- close();string path=string(content)+name+".bin";file=fopen(path.c_str(),"rb");u32 header[2];
- if(!file||!read(0,header,8)||header[0]!=0x31564750||!header[1]||header[1]>32768){log("Missing or corrupt %s",path.c_str());close();return false;}
+ close();string path=string(content)+name+".bin";u32 header[2];
+ if(!file.open(path)||!read(0,header,8)||header[0]!=0x31564750||!header[1]||header[1]>32768){log("Missing or corrupt %s",path.c_str());close();return false;}
  list.resize(header[1]);if(!read(8,list.data(),u32(list.size()*12))){close();return false;}
  return true;
 }
 bool Bank::read(u32 at,void* ptr,u32 n){
- return file&&fseek(file,long(at),SEEK_SET)==0&&fread(ptr,1,n,file)==n;
+#if defined(__vita__) && defined(PGST_ENDURANCE)
+ const bool main=onMainThread();
+ const u64 stamp=main?micros():0;
+#endif
+ bool ok=file.read(at,ptr,n);
+#if defined(__vita__) && defined(PGST_ENDURANCE)
+ if(main){auto& io=mainTiming();io.bank+=micros()-stamp;++io.reads;if(ok)io.bytes+=n;}
+#endif
+ return ok;
 }
 const Bank::Entry* Bank::find(u32 id)const{
  auto it=std::lower_bound(list.begin(),list.end(),id,[](Entry e,u32 k){return e.id<k;});
@@ -55,16 +145,39 @@ bool decompress(const u8* src,size_t len,u8* dest,size_t size){
   unsigned token=*src++;size_t n=token>>4;
   if(n==15){unsigned more;do{if(src==end)return false;more=*src++;n+=more;}while(more==255);}
   if(n>size_t(end-src)||n>size_t(limit-out))return false;
-  memcpy(out,src,n);out+=n;src+=n;
+  // Short literal runs dominate the movie masks. Copy exactly their
+  // length, including when a block ends on an unaligned byte.
+  if(n<4){
+   if(n)out[0]=src[0];
+   if(n>1)out[1]=src[1];
+   if(n>2)out[2]=src[2];
+  }else memcpy(out,src,n);
+  out+=n;src+=n;
   if(src==end)break;
   if(end-src<2)return false;
   unsigned back=get16(src);src+=2;if(!back||back>unsigned(out-dest))return false;
   n=4+(token&15);
   if(n==19){unsigned more;do{if(src==end)return false;more=*src++;n+=more;}while(more==255);}
   if(n>size_t(limit-out))return false;
-  if(back>=n)memcpy(out,out-back,n);
+  if(back>=n){
+   if(n<=8){
+    memcpy(out,out-back,4);
+    memcpy(out+n-4,out-back+n-4,4);
+   }else memcpy(out,out-back,n);
+  }
   else if(back==1)memset(out,out[-1],n);
-  else if(back==4){u32 pat=get32(out-4);size_t i=0;for(;i+4<=n;i+=4)memcpy(out+i,&pat,4);if(i<n)memcpy(out+i,&pat,n-i);}
+  else if(back==2||back==4){
+   // A two-byte repeat is common on the edges of the alpha layers.
+   // Load it once and expand in registers, preserving alternating values.
+   const u32 pat=back==2?u32(get16(out-2))*0x10001u:get32(out-4);
+   size_t i=0;
+   for(;i+16<=n;i+=16){
+    memcpy(out+i,&pat,4);memcpy(out+i+4,&pat,4);
+    memcpy(out+i+8,&pat,4);memcpy(out+i+12,&pat,4);
+   }
+   for(;i+4<=n;i+=4)memcpy(out+i,&pat,4);
+   if(i<n)memcpy(out+i,&pat,n-i);
+  }
   else{size_t i=back;memcpy(out,out-back,back);while(i<n){size_t step=min(i,n-i);memcpy(out+i,out,step);i+=step;}}
   out+=n;
  }
@@ -88,4 +201,3 @@ bool Camera::project(Vec p,float&x,float&y,float&scale)const{
  return true;
 }
 }
-

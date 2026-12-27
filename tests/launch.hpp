@@ -23,6 +23,13 @@ inline void Rig::launch(){
   if(n==200||n==264)check(g.screen==Screen::Difficulty&&g.sel==(n==264)&&g.saved.slot(false).profile.level==7,"non-destructive difficulty preview");
   if(n==318)check(g.screen==Screen::Opening&&g.profile.level==6&&g.profile.xp==30,"opening with converted difficulty");
   if(n==470)check(g.screen==Screen::Opening&&g.layer==Layer::Confirm&&g.prompt==Prompt::Skip&&g.option==0,"returning player can skip prologue");
+  // In the 1.0.2 recording the click at 513 cuts to black until
+  // 528, exposes the eyes at 536 and reaches full light at 560.
+  if(n==528)check(g.transition>=1.04f,"hold the table under the initial fade");
+  if(n==536){
+   log("First table fade %.3f left at %.3f",g.transition,g.pt);
+   check(g.transition>.77f&&g.transition<.85f,"fading first board matches the skip timing");
+  }
   if(n==536)check(g.screen==Screen::Battle&&g.phase==Phase::Start&&g.d.cap==20&&g.d.fcap==9&&g.d.count==1&&g.profile.coins==216,"launch to recorded hard first duel");
   switch(n){
    case 46:case 50:case 54:case 88:case 113:case 118:case 124:case 134:case 146:
@@ -32,4 +39,3 @@ inline void Rig::launch(){
  }
  log("Launch: notice, intro movie, title, overwrite, both difficulties, 252 XP, door, skip and first board");
 }
-

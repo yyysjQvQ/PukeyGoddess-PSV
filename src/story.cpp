@@ -324,7 +324,7 @@ size_t Game::dialogueEnd(float elapsed)const{
  // punctuation. Consume complete UTF-8 characters, never individual bytes.
  if(opts.speed>=3||saying.empty())return saying.size();
  float interval=opts.speed==0?.152f:opts.speed==1?.125f:.1f;
- int n=int((max(0.f,elapsed)+.005f)/interval);
+ int n=int((max(0.f,elapsed)+.005f)*revealRate/interval);
  const char* start=saying.c_str(),*p=start;
  while(*p&&n-->0)utf(p);
  return size_t(p-start);
@@ -456,7 +456,7 @@ void Game::endScript(){
   break;
  case S::UnlockLust:
   visit.rest=0;visit.room=0;visit.x=0;visit.y=0;visit.yaw=-90;visit.pitch=0;
-  checkpoint(InBar);openBar();notify("已解锁色欲之魂",3,blush);break;
+  checkpoint(InBar);openBar();notify(get("PSV_LUST"),3,blush);break;
  case S::Secret:
   // CS_EVENT_END07_00 only marks the documents as read.
   visit.read=1;checkpoint(InBar);openBar();
@@ -490,7 +490,7 @@ void Game::endScript(){
   checkpoint(InBar);openBar();break;
  case S::DrinkTogether:
   visit.x=0;visit.y=0;visit.yaw=-90;visit.pitch=0;
-  run.barDrinks++;visit.drank=1;checkpoint(InBar);openBar();notify("下一场对决，双方醉酒度 +1",2.5f,mint);break;
+  run.barDrinks++;visit.drank=1;checkpoint(InBar);openBar();notify(get("PSV_TOAST"),2.5f,mint);break;
  case S::ToBar:case S::WelcomeBack:
   visit.room=0;visit.x=-327;visit.y=19;visit.yaw=5;visit.pitch=0;
   if(run.lastLoss)beginDuel();else{checkpoint(InBar);openBar();}
@@ -662,7 +662,7 @@ void Game::updateScript(const Input&in){
   if(ok){response=sel;sound.se("ClickButton");nextCue();}
   return;
  }
- if(in.hit(Select)){opts.autoText^=1;notify(opts.autoText?"自动对话已开启":"自动对话已关闭");}
+ if(in.hit(Select)){opts.autoText^=1;notify(opts.autoText?get("PSV_AUTO_ON"):get("PSV_AUTO_OFF"));}
  if(cueTime<.08f)return;
  bool skip=in.hit(Ok|Back)||in.tx>=0;
  bool quick=(in.held&R)&&cueTime>.15f;
@@ -734,6 +734,13 @@ void Game::drawScript(){
  if(startsWith(v,"T_EVENT_")&&!p.art.prepare(tag(v))){p.rect(0,0,W,H,black);return;}
  // Read a single future illustration, while keeping the current one in use.
  if(p.art.worker){
+  // The player can leave the level panel directly for the bar. The
+  // room lighting and apparent actor size can both change on that cut.
+  if(v=="level"&&!visit.room&&(story==Story::Win||story==Story::FirstWin||
+     story==Story::Break||story==Story::Fragment||story==Story::ReturnKeys)){
+   const int stage=roomLighting();
+   p.art.anticipate(tag("stand1"),stage);
+  }
   // The next two dialogue shots share the same 8 pairs of cels. Load
   // them under the same LUT as backdropScene while the first pose holds.
   if((story==Story::FirstWin||story==Story::Fragment||story==Story::ReturnKeys)&&
@@ -1001,7 +1008,7 @@ void Game::drawScript(){
    drawBothHands(get(c.answers[0]),get(c.answers[1]),sel);return;
   }
   if(!last){vector<string>a;for(const auto&key:c.answers)a.push_back(get(key));choices(a,sel);}
-  guide("方向键  选择       "+btn()+"  确定");
+  guide(controlsText("PSV_CHOICE_GUIDE"));
   return;
  }
  if(c.duration>0){
@@ -1035,9 +1042,9 @@ void Game::drawScript(){
   string plate=fmt("T_SPECIALART_%03d",(int(story)-int(Story::Picture1))*10);
   if(p.art.prepare(tag(plate)))p.center(plate,480,224,694,390);
   box(120,375,720,149);titleStrip(get(c.text.substr(0,c.text.size()-4)+"TITLE"),480,386,347,mint,21);
-  p.paragraph(s,480,405,17,647,6,paper,1,1.08f);
- }else caption(s,startsWith(c.text,"SOULS_")?get(c.text.substr(0,c.text.size()-3)+"NAME"):"梵·醺儿",fully,394);
- if(t<4.2f||opts.autoText)label(opts.autoText?"△  记录      SELECT  自动":"按住 L  隐藏文字      △  记录      □  菜单      START  跳过",932,15,15,muted,2);
+  p.paragraph(s,480,405,17,647,6,paper,1,1.08f,0,&saying);
+ }else caption(s,startsWith(c.text,"SOULS_")?get(c.text.substr(0,c.text.size()-3)+"NAME"):get("SYS_MEMO_040_TITLE"),fully,394);
+ if(t<4.2f||opts.autoText)label(opts.autoText?controlsText("PSV_AUTO_GUIDE"):controlsText("PSV_STORY_GUIDE"),932,15,15,muted,2,867);
 }
 void Game::startEnding(int id){
  ending=id;challengeEpilogue=false;prevEndings=profile.endings;profile.endings|=1<<id;
@@ -1101,7 +1108,6 @@ void Game::updateEnding(const Input&in){
 void Game::drawEnding(){
  namespace l=panelLayout;
  string illustration=fmt("T_ENDING_%03d",ending*10);
- p.rect(0,0,W,H,black);
  if(!p.art.prepare(tag(illustration)))return;
  if(cleanView){p.pic(illustration,480,272,540);return;}
  if(started){
@@ -1111,7 +1117,7 @@ void Game::drawEnding(){
   string next=ending>=9?"":ending==0?get("SYS_05BTN_TTL_000"):get("SYS_05BTN_END_020");
   drawBothHands(get("SYS_05BTN_END_000"),next,ending>=9?0:sel);
   if(ending==0&&endAction<0&&endingReadyAge()>4.f)
-   label("□  "+get("SYS_05BTN_END_010"),480,451,16,white,1,277);
+   label(keyName(Square)+"  "+get("SYS_05BTN_END_010"),480,451,16,white,1,277);
   return;
  }
  bool wide=ending>=9;

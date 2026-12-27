@@ -8,20 +8,6 @@ static unsigned buttons(){
  SceCtrlData pad{};
  return sceCtrlPeekBufferPositive(0,&pad,1)>0?pad.buttons:0;
 }
-static bool storeReport(){
- string s="\xEF\xBB\xBF"+device.report();
- FILE*f=fopen("ux0:data/PGST90001/summary.txt","wb");
- if(!f)return false;
- bool ok=fwrite(s.data(),1,s.size(),f)==s.size()&&fflush(f)==0;
- if(fclose(f)!=0)ok=false;
- if(!ok)return false;
- f=fopen("ux0:data/PGST90001/summary.txt","rb");
- if(!f)return false;
- string data(s.size(),0);
- ok=fread(&data[0],1,data.size(),f)==data.size()&&fgetc(f)==EOF&&s==data;
- fclose(f);
- return ok;
-}
 static int benchmark(){
  sceIoMkdir("ux0:data",0777);
  sceIoMkdir("ux0:data/PGST90001",0777);
@@ -42,6 +28,10 @@ static int benchmark(){
   if(buttons()&SCE_CTRL_START){device.cancelled=true;break;}
   device.intro(game.p);gpu::present();sleepUs(28000);
  }
+ auto target=gpu::targetSize();
+ if(!game.device.directScene()||target.w!=W||target.h!=H){
+  log("Test target allocation failed");game.close();gpu::shutdown();return 5;
+ }
  volatile gpu::FrameTrace record{};
  gpu::attachTrace(&record);
  Perf perf{device,game};
@@ -56,10 +46,12 @@ static int benchmark(){
  device.missing=game.p.art.missing+game.words.misses+game.sound.misses+game.p.body.missing+game.p.title.missing+game.p.score.missing+game.p.price.missing;
  device.errors+=perf.fails;
  if(device.n!=9||device.frames!=7104)device.errors++;
- device.written=storeReport();
+ device.reused=game.p.reuseCount;
+ bool saved=device.store("ux0:data/PGST90001/");
+ log("Mode report %s saved=%d",device.profileName(),int(device.perPreset));
  log("REPORT scenes=%d frames=%d fps=%.3f >50ms=%d load=%.3f min_memory=%.1f audio_gaps=%d missing=%d errors=%d saved=%d",
   device.n,device.frames,device.rate(),device.stalls,device.loading,device.minFree,device.gaps,device.missing,device.errors,int(device.written));
- if((!device.written||device.errors||device.missing)&&!code)code=6;
+ if((!saved||device.errors||device.missing)&&!code)code=6;
  // The report remains on disk after automatic exit.
  auto stamp=micros();
  while(elapsed(stamp)<60.f){

@@ -1,0 +1,245 @@
+[Timed checks]
+shot0690.ppm with and without buttons 2826 pixels 334 296 832 492
+shot1578.ppm with and without buttons 1471 pixels 467 430 833 485
+shot1707.ppm with and without buttons 1471 pixels 566 430 833 485
+shot1890.ppm with and without buttons 2826 pixels 334 296 832 492
+Capture audio 19392000 bytes 4848000 stereo sample pairs at 48 kHz, peak 24763
+PCM SHA256 43166d61fbe374acb3db5119592a3913b103e0ea5fb562ddeb6a9ec31133c709
+Previous and current audio differ on 9659650 individual channel samples
+210 selected ARM frames + 4 control variants, full 3030-frame input path.
+Shuffle 949 | black R [11, 11, 11, 11] | tint [142.   68.5  88.5] | yellow [1303, 1201, 1038, 797, 860, 1026, 1049] | panel 5690
+Shuffle 2027 | black R [11, 11, 11, 11] | tint [142.   68.5  88.5] | yellow [1260, 1124, 1030, 786, 850, 1028, 1045] | panel 5883
+Shuffle 3016 | black R [11, 11, 11, 11] | tint [142.  59.  80.] | yellow [1294, 1195, 1024, 783, 849, 1022, 1044] | panel 5997
+idle reflection RGB [149 107 120] target [146, 104, 119] max diff 3
+toast reflection RGB [151 100 125] target [153, 103, 127] max diff 3
+glass face RGB [161 103 114] target [170, 108, 118] max diff 9
+judge upper window RGB [170 113 146] target [174, 117, 151] max diff 5
+judge lower window RGB [184 147 171] target [181, 144, 167] max diff 4
+board RGB [22 17 22] target [24, 18, 23] max diff 2
+scoreboard edge RGB [40 31 35] target [36, 26, 30] max diff 5
+Bottle 423 centre 422.5 bottom 322 size 153 score 0.718
+Bottle 480 centre 480.0 bottom 323 size 155 score 0.717
+Bottle 537.5 centre 537.5 bottom 324 size 115 score 0.904
+90 turn checks, 0 failures
+
+[Full-resolution renders]
+title 1566720 RGB bytes verified
+difficulty 1566720 RGB bytes verified
+intro 1566720 RGB bytes verified
+bottles 1566720 RGB bytes verified
+inspect 1566720 RGB bytes verified
+hand 1566720 RGB bytes verified
+toast 1566720 RGB bytes verified
+explore 1566720 RGB bytes verified
+key 1566720 RGB bytes verified
+soul 1566720 RGB bytes verified
+walk-entry 1566720 RGB bytes verified
+walk-fam 1566720 RGB bytes verified
+walk-mirror 1566720 RGB bytes verified
+walk-soul 1566720 RGB bytes verified
+walk-bath 1566720 RGB bytes verified
+walk-stairs 1566720 RGB bytes verified
+walk-upper 1566720 RGB bytes verified
+walk-return 1566720 RGB bytes verified
+grade3-1 1566720 RGB bytes verified
+grade3-2 1566720 RGB bytes verified
+colour-settings 1566720 RGB bytes verified
+soul-scene 1566720 RGB bytes verified
+ice-scene 1566720 RGB bytes verified
+ice-corridor 1566720 RGB bytes verified
+epilogue 1566720 RGB bytes verified
+postcredits 1566720 RGB bytes verified
+seal-clean 1566720 RGB bytes verified
+held-cup 1566720 RGB bytes verified
+greeting 1566720 RGB bytes verified
+bar-cup 1566720 RGB bytes verified
+bar-cheer 1566720 RGB bytes verified
+bar-talk 1566720 RGB bytes verified
+late-gesture 1566720 RGB bytes verified
+bottle-info 1566720 RGB bytes verified
+drink-result 1566720 RGB bytes verified
+soul-result 1566720 RGB bytes verified
+soul-full 1566720 RGB bytes verified
+soul-upgrade 1566720 RGB bytes verified
+soul-upgrade2 1566720 RGB bytes verified
+soul-max 1566720 RGB bytes verified
+key-in-hand 1566720 RGB bytes verified
+gold-in-hand 1566720 RGB bytes verified
+silver-get 1566720 RGB bytes verified
+gold-get 1566720 RGB bytes verified
+fragment-pick 1566720 RGB bytes verified
+fragment-get 1566720 RGB bytes verified
+ref-inspect 1566720 RGB bytes verified
+ref-hand 1566720 RGB bytes verified
+ref-pause 1566720 RGB bytes verified
+ref-target 1566720 RGB bytes verified
+ref-judge 1566720 RGB bytes verified
+ref-rule-offer 1566720 RGB bytes verified
+ref-rule-yes 1566720 RGB bytes verified
+ref-rule-art 1566720 RGB bytes verified
+ref-final-portrait 1566720 RGB bytes verified
+ref-final-table 1566720 RGB bytes verified
+ref-book-pile 1566720 RGB bytes verified
+ref-notes 1566720 RGB bytes verified
+ref-trick-detail 1566720 RGB bytes verified
+ref-lift 1566720 RGB bytes verified
+ref-snap 1566720 RGB bytes verified
+ref-skill 1566720 RGB bytes verified
+ref-fire 1566720 RGB bytes verified
+ref-drink 1566720 RGB bytes verified
+ref-count1 1566720 RGB bytes verified
+ref-count3 1566720 RGB bytes verified
+ref-judge3 1566720 RGB bytes verified
+ref-soul 1566720 RGB bytes verified
+ref-bar 1566720 RGB bytes verified
+ref-meet-illust 1566720 RGB bytes verified
+ref-discard 1566720 RGB bytes verified
+ref-mark 1566720 RGB bytes verified
+ref-level 1566720 RGB bytes verified
+ref-trick-book 1566720 RGB bytes verified
+ref-retry 1566720 RGB bytes verified
+ref-back 1566720 RGB bytes verified
+ref-bottles 1566720 RGB bytes verified
+ref-greeting 1566720 RGB bytes verified
+lip-02-2-0-0 1566720 RGB bytes verified
+lip-02-2-0-1 1566720 RGB bytes verified
+ref-eye1 1566720 RGB bytes verified
+ref-eye2 1566720 RGB bytes verified
+ref-eye3 1566720 RGB bytes verified
+ref-smash-pick 1566720 RGB bytes verified
+ref-smash-arm 1566720 RGB bytes verified
+ref-smash-hit 1566720 RGB bytes verified
+ref-smash-rest 1566720 RGB bytes verified
+ref-flip-hand 1566720 RGB bytes verified
+ref-flip-spin 1566720 RGB bytes verified
+ref-flip-water 1566720 RGB bytes verified
+ref-flip-smoke 1566720 RGB bytes verified
+ref-flip-ready 1566720 RGB bytes verified
+ref-thunder 1566720 RGB bytes verified
+ref-thunder-cleared 1566720 RGB bytes verified
+ref-entry-wave 1566720 RGB bytes verified
+ref-entry-free 1566720 RGB bytes verified
+ref-stool 1566720 RGB bytes verified
+ref-rear 1566720 RGB bytes verified
+ref-armor 1566720 RGB bytes verified
+ref-knight 1566720 RGB bytes verified
+ref-sip-tail 1566720 RGB bytes verified
+ref-weak-sip 1566720 RGB bytes verified
+ref-choice-squash 1566720 RGB bytes verified
+ref-choice-lift 1566720 RGB bytes verified
+ref-card 1566720 RGB bytes verified
+ref-cards 1566720 RGB bytes verified
+ref-board-start 1566720 RGB bytes verified
+ref-board-edge 1566720 RGB bytes verified
+ref-board-name 1566720 RGB bytes verified
+ref-board-return 1566720 RGB bytes verified
+ref-board-number 1566720 RGB bytes verified
+ref-help 1566720 RGB bytes verified
+fragment-bonus 1566720 RGB bytes verified
+walk-keys 1566720 RGB bytes verified
+walk-silver 1566720 RGB bytes verified
+walk-gold 1566720 RGB bytes verified
+walk-fragment 1566720 RGB bytes verified
+walk-search-start 1566720 RGB bytes verified
+level-count 1566720 RGB bytes verified
+level-complete 1566720 RGB bytes verified
+level-up 1566720 RGB bytes verified
+pause-ice 1566720 RGB bytes verified
+pause-ice-read 1566720 RGB bytes verified
+pause-souls 1566720 RGB bytes verified
+pause-soul-read 1566720 RGB bytes verified
+ref-launch-050 1566720 RGB bytes verified
+ref-launch-088 1566720 RGB bytes verified
+ref-launch-146 1566720 RGB bytes verified
+ref-launch-174 1566720 RGB bytes verified
+ref-launch-200 1566720 RGB bytes verified
+ref-launch-264 1566720 RGB bytes verified
+ref-launch-293 1566720 RGB bytes verified
+ref-launch-315 1566720 RGB bytes verified
+ref-launch-470 1566720 RGB bytes verified
+ref-launch-536 1566720 RGB bytes verified
+ref-ending-00 1566720 RGB bytes verified
+ref-ending-01 1566720 RGB bytes verified
+ref-ending-02 1566720 RGB bytes verified
+ref-ending-03 1566720 RGB bytes verified
+ref-ending-04 1566720 RGB bytes verified
+ref-ending-05 1566720 RGB bytes verified
+ref-ending-06 1566720 RGB bytes verified
+ref-ending-07 1566720 RGB bytes verified
+ref-ending-08 1566720 RGB bytes verified
+ref-ending-09 1566720 RGB bytes verified
+ref-ending-10 1566720 RGB bytes verified
+ref-grow-first 1566720 RGB bytes verified
+ref-grow-last 1566720 RGB bytes verified
+ref-grow-save 1566720 RGB bytes verified
+ref-grow-final 1566720 RGB bytes verified
+ref-game-over 1566720 RGB bytes verified
+ref-end-left 1566720 RGB bytes verified
+ref-end-right 1566720 RGB bytes verified
+ref-end-left-exit 1566720 RGB bytes verified
+ref-end-right-exit 1566720 RGB bytes verified
+prologue-decline 1566720 RGB bytes verified
+prologue-rest 1566720 RGB bytes verified
+room-bed 1566720 RGB bytes verified
+room-chain 1566720 RGB bytes verified
+soul-arrival 1566720 RGB bytes verified
+door-letter 1566720 RGB bytes verified
+ref-notes-extra 1566720 RGB bytes verified
+ref-meet-movie 1566720 RGB bytes verified
+ref-discard-ready 1566720 RGB bytes verified
+ref-discard-snap 1566720 RGB bytes verified
+ref-discard-burn 1566720 RGB bytes verified
+ref-first-win 1566720 RGB bytes verified
+ref-first-lean 1566720 RGB bytes verified
+ref-first-dust 1566720 RGB bytes verified
+ref-first-return 1566720 RGB bytes verified
+ref-flip-bounce 1566720 RGB bytes verified
+ref-hand-enabled 1566720 RGB bytes verified
+ref-hand-double 1566720 RGB bytes verified
+ref-hand-tax 1566720 RGB bytes verified
+ref-hand-passive 1566720 RGB bytes verified
+ref-win-count 1566720 RGB bytes verified
+ref-win-dust 1566720 RGB bytes verified
+ref-recover-lean 1566720 RGB bytes verified
+ref-recover-rest 1566720 RGB bytes verified
+ref-cut-writing 1566720 RGB bytes verified
+ref-cut-first 1566720 RGB bytes verified
+ref-cut-sudden 1566720 RGB bytes verified
+ref-cut-endtimes 1566720 RGB bytes verified
+ref-cut-chaos 1566720 RGB bytes verified
+ref-cut-fog 1566720 RGB bytes verified
+ref-cut-limit 1566720 RGB bytes verified
+ref-cut-tax 1566720 RGB bytes verified
+ref-cut-double 1566720 RGB bytes verified
+ref-cut-bottle-card 1566720 RGB bytes verified
+ref-cut-rule-rule 1566720 RGB bytes verified
+ref-cut-bottle-rule 1566720 RGB bytes verified
+ref-cut-rule-bottle 1566720 RGB bytes verified
+ref-cut-rule-card 1566720 RGB bytes verified
+ref-cut-bottle-bottle 1566720 RGB bytes verified
+ref-cut-card-card 1566720 RGB bytes verified
+ref-cut-movie 1566720 RGB bytes verified
+pad-bottle-off 1566720 RGB bytes verified
+pad-bottle-on 1566720 RGB bytes verified
+pad-rule-on 1566720 RGB bytes verified
+pad-rule-swap 1566720 RGB bytes verified
+pad-rule-off 1566720 RGB bytes verified
+pad-glass-off 1566720 RGB bytes verified
+pad-glass-swap 1566720 RGB bytes verified
+pad-skill-swap 1566720 RGB bytes verified
+pad-inspect-off 1566720 RGB bytes verified
+ref-glass 1566720 RGB bytes verified
+input-map 1566720 RGB bytes verified
+input-changed 1566720 RGB bytes verified
+input-wait 1566720 RGB bytes verified
+language-picker 1566720 RGB bytes verified
+lang-00-opening 1566720 RGB bytes verified
+lang-02-opening 1566720 RGB bytes verified
+lang-03-opening 1566720 RGB bytes verified
+lang-00-pad 1566720 RGB bytes verified
+lang-00-main 1566720 RGB bytes verified
+lang-00-direct 1566720 RGB bytes verified
+lang-01-title 1566720 RGB bytes verified
+lang-02-title 1566720 RGB bytes verified
+lang-03-main 1566720 RGB bytes verified
+lang-14-lines 1566720 RGB bytes verified

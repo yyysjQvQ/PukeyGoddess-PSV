@@ -1,0 +1,59 @@
+q 0 73 shots, 101 second PCM matches, 44 timed changes, 21 walk checks.
+Different from first route 72 ['shot0024', 'shot0034', 'shot0150', 'shot0195', 'shot0285', 'shot0345', 'shot0390', 'shot0408', 'shot0420', 'shot0442', 'shot0451', 'shot0487', 'shot0540', 'shot0600', 'shot0646', 'shot0690', 'shot0780', 'shot0809', 'shot0831', 'shot0840', 'shot0900', 'shot0960', 'shot1020', 'shot1110', 'shot1170', 'shot1275', 'shot1390', 'shot1521', 'shot1553', 'shot1578', 'shot1605', 'shot1642', 'shot1707', 'shot1755', 'shot1770', 'shot1830', 'shot1851', 'shot1890', 'shot1950', 'shot2025', 'shot2070', 'shot2130', 'shot2235', 'shot2295', 'shot2430', 'shot2522', 'shot2625', 'shot2760', 'shot2880', 'shot2940', 'shot2970', 'shot3000', 'walk-entry', 'walk-fam', 'walk-opposite', 'walk-mirror', 'walk-soul', 'walk-door', 'walk-candles', 'walk-out', 'walk-bath', 'walk-bottom', 'walk-stairs', 'walk-paintings', 'walk-upper', 'walk-return', 'walk-backdoor', 'walk-keys', 'walk-search-start', 'walk-silver', 'walk-gold', 'walk-fragment']
+Review visible table background and timing differences
+q 1 73 shots, 101 second PCM matches, 44 timed changes, 21 walk checks.
+q 2 73 shots, 101 second PCM matches, 44 timed changes, 21 walk checks.
+q 3 73 shots, 101 second PCM matches, 44 timed changes, 21 walk checks.
+fast 4 of 73 pixel identical to .21. Walk changes 17 battle changes 52
+balanced 9 of 73 pixel identical to .21. Walk changes 12 battle changes 52
+native 20 of 73 pixel identical to .21. Walk changes 1 battle changes 52
+Native matches all 17 free-camera and 3 other script checkpoints. WelcomeBack matches .21 exactly with cabinet adjustment off.
+direct 4 of 73 pixel identical to .21. Walk changes 17 battle changes 52
+All 21 exploration checkpoints retained their simplified geometry, 17 exploration frames saved 2 draws each and 4 script frames were pixel-identical.
+Direct redrew 20 table shots reused in scaled mode ['shot0150', 'shot0195', 'shot0451', 'shot0690', 'shot0780', 'shot0840', 'shot0960', 'shot1110', 'shot1170', 'shot1275', 'shot1390', 'shot1890', 'shot1950', 'shot2025', 'shot2130', 'shot2235', 'shot2295', 'shot2430', 'shot2625', 'shot2760']
+all fast n 73 draws 9056 tris 525080 avg/median/p90 RGB MAE and median shift 1.689 1.534 2.633 0.03 0.014 0.026
+all balanced n 73 draws 13921 tris 1288509 avg/median/p90 RGB MAE and median shift 1.045 0.942 1.557 0.004 -0.009 -0.005
+all native n 73 draws 14235 tris 2054508 avg/median/p90 RGB MAE and median shift 0.0 0.0 0.0 0.0 0.0 0.0
+all direct n 73 draws 9834 tris 608759 avg/median/p90 RGB MAE and median shift 0.745 0.184 1.609 0.008 -0.003 0.007
+battle fast n 52 draws 4877 tris 130977 avg/median/p90 RGB MAE and median shift 1.223 1.426 1.759 0.022 0.009 0.02
+battle balanced n 52 draws 6974 tris 429458 avg/median/p90 RGB MAE and median shift 0.836 0.948 1.241 0.0 -0.012 -0.007
+battle native n 52 draws 7093 tris 589834 avg/median/p90 RGB MAE and median shift 0.0 0.0 0.0 0.0 0.0 0.0
+battle direct n 52 draws 5689 tris 214656 avg/median/p90 RGB MAE and median shift 0.267 0.162 0.217 0.005 -0.004 0.007
+walk fast n 21 draws 4179 tris 394103 avg/median/p90 RGB MAE and median shift 2.844 2.145 5.657 0.04 0.138 0.108
+walk balanced n 21 draws 6947 tris 859051 avg/median/p90 RGB MAE and median shift 1.562 0.658 3.68 0.056 0.014 0.029
+walk native n 21 draws 7142 tris 1464674 avg/median/p90 RGB MAE and median shift 0.0 0.0 0.0 0.0 0.0 0.0
+walk direct n 21 draws 4145 tris 394103 avg/median/p90 RGB MAE and median shift 1.931 1.252 3.131 0.431 0.273 0.292
+Largest errors
+walk-soul fast 9.4798 -1.8043 0.1959 -1.3966
+walk-soul direct 8.7363 -1.7934 0.1964 -1.3971
+walk-keys fast 6.6969 -0.2135 0.0633 -0.0917
+walk-soul balanced 6.1308 -0.322 -0.2099 -0.1905
+walk-search-start fast 5.6573 -0.0696 0.1375 0.0386
+walk-loss fast 5.5771 3.1226 4.7935 6.9638
+walk-loss direct 5.5771 3.1226 4.7935 6.9638
+walk-keys balanced 4.4032 0.7148 0.7893 0.752
+fast mean absolute channel difference 3.6107 -> 2.8438
+fast world calls 3984.0 -> 3671.0
+fast world triangles 398245.0 -> 394103.0
+walk-mirror fast 7.5405 -> 3.5998
+walk-soul fast 12.0405 -> 9.4798
+walk-keys fast 9.2504 -> 6.6969
+balanced mean absolute channel difference 1.759 -> 1.5625
+balanced world calls 6439.0 -> 6439.0
+balanced world triangles 848248.0 -> 859051.0
+walk-mirror balanced 3.566 -> 2.8968
+walk-soul balanced 7.4877 -> 6.1308
+walk-keys balanced 4.9518 -> 4.4032
+native mean absolute channel difference 0.0 -> 0.0
+native world calls 6656.0 -> 6656.0
+native world triangles 1464674.0 -> 1464674.0
+walk-mirror native 0.0 -> 0.0
+walk-soul native 0.0 -> 0.0
+walk-keys native 0.0 -> 0.0
+direct mean absolute channel difference 2.8909 -> 1.9307
+direct world calls 3984.0 -> 3671.0
+direct world triangles 398245.0 -> 394103.0
+walk-mirror direct 7.3022 -> 2.7945
+walk-soul direct 11.84 -> 8.7363
+walk-keys direct 6.0022 -> 2.7147
+Compared 292 frames to their verified .21 originals and to same-camera native. All 17 native free-camera views identical. 1 of 4 scripted positions has the cabinet-light change.

@@ -7,12 +7,8 @@ static constexpr int mainIds[]={0,1,2,3,5},sideIds[]={6,7,8,9,4};
 static constexpr int linkLabels[]={63,40,50,60,61};
 static float sideY(int j){return 263+38.f*j+(j==4?16:0);}
 static float mainY(int j,bool full){return full?306+31.f*j:325+(j>2?j-1:j)*32.f;}
-static const vector<string> titleItems={"新游戏","继续游戏","地狱的99场对决","设置","制作人员","退出游戏"};
+static constexpr const char* titleItems[]={"SYS_05BTN_TTL_000","SYS_05BTN_TTL_010","SYS_05BTN_TTL_005","SYS_05BTN_TTL_020","SYS_05BTN_TTL_061","SYS_05BTN_TTL_030"};
 
-static const char* settingNames[]={"总音量","背景音乐","语音","音效","文字速度","自动对话","镜头灵敏度","上下反转","探索视野","移动速度","画面特效","动作演出","按键提示","显示帧率","帧率上限","确定键","恢复默认","删除存档"};
-static const char* speedNames[]={"慢","普通","快","最大"};
-static const char* onOff(int value){return value?"开启":"关闭";}
-static const char* motionNames[]={"简短","完整"};
 void Game::menuSpeak(const char* type,int count){
  // UI voice is independent of the paused dialogue and its mouth track.
  string key=fmt("SYS_%s_%03d",type,decor.pick(count)*10);
@@ -29,7 +25,7 @@ void Game::showCredits(bool end){
 void Game::updateMenu(const Input&in){
  if(screen==Screen::Notice){
   if(t>=entrance::noticeTime||in.hit(Ok|Start|Back)||in.tx>=0){
-   setScreen(Screen::Logo,0);opLength=length("T_PRERENDER_OP_SC");
+   setScreen(Screen::Logo,0);opLength=length(introMovie(device.language));
    sound.play("T_PRERENDER_OP_SC",0,false);
   }
  }else if(screen==Screen::Logo){
@@ -48,7 +44,7 @@ void Game::updateMenu(const Input&in){
   for(int j=0;j<5;j++){
    int id=mainIds[j];
    if((id!=2||extra)&&in.tap(385,int(mainY(j,extra))-15,190,31))hit=id;
-   if(in.tap(55,int(sideY(j))-16,151,32))hit=sideIds[j];
+   if(in.tap(68,int(sideY(j))-14,157,32))hit=sideIds[j];
   }
   if(in.tap(717,77,174,44))hit=10;
   bool left=menu==4||(menu>=6&&menu<=9);
@@ -77,7 +73,7 @@ void Game::updateMenu(const Input&in){
      else{sel=0;difficultyFocus=false;setScreen(Screen::Difficulty,0);sound.se("Opendialog");}
      break;
     case 1:
-     if(!saved.hasRun(false)){sound.se("Error");notify("还没有可以继续的存档");}
+     if(!saved.hasRun(false)){sound.se("Error");notify(get("PSV_EMPTY"));}
      else{saved.selectRun(false);sound.se("me001",65);resume();if(screen==Screen::Explore||screen==Screen::Bar)menuSpeak("CONTINUE",3);}
      break;
     case 2:
@@ -130,7 +126,7 @@ void Game::drawTitle(float clock,bool departing){
  auto mainAlpha=[&](int i){return ease((t0-u::mainSlots[i])/u::slideTime);};
  auto sideAlpha=[&](int i){return ease((t0-u::sideSlots[i])/u::slideTime);};
  if(!departing)p.film("T_PRERENDER_TITLE",max(0.f,titleTime-.16f),true,alpha(white,ease(t0/.2f)));
- p.center("logo",480,195,412,192,alpha(white,titleFade));
+ p.center(titleArt(device.language),480,195,412,device.language==Language::Japanese?176:192,alpha(white,titleFade));
  for(int j=0;j<5;j++){
   int id=mainIds[j];float a=mainAlpha(j);
   if((id==2&&!extra)||a<=0)continue;
@@ -139,7 +135,7 @@ void Game::drawTitle(float clock,bool departing){
   const char* key=pressed?"baseDown":focus?"focusOld":"baseNormal";
   u32 tint=blocked?rgb(84,70,78,185):focus?white:rgb(8,3,10);
   p.center(key,480,y,160,28,alpha(tint,a));
-  p.text(titleItems[id],480,y-8,13.3f,alpha(blocked?rgb(147,19,57):focus?white:pink,a),1,145);
+  p.text(get(titleItems[id]),480,y-8,13.3f,alpha(blocked?rgb(147,19,57):focus?white:pink,a),1,145);
   if(!departing&&focus&&!blocked&&layer==Layer::None)padMark(Ok,388,y,24,a);
  }
  for(int j=0;j<5;j++){
@@ -147,9 +143,12 @@ void Game::drawTitle(float clock,bool departing){
   if(a<=0)continue;
   float y=sideY(j)+2,x=116-50*(1-a);
   p.center(menu==id?"focus":"button",x,y,166,28,alpha(white,a));
-  if(!departing&&menu==id&&layer==Layer::None)padMark(Ok,x-94,y,23,a);
+  if(!departing&&menu==id&&layer==Layer::None)padMark(Ok,x+96,y,22,a);
   float width=j==1?.76f:j==2?.82f:.98f;
-  p.body.draw(get(fmt("SYS_05BTN_TTL_%03d",linkLabels[j])),x+10,y-8,13.3f,alpha(white,a),1,134,width);
+  // The cut-in covers x < 69. Keep longer translations inside its edge.
+  const auto& text=get(fmt("SYS_05BTN_TTL_%03d",linkLabels[j]));
+  bool wide=p.body.width(text,13.3f)*width>107;
+  p.body.draw(text,x+(wide?16:10),y-8,13.3f,alpha(white,a),1,wide?118:107,width);
  }
  p.center(menu==10?"focus":"button",805,101,149,29,alpha(menu==10?white:rgb(200,190,195,148),titleFade));
  p.text(get("SYS_05BTN_TTL_070"),805,93,14,alpha(menu==10?white:rgb(193,184,190,155),titleFade),1,141);
@@ -160,7 +159,6 @@ void Game::drawTitle(float clock,bool departing){
 }
 void Game::drawMenu(){
  namespace u=entrance;
- p.rect(0,0,W,H,black);
  if(screen==Screen::Notice){
   float out=opts.animation?ease((t-u::spinAt)/(u::noticeTime-u::spinAt)):0;
   float a=opts.animation?ease(t/u::fadeIn)*(1-out):1.f;
@@ -172,7 +170,7 @@ void Game::drawMenu(){
   return;
  }
  if(screen==Screen::Logo){
-  p.film("T_PRERENDER_OP_SC",t);
+  p.film(introMovie(device.language),t);
   float cx=u::skipLeft+u::skipW*.5f,cy=u::skipTop+u::skipH*.5f;
   actionButton(get("SYS_05BTN_EVT_000"),cx,cy);
   return;
@@ -203,15 +201,15 @@ void Game::drawMenu(){
    if(!left.empty())p.text(left,455,y,18,muted,2,418);
    if(!right.empty())p.text(right,505,y,18,paper,0,414);
   }
-  p.img("shade",0,510,960,34,black);label(btn(false)+" 返回",928,509,15,muted,2);
+  p.img("shade",0,510,960,34,black);label(btn(false)+"  "+get("SYS_05BTN_SET_052"),928,509,15,muted,2);
   return;
  }
  drawTitle(screen==Screen::Title?t:1.3f);
  bool extra=challengeVisible();
  if(screen==Screen::Title){
   if(layer==Layer::None&&t>3.1f){
-   string hint="□  玩法说明      △  收藏";
-   if(!extra)hint+="      R  地狱的99场对决";
+   string hint=keyName(Square)+"  "+get("PSV_HELP")+"      "+keyName(Tri)+"  "+get("PSV_BOOK");
+   if(!extra)hint+="      "+keyName(R)+"  "+get("SYS_05BTN_TTL_005");
    label(hint,480,489,14,muted,1,528);
   }
   return;
@@ -313,7 +311,7 @@ void Game::acceptPrompt(){
   break;
  case Prompt::Reset:{
   u32 n=saved.writes;Options prefs=opts;saved=Save{};saved.settings=prefs;saved.writes=n;
-  live=saved.current;save();save();title();notify("存档已初始化");break;
+  live=saved.current;save();save();title();notify(get("PSV_CLEARED"));break;
  }
  case Prompt::Door:play(Story::OpeningDoor);break;
  case Prompt::Rest:play(Story::Room);break;
@@ -479,51 +477,7 @@ void Game::updateLayer(const Input&in){
   }
   return;
  }
- if(layer==Layer::Settings){
-  int n=screen==Screen::Title?18:17;
-  if(in.hit(Back|Start)||in.tap(785,491,175,53)){
-   if(keyHints!=priorHints){
-    if(disk.saveHints(keyHints))priorHints=keyHints;
-    else notify("按键提示设置保存失败",2,blush);
-   }
-   sound.stopReplay();menuVoiceTime=0;sounds();save();layer=previous==Layer::Pause?Layer::Pause:Layer::None;row=4;return;
-  }
-  int old=row;
-  row=cycle(row,in.vertical(),n);
-  if(in.hit(L|R))row=cycle(row/8,int(in.hit(R))-int(in.hit(L)),(n+7)/8)*8;
-  int delta=in.horizontal();
-  if(in.hit(Ok))delta=1;
-  int first=(row/8)*8;
-  if(in.tap(168,99,634,360)){
-   int i=(in.ty-99)/45+first;
-   if(i<n){row=i;delta=in.tx<528?-1:1;}
-  }
-  if(in.tap(82,209,71,120))row=cycle(row/8,-1,(n+7)/8)*8;
-  if(in.tap(807,209,71,120))row=cycle(row/8,1,(n+7)/8)*8;
-  if(old!=row)sound.se("FocusButton",70);
-  if(!delta)return;
-  switch(row){
-   case 0:opts.master=clamp(opts.master+delta*5,0,100);break;
-   case 1:opts.music=clamp(opts.music+delta*5,0,100);break;
-   case 2:opts.speech=clamp(opts.speech+delta*5,0,100);break;
-   case 3:opts.fx=clamp(opts.fx+delta*5,0,100);break;
-   case 4:opts.speed=cycle(opts.speed,delta,4);break;
-   case 5:opts.autoText^=1;break;
-   case 6:opts.sensitivity=clamp(opts.sensitivity+delta,1,10);break;
-   case 7:opts.invert^=1;break;
-   case 8:opts.fov=clamp(opts.fov+delta*2,62,92);break;
-   case 9:opts.pace=clamp(opts.pace+delta,1,10);break;
-   case 10:opts.effects=cycle(opts.effects,delta,3);break;
-   case 11:opts.animation^=1;break;
-   case 12:keyHints=!keyHints;break;
-   case 13:opts.showFps^=1;break;
-   case 14:opts.fpsLimit=opts.fpsLimit==60?30:60;break;
-   case 15:opts.swap^=1;break;
-   case 16:if(in.hit(Ok)||in.tx>=0){opts=Options{};keyHints=true;}break;
-   case 17:if(in.hit(Ok)||in.tx>=0)confirm(Prompt::Reset);break;
-  }
-  sounds();sound.se("MoveSlider",65);return;
- }
+ if(layer==Layer::Settings){updateSettings(in);return;}
  if(in.hit(Back|Start|Tri|Select)||in.tap(814,484,146,60)){
   layer=previous==Layer::Pause?Layer::Pause:Layer::None;row=0;sound.se("CancelSelected");return;
  }
@@ -619,7 +573,7 @@ void Game::drawPause(){
   button(get(fmt("SYS_05BTN_MNU_%03d",10+j)),640,205+59*j,240,36,pauseSoul<0&&row==order[j],true,18);
  }
  button(get("SYS_05BTN_MNU_014"),811,451,155,28,row==0&&pauseSoul<0,true,16);
- label("△  查看状态      □  玩法说明",111,445,14,muted,0,448);
+ label(keyName(Tri)+"  "+get("SYS_05BTN_ING_090")+"      "+keyName(Square)+"  "+get("PSV_HELP"),111,445,14,muted,0,448);
 }
 bool Game::shortPrompt()const{
  return prompt==Prompt::Overwrite||prompt==Prompt::Skip;
@@ -642,7 +596,7 @@ void Game::drawShortPrompt(){
   padMark(active?Ok:(i?Down:Up),437,y,26,fade);
  }
  if(prompt==Prompt::Skip&&(screen==Screen::Opening||story==Story::Intro)){
-  label(keyHints?"只跳过对白，从酒吧入口开始探索":"□   只跳过对白，从酒吧入口开始探索",keyHints?493:480,393,15,alpha(muted,fade),1,404);
+  label((keyHints?string():keyName(Square)+"   ")+get("PSV_SKIP"),keyHints?493:480,393,15,alpha(muted,fade),1,404);
   padMark(Square,370,402,23,fade);
  }
 }
@@ -665,8 +619,8 @@ void Game::drawLayer(){
   const u32 paperTone=alpha(white,reveal);
   p.rect(0,0,W,H,alpha(rgb(0,0,0,187),reveal));
   p.img("panel",245,164,470,175,paperTone);
-  p.center("white",480,198,218,18.48f,paperTone);
-  p.text(get(fmt("HELP_%03d_TITLE",page*10)),480,190.16f,14,alpha(black,reveal),1,183.12f,true);
+  p.center("white",480,199,218,26,paperTone);
+  p.text(get(fmt("HELP_%03d_TITLE",page*10)),480,191.16f,14,alpha(black,reveal),1,183.12f,true);
   p.paragraph(get(fmt("HELP_%03d_TEXT",page*10)),291,225,13.5f,382,5,paperTone,0,2.25f);
   bool focus=!inBattle||!touchBattle;
   p.center(held&Ok?"pickDown":focus?"pickFocus":"pickNormal",480,368,191,28,paperTone);
@@ -677,7 +631,7 @@ void Game::drawLayer(){
  switch(layer){
   case Layer::Pause:drawPause();break;
   case Layer::Challenge:
-   button(get("SYS_05BTN_TTL_010")+fmt("  轮 %d",saved.slot(true).run.round),480,244,235,38,row==0,true,18);
+   button(get("SYS_05BTN_TTL_010")+"  "+numberText("SYS_05BTN_TURN_010",saved.slot(true).run.round),480,244,235,38,row==0,true,18);
    button(get("SYS_05BTN_TTL_000"),480,294,235,38,row==1,true,18);
    break;
   case Layer::Link:{
@@ -693,29 +647,29 @@ void Game::drawLayer(){
     p.rect(x0+first*scale,y0+y*scale,(x-first)*scale,scale,black);
    }
    label(ln.url,480,394,15,white,1,529);
-   label(btn(false)+"  返回",480,429,16,mint,1,239);
+   label(btn(false)+"  "+get("SYS_05BTN_SET_052"),480,429,16,mint,1,239);
    break;
   }
   case Layer::Confirm:{
    string text;bool big=false;
    switch(prompt){
-    case Prompt::Quit:text="要退出游戏吗？";break;
+    case Prompt::Quit:text=get("SYS_05BTN_TTL_090");break;
     case Prompt::Overwrite:case Prompt::Skip:return;
-    case Prompt::Challenge:text=get("SYS_DIALOGUE_99inHELL_TEXT")+(saved.hasRun(true)?"\n重新挑战将覆盖挑战存档，保留剧情进度。":"\n挑战与剧情分开存档。");big=true;break;
-    case Prompt::ReturnTitle:text="是否返回标题画面？";break;
-    case Prompt::Reset:text="要删除全部进度、等级与收藏吗？\n此操作无法撤销。";break;
-    case Prompt::Door:text="使用白银之钥和黄金之钥，打开这扇门吗？";break;
+    case Prompt::Challenge:text=get("SYS_DIALOGUE_99inHELL_TEXT")+"\n"+get(saved.hasRun(true)?"PSV_OVERWRITE":"PSV_SEPARATE");big=true;break;
+    case Prompt::ReturnTitle:text=get("PSV_TO_TITLE");break;
+    case Prompt::Reset:text=get("PSV_ERASE");break;
+    case Prompt::Door:text=get("PSV_DOOR");break;
     case Prompt::Rest:text=get("BAR_F_NEXTBATTLE_PHASE000_110");break;
     case Prompt::Documents:text=get("SYS_BAR_FAMROOM_DOCUMENTS");break;
     case Prompt::Finish:text=get("EVE_240_080");break;
-    case Prompt::Restart:text="从这一轮开始时重试吗？";break;
+    case Prompt::Restart:text=get("PSV_RETRY");break;
    }
-   if((prompt==Prompt::Quit||prompt==Prompt::ReturnTitle)&&screen==Screen::Battle)text+="\n当前轮将从头开始。";
+   if((prompt==Prompt::Quit||prompt==Prompt::ReturnTitle)&&screen==Screen::Battle)text+="\n"+get("PSV_ROUND_RESTART");
    box(131,big?67:135,698,big?387:305,true);
-   titleStrip(big?"地狱的99场对决":prompt==Prompt::Reset?"删除存档":"确认",480,big?108:182,380,pink,24);
+   titleStrip(big?get("SYS_05BTN_TTL_005"):prompt==Prompt::Reset?get("SYS_05BTN_TTL_070"):get("SYS_05BTN_SET_051"),480,big?108:182,380,pink,24);
    p.paragraph(text,480,big?150:242,big?18:22,596,big?8:3,paper,1);
-   button(prompt==Prompt::Documents?get("SYS_BAR_FAMROOM_DOCUMENTS_READ"):prompt==Prompt::Finish?"没问题":"是",365,376,208,46,option==0);
-   button(prompt==Prompt::Documents?get("SYS_BAR_FAMROOM_DOCUMENTS_CANCEL"):prompt==Prompt::Finish?"重新考虑":"否",595,376,208,46,option==1);
+   button(prompt==Prompt::Documents?get("SYS_BAR_FAMROOM_DOCUMENTS_READ"):prompt==Prompt::Finish?get("EVE_240_CHOICE_YES"):get("SYS_05BTN_SET_061"),365,376,208,46,option==0);
+   button(prompt==Prompt::Documents?get("SYS_BAR_FAMROOM_DOCUMENTS_CANCEL"):prompt==Prompt::Finish?get("EVE_240_CHOICE_NO"):get("SYS_05BTN_SET_062"),595,376,208,46,option==1);
    padMark(option==0?Ok:Left,284,376,26);padMark(option==1?Ok:Right,514,376,26);
    break;
   }
@@ -750,7 +704,7 @@ void Game::updateBacklog(const Input&in){
 }
 void Game::drawBacklog(){
  int n=int(history.size());
- box(56,22,848,457,true);titleStrip("对白记录",480,62,317,pink,24);
+ box(56,22,848,457,true);titleStrip(get("PSV_LOG"),480,62,317,pink,24);
  label(fmt("%02d / %02d",row+1,n),827,51,17,muted,2);
  int top=clamp(row-1,0,max(0,n-3));
  for(int i=top;i<min(top+3,n);i++){
@@ -759,14 +713,14 @@ void Game::drawBacklog(){
   if(active){
    p.rect(105,y,750,114,rgb(163,32,89,82));p.rect(105,y,4,114,pink);
   }
-  string name="梵·醺儿";
+  string name=get("SYS_MEMO_040_TITLE");
   if(key.find("SOULS_")==0)name=get(key.substr(0,key.size()-3)+"NAME");
-  else if(key.find("PAST_")==0||key.find("SYS_")==0||key.find("EVE_220_000_")==0)name="记录";
+  else if(key.find("PAST_")==0||key.find("SYS_")==0||key.find("EVE_220_000_")==0)name=get("PSV_LOG");
   label(name,129,y+5,16,active?blush:muted,0,396);
-  if(sound.has(key))label("语音",826,y+5,16,active?mint:muted,2);
+  if(sound.has(key))label(get("SYS_05BTN_SET_043"),826,y+5,16,active?mint:muted,2);
   p.paragraph(get(key),129,y+31,18,690,3,active?white:paper,0,1.31f);
  }
- guide("↑  ↓  选择       L  R  翻页       "+btn()+"  重听语音       "+btn(false)+"  返回");
+ guide(controlsText("PSV_LOG_GUIDE"));
 }
 void Game::drawInspectFrame(){
  float edge=opts.animation&&opts.effects?ease(inspectFrame):1.f;
@@ -784,54 +738,16 @@ void Game::drawInspection(){
   if(!inspectBack)showCardInfo(at,false);
  }else{
   p.center("box",480,391,337,52);
-  label("现在没有手牌",480,378,18,white);
+  label(get("PSV_NO_HAND"),480,378,18,white);
  }
  button(get("SYS_05BTN_SET_052"),811,452,155,28,inspectBack,true,16);
  if(layer==Layer::Inspect)padMark(Back,772,452,23);
 }
-void Game::drawSettings(){
- box(67,21,826,471,true);titleStrip("设置",480,64,318,pink,24);
- int n=screen==Screen::Title?18:17;
- int values[]={opts.master,opts.music,opts.speech,opts.fx,opts.speed,opts.autoText,opts.sensitivity,opts.invert,opts.fov,opts.pace};
- int first=row/8*8;
- for(int i=first;i<min(n,first+8);i++){
-  float y=121+(i-first)*45;
-  bool active=i==row;
-  p.center(active?"optionHover":"optionRow",480,y,687,43);
-  u32 c=active?white:paper;
-  p.text(settingNames[i],190,y-12,21,c);
-  if(active)padMark(Ok,162,y,24);
-  string val;
-  if(i<4||i==6||i==9){
-   int v=values[i],m=i<4?100:10;
-   p.rect(429,y-3,220,6,alpha(c,.25f));p.rect(429,y-3,220.f*v/m,6,active?pink:mint);
-   p.rect(426+220.f*v/m,y-8,6,16,c);val=fmt("%d",v);
-  }else if(i==4)val=speedNames[opts.speed];
-  else if(i==5)val=onOff(opts.autoText);
-  else if(i==7)val=onOff(opts.invert);
-  else if(i==8)val=fmt("%d°",opts.fov);
-  else if(i==10)val=opts.effects==2?"舞台滤镜":opts.effects?"角色原色":"关闭";
-  else if(i==11)val=motionNames[opts.animation];
-  else if(i==12)val=onOff(keyHints);
-  else if(i==13)val=onOff(opts.showFps);
-  else if(i==14)val=fmt("%d FPS",opts.fpsLimit);
-  else if(i==15)val=btn();
-  else val=btn()+"  确定";
-  p.text(val,768,y-12,21,c,2,225);
- }
- label(fmt("%d / %d",1+row/8,(n+7)/8),760,53,18,muted);
- label("L",117,244,23);label("R",843,244,23);
- guide("↑  ↓  选择       ←  →  更改       L  R  翻页       "+btn(false)+"  保存并返回");
-}
 void Game::drawGuide(){
- static const char* extraTitles[]={"PS Vita 操作","酒吧探索","胜负与存档"};
- static const char* extraBody[]={
-  "方向键选择手牌或酒杯，按确定键使用。按 □ 在手牌和酒杯间切换，按 △ 查看状态。\n\n触摸手牌可选中，再点一次即可使用。演出中按确定键快进。按 START 打开菜单。",
-  "左摇杆移动，右摇杆环顾四周。靠近目标后按确定键，或触摸目标。\n\n推开厕所门后，用左摇杆走上楼梯。按 SELECT 可以快速靠近地点。按 △ 查看笔记和收藏。",
-  "醉酒度到达上限就出局。同时出局为平局，重打本轮。让梵超过上限至少 10 点，就能获得超醉加成。\n\n每轮开始前和探索时自动保存。中途返回标题后可从本轮开始时继续。"
- };
- string heading=page<7?get(fmt("HELP_%03d_TITLE",page*10)):extraTitles[page-7];
- string body=page<7?get(fmt("HELP_%03d_TEXT",page*10)):extraBody[page-7];
+ static const char* extraTitles[]={"PSV_KEYS","PSV_EXPLORE","PSV_SAVING"};
+ static const char* extraBody[]={"PSV_GUIDE_PAD","PSV_GUIDE_MOVE","PSV_GUIDE_RULES"};
+ string heading=page<7?get(fmt("HELP_%03d_TITLE",page*10)):get(extraTitles[page-7]);
+ string body=page<7?get(fmt("HELP_%03d_TEXT",page*10)):controlsText(extraBody[page-7]);
  box(79,57,802,419,true);
  titleStrip(heading,480,116,590,pink,26);
  if(page<7){
@@ -841,41 +757,41 @@ void Game::drawGuide(){
  }else p.paragraph(body,183,181,20,594,8,paper,0,1.43f);
  label("←",123,253,26,muted);label("→",836,253,26,muted);
  label(fmt("%02d / 10",page+1),480,414,18,muted);
- guide("←  →  翻页       "+btn()+"  "+string(sub==99?"继续":"下一页")+"       "+btn(false)+"  返回");
+ guide(controlsText("PSV_PAGES")+"       "+btn()+"  "+get(sub==99?"SYS_05BTN_END_020":"PSV_NEXT")+"       "+btn(false)+"  "+get("SYS_05BTN_SET_052"));
 }
 void Game::drawStatus(){
  box(59,36,842,451,true);
  p.center("frame",480,101,388,99.4f);
- label("状态",480,65,24,white,1,255,true);
+ label(get("PSV_STATUS"),480,65,24,white,1,255,true);
  bool fighting=screen==Screen::Battle;
  int next=profile.need(run.hard);
- label(fmt("等级  %d",profile.level),135,134,25,white,0,200,true);
+ label(numberText("SYS_05BTN_TURN_000",profile.level),135,134,25,white,0,200,true);
  label(next?fmt("EXP  %d / %d",profile.xp,next):"EXP  MAX",412,141,16,gold,2);
  p.img("barneg",136,180,276,9);
  if(profile.xp||!next)p.img("barpos",136,180,276*(next?sat(float(profile.xp)/next):1),9);
- const char* names[]={"醉酒度上限","剩余生命","初始手牌","手牌上限","硬币"};
+ const char* names[]={"SYS_05BTN_MNU_020","SYS_05BTN_MNU_021","SYS_05BTN_MNU_022","SYS_05BTN_MNU_023","HELP_030_TITLE"};
  int val[]={fighting?d.cap:run.maxDrunk(profile),run.candles,run.startCards(profile),run.maxHand(profile),profile.coins};
  for(int i=0;i<5;i++){
-  p.text(names[i],135,217+i*42,20,paper);
+  p.text(get(names[i]),135,217+i*42,20,paper,0,220);
   p.text(fmt("%d",val[i]),411,216+i*42,21,i==4?gold:mint,2);
  }
  p.rect(458,142,1,285,rgb(123,97,108));
  if(fighting&&d.rules[0]){
   for(int i=0;i<2&&d.rules[i];i++){
    int id=d.rules[i];float y=136+i*151;
-   p.text("梵诡  "+ruleText(id),507,y,21,blush,0,305,true);
+   p.text(get("SYS_05BTN_ING_060")+"  "+ruleText(id),507,y,21,blush,0,305,true);
    p.paragraph(ruleText(id,1),507,y+36,17,316,5);
   }
  }else{
-  p.text(run.challenge?"地狱的99场对决":run.hard?"加浓":"纯饮",507,134,24,blush,0,312,true);
-  p.text(fmt("第 %d 轮    胜利 %d 场",run.displayRound(),profile.totalWins),507,190,20);
-  p.text(fmt("每回合免费更改 %d 次",1+run.ice+run.soul[Rejection]),507,234,19);
+  p.text(run.challenge?get("SYS_05BTN_TTL_005"):get(run.hard?"SYS_SELECT_DIFFICULTY_02_TITLE":"SYS_SELECT_DIFFICULTY_01_TITLE"),507,134,24,blush,0,312,true);
+  p.text(numberText("SYS_05BTN_TURN_010",run.displayRound())+"    "+numberText("PSV_WINS",profile.totalWins),507,190,20,paper,0,317);
+  p.text(numberText("PSV_CHANGES",1+run.ice+run.soul[Rejection]),507,234,19,paper,0,317);
   for(int i=0;i<3;i++){
    bool got=run.hasKey(i);
    p.pic("key"+fmt("%d",i),548+i*104,347,119,got?white:rgb(88,77,91,150));
   }
  }
- guide(btn(false)+"  返回");
+ guide(btn(false)+"  "+get("SYS_05BTN_SET_052"));
 }
 int Game::bookRequirement(int card,int level)const{
  if(screen==Screen::Battle)return d.req(run,card,level);
@@ -892,7 +808,7 @@ void Game::drawCollection(){
   if(lt<1.6f){
    p.img("shade",0,464,960,80,rgb(9,2,11,214));
    label(memoText(page,false),42,503,17,paper,0,320);
-   label("←  →  翻页       "+btn(false)+"  返回",916,503,17,paper,2,370);
+   label(controlsText("PSV_PAGES")+"       "+btn(false)+"  "+get("SYS_05BTN_SET_052"),916,503,17,paper,2,370);
   }
   return;
  }
@@ -907,23 +823,23 @@ void Game::drawCollection(){
   if(galleryShown>=0&&galleryShown<int(list.size()))p.pic(list[galleryShown],480,272,540);
   if(lt<1.6f){
    p.img("shade",0,464,960,80,rgb(9,2,11,214));
-   label(fmt("%02d / %02d    ",gallery+1,int(list.size()))+(gallery?"剧情原画":"结局图"),42,503,17,paper,0,320);
-   label("←  →  翻页       "+btn(false)+"  返回",916,503,17,paper,2,370);
+   label(fmt("%02d / %02d    ",gallery+1,int(list.size()))+(gallery?get("PSV_ART"):get("PSV_END_ART")),42,503,17,paper,0,320);
+   label(controlsText("PSV_PAGES")+"       "+btn(false)+"  "+get("SYS_05BTN_SET_052"),916,503,17,paper,2,370);
   }
   return;
  }
  if(tab==0){drawTrickGrid(page+1,false);return;}
  if(tab==1){drawNotes();return;}
- static const char* titles[]={"酒诡","笔记","灵魂","成就","结局"};
+ static const char* titles[]={"SYS_05BTN_MNU_010","SYS_BAR_TIPS","SYS_05BTN_MNU_024","PSV_ACHIEVEMENTS","PSV_ENDINGS"};
  box(43,22,874,468,true);
- for(int i=0;i<5;i++)button(titles[i],162+i*160,73,153,41,tab==i,true,19);
+ for(int i=0;i<5;i++)button(get(titles[i]),162+i*160,73,153,41,tab==i,true,19);
  int i=page+1;
  string name,body,img;bool seen=true;
  switch(tab){
  case 0:{
   int lv=i>10?1:run.maxLv(i);
   name=cardText(i,lv);body=cardText(i,lv,1);
-  if(i<=10)body+="\n\n"+get(fmt("SYS_00TRK_00_%02d",lv))+"    醉酒度要求  "+fmt("%d",bookRequirement(i,lv));
+  if(i<=10)body+="\n\n"+get(fmt("SYS_00TRK_00_%02d",lv))+"    "+numberText("SYS_05BTN_MNU_051",bookRequirement(i,lv));
   img=fmt("card%d_%d",i,lv);break;
  }
  case 1:
@@ -939,7 +855,7 @@ void Game::drawCollection(){
  case 3:seen=profile.trophy(i);name=get(fmt("TROPHY_%02d_NAME",i));body=get(fmt("TROPHY_%02d_TEXT",i));break;
  case 4:seen=(profile.endings&(1<<page))!=0;name=endName(page);body=get(fmt("END_%03d_VOICE",page*10));img=fmt("T_ENDING_%03d",page*10);break;
  }
- if(!seen){name="？？？";body=tab==1&&page>=16?"在万魔殿里寻找画作。":tab==1&&page!=13&&page!=15?"在万魔殿里寻找黑兔子。":tab==2?"这趟旅程中尚未喝下此灵魂。":"尚未解锁";img="";}
+ if(!seen){name="？？？";body=tab==1&&page>=16?get("PSV_FIND_ART"):tab==1&&page!=13&&page!=15?get("PSV_FIND_RABBIT"):tab==2?get("PSV_UNSEEN"):get("PSV_LOCKED");img="";}
  if(!img.empty()&&tab==1){
   label(name,480,134,25,blush,1,602,true);
   if(p.art.prepare(tag(img)))p.pic(img,277,278,194);
@@ -955,7 +871,6 @@ void Game::drawCollection(){
  }
  label("←",99,250,27);label("→",861,250,27);
  p.text(fmt("%02d / %02d",i,bookSize(tab)),480,450,17,muted,1);
- guide(string("L  R  切换分类       ←  →  翻页       ")+(seen&&(tab==4||(tab==1&&page>=16))?"□  原画       ":"")+btn(false)+"  返回");
+ guide(controlsText("PSV_TABS")+"       "+controlsText("PSV_PAGES")+"       "+(seen&&(tab==4||(tab==1&&page>=16))?keyName(Square)+"  "+get("PSV_ART")+"       ":"")+btn(false)+"  "+get("SYS_05BTN_SET_052"));
 }
 }
-

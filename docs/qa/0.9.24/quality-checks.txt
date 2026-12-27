@@ -1,0 +1,64 @@
+q 0 73 shots, 101 second PCM matches, 44 timed changes, 21 walk checks.
+Different from first route 24 ['shot1020', 'shot1605', 'shot1755', 'shot1770', 'shot2235', 'shot2880', 'shot2940', 'walk-entry', 'walk-fam', 'walk-opposite', 'walk-mirror', 'walk-soul', 'walk-candles', 'walk-out', 'walk-bath', 'walk-bottom', 'walk-stairs', 'walk-paintings', 'walk-return', 'walk-keys', 'walk-search-start', 'walk-silver', 'walk-gold', 'walk-fragment']
+Review visible table background and timing differences
+q 1 73 shots, 101 second PCM matches, 44 timed changes, 21 walk checks.
+q 2 73 shots, 101 second PCM matches, 44 timed changes, 21 walk checks.
+q 3 73 shots, 101 second PCM matches, 44 timed changes, 21 walk checks.
+fast 66 of 73 pixel identical to .22. All 21 exploration snapshots match. Changed ['shot1020', 'shot1605', 'shot1755', 'shot1770', 'shot2235', 'shot2880', 'shot2940']
+balanced 69 of 73 pixel identical to .22. All 21 exploration snapshots match. Changed ['shot1020', 'shot2235', 'shot2880', 'shot2940']
+native 69 of 73 pixel identical to .22. All 21 exploration snapshots match. Changed ['shot1020', 'shot2235', 'shot2880', 'shot2940']
+direct 66 of 73 pixel identical to .22. All 21 exploration snapshots match. Changed ['shot1020', 'shot1605', 'shot1755', 'shot1770', 'shot2235', 'shot2880', 'shot2940']
+All 21 exploration checkpoints retained their simplified geometry, 17 exploration frames saved 2 draws each and 4 script frames were pixel-identical.
+Direct redrew 20 table shots reused in scaled mode ['shot0150', 'shot0195', 'shot0451', 'shot0690', 'shot0780', 'shot0840', 'shot0960', 'shot1110', 'shot1170', 'shot1275', 'shot1390', 'shot1890', 'shot1950', 'shot2025', 'shot2130', 'shot2235', 'shot2295', 'shot2430', 'shot2625', 'shot2760']
+all fast n 73 draws 8460 tris 507568 avg/median/p90 RGB MAE and median shift 1.795 1.581 3.917 0.038 0.017 0.039
+all balanced n 73 draws 13358 tris 1288509 avg/median/p90 RGB MAE and median shift 1.047 0.942 1.557 0.004 -0.009 -0.005
+all native n 73 draws 13672 tris 2054508 avg/median/p90 RGB MAE and median shift 0.0 0.0 0.0 0.0 0.0 0.0
+all direct n 73 draws 9236 tris 580468 avg/median/p90 RGB MAE and median shift 0.849 0.185 2.356 0.009 -0.003 0.008
+battle fast n 52 draws 4312 tris 113473 avg/median/p90 RGB MAE and median shift 1.371 1.528 1.796 0.032 0.013 0.026
+battle balanced n 52 draws 6411 tris 429458 avg/median/p90 RGB MAE and median shift 0.838 0.948 1.241 0.0 -0.012 -0.007
+battle native n 52 draws 6530 tris 589834 avg/median/p90 RGB MAE and median shift 0.0 0.0 0.0 0.0 0.0 0.0
+battle direct n 52 draws 5122 tris 186373 avg/median/p90 RGB MAE and median shift 0.413 0.164 0.98 0.007 -0.003 0.007
+walk fast n 21 draws 4148 tris 394095 avg/median/p90 RGB MAE and median shift 2.844 2.145 5.657 0.04 0.138 0.108
+walk balanced n 21 draws 6947 tris 859051 avg/median/p90 RGB MAE and median shift 1.562 0.658 3.68 0.056 0.014 0.029
+walk native n 21 draws 7142 tris 1464674 avg/median/p90 RGB MAE and median shift 0.0 0.0 0.0 0.0 0.0 0.0
+walk direct n 21 draws 4114 tris 394095 avg/median/p90 RGB MAE and median shift 1.931 1.252 3.131 0.431 0.273 0.292
+Largest errors
+walk-soul fast 9.4798 -1.8043 0.1959 -1.3966
+walk-soul direct 8.7363 -1.7934 0.1964 -1.3971
+walk-keys fast 6.6969 -0.2135 0.0633 -0.0917
+walk-soul balanced 6.1308 -0.322 -0.2099 -0.1905
+walk-search-start fast 5.6573 -0.0696 0.1375 0.0386
+walk-loss fast 5.5771 3.1226 4.7935 6.9638
+walk-loss direct 5.5771 3.1226 4.7935 6.9638
+walk-keys balanced 4.4032 0.7148 0.7893 0.752
+Player skill fast shot1605 mean absolute channel difference 2.1772 maximum absolute mean channel shift 0.1283 eye window identical
+Player skill direct shot1605 mean absolute channel difference 2.1772 maximum absolute mean channel shift 0.1283 eye window identical
+Player skill fast shot1755 mean absolute channel difference 2.7585 maximum absolute mean channel shift 0.2835 eye window identical
+Player skill direct shot1755 mean absolute channel difference 2.7585 maximum absolute mean channel shift 0.2835 eye window identical
+Player skill fast shot1770 mean absolute channel difference 2.6338 maximum absolute mean channel shift 0.2812 eye window identical
+Player skill direct shot1770 mean absolute channel difference 2.6338 maximum absolute mean channel shift 0.2812 eye window identical
+fast mean absolute channel difference 2.8438 -> 2.8438
+fast world calls 3671.0 -> 3667.0
+fast world triangles 394103.0 -> 394095.0
+walk-mirror fast 3.5998 -> 3.5998
+walk-soul fast 9.4798 -> 9.4798
+walk-keys fast 6.6969 -> 6.6969
+balanced mean absolute channel difference 1.5625 -> 1.5625
+balanced world calls 6439.0 -> 6439.0
+balanced world triangles 859051.0 -> 859051.0
+walk-mirror balanced 2.8968 -> 2.8968
+walk-soul balanced 6.1308 -> 6.1308
+walk-keys balanced 4.4032 -> 4.4032
+native mean absolute channel difference 0.0 -> 0.0
+native world calls 6656.0 -> 6656.0
+native world triangles 1464674.0 -> 1464674.0
+walk-mirror native 0.0 -> 0.0
+walk-soul native 0.0 -> 0.0
+walk-keys native 0.0 -> 0.0
+direct mean absolute channel difference 1.9307 -> 1.9307
+direct world calls 3671.0 -> 3667.0
+direct world triangles 394103.0 -> 394095.0
+walk-mirror direct 2.7945 -> 2.7945
+walk-soul direct 8.7363 -> 8.7363
+walk-keys direct 2.7147 -> 2.7147
+Compared 292 frames to their verified .22 originals and to same-camera native. All 84 walk shots and 186 battle shots are pixel identical. Changes: 16 score views, 6 reduced lighter overlays.

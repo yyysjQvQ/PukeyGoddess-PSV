@@ -35,7 +35,7 @@ struct Perf{
   vector<int> times;times.reserve(count);
   u64 cpu=0,render=0,display=0;unsigned maxDraws=0,missed=0;
 #ifdef __vita__
-  const auto initialSkips=gpu::frameCost().skips;
+  const auto initialSkips=gpu::frameCost().skips,initialReuse=g.p.reuseCount;
 #endif
   u64 begin=micros();int late=0,stalls=0;FramePacer pacer;
   for(int i=0;i<count;++i){
@@ -80,6 +80,13 @@ struct Perf{
    times.push_back(us);late+=us>33334;stalls+=us>50000;
 #ifdef __vita__
    auto cost=gpu::frameCost();
+   if(g.phase==Phase::Skill&&g.screen==Screen::Battle){
+    verify(!g.p.overlay.compact,"full action crop");
+    if(g.p.overlay.index>=0&&size_t(g.p.overlay.index)<g.p.overlay.entries.size()){
+     const auto& f=g.p.overlay.entries[g.p.overlay.index];
+     verify(g.p.overlay.rawPixels().size()==size_t(f.w)*f.h*4,"action bytes");
+    }
+   }
    maxDraws=max(maxDraws,cost.draws);
    render+=cost.renderWait;display+=cost.displayWait;
    cpu+=max(0,int(us)-int(cost.renderWait+cost.displayWait));
@@ -91,8 +98,9 @@ struct Perf{
   std::sort(times.begin(),times.end());
 #ifdef __vita__
   verify(gpu::frameCost().skips==initialSkips,"GXM skipped work");
-  log("COST %s frames=%d main_ms=%.2f gfx_wait_ms=%.2f flip_wait_ms=%.2f max_draws=%u >25ms=%u gpuMHz=%d",
-      label,count,cpu*.001/count,render*.001/count,display*.001/count,maxDraws,missed,scePowerGetGpuClockFrequency());
+  log("COST %s frames=%d main_ms=%.2f gfx_wait_ms=%.2f flip_wait_ms=%.2f max_draws=%u >25ms=%u gpuMHz=%d quality=%d sceneW=%d sceneH=%d reused=%u",
+      label,count,cpu*.001/count,render*.001/count,display*.001/count,maxDraws,missed,scePowerGetGpuClockFrequency(),g.device.preset(),
+      gpu::targetSize().w,gpu::targetSize().h,g.p.reuseCount-initialReuse);
 #endif
 #ifdef PGST_METER
   device.add(count,stalls,wall,times[count*95/100]*.001f,times.back()*.001f,cpu*.001f/count,render*.001f/count,display*.001f/count,missed,scePowerGetGpuClockFrequency());
@@ -106,6 +114,7 @@ struct Perf{
   u64 loadBegin=micros();
 #endif
   g.opts.fpsLimit=60;
+  verify(g.device.directScene()&&g.p.world.quality==Quality::Fast,"panel performance path");
   verify(g.p.world.load(),"world");
   if(fails)return 3;
   g.p.art.warm(true);

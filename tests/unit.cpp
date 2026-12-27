@@ -1,13 +1,17 @@
 #include "audio.hpp"
 #include "store.hpp"
+#include "gpu.hpp"
 #include <filesystem>
 using namespace pg;
 #include "frame_log_test.hpp"
+#include "device_test.hpp"
+#include "window_test.hpp"
 static void testInput(){
  Repeat rep;FrontTouch gesture;Input in;
- in.held=Ok;rep.apply(in,.033f);assert(in.hit(Ok));
- rep.apply(in,.033f);in.swapConfirm();assert(!in.pressed&&in.held==Back);
- in=Input{};rep.apply(in,.033f);in.held=Back;rep.apply(in,.033f);in.swapConfirm();assert(in.hit(Ok));
+ PadMap pad;
+ in.held=pad.decode(Back);rep.apply(in,.033f);assert(in.hit(Ok));
+ rep.apply(in,.033f);assert(!in.pressed&&in.held==Ok);
+ in=Input{};rep.apply(in,.033f);in.held=pad.decode(Ok);rep.apply(in,.033f);assert(in.hit(Back));
  in=Input{};gesture.sample(in,true,2,438,225);assert(in.tx<0);
  gesture.sample(in,true,2,441,225);assert(!in.dragX);
  gesture.sample(in,true);assert(in.tx==441&&in.ty==225);
@@ -16,7 +20,62 @@ static void testInput(){
  in=Input{};gesture.sample(in,true);assert(in.tx<0);
  gesture.sample(in,false,2,100,203);assert(in.tx==100);
  in=Input{};gesture.sample(in,true,2,104,202);gesture.sample(in,true);assert(in.tx<0);
- printf("front touch tap, drag, menu handoff and button swap passed\n");
+ printf("front touch tap, drag, menu handoff and default confirm mapping passed\n");
+}
+static void testMovieMasks(){
+ // Exact LZ4 copies, including periodic 2-byte and 4-byte runs and tails.
+ for(int back=1;back<=14;++back)for(int n:{4,5,6,7,8,9,14,15,16,17,18,19,20,31,32,33,273,274,275,532,4097}){
+  Bytes packed{u8((back<<4)|min(15,n-4))},expected;
+  for(int j=0;j<back;++j)packed.push_back(u8(43*j+37));
+  for(int j=0;j<back+n;++j)expected.push_back(u8(43*(j%back)+37));
+  packed.push_back(u8(back));packed.push_back(0);
+  if(n>=19){
+   int ext=n-19;
+   while(ext>=255){packed.push_back(255);ext-=255;}
+   packed.push_back(u8(ext));
+  }
+  packed.push_back(0x80);
+  for(int j=0;j<8;++j){packed.push_back(u8(j));expected.push_back(u8(j));}
+  for(int offset=0;offset<4;++offset){
+   Bytes out(expected.size()+offset+1,0xa5);
+   auto* pixels=out.data()+offset;
+   assert(decompress(packed.data(),packed.size(),pixels,expected.size()));
+   assert(!memcmp(pixels,expected.data(),expected.size()));
+   assert(!decompress(packed.data(),packed.size(),pixels,expected.size()-1));
+   assert(out.back()==0xa5&&(!offset||out[offset-1]==0xa5));
+  }
+ }
+ printf("Movie masks: 14 distances, 21 lengths, four alignments passed.\n");
+}
+static void testCoverage(){
+ assert(!Tex::constantRGB(nullptr,1,0)&&!Tex::constantRGB(nullptr,0,255));
+ for(int fill:{0,255})for(int n:{1,3,7,8,15,16,19,128,255,257,513}){
+  Bytes pixels(size_t(n)*4,u8(fill));
+  for(int j=0;j<n;j++)pixels[j*4+3]=u8(j);
+  assert(!Tex::constantRGB(pixels.data(),0,u8(fill)));
+  assert(Tex::constantRGB(pixels.data(),n,u8(fill)));
+  for(int j=0;j<n;j++)for(int k=0;k<3;k++){
+   u8& v=pixels[4*j+k];
+   v^=1;
+   assert(!Tex::constantRGB(pixels.data(),n,u8(fill)));
+   v^=1;
+  }
+ }
+ printf("Constant mask colours including transparent texels checked\n");
+ Tex surface;
+ for(int n:{1,3,7,8,15,16,19,128,255,257,513}){
+  Bytes pixels(size_t(n)*4);
+  for(int j=0;j<n;j++)pixels[j*4+3]=255;
+  assert(Tex::opaquePixels(pixels.data(),n));
+  for(int j=0;j<n;j++){
+   pixels[j*4+3]=u8(j%255);
+   assert(!Tex::opaquePixels(pixels.data(),n));
+   pixels[j*4+3]=255;
+  }
+ }
+ surface.solid=true;surface.modified();
+ assert(!surface.solid);
+ printf("Opaque checks respect single partial texels and re-uploads\n");
 }
 static void testFramePreference(){
  static_assert(FramePacer::span==33367,"30 Hz interval");
@@ -134,20 +193,37 @@ static void testShortEffects(){
  static Sound resident,reference;
  reference.streaming=false;
  assert(resident.init(false)&&reference.init(false));
- auto* savedFile=resident.bank.file;
- resident.bank.file=nullptr;
+ FileReader savedFile;resident.bank.file.swap(savedFile);
  int16_t expected[Sound::Frames*2],actual[Sound::Frames*2];
  const char* const effects[]={
   "FocusButton","ClickButton","CancelSelected","Error",
   "MoveSlider","CheckButton","Opendialog","SwitchTab",
   "OpenInfoPanel","FocusGlass","FocusHand","ClickHand",
-  "SelectGlass","PutGlass","Drinking","ChallengeBonus",
+  "SelectGlass","PutGlass","Drinking","TrickCard_Lost",
   "Framein","TrickCardServe","SearchFocus","Memo_Open",
   "Book_Open","ArtNext","BottleChange","RotateBoard",
   "GainCoins","LoseCoins","RackDown","JudgeBottleSlotin",
   "CheersReaction","DoorIsLocked","CloseFamDoor","OpenMenu",
-  "TextNext","Soul_Interact","ClickRightHand2"
+  "TextNext","Soul_Interact","ClickRightHand2","TrickCardVanish","TrickCardError",
+  "ExpGauge_Stop","Footstep_Bar_L","Footstep_Bar_R","Footstep_Toilet_L",
+  "Footstep_Toilet_R","Baccuhs_NumberUp_1","Baccuhs_NumberUp_2",
+  "Baccuhs_NumberUp_3","Baccuhs_NumberUp_4","Baccuhs_NumberUp_5",
+  "Baccuhs_NumberUp_6","Baccuhs_NumberUp_7","Baccuhs_NumberUp_8",
+  "Baccuhs_NumberUp_9","Baccuhs_NumberDown_1","Baccuhs_NumberDown_2",
+  "Baccuhs_NumberDown_3","Baccuhs_NumberDown_4","Baccuhs_NumberDown_5",
+  "Baccuhs_NumberDown_6","Baccuhs_NumberDown_7","Baccuhs_NumberDown_8",
+  "Baccuhs_NumberDown_9","ExpGauge_Loop",
+  "LevelUp","StatUp","RewardKey",
+  "RoundStart","TakeTrickCard","ExtinguishLife",
+  "ClickButton_Important","YourMemoOpen","Soul_Gain",
+  "KeyReveal","Cointoss","Cointoss_Decided",
+  "Trick_Check_Ignite","Trick_DemonBlessing_Effect","Trick_Breakthrough_Shatter",
+  "Trick_MadnessBell_Fail","FemmeTrick_Bottle","FemmeTrick_Card",
+  "FemmeTrick_Rule","FemmeTrick_Combo1","FemmeTrick_Combo2",
+  "Trick_Lighter","Trick_IcePick","Trick_Bell",
+  "Trick_Hammer","Trick_HeavenHell_Spirytus","Trick_HeavenHell_Water"
  };
+ static_assert(sizeof(effects)/sizeof(effects[0])==88);
  int plays=0,chunks=0;
  for(int pass=0;pass<4;++pass){
   for(const char* item:effects){
@@ -155,7 +231,7 @@ static void testShortEffects(){
    float a=resident.se(item,gain),b=reference.se(item,gain);
    if(a<=0||a!=b||resident.misses){
     fprintf(stderr,"Short effect required storage at playback: %s (%d)\n",item,plays);
-    resident.bank.file=savedFile;
+    resident.bank.file.swap(savedFile);
     std::exit(41);
    }
    for(int i=0;i<pass+1;++i){
@@ -165,23 +241,86 @@ static void testShortEffects(){
    ++plays;
   }
  }
+ // The looping bar and skill clips run on the cinematic channel. Exercise
+ // a wrap, a fade, replacement by a new cue and a full drain.
+ for(const char* item:{"ExpGauge_Loop","Trick_Lighter","Cointoss","Trick_IcePick","Trick_Bell","Trick_Hammer"}){
+  bool loop=!strcmp(item,"ExpGauge_Loop");
+  float a=resident.play(item,3,loop),b=reference.play(item,3,loop);
+  assert(a>0&&a==b&&!resident.misses);
+  ++plays;
+  for(int i=0;i<(loop?96:18);++i){
+   if(loop&&i==85){resident.stopCinematic();reference.stopCinematic();}
+   resident.mix(actual);reference.mix(expected);++chunks;
+   assert(!memcmp(actual,expected,sizeof(actual)));
+  }
+ }
  for(int i=0;i<100;++i){
   resident.mix(actual);reference.mix(expected);++chunks;
   assert(!memcmp(actual,expected,sizeof(actual)));
  }
- resident.bank.file=savedFile;
- assert(plays==140&&!resident.gaps()&&!reference.misses);
- assert(resident.effectHits==140&&resident.effects.size()==35&&resident.effectBytes==320932);
+ resident.bank.file.swap(savedFile);
+ assert(plays==358&&!resident.gaps()&&!reference.misses);
+ assert(resident.effectHits==358&&resident.effects.size()==88&&resident.effectBytes==1099808);
  assert(!reference.effectHits&&reference.effects.empty());
  // Missing or evicted entries still use the ordinary synchronous path.
  resident.effects.clear();
  float cold=resident.se("FocusButton");
  assert(cold>0&&cold==reference.se("FocusButton")&&!resident.misses);
  resident.mix(actual);reference.mix(expected);
- assert(!memcmp(actual,expected,sizeof(actual))&&resident.effectHits==140);
+ assert(!memcmp(actual,expected,sizeof(actual))&&resident.effectHits==358);
  assert(resident.voice("EVE_000_000")>0&&!resident.misses);
  resident.close();reference.close();
- printf("35 effects, %d starts without a file cursor, %d stereo chunks identical to direct reads\n",plays,chunks);
+ printf("88 effects, %d starts without a file cursor, %d stereo chunks identical to direct reads\n",plays,chunks);
+}
+static void testMixerBalance(){
+ // Use equal samples so that channel gains can be checked without any
+ // particular recording, codec priming, or background file accesses.
+ static Sound a;
+ a.streaming=false;
+ auto render=[&](int ch,bool dialogue=false,int peak=16384,int gain=29000){
+  for(auto& t:a.track)t.id=0;
+  auto tone=[&](int k,int v){
+   auto& c=a.track[k];c.channels=1;c.id=1;c.frames=8;c.block=0;c.pos=0;
+   c.gain=c.target=gain;c.ramp=0;c.loop=k<2;c.tail[0]=c.tail[1]=int16_t(v);
+   for(int j=0;j<c.frames;j++)c.pcm[j]=int16_t(v);
+  };
+  if(dialogue)tone(2,0);
+  tone(ch,peak);
+  int16_t out[8]={};
+  a.mix(out,4);
+  for(auto v:out)assert(v==out[0]);
+  return int(out[0]);
+ };
+ a.set(63,90,79); // master 90, music 70, dialogue 100 and effects 88
+ const int bg=render(0),withVoice=render(1,true),speech=render(2),replay=render(4),fx=render(5);
+ if(bg<9800||bg>10450||speech<5440||speech>5810||fx<11150||fx>11650||withVoice!=bg||speech!=replay){
+  fprintf(stderr,"Audio balance outside capture range: music=%d speaking=%d voice=%d replay=%d fx=%d\n",bg,withVoice,speech,replay,fx);
+  std::exit(73);
+ }
+ a.paused.store(true);assert(abs(render(0)*2-bg)<128&&render(2)==0&&render(4)==speech);
+ a.paused.store(false);
+ a.set(0,0,0);
+ for(int i=0;i<Sound::Voices;i++)assert(render(i)==0);
+ a.set(100,100,100);
+ for(int i=0;i<Sound::Voices;i++){
+  const int left=render(i,false,32767),right=render(i,false,-32768);
+  assert(left>0&&right<0&&abs(left+right)<3);
+ }
+ const int hot=render(5,false,32767,87000),cold=render(5,false,-32768,87000);
+ if(hot<30000||hot>32512||cold>-30000||cold<-32512){
+  fprintf(stderr,"Coincident peaks lost headroom: %d / %d\n",hot,cold);std::exit(73);
+ }
+ // Scale both channels by the same amount, even when only one is hot.
+ auto& c=a.track[5];c.pos=0;c.channels=2;c.tail[0]=30000;c.tail[1]=-15000;
+ for(int k=0;k<8;k++){c.pcm[k*2]=30000;c.pcm[k*2+1]=-15000;}
+ int16_t output[8]={};
+ a.mix(output,4);
+ for(int j=0;j<8;j+=2){
+  assert(output[j]>30000&&output[j]<=32512);
+  assert(abs(output[j]+2*output[j+1])<=3);
+ }
+
+ printf("Mix checks: music %d with voice %d, dialogue/replay %d, effects %d, mute and peak polarity passed\n",bg,withVoice,speech,fx);
 }
 static void testAudio(){
  static Sound a;assert(a.init(false));
@@ -225,6 +364,54 @@ static void testSoundBank(){
  assert(sounds==int(bank.list.size())&&dialogues==int(curves.list.size()));
  printf("decoded %d audio tracks, %lld source samples, %.1f seconds, %d dialogue envelopes, %d quiet tracks\n",sounds,samples,frames/24000.,dialogues,quiet);
 }
+// Stop only the page reader. Compare all channels to the in-memory mixer,
+// including the first buffer after the reader catches up.
+static bool testReaderPauses(){
+ bool ok=true;
+ for(int mode=0;mode<5;mode++){
+  auto live=std::make_unique<Sound>();
+  auto ref=std::make_unique<Sound>();ref->streaming=false;
+  if(!live->init(false)||!ref->init(false)||!live->pages.open("sound"))return false;
+  live->readerReady=true;
+  const char* const music="bgm010";
+  const char* const voice="PAST_000_020";
+  const char* const film="T_PRERENDER_OP_SC";
+  if(mode==1){
+   for(auto key:{music,voice,film}){live->prepare(key);live->pump();}
+  }
+  for(Sound*t:{live.get(),ref.get()}){
+   if(mode==4){
+    // Start 50 ms before the loop. The short page at the tail does
+    // not count as a full page of lookahead after the wrap.
+    t->music("bgm020-1");
+    auto& song=t->track[t->bg];song.pos=song.frames-1200;
+    t->music("bgm020-4",true);
+    if(t->track[t->bg].pos!=song.pos||!song.pos)return false;
+    // Leave only the synchronised track playing.
+    song.id=0;
+   }else{
+    t->music(music);
+    t->voice(voice);
+    t->cinematic(film);
+    if(!t->track[t->bg].id||!t->track[2].id||!t->track[3].id)return false;
+   }
+  }
+  if(mode==2)for(int j=0;j<64;j++)live->pump();
+  constexpr int callbacks[]={117,234,562,960,56};
+  int16_t a[Sound::Frames*2],b[Sound::Frames*2];
+  int first=-1;
+  for(int i=0;i<callbacks[mode]+100;i++){
+   if(i>=callbacks[mode]||(mode==3&&i%16==0))live->pump();
+   live->mix(a);ref->mix(b);
+   if(first==-1&&memcmp(a,b,sizeof(a)))first=i;
+  }
+  printf("Reader %d: %s %.3f s, first unequal buffer %d, page misses %d\n",
+         mode,mode==3?"one read per 16 buffers for":"paused for",callbacks[mode]*Sound::Frames/48000.,first,live->gaps());
+  ok=ok&&first<0&&!live->gaps()&&!live->misses&&!ref->misses;
+  live->close();ref->close();
+ }
+ return ok;
+}
 static void testStreaming(){
  static Sound streamed,reference;reference.streaming=false;
  assert(streamed.init(false)&&reference.init(false));
@@ -256,7 +443,7 @@ static void testStreaming(){
  // Six requests use the stream cache. FocusButton is pinned at startup.
  assert(streamed.prepared==6&&streamed.hits>=7&&streamed.effectHits==29);
  assert(streamed.hits+streamed.effectHits>30);
- assert(streamed.reads>400&&!streamed.gaps()&&!streamed.misses);
+ assert(streamed.reads*Sound::PageBytes>400*16384&&!streamed.gaps()&&!streamed.misses);
  printf("music paging matched every sample for %.2f sec, %d reads, %d gaps\n",frames/48000.,streamed.reads.load(),streamed.gaps());
  streamed.close();reference.close();
 }
@@ -417,6 +604,13 @@ static void simulate(){
  printf("simulation %d turns, win %d loss %d draw %d\n",turns,win,lose,tie);
 }
 int main(){
- timingTest::run();testInput();testFramePreference();testJournal();testSaveWorker();testShortEffects();testAudio();testSoundBank();testStreaming();testDuel();simulate();Texts t;assert(t.load());
- printf("all passed, %zu strings\n",t.data.size());return 0;
+ windowTest::run();testMovieMasks();
+ testMixerBalance();timingTest::run();deviceTest::run();testCoverage();testInput();testFramePreference();testJournal();testSaveWorker();testShortEffects();testAudio();testSoundBank();if(!testReaderPauses())return 2;testStreaming();testDuel();simulate();Texts t;assert(t.load());
+ auto ids=t.keys;
+ for(int k=0;k<int(Language::Count);k++){
+  assert(t.load(Language(k))&&t.keys==ids&&ids.size()==1442);
+  assert(!t.get("PSV_KEYS").empty()&&!t.get("PSV_SETTINGS_GUIDE").empty());
+  assert(t.get("SYS_05BTN_TURN_010").find("{0}")!=string::npos);
+ }
+ printf("all passed, %zu game strings and %zu port labels per language\n",ids.size(),t.data.size()-ids.size());return 0;
 }

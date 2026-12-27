@@ -1,0 +1,47 @@
+[First launch]
+ID 0 ja OK
+ID 1 en OK
+ID 2 fr OK
+ID 3 es OK
+ID 4 de OK
+ID 5 it OK
+ID 6 en OK
+ID 7 pt-br OK
+ID 8 ru OK
+ID 9 ko OK
+ID 10 zh-hant OK
+ID 11 zh-hans OK
+ID 12 en OK
+ID 13 en OK
+ID 14 en OK
+ID 15 en OK
+ID 16 pl OK
+ID 17 pt-br OK
+ID 18 en OK
+ID 19 tr OK
+Boot with ID 4 retained the saved language from ID 10.
+20 system IDs matched, player preferences took precedence.
+
+[Upgrade from V5]
+V5 progress-a.dat bytes=832 unchanged after launch
+V5 progress-b.dat bytes=832 unchanged after launch
+848 Settings: saved=1 cap=30 swap=1 prompts=1 icons=1 confirm=○ quality=0 language=zh-hans
+
+[Custom mappings and recovery]
+thai 973 Settings: saved=1 cap=30 swap=0 prompts=1 icons=1 confirm=L quality=2 language=th
+short 704 Settings: saved=1 cap=30 swap=1 prompts=1 icons=1 confirm=○ quality=0 language=fr
+dup 687 Settings: saved=1 cap=30 swap=1 prompts=1 icons=1 confirm=○ quality=0 language=fr
+latam 725 Settings: saved=1 cap=30 swap=0 prompts=1 icons=1 confirm=R quality=1 language=es-419
+
+[Isolated package]
+VPK A52FC0D8CC0DF25B6CD903C35CBCDB7E5637077FA40F4AB9BECB398CEF4A051E
+Content loaded True, still running after test True
+Verified all 22 installed VPK members.
+Installed data and executable verified.
+
+[Meter]
+VPK D2EDA896B76E50D62382070A21ECC2ACB04EB1C91CA64B74548CD447300EAEDC
+Content loaded True, still running after test False
+Diagnostic completed without creating a game save directory.
+Verified all 22 installed VPK members.
+Installed data and executable verified.
