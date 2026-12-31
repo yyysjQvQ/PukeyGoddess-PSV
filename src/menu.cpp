@@ -3,6 +3,45 @@
 #include "entrance.inc"
 namespace pg {
 #include "links.inc"
+namespace {
+struct OpeningText{
+ const char* heading;const char* line1;const char* line2;
+ const u8* font;size_t bytes;
+};
+#include "notice_text.inc"
+static_assert(std::size(portLabels)==size_t(Language::Count),"one disclaimer per language");
+constexpr float portReadTime=3.6f,portSkipTime=.5f;
+}
+void Game::enterDisclaimer(){
+ const auto& text=portLabels[int(device.language)];
+ if(text.font&&!noticeFont.loadData(text.font,text.bytes))
+  log("Opening type unavailable, using English body font");
+ if(!testing)log("Port notice: language=%s",languageCode(device.language));
+}
+void Game::releaseDisclaimer(){
+ if(noticeFont.atlas.handle){
+  gpu::wait();gpu::destroy(noticeFont.atlas);
+ }
+ noticeFont=Font{};
+}
+void Game::drawDisclaimer(){
+ const bool ready=noticeFont.atlas.handle!=0;
+ const auto& local=portLabels[int(device.language)];
+ const auto& text=local.font&&!ready?portLabels[int(Language::English)]:local;
+ Font& title=ready?noticeFont:p.title;
+ Font& body=ready?noticeFont:p.body;
+ const float a=opts.animation?ease(t/.22f)*ease((portReadTime-t)/.22f):1.f;
+ const u32 tone=alpha(white,a);
+ p.center("soft",480,194,810,470,alpha(rgb(129,31,76),a*.39f));
+ p.img("cutin",0,2,W,540,tone);
+ p.center("ruleDivider",480,178,518,2,alpha(paper,a*.84f));
+ p.pic("coinFace",480,178,88,tone);
+ title.draw(text.heading,480,247,36,alpha(rgb(255,87,151),a),1,728);
+ body.draw(text.line1,480,313,26,tone,1,766);
+ if(*text.line2)body.draw(text.line2,480,353,26,tone,1,766);
+ if(t>=portSkipTime&&t<portReadTime-.18f)actionButton(get("SYS_05BTN_EVT_000"),814,434);
+}
+
 static constexpr int mainIds[]={0,1,2,3,5},sideIds[]={6,7,8,9,4};
 static constexpr int linkLabels[]={63,40,50,60,61};
 static float sideY(int j){return 263+38.f*j+(j==4?16:0);}
@@ -23,6 +62,11 @@ void Game::showCredits(bool end){
  sound.music(end?(ending==2?"bgm010":"bgm210"):"bgm170");
 }
 void Game::updateMenu(const Input&in){
+ if(screen==Screen::Disclaimer){
+  if(t>=portReadTime||(t>=portSkipTime&&(in.hit(Ok|Start)||in.tx>=0)))
+   setScreen(Screen::Notice,0);
+  return;
+ }
  if(screen==Screen::Notice){
   if(t>=entrance::noticeTime||in.hit(Ok|Start|Back)||in.tx>=0){
    setScreen(Screen::Logo,0);opLength=length(introMovie(device.language));
@@ -36,6 +80,9 @@ void Game::updateMenu(const Input&in){
   }
  }else if(screen==Screen::Title){
   if(in.hit(Back)){confirm(Prompt::Quit);return;}
+  if(in.hit(Select)||in.tap(654,380,236,48)){
+   tab=3;page=0;overlay(Layer::Book);sound.se("SwitchTab");return;
+  }
   if(in.hit(Tri)){tab=4;page=0;overlay(Layer::Book);return;}
   if(in.hit(Square)){instructions();return;}
   const bool extra=challengeVisible();
@@ -65,6 +112,9 @@ void Game::updateMenu(const Input&in){
   if(menu!=old)sound.se("FocusButton",70);
   if(hit<0&&in.hit(Ok))hit=menu;
   if(hit>=0){
+   if(disk.blocked()&&(hit<=2||(hit==10&&disk.status==JournalStatus::Protected))){
+    sound.se("Error");journalNotice();return;
+   }
    if(hit!=2||extra)menu=hit;
    sound.se("ClickButton");
    switch(hit){
@@ -83,7 +133,7 @@ void Game::updateMenu(const Input&in){
     case 3:overlay(Layer::Settings);menuSpeak("SETTINGS",4);break;
     case 4:showCredits();break;
     case 5:confirm(Prompt::Quit);break;
-    case 10:if(saved.writes)confirm(Prompt::Reset);else sound.se("Error");break;
+    case 10:if(saved.writes||disk.status==JournalStatus::Damaged)confirm(Prompt::Reset);else sound.se("Error");break;
     default:overlay(Layer::Link,hit-6);break;
    }
   }
@@ -152,13 +202,22 @@ void Game::drawTitle(float clock,bool departing){
  }
  p.center(menu==10?"focus":"button",805,101,149,29,alpha(menu==10?white:rgb(200,190,195,148),titleFade));
  p.text(get("SYS_05BTN_TTL_070"),805,93,14,alpha(menu==10?white:rgb(193,184,190,155),titleFade),1,141);
- if(!departing&&menu==10&&layer==Layer::None&&saved.writes)padMark(Ok,718,101,24,titleFade);
+ if(!departing&&menu==10&&layer==Layer::None&&(saved.writes||disk.status==JournalStatus::Damaged))padMark(Ok,718,101,24,titleFade);
+ if(!departing){
+  const int count=profile.trophyCount();
+  p.center("button",795,404,187,34,alpha(white,titleFade));
+  if(layer==Layer::None)padMark(Select,675,404,28,titleFade);
+  medal(true,721,404,23,titleFade);
+  p.text(get("PSV_ACHIEVEMENTS"),740,395,15,alpha(paper,titleFade),0,78);
+  p.text(fmt("%d / %d",count,AchievementCount),871,395,15,alpha(rgb(255,215,143),titleFade),2,48);
+ }
  label(fmt("PSV %s",appVersion),75,76,u::versionSize,alpha(white,titleFade),0);
  label("©Alliance Arts Inc.",880,445,u::versionSize,alpha(white,titleFade),2,219);
  p.img("cutin",0,2,W,540,alpha(white,frameFade));
 }
 void Game::drawMenu(){
  namespace u=entrance;
+ if(screen==Screen::Disclaimer){drawDisclaimer();return;}
  if(screen==Screen::Notice){
   float out=opts.animation?ease((t-u::spinAt)/(u::noticeTime-u::spinAt)):0;
   float a=opts.animation?ease(t/u::fadeIn)*(1-out):1.f;
@@ -290,8 +349,19 @@ void Game::instructions(int i){sub=0;page=clamp(i,0,9);overlay(Layer::Guide);sou
 void Game::acceptPrompt(){
  layer=Layer::None;
  switch(prompt){
- case Prompt::Quit:
-  if(!introBattle&&(screen==Screen::Explore||screen==Screen::Bar))checkpoint(InBar);else{mergeProgress();save();}
+ case Prompt::Quit:{
+  if(!introBattle&&(screen==Screen::Explore||screen==Screen::Bar))checkpoint(InBar,false);
+  else mergeProgress();
+  // Wait only on an explicit exit. Keep the current menu and music
+  // alive if saving failed so the player can cancel or retry.
+  if(!save()||!disk.finish(saved)){
+   if(!disk.blocked())reportSaveFailure();
+   layer=previous;confirm(Prompt::Unsaved);return;
+  }
+  dismissSaveFailure();
+  [[fallthrough]];
+ }
+ case Prompt::Unsaved:
   sound.music("");sound.hush();sound.se("me007",58);menuSpeak("EXIT",3);
   leaving=true;exitDelay=max(1.25f,menuVoiceTime+.15f);break;
  case Prompt::Overwrite:sel=0;difficultyFocus=false;setScreen(Screen::Difficulty,0);sound.se("Opendialog");break;
@@ -310,8 +380,12 @@ void Game::acceptPrompt(){
   }
   break;
  case Prompt::Reset:{
-  u32 n=saved.writes;Options prefs=opts;saved=Save{};saved.settings=prefs;saved.writes=n;
-  live=saved.current;save();save();title();notify(get("PSV_CLEARED"));break;
+  const bool ok=disk.eraseProgress(saved);
+  restoreAchievements();live=saved.current;title();
+  if(ok){dismissSaveFailure();notify(get("PSV_CLEARED"));}
+  else if(disk.blocked())journalNotice();
+  else reportSaveFailure();
+  break;
  }
  case Prompt::Door:play(Story::OpeningDoor);break;
  case Prompt::Rest:play(Story::Room);break;
@@ -320,7 +394,7 @@ void Game::acceptPrompt(){
  case Prompt::Restart:resume(true);break;
  }
 }
-static int bookSize(int tab){constexpr int sizes[]={12,19,22,35,11};return sizes[clamp(tab,0,4)];}
+static int bookSize(int tab){constexpr int sizes[]={12,19,22,AchievementCount,11};return sizes[clamp(tab,0,4)];}
 // The PC ending plates and the preceding story illustrations are distinct
 // assets. Let a player revisit both, keeping every plate in its authored colour.
 static vector<string> unlockedArt(int id){
@@ -498,6 +572,7 @@ void Game::updateLayer(const Input&in){
   int delta=int(in.hit(R))-int(in.hit(L));
   if(in.tap(82,49,800,48))delta=(in.tx-82)/160-tab;
   if(delta){tab=cycle(tab,delta,5);page=0;sound.se("SwitchTab");return;}
+  if(tab==3){selectAchievement(in);return;}
   int size=bookSize(tab);
   int dir=in.horizontal()+in.vertical();
   if(in.tap(35,119,89,335))dir=-1;
@@ -654,6 +729,7 @@ void Game::drawLayer(){
    string text;bool big=false;
    switch(prompt){
     case Prompt::Quit:text=get("SYS_05BTN_TTL_090");break;
+    case Prompt::Unsaved:text=get("PSV_SAVE_QUIT");break;
     case Prompt::Overwrite:case Prompt::Skip:return;
     case Prompt::Challenge:text=get("SYS_DIALOGUE_99inHELL_TEXT")+"\n"+get(saved.hasRun(true)?"PSV_OVERWRITE":"PSV_SEPARATE");big=true;break;
     case Prompt::ReturnTitle:text=get("PSV_TO_TITLE");break;
@@ -800,6 +876,68 @@ int Game::bookRequirement(int card,int level)const{
  next.cap=run.maxDrunk(profile);
  return next.req(run,card,level);
 }
+namespace {
+constexpr int gridCols=7,gridRows=5,cellW=108,cellH=45;
+constexpr int gridLeft=480-gridCols*cellW/2,gridTop=151;
+static_assert(gridCols*gridRows==AchievementCount,"Achievement layout");
+constexpr u32 champagne=rgb(255,218,145);
+}
+void Game::selectAchievement(const Input&in){
+ int target=page;
+ if(in.tap(gridLeft,gridTop,gridCols*cellW,gridRows*cellH)){
+  target=(in.ty-gridTop)/cellH*gridCols+(in.tx-gridLeft)/cellW;
+ }else{
+  int step=in.horizontal()+gridCols*in.vertical();
+  if(in.hit(Ok))step=1;
+  if(step)target=cycle(page,step,AchievementCount);
+ }
+ if(page!=target){page=target;sound.se("FocusButton",70);}
+}
+void Game::drawAchievements(){
+ int count=profile.trophyCount();
+ const bool complete=count==AchievementCount;
+ const int id=clamp(page+1,1,AchievementCount);
+ const bool earned=profile.trophy(id);
+ const auto gold=champagne;
+ const auto dim=rgb(186,163,187);
+ label(get(complete?"PSV_ACH_ALL":"PSV_ACHIEVEMENTS"),109,111,20,complete?gold:paper,0,192,true);
+ p.rect(319,122,425,5,rgb(75,53,76));
+ if(count)p.rect(319,122,425.f*count/AchievementCount,5,complete?gold:pink);
+ label(fmt("%02d / %02d",count,AchievementCount),849,109,22,gold,2,96,true);
+ for(int i=0;i<AchievementCount;++i){
+  float x=gridLeft+cellW*(i%gridCols)+cellW*.5f,y=gridTop+cellH*(i/gridCols)+cellH*.5f;
+  bool lit=profile.trophy(i+1),focus=id==i+1;
+  if(focus)p.center("soft",x,y,149,74,alpha(pink,.45f));
+  p.center(focus?"focus":"button",x,y,100,37,focus?white:lit?rgb(255,219,169):rgb(181,160,184,179));
+  medal(lit,x-19,y,27,focus||lit?1.f:.8f);
+  p.text(fmt("%02d",i+1),x+16,y-10.7f,19,focus?white:lit?gold:dim,1,51,true);
+ }
+ p.rect(134,384,692,1,rgb(133,94,119,150));
+ if(earned){
+  label(get(fmt("TROPHY_%02d_NAME",id)),480,391,21,gold,1,722,true);
+  p.paragraph(get(fmt("TROPHY_%02d_TEXT",id)),480,421,17,742,3,paper,1,1.20f);
+ }else{
+  label(fmt("%02d",id)+"    "+get("PSV_LOCKED"),480,411,21,dim,1,722,true);
+ }
+ guide(controlsText("PSV_TABS")+"       "+keyName(Left)+" "+keyName(Right)+" "+keyName(Up)+" "+keyName(Down)+
+       "  "+get("PSV_SELECT")+"       "+btn(false)+"  "+get("SYS_05BTN_SET_052"));
+}
+void Game::drawAward(){
+ // Use the narrow top margin. Scoreboard, subtitle baseline, prompts
+ // and auto-save indicator remain visible. Never advance on a menu.
+ const int id=awards.active();
+ float a=opts.animation?ease(min(awards.elapsed,AwardFeed::seconds-awards.elapsed)/.19f):1.f;
+ if(a<=0||!id)return;
+ auto cue=get("PSV_ACHIEVED"),name=get(fmt("TROPHY_%02d_NAME",id));
+ float left=min(168.f,p.body.width(cue,15)),right=min(282.f,p.body.width(name,17));
+ float width=left+right+74,x=W-9-width,y=-8*(1-a);
+ p.rect(x,y,width,24,alpha(rgb(19,9,23,245),a));
+ p.rect(x,y+23,width,1,alpha(champagne,.8f*a));
+ medal(true,x+16,y+11.5f,22,a);
+ p.text(cue,x+33,y+3,15,alpha(champagne,a),0,left);
+ p.rect(x+left+43,y+5,1,13,alpha(champagne,.6f*a));
+ p.text(name,x+left+54,y+2,17,alpha(white,a),0,right);
+}
 void Game::drawCollection(){
  if(gallery>=0&&tab==1&&page>=16&&noteSeen(page)){
   p.rect(0,0,W,H,black);
@@ -833,6 +971,7 @@ void Game::drawCollection(){
  static const char* titles[]={"SYS_05BTN_MNU_010","SYS_BAR_TIPS","SYS_05BTN_MNU_024","PSV_ACHIEVEMENTS","PSV_ENDINGS"};
  box(43,22,874,468,true);
  for(int i=0;i<5;i++)button(get(titles[i]),162+i*160,73,153,41,tab==i,true,19);
+ if(tab==3){drawAchievements();return;}
  int i=page+1;
  string name,body,img;bool seen=true;
  switch(tab){
@@ -852,7 +991,6 @@ void Game::drawCollection(){
   int ghost=soulDetail(page,max(1,lv)).sprite;
   img=flips::soulMenu[ghost].at(time,true);break;
  }
- case 3:seen=profile.trophy(i);name=get(fmt("TROPHY_%02d_NAME",i));body=get(fmt("TROPHY_%02d_TEXT",i));break;
  case 4:seen=(profile.endings&(1<<page))!=0;name=endName(page);body=get(fmt("END_%03d_VOICE",page*10));img=fmt("T_ENDING_%03d",page*10);break;
  }
  if(!seen){name="？？？";body=tab==1&&page>=16?get("PSV_FIND_ART"):tab==1&&page!=13&&page!=15?get("PSV_FIND_RABBIT"):tab==2?get("PSV_UNSEEN"):get("PSV_LOCKED");img="";}

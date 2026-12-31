@@ -1,0 +1,140 @@
+Before
+
+1161 Interface preload: 21 cels, 545519 bytes
+1309 Image sync ccfe4c45 811x465 30.77 ms
+1435 IO frame=1 reads=0 bytes=0 bank_ms=0.000 log_lines=0 log_ms=0.000
+1437 LONG FRAME n=1 screen=0 phase=0 story=0 cue=0 view=- duration_ms=56.80 step=7.79 draw=47.76 swap=1.25
+1961 IO frame=30 reads=0 bytes=0 bank_ms=0.000 log_lines=1 log_ms=0.161
+1961 LONG FRAME n=30 screen=0 phase=0 story=0 cue=0 view=- duration_ms=74.41 step=0.53 draw=73.84 swap=0.03
+2736 IO frame=71 reads=0 bytes=0 bank_ms=0.000 log_lines=1 log_ms=0.157
+2736 LONG FRAME n=71 screen=0 phase=0 story=0 cue=0 view=- duration_ms=116.50 step=0.22 draw=116.25 swap=0.03
+48010 Image sync c1189884 350x61 59.16 ms
+48011 IO frame=2785 reads=1 bytes=33325 bank_ms=57.777 log_lines=2 log_ms=0.372
+48012 LONG FRAME n=2785 screen=2 phase=0 story=0 cue=0 view=- duration_ms=60.48 step=0.02 draw=60.44 swap=0.02
+48102 Image sync 7e55e87b 352x61 89.33 ms
+48103 IO frame=2786 reads=1 bytes=36603 bank_ms=87.998 log_lines=2 log_ms=0.287
+48103 LONG FRAME n=2786 screen=2 phase=0 story=0 cue=0 view=- duration_ms=91.70 step=0.01 draw=91.67 swap=0.03
+49130 Image sync 1f7d9ec4 352x55 60.49 ms
+49221 Image sync 435575d2 48x48 78.43 ms
+49305 Image sync 408162f1 80x60 83.63 ms
+49309 IO frame=2845 reads=3 bytes=37061 bank_ms=220.848 log_lines=4 log_ms=0.698
+49309 LONG FRAME n=2845 screen=3 phase=0 story=0 cue=0 view=- duration_ms=241.16 step=1.28 draw=239.86 swap=0.03
+50513 IO frame=2915 reads=4 bytes=3664 bank_ms=0.235 log_lines=3 log_ms=0.498
+50513 LONG FRAME n=2915 screen=4 phase=0 story=0 cue=0 view=- duration_ms=50.01 step=46.59 draw=3.40 swap=0.03
+181964 ENDURANCE fps=59.804 >33ms=10 >50ms=7 max_ms=241.16
+181965 Main frame IO: 12 bank reads max_frame_ms=220.848, 22 log lines max_frame_ms=0.698
+
+After
+
+622 Interface preload: 26 cels, 652508 bytes
+690 Image sync ccfe4c45 811x465 20.31 ms
+1389 IO frame=36 reads=0 bytes=0 bank_ms=0.000 log_lines=1 log_ms=0.169
+1389 LONG FRAME n=36 screen=0 phase=0 story=0 cue=0 view=- duration_ms=56.17 step=54.63 draw=1.52 swap=0.03
+1849 IO frame=61 reads=0 bytes=0 bank_ms=0.000 log_lines=1 log_ms=0.160
+1850 LONG FRAME n=61 screen=0 phase=0 story=0 cue=0 view=- duration_ms=69.39 step=0.22 draw=69.15 swap=0.02
+11393 IO frame=628 reads=0 bytes=0 bank_ms=0.000 log_lines=1 log_ms=0.269
+11393 LONG FRAME n=628 screen=1 phase=0 story=0 cue=0 view=- duration_ms=79.14 step=0.01 draw=79.11 swap=0.03
+16432 IO frame=928 reads=0 bytes=0 bank_ms=0.000 log_lines=1 log_ms=0.335
+16433 LONG FRAME n=928 screen=1 phase=0 story=0 cue=0 view=- duration_ms=70.02 step=0.01 draw=69.99 swap=0.02
+21429 IO frame=1224 reads=0 bytes=0 bank_ms=0.000 log_lines=1 log_ms=0.182
+21429 LONG FRAME n=1224 screen=1 phase=0 story=0 cue=0 view=- duration_ms=81.63 step=0.01 draw=81.59 swap=0.03
+26448 IO frame=1522 reads=0 bytes=0 bank_ms=0.000 log_lines=1 log_ms=0.160
+26449 LONG FRAME n=1522 screen=1 phase=0 story=0 cue=0 view=- duration_ms=69.69 step=0.01 draw=69.66 swap=0.02
+31394 IO frame=1816 reads=0 bytes=0 bank_ms=0.000 log_lines=1 log_ms=0.112
+31394 LONG FRAME n=1816 screen=1 phase=0 story=0 cue=0 view=- duration_ms=65.72 step=0.01 draw=65.69 swap=0.02
+36441 IO frame=2117 reads=0 bytes=0 bank_ms=0.000 log_lines=1 log_ms=0.152
+36441 LONG FRAME n=2117 screen=1 phase=0 story=0 cue=0 view=- duration_ms=62.01 step=0.01 draw=61.98 swap=0.02
+41425 IO frame=2414 reads=0 bytes=0 bank_ms=0.000 log_lines=1 log_ms=0.192
+41425 LONG FRAME n=2414 screen=1 phase=0 story=0 cue=0 view=- duration_ms=63.90 step=0.01 draw=63.85 swap=0.04
+46417 IO frame=2711 reads=0 bytes=0 bank_ms=0.000 log_lines=1 log_ms=0.194
+46417 LONG FRAME n=2711 screen=1 phase=0 story=0 cue=0 view=- duration_ms=54.63 step=0.01 draw=54.59 swap=0.03
+49742 IO frame=2906 reads=4 bytes=3664 bank_ms=0.254 log_lines=3 log_ms=0.587
+49742 LONG FRAME n=2906 screen=4 phase=0 story=0 cue=0 view=- duration_ms=73.39 step=66.59 draw=6.78 swap=0.03
+51520 IO frame=3009 reads=0 bytes=0 bank_ms=0.000 log_lines=1 log_ms=0.149
+51520 LONG FRAME n=3009 screen=4 phase=0 story=0 cue=0 view=- duration_ms=92.15 step=0.06 draw=92.07 swap=0.03
+56463 IO frame=3301 reads=0 bytes=0 bank_ms=0.000 log_lines=1 log_ms=0.236
+56463 LONG FRAME n=3301 screen=5 phase=0 story=0 cue=0 view=T_EVENT_000_020 duration_ms=84.42 step=0.03 draw=84.36 swap=0.03
+61398 IO frame=3594 reads=0 bytes=0 bank_ms=0.000 log_lines=1 log_ms=0.165
+61398 LONG FRAME n=3594 screen=5 phase=0 story=0 cue=0 view=T_EVENT_000_020 duration_ms=70.98 step=0.02 draw=70.93 swap=0.02
+66438 IO frame=3893 reads=0 bytes=0 bank_ms=0.000 log_lines=1 log_ms=0.184
+66438 LONG FRAME n=3893 screen=5 phase=0 story=0 cue=1 view=T_EVENT_000_020 duration_ms=77.46 step=0.02 draw=77.42 swap=0.03
+71490 IO frame=4191 reads=0 bytes=0 bank_ms=0.000 log_lines=1 log_ms=0.199
+71490 LONG FRAME n=4191 screen=5 phase=0 story=0 cue=1 view=T_EVENT_000_020 duration_ms=112.11 step=0.03 draw=112.05 swap=0.03
+76459 IO frame=4486 reads=0 bytes=0 bank_ms=0.000 log_lines=1 log_ms=0.283
+76460 LONG FRAME n=4486 screen=5 phase=0 story=0 cue=2 view=T_EVENT_000_040 duration_ms=65.59 step=0.02 draw=65.53 swap=0.05
+78894 IO frame=4631 reads=0 bytes=0 bank_ms=0.000 log_lines=1 log_ms=0.152
+78894 LONG FRAME n=4631 screen=5 phase=0 story=0 cue=4 view=entry-light duration_ms=50.84 step=0.25 draw=50.56 swap=0.03
+81425 IO frame=4779 reads=0 bytes=0 bank_ms=0.000 log_lines=1 log_ms=0.147
+81425 LONG FRAME n=4779 screen=5 phase=0 story=0 cue=5 view=wave duration_ms=80.30 step=0.03 draw=80.25 swap=0.03
+81460 Image sync 5c760450 116x68 20.07 ms
+86439 IO frame=5077 reads=0 bytes=0 bank_ms=0.000 log_lines=1 log_ms=0.178
+86439 LONG FRAME n=5077 screen=5 phase=0 story=1 cue=0 view=T_FAM_BOW_A duration_ms=62.16 step=0.02 draw=62.12 swap=0.02
+91360 IO frame=5371 reads=0 bytes=0 bank_ms=0.000 log_lines=1 log_ms=0.169
+91360 LONG FRAME n=5371 screen=5 phase=0 story=1 cue=1 view= duration_ms=50.53 step=0.02 draw=50.49 swap=0.02
+96444 IO frame=5673 reads=0 bytes=0 bank_ms=0.000 log_lines=1 log_ms=0.177
+96444 LONG FRAME n=5673 screen=5 phase=0 story=1 cue=1 view= duration_ms=66.67 step=0.02 draw=66.63 swap=0.02
+101408 IO frame=5968 reads=0 bytes=0 bank_ms=0.000 log_lines=1 log_ms=0.134
+101408 LONG FRAME n=5968 screen=5 phase=0 story=1 cue=1 view= duration_ms=65.38 step=0.02 draw=65.35 swap=0.02
+106441 IO frame=6267 reads=0 bytes=0 bank_ms=0.000 log_lines=1 log_ms=0.254
+106441 LONG FRAME n=6267 screen=5 phase=0 story=1 cue=4 view=T_FAM_DRINK_A_TYPEA_01 duration_ms=80.91 step=0.02 draw=80.86 swap=0.03
+111410 IO frame=6562 reads=0 bytes=0 bank_ms=0.000 log_lines=1 log_ms=0.192
+111410 LONG FRAME n=6562 screen=5 phase=0 story=1 cue=6 view=T_EVENT_010_090 duration_ms=83.46 step=0.03 draw=83.40 swap=0.03
+116442 IO frame=6861 reads=0 bytes=0 bank_ms=0.000 log_lines=1 log_ms=0.193
+116442 LONG FRAME n=6861 screen=5 phase=0 story=1 cue=6 view=T_EVENT_010_090 duration_ms=65.78 step=0.02 draw=65.74 swap=0.02
+121379 IO frame=7156 reads=0 bytes=0 bank_ms=0.000 log_lines=1 log_ms=0.181
+121379 LONG FRAME n=7156 screen=5 phase=0 story=1 cue=7 view=T_EVENT_010_090 duration_ms=54.33 step=0.02 draw=54.28 swap=0.02
+126428 IO frame=7456 reads=0 bytes=0 bank_ms=0.000 log_lines=1 log_ms=0.157
+126428 LONG FRAME n=7456 screen=5 phase=0 story=1 cue=8 view=T_EVENT_010_090 duration_ms=53.23 step=0.02 draw=53.19 swap=0.02
+131507 IO frame=7755 reads=0 bytes=0 bank_ms=0.000 log_lines=1 log_ms=0.255
+131507 LONG FRAME n=7755 screen=5 phase=0 story=1 cue=8 view=T_EVENT_010_090 duration_ms=114.90 step=0.02 draw=114.84 swap=0.03
+136503 IO frame=8050 reads=0 bytes=0 bank_ms=0.000 log_lines=1 log_ms=0.229
+136504 LONG FRAME n=8050 screen=5 phase=0 story=1 cue=9 view=T_EVENT_010_090 duration_ms=94.91 step=0.03 draw=94.85 swap=0.03
+141564 IO frame=8347 reads=0 bytes=0 bank_ms=0.000 log_lines=1 log_ms=0.220
+141564 LONG FRAME n=8347 screen=5 phase=0 story=1 cue=9 view=T_EVENT_010_090 duration_ms=121.68 step=0.03 draw=121.63 swap=0.03
+146453 IO frame=8637 reads=0 bytes=0 bank_ms=0.000 log_lines=1 log_ms=0.170
+146453 LONG FRAME n=8637 screen=5 phase=0 story=1 cue=10 view=T_EVENT_010_090 duration_ms=78.97 step=0.03 draw=78.92 swap=0.03
+151382 IO frame=8931 reads=0 bytes=0 bank_ms=0.000 log_lines=1 log_ms=0.165
+151382 LONG FRAME n=8931 screen=5 phase=0 story=1 cue=11 view=T_EVENT_000_100 duration_ms=57.99 step=0.02 draw=57.95 swap=0.02
+156421 IO frame=9231 reads=0 bytes=0 bank_ms=0.000 log_lines=1 log_ms=0.160
+156421 LONG FRAME n=9231 screen=5 phase=0 story=1 cue=11 view=T_EVENT_000_100 duration_ms=64.59 step=0.02 draw=64.55 swap=0.02
+161380 IO frame=9527 reads=0 bytes=0 bank_ms=0.000 log_lines=1 log_ms=0.172
+161380 LONG FRAME n=9527 screen=5 phase=0 story=2 cue=0 view=T_EVENT_000_120 duration_ms=55.55 step=0.02 draw=55.50 swap=0.03
+166428 IO frame=9827 reads=0 bytes=0 bank_ms=0.000 log_lines=1 log_ms=0.153
+166428 LONG FRAME n=9827 screen=5 phase=0 story=2 cue=0 view=T_EVENT_000_120 duration_ms=70.54 step=0.02 draw=70.50 swap=0.02
+171420 IO frame=10123 reads=0 bytes=0 bank_ms=0.000 log_lines=1 log_ms=0.290
+171420 LONG FRAME n=10123 screen=5 phase=0 story=2 cue=1 view=T_EVENT_000_120 duration_ms=63.87 step=0.02 draw=63.83 swap=0.02
+176524 IO frame=10422 reads=0 bytes=0 bank_ms=0.000 log_lines=1 log_ms=93.273
+176524 LONG FRAME n=10422 screen=5 phase=0 story=2 cue=2 view=T_EVENT_000_120 duration_ms=151.33 step=0.02 draw=151.21 swap=0.10
+180645 IO frame=10665 reads=1 bytes=65548 bank_ms=51.336 log_lines=1 log_ms=0.137
+180645 LONG FRAME n=10665 screen=10 phase=0 story=2 cue=2 view=- duration_ms=88.43 step=59.74 draw=28.66 swap=0.03
+181375 IO frame=10707 reads=0 bytes=0 bank_ms=0.000 log_lines=1 log_ms=0.151
+181375 LONG FRAME n=10707 screen=10 phase=0 story=2 cue=2 view=- duration_ms=50.84 step=0.01 draw=50.81 swap=0.02
+182941 ENDURANCE fps=59.274 >33ms=52 >50ms=40 max_ms=151.33
+182942 Main frame IO: 7 bank reads max_frame_ms=51.336, 47 log lines max_frame_ms=93.273
+
+early-menu-red-workload
+
+sprite unavailable c1189884
+sprite unavailable 7e55e87b
+sprite unavailable 1f7d9ec4
+sprite unavailable 435575d2
+sprite unavailable 408162f1
+Interface art: 21 available, 21 identical with file detached, 545519 bytes
+Exit 47
+
+early-menu-green-workload
+
+Interface art: 26 available, 26 identical with file detached, 652508 bytes
+Exit 0
+
+early-menu-red-locales
+
+TEST FAILED localized title ready before first draw
+TEST FAILED localized title ready before first draw
+Device integration 351 frames, 2 errors
+Exit 24
+
+early-menu-green-locales
+
+Device integration 351 frames, 0 errors
+Exit 0

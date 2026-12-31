@@ -1,0 +1,77 @@
+--- a/tests/coverage.hpp
++++ b/tests/coverage.hpp
+@@ -939,7 +939,7 @@
+  auto timedDrink=[&](Phase phase,int hz,int input){
+   if(g.phase!=phase||g.phaseLen<=0){verify(false,"entered timed drink phase");return;}
+   const float end=g.phaseLen;
+-  float elapsed=g.pt;
++  float elapsed=g.pt,last=0;
+   int i=0;
+   while(g.screen==Screen::Battle&&g.phase==phase&&i<1200){
+    Input noise;
+@@ -947,21 +947,34 @@
+    if(input==1)noise.held=noise.pressed=Back;
+    if(input==2)noise.held=R;
+    if(input==3){noise.tx=(i%2)?809:479;noise.ty=(i%2)?441:317;}
+-   g.step(noise,1.f/hz);elapsed+=1.f/hz;++i;
+-  }
+-  verify(g.layer==Layer::None&&g.phase!=phase&&elapsed+.0001f>=end&&elapsed<end+1.01f/hz,
++   if(input==4){
++    noise.held=R|Ok|Back;noise.pressed=Ok|Back;noise.tx=809;noise.ty=441;
++   }
++   static const float varying[]={.0166f,.027f,.035f,.043f,.025f,.033f,.016f,.040f,.098f,.011f,.023f};
++   last=hz==0?varying[i%11]:1.f/hz;
++   g.step(noise,last);elapsed+=last;++i;
++  }
++  verify(g.layer==Layer::None&&g.phase!=phase&&elapsed+.0001f>=end&&elapsed<end+last+.0002f,
+     fmt("natural drink phase=%d input=%d hz=%d",(int)phase,input,hz));
+  };
+- for(int enabled:{0,1})for(int hz:{30,60})for(int input=0;input<4;input++){
+-  reset();g.opts.animation=enabled;g.beginDuel();
++ int qaPlain=0,qaKiss=0;
++ for(int second:{0,1})for(int enabled:{0,1})for(int hz:{23,30,40,60,0})for(int input=0;input<5;input++){
++  ++qaPlain;
++  reset();g.opts.animation=enabled;g.run.tier=second?2:1;g.run.wins=1;g.run.hard=1;g.beginDuel();
+   g.d.start(g.profile,g.run,g.rng);g.d.cap=g.d.fcap=99;g.d.count=0;
++  if(second){
++   g.d.femme=43;g.d.fcap=99;g.d.rules[0]=g.d.rules[1]=0;
++   for(auto& c:g.d.cups)c={1,1,0,0,1};
++  }
+   g.d.needed=input==1?2:1;
+   g.setPhase(Phase::Glass);g.selectGlass(0);
+   if(g.d.needed==2){
+    verify(g.phase==Phase::Glass&&g.d.chosen==1,"second pick stays interactive");g.selectGlass(1);
+   }
+   const int p=g.d.player,f=g.d.femme,power=g.d.sidePower(1),foe=g.d.sidePower(2);
+-  timedDrink(Phase::Reveal,hz,input);timedDrink(Phase::Cheers,hz,input);timedDrink(Phase::Drink,hz,input);
++  timedDrink(Phase::Reveal,hz,input);timedDrink(Phase::Cheers,hz,input);
++  if(second)verify(!strcmp(g.drinkClip(),"T_FAM_DRINK_B_TYPEA_01"),"B drink clip reached");
++  timedDrink(Phase::Drink,hz,input);
+   verify(g.d.player==p+power&&g.d.femme==f+foe&&g.d.drinks==1,"one settlement after drink");
+   timedDrink(Phase::Judge,hz,input);
+   verify(g.phase==Phase::DrawCards&&g.d.drinks==1&&g.visualF==g.d.femme&&g.visualP==g.d.player,
+@@ -970,6 +983,24 @@
+   verify(g.phase!=Phase::DrawCards,"separate deal remains skippable");
+  }
+  g.opts.animation=1;
++ for(int second:{0,1})for(int hz:{23,30,40,60,0})for(int input=0;input<5;input++){
++  reset();g.run.tier=second?2:1;g.run.wins=1;g.run.hard=1;g.beginDuel();wait(1.5f);
++  g.d.start(g.profile,g.run,g.rng);g.d.cap=50;g.d.player=47;g.d.count=0;if(second){
++   g.d.femme=43;g.d.fcap=99;g.d.rules[0]=g.d.rules[1]=0;
++   for(auto& c:g.d.cups)c={1,1,0,0,1};
++  }
++  g.d.add(Kiss);g.d.add(Check);
++  g.setPhase(Phase::Hand);g.hand=0;g.selectTrick(0);
++  verify(g.phase==Phase::Glass&&g.forced,"activate Kiss");press(Ok);
++  timedDrink(Phase::Reveal,hz,input);timedDrink(Phase::Cheers,hz,input);
++  if(second)verify(!strcmp(g.drinkClip(),"T_FAM_DRINK_B_TYPEA_01"),"B drink clip reached");
++  timedDrink(Phase::Drink,hz,input);
++  verify(g.phase==Phase::KissAction,"Kiss before score");timedDrink(Phase::KissAction,hz,input);
++  verify(g.phase==Phase::Judge&&g.d.deltaP==0&&g.d.drinks==1,"one Kiss settlement");
++  timedDrink(Phase::Judge,hz,input);verify(g.d.drinks==1,"no second transfer");++qaKiss;
++ }
++ log("QA real inputs 23/30/40/60 Hz and variable steps; normal turns=%d, Kiss card turns=%d",qaPlain,qaKiss);
++ reset();
+  // PC 1.0.2, 06.6 to 08.8. Both displays encode 252 earned points.
+  reset();g.run.hard=0;g.profile.level=7;g.profile.xp=16;g.profile.coins=216;
+  g.profile.award(17);g.title();g.menu=0;press(Ok);press(Left);press(Ok);

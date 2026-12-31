@@ -1,5 +1,6 @@
 #include "game.hpp"
 #include "flipbooks.inc"
+#include "reward_text.hpp"
 #include "panel_layout.inc"
 namespace pg {
 namespace {
@@ -24,6 +25,10 @@ struct Notes{
 void noteCell(int i,float&x,float&y){
  x=tips::tipX+tips::tipDX*(i%3);
  y=tips::tipY+tips::tipDY*(i/3);
+}
+bool explorationCard(const Game&g){
+ return g.receivedCard()||g.screen==Screen::Soul||g.screen==Screen::Explore||
+        g.screen==Screen::Bar||g.screen==Screen::Memo;
 }
 void cardSlot(int id,float&x,float&y){
  x=tips::trickX+tips::trickDX*(id<=3?id-1:id<=10?id-4:id-6);
@@ -95,11 +100,30 @@ bool Game::trickUnlocked(int id)const{
  return false;
 }
 void Game::trickPlate(int id,int level,float y,bool marked,bool known){
+ string name=known?cardText(id,level):get("SYS_05BTN_MNU_050");
+ if(known&&id<Liver)name+=level==4?"  MAX":fmt("  Lv. %d",level);
+ if(explorationCard(*this)){
+  // Put the category and new badge beside the title so four levels
+  // still fit at the original 544-pixel height without another page.
+  box(150,y,660,122);
+  label(get("SYS_05BTN_ING_020"),229,y+8.5f,16,white,1,136,true);
+  p.center("cardObi",480,y+17,366,26,rgb(0,200,163));
+  p.text(name,480,y+6,20,black,1,332,true);
+  if(marked)label(get("SYS_05BTN_MNU_030"),732,y+8,17,pink,1,125,true);
+  if(!known)return;
+  string detail=cardText(id,level,1);
+  RewardBody block(p.body,detail,RewardBody::Card);
+  const float divider=block.lines.count>2?98.f:91.f;
+  block.draw(p.body,y+32,y+(id<Liver?divider-1:118.f),rgb(0,211,148));
+  if(id<Liver){
+   p.center("ruleDivider",480,y+divider,620,1.5f,alpha(white,.72f));
+   label(get("SYS_05BTN_ING_021")+fmt("：%d",bookRequirement(id,level)),480,y+(divider+104)*.5f,17,white,1,614);
+  }
+  return;
+ }
  box(234,y,492,118);
  label(get("SYS_05BTN_ING_020"),480,y+5,11,white,1,185,true);
  p.center("cardObi",480,y+31,352,20,rgb(0,200,163));
- string name=known?cardText(id,level):get("SYS_05BTN_MNU_050");
- if(known&&id<Liver)name+=level==4?"  MAX":fmt("  Lv. %d",level);
  p.text(name,480,y+22,16,black,1,266,true);
  if(marked)label(get("SYS_05BTN_MNU_030"),278,y+21,13,pink,1,61,true);
  if(!known)return;
@@ -114,12 +138,20 @@ void Game::drawTrickInfo(int id){
  p.rect(0,0,W,H,rgb(0,0,0,193));
  int lv=id>=Liver?4:run.maxLv(id);
  bool fresh=newTricks&(1u<<id);
- for(int k=1;k<=4;k++)trickPlate(id,k,24+119*(k-1),fresh&&k==lv,k<=lv);
- if(id<=Cool)p.pic("glass",166,273,120);
+ const bool wide=explorationCard(*this);
+ const float side=wide?80.f:166.f;
+ for(int k=1;k<=4;k++)trickPlate(id,k,24+(wide?124:119)*(k-1),fresh&&k==lv,k<=lv);
+ if(id<=Cool)p.pic("glass",side,273,120);
  else{
   int who=0;for(int s=Pride;s<=Gluttony;s++)if(sinCard[s]==id)who=s;
-  if(id<Liver)p.pic(flips::soulMenu[soulDetail(who).sprite].at(time,true),166,273,139);
-  else p.pic(fmt("card%d_1",id),166,273,146);
+  if(id<Liver)p.pic(flips::soulMenu[soulDetail(who).sprite].at(time,true),side,273,wide?127:139);
+  else p.pic(fmt("card%d_1",id),side,273,146);
+ }
+ if(wide){
+  button("",884,445,134,32,false,true,17);
+  p.text(get("SYS_05BTN_SET_052"),keyHints?897:884,436,17,rgb(21,8,21),1,keyHints?88:115,true);
+  padMark(Back,837,445,23);
+  return;
  }
  button(get("SYS_05BTN_SET_052"),812,445,155,28,false,true,16);
  padMark(Back,773,445,23);
@@ -141,9 +173,10 @@ void Game::drawTrickGrid(int at,bool received){
   if(focus&&known&&bookDetail<0)padMark(received?Square:Ok,x-tips::trickW*.5f+8,y-tips::trickH*.5f+8,23);
   if(known&&(newTricks&(1u<<i)))label(get("SYS_05BTN_MNU_030"),x,y-91,tips::tipBadgeSize,tips::tipNew,1,64);
  }
+ if(bookDetail>=0&&explorationCard(*this)){drawTrickInfo(bookDetail+1);return;}
  button(get("SYS_05BTN_MNU_060"),480,451,191,28,false,true,16);
  if(bookDetail<0)padMark(received?Ok:Back,437,451,23);
- if(received)label(keyName(Square)+"  "+get("PSV_DETAILS"),100,463,14,white,0,232);
+ if(received)label(keyName(Square)+"  "+get("PSV_DETAILS"),100,460,18,white,0,255);
  else label(controlsText("PSV_TABS"),100,463,14,white,0,220);
  if(!received)label(keyName(Square)+"  "+get("PSV_SPECIAL"),852,463,14,paper,2,195);
  if(bookDetail>=0)drawTrickInfo(bookDetail+1);

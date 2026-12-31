@@ -36,7 +36,7 @@ $afterSoul=Get-PgstChapter 'Soul result closed frame'
 $notebook=Get-PgstChapter 'Notebook walk starts at frame'
 $stairs=Get-PgstChapter 'Stair chapter starts at frame'
 function Export-PgstCapture([string]$name,[int[]]$cuts) {
- $out="dist/PukeyGoddess-PSV-0.9.27-$name.mp4"
+ $out="dist/PukeyGoddess-PSV-0.9.31-$name.mp4"
  $new="build/capture-$name.mp4"
  $params=@('-hide_banner','-loglevel','error','-nostdin','-y')
  $filters=@()

@@ -1,7 +1,8 @@
 param(
  [string]$Vpk,
  [string]$Sdk=$env:VITASDK,
- [switch]$Fresh
+ [switch]$Fresh,
+ [switch]$Split
 )
 # Rebuild from source and the packaged game data. Does not launch Steam or install anything.
 $ErrorActionPreference='Stop'
@@ -29,6 +30,13 @@ try {
  if($LASTEXITCODE){throw 'Compiling the Vita executable failed.'}
  & python tools/package.py
  if($LASTEXITCODE){throw 'Building or verifying the VPK failed.'}
+ if($Split){
+  $opts[0]='split'
+  & python tools/vita.py @opts
+  if($LASTEXITCODE){throw 'Compiling the external-data executable failed.'}
+  & python tools/split_package.py
+  if($LASTEXITCODE){throw 'Packaging the VPK + Data edition failed.'}
+ }
 }finally{
  $env:VITASDK=$original
  Pop-Location

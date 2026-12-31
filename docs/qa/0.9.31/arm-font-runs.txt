@@ -1,0 +1,205 @@
+variable-i18n
+190 PGST Vita 0.9.31, check
+284 GXM constant storage: 1, projection=64 tint=16
+285 Solid material program available
+285 GXM fenced, pool=1048576, GPU=222 MHz, xbar=166 MHz
+521 Battle lens 960x544, GXM render target, dedicated=1 opaque=1
+597 Actor loop surfaces: 6 private, 2 shared, 10.31 MiB extra
+617 Short effects: 88 cached, 1099808 bytes in 15.56 ms including transitions
+617 Transition audio: 22 compressed starts, 1515784 bytes
+671 Mouth and glass preload: 40 cels, 337933 bytes
+673 Interface preload: 26 cels, 652508 bytes
+770 Content ready, 1442 text entries, 891 sounds, 85 clips
+1803 Movie preload: 79 surfaces, 41.85 MiB, extra=24, compressed=8 MiB
+2028 Uncovered PSV_SAVE_QUIT U+4ecd
+2031 Uncovered PSV_SAVE_STATE U+6821
+2042 REWARD 00 default19=48/54/54 min=19.00/18.98/18.65 card=9 soul=SOULS_UNIQUE_ENVY01_TEXT
+2043 Journal text zh-hans: 5 notices max=414.0, exit rows=1
+3774 Locale zh-hans: 1442 IDs, font 2048x1272 / 2048x1488, missing 0
+3893 Uncovered PSV_SAVE_QUIT U+4ecd
+3893 Uncovered PSV_SAVE_VERIFY U+593e
+3894 Uncovered PSV_SAVE_FULL U+7cfb
+3896 Uncovered PSV_SAVE_ERROR U+7a0d
+3901 REWARD 01 default19=48/54/54 min=19.00/18.83/19.00 card=9 soul=SOULS_UNIQUE_GREED01_TEXT
+3901 Journal text zh-hant: 5 notices max=406.7, exit rows=1
+5532 Locale zh-hant: 1442 IDs, font 2048x1272 / 2048x1392, missing 0
+5634 Uncovered PSV_SAVE_ACCESS U+5c02
+5638 REWARD 02 default19=48/54/54 min=19.00/18.43/18.79 card=9 soul=SOULS_UNIQUE_ENVY01_TEXT
+5639 Journal text ja: 5 notices max=594.0, exit rows=1
+7324 Locale ja: 1442 IDs, font 2048x1048 / 2048x1072, missing 0
+7390 REWARD 03 default19=48/54/54 min=19.00/19.00/19.00 card=9 soul=SOULS_UNIQUE_PRIDE01_TEXT
+7391 Journal text en: 5 notices max=508.5, exit rows=1
+9057 Locale en: 1442 IDs, font 2048x712 / 1024x360, missing 0
+9136 Uncovered PSV_SAVE_VERIFY U+ba3c
+9141 Uncovered PSV_SAVE_ACCESS U+c4f8
+9145 REWARD 04 default19=48/54/54 min=19.00/18.88/19.00 card=6 soul=SOULS_UNIQUE_WRATH01_TEXT
+9145 Journal text ko: 5 notices max=502.9, exit rows=1
+10792 Locale ko: 1442 IDs, font 2048x1040 / 2048x944, missing 0
+10859 REWARD 05 default19=37/54/54 min=16.08/18.93/19.00 card=9 soul=SOULS_UNIQUE_ENVY01_TEXT
+10859 Journal text fr: 5 notices max=601.3, exit rows=1
+12533 Locale fr: 1442 IDs, font 2048x712 / 1024x368, missing 0
+12596 REWARD 06 default19=47/54/54 min=17.42/19.00/19.00 card=9 soul=SOULS_COMMON_BLESSED01_TEXT
+12596 Journal text de: 5 notices max=603.6, exit rows=1
+14249 Locale de: 1442 IDs, font 2048x712 / 1024x360, missing 0
+14309 REWARD 07 default19=48/54/54 min=19.00/18.81/18.97 card=9 soul=SOULS_UNIQUE_DAREKA03_TEXT
+14312 Journal text es: 5 notices max=546.8, exit rows=2
+15962 Locale es: 1442 IDs, font 2048x712 / 1024x368, missing 0
+16031 REWARD 08 default19=48/54/54 min=19.00/18.78/19.00 card=9 soul=SOULS_UNIQUE_GREED01_TEXT
+16032 Journal text es-419: 5 notices max=536.1, exit rows=2
+17726 Locale es-419: 1442 IDs, font 2048x712 / 1024x368, missing 0
+17785 REWARD 09 default19=47/54/54 min=17.48/18.64/19.00 card=9 soul=SOULS_UNIQUE_GREED01_TEXT
+17785 Journal text it: 5 notices max=541.7, exit rows=1
+19567 Locale it: 1442 IDs, font 2048x712 / 1024x360, missing 0
+19627 REWARD 10 default19=38/54/54 min=16.08/18.88/19.00 card=9 soul=SOULS_UNIQUE_GREED01_TEXT
+19628 Journal text pl: 5 notices max=547.9, exit rows=1
+21291 Locale pl: 1442 IDs, font 2048x712 / 1024x368, missing 0
+21354 REWARD 11 default19=48/54/54 min=19.00/19.00/18.97 card=9 soul=SOULS_UNIQUE_LUST01_TEXT
+21355 Journal text ru: 5 notices max=537.2, exit rows=1
+23032 Locale ru: 1442 IDs, font 2048x752 / 1024x448, missing 0
+23091 REWARD 12 default19=48/54/54 min=19.00/18.74/19.00 card=9 soul=SOULS_UNIQUE_GREED01_TEXT
+23092 Journal text pt-br: 5 notices max=563.6, exit rows=1
+24758 Locale pt-br: 1442 IDs, font 2048x712 / 1024x368, missing 0
+24820 REWARD 13 default19=48/54/54 min=19.00/18.88/19.00 card=9 soul=SOULS_UNIQUE_GREED01_TEXT
+24820 Journal text tr: 5 notices max=554.1, exit rows=1
+26512 Locale tr: 1442 IDs, font 2048x712 / 1024x368, missing 0
+26583 REWARD 14 default19=48/54/54 min=19.00/19.00/19.00 card=8 soul=SOULS_UNIQUE_DAREKA03_TEXT
+26583 Journal text th: 5 notices max=561.9, exit rows=1
+28256 Locale th: 1442 IDs, font 2048x864 / 1024x1000, missing 0
+28372 Device integration 351 frames, 9 errors
+28373 Art high 24.1 MiB, misses art=0 text=0 audio=0
+28374 Prepared 47 illustrations, unavailable glyphs 0
+28374 Video frames: 17 prefetched, 31 immediate, 0 from prepared starts
+28374 Movie lighting: 0 prepared, 0 immediate
+28396 Prepared sound starts 4, used 16
+28396 Short effects: 111 memory starts
+28396 Transition audio: 0 memory starts
+28505 Resident graphics memory peak=25165824 left=0
+28505 GXM finished frames=351 passes=351 poolMax=42680 skips=0
+28527 Audio prefetch 289 pages, 0 gaps
+28527 Exit 24
+
+variable-check
+179 PGST Vita 0.9.31, check
+264 GXM constant storage: 1, projection=64 tint=16
+265 Solid material program available
+266 GXM fenced, pool=1048576, GPU=222 MHz, xbar=166 MHz
+544 Battle lens 960x544, GXM render target, dedicated=1 opaque=1
+638 Actor loop surfaces: 6 private, 2 shared, 10.31 MiB extra
+661 Short effects: 88 cached, 1099808 bytes in 17.29 ms including transitions
+661 Transition audio: 22 compressed starts, 1515784 bytes
+719 Mouth and glass preload: 40 cels, 337933 bytes
+721 Interface preload: 26 cels, 652508 bytes
+816 Content ready, 1442 text entries, 891 sounds, 85 clips
+839 Testing menu / combat / bar
+1946 Movie preload: 79 surfaces, 41.85 MiB, extra=24, compressed=8 MiB
+2103 Scene preloaded 32 textures before play
+2746 Scene 62.5 MiB materials, 878 batches, counter 1, 643 ms
+42932 Phase after a round 12, alcohol 5/15 and 1/6
+66448 Projection 0 calls 205 triangles 18616
+66533 Projection 1 calls 2 triangles 4
+66613 Projection 2 calls 174 triangles 14350
+66696 Projection 3 calls 1 triangles 2
+66903 Sticks entrance frames=177 distance=489.9 cm yaw=70.7 deg maxStep=3.77 cm pos=53.8,18.2,189.7
+67233 Sticks bar frames=548 distance=1052.9 cm yaw=531.4 deg maxStep=3.77 cm pos=-308.0,11.7,186.0
+67904 Sticks stairs frames=944 distance=1918.4 cm yaw=760.8 deg maxStep=3.77 cm pos=-530.5,-27.3,187.4
+68100 Sticks behind bar frames=1448 distance=3291.5 cm yaw=1010.6 deg maxStep=3.77 cm pos=-137.6,-267.4,186.0
+68532 Sticks bar keys frames=1546 distance=3541.3 cm yaw=1025.0 deg maxStep=3.77 cm pos=87.1,-6.0,186.0
+68532 Manual exploration audit 21 screenshots, errors=0
+278006 Lip comparison: 24 pairs with matched actor frame and mouth pose
+292667 Reference result clock 0.667 channel=actor clip=ae19aa1b frame=4
+293008 Reference result clock 0.700 channel=actor clip=ae19aa1b frame=4
+293335 Reference result clock 1.067 channel=actor clip=ae19aa1b frame=0
+293706 Reference result clock 1.200 channel=actor clip=ae19aa1b frame=3
+294008 Reference result clock 1.233 channel=actor clip=ae19aa1b frame=4
+294301 Reference result clock 1.633 channel=actor clip=ae19aa1b frame=0
+294604 Reference result clock 2.700 channel=actor clip=ae19aa1b frame=11
+295554 Reference result clock 2.400 channel=actor clip=ae19aa1b frame=4
+346487 Reference chin pose pair:judgeB totals=44/9 multi=1
+347170 Reference chin pose pair:judgeB totals=45/10 multi=2
+351103 Native score readback 10 projected poses
+351103 Reference match: 5 adjudications, 2 deck rewards, side order and half-turn board covered
+357287 First table fade 0.800 left at 0.767
+357619 Launch: notice, intro movie, title, overwrite, both difficulties, 252 XP, door, skip and first board
+357619 Journey finished, 2164 rendered, 356779 ms, 0 assertions failed
+357619 Art high 53.4 MiB, misses art=0 text=0 audio=0
+357619 Prepared 158 illustrations, unavailable glyphs 0
+357620 Video frames: 119 prefetched, 46 immediate, 24 from prepared starts
+357620 Movie lighting: 48 prepared, 96 immediate
+357627 Prepared sound starts 100, used 33
+357627 Short effects: 300 memory starts
+357627 Transition audio: 31 memory starts
+357914 Resident graphics memory peak=25165824 left=0
+357914 GXM finished frames=2164 passes=2390 poolMax=57312 skips=0
+357948 Audio prefetch 797 pages, 0 gaps
+357949 Exit 0
+
+variable-samples
+188 PGST Vita 0.9.31, check
+271 GXM constant storage: 1, projection=64 tint=16
+272 Solid material program available
+272 GXM fenced, pool=1048576, GPU=222 MHz, xbar=166 MHz
+515 Battle lens 960x544, GXM render target, dedicated=1 opaque=1
+597 Actor loop surfaces: 6 private, 2 shared, 10.31 MiB extra
+619 Short effects: 88 cached, 1099808 bytes in 18.16 ms including transitions
+620 Transition audio: 22 compressed starts, 1515784 bytes
+642 Mouth and glass preload: 40 cels, 337933 bytes
+644 Interface preload: 26 cels, 652508 bytes
+744 Content ready, 1442 text entries, 891 sounds, 85 clips
+1610 Scene 62.5 MiB materials, 878 batches, counter 1, 835 ms
+1620 Clip 0 source=540 duration=3030
+1868 Movie preload: 79 surfaces, 41.85 MiB, extra=24, compressed=8 MiB
+2252 Step 19 @ 18.633 phase 0 -> 1, totals 0 0
+65776 Step 331 @ 29.033 phase 1 -> 2, totals 0 0
+73207 Step 354 @ 29.800 phase 2 -> 1, totals 0 0
+80244 Step 376 @ 30.533 phase 1 -> 2, totals 0 0
+91385 Step 409 @ 31.633 phase 2 -> 3, totals 0 0
+106601 Step 456 @ 33.200 phase 3 -> 4, totals 0 0
+166829 Step 634 @ 39.133 phase 4 -> 8, totals 0 0
+195359 Step 719 @ 41.967 phase 8 -> 9, totals 0 0
+223021 Step 802 @ 44.733 phase 9 -> 10, totals 0 0
+243642 Step 863 @ 46.767 phase 10 -> 11, totals 0 0
+289419 Step 999 @ 51.300 phase 11 -> 12, totals 1 5
+318677 Step 1089 @ 54.300 phase 12 -> 13, totals 1 5
+339505 Step 1168 @ 56.933 phase 13 -> 0, totals 1 5
+341862 Step 1205 @ 58.167 phase 0 -> 1, totals 1 5
+403155 Step 1395 @ 64.500 phase 1 -> 2, totals 1 5
+410697 Step 1418 @ 65.267 phase 2 -> 1, totals 1 5
+422777 Step 1454 @ 66.467 phase 1 -> 2, totals 1 5
+433721 Step 1487 @ 67.567 phase 2 -> 3, totals 1 5
+448864 Step 1534 @ 69.133 phase 3 -> 4, totals 1 5
+454828 Step 1551 @ 69.700 phase 4 -> 5, totals 1 5
+465551 Step 1582 @ 70.733 phase 5 -> 7, totals 1 5
+476331 Step 1614 @ 71.800 phase 7 -> 19, totals 1 5
+490820 Step 1658 @ 73.267 phase 19 -> 4, totals 1 5
+496935 Step 1676 @ 73.867 phase 4 -> 5, totals 1 5
+509009 Step 1710 @ 75.000 phase 5 -> 7, totals 1 5
+544858 Step 1819 @ 78.633 phase 7 -> 19, totals 1 5
+559168 Step 1863 @ 80.100 phase 19 -> 8, totals 1 5
+570836 Step 1898 @ 81.267 phase 8 -> 9, totals 1 5
+598247 Step 1981 @ 84.033 phase 9 -> 10, totals 1 5
+614937 Step 2042 @ 86.067 phase 10 -> 11, totals 1 5
+626936 Step 2178 @ 90.600 phase 11 -> 12, totals 2 10
+636663 Step 2268 @ 93.600 phase 12 -> 13, totals 2 10
+642623 Step 2322 @ 95.400 phase 13 -> 0, totals 2 10
+646771 Step 2359 @ 96.633 phase 0 -> 1, totals 2 10
+656258 Step 2443 @ 99.433 phase 1 -> 2, totals 2 10
+659974 Step 2476 @ 100.533 phase 2 -> 3, totals 2 10
+665530 Step 2523 @ 102.100 phase 3 -> 4, totals 2 10
+668322 Step 2548 @ 102.933 phase 4 -> 8, totals 2 10
+672917 Step 2590 @ 104.333 phase 8 -> 9, totals 2 10
+681890 Step 2673 @ 107.100 phase 9 -> 10, totals 2 10
+688122 Step 2734 @ 109.133 phase 10 -> 11, totals 2 10
+699633 Step 2870 @ 113.667 phase 11 -> 12, totals 3 11
+706591 Step 2944 @ 116.133 phase 12 -> 13, totals 3 11
+714908 Step 3023 @ 118.767 phase 13 -> 16, totals 3 11
+715690 Timed comparison: 3030 frames, 44 automatic/input transitions, 0 failures
+715691 Art high 49.2 MiB, misses art=0 text=0 audio=0
+715691 Prepared 44 illustrations, unavailable glyphs 0
+715692 Video frames: 212 prefetched, 0 immediate, 37 from prepared starts
+715692 Movie lighting: 124 prepared, 68 immediate
+715693 Short effects: 153 memory starts
+715693 Transition audio: 0 memory starts
+716180 Resident graphics memory peak=25165824 left=0
+716181 GXM finished frames=3034 passes=3673 poolMax=29304 skips=0
+716229 Audio prefetch 98 pages, 0 gaps
+716229 Exit 0

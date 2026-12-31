@@ -1,0 +1,263 @@
+VPK 889af3b9d9445ea560f662f0ff8d32a5adbe9813dc8b7333d1ff486273ccd238
+Run first
+212 PGST Vita 0.9.28, play
+323 GXM constant storage: 1, projection=64 tint=16
+324 Solid material program available
+325 GXM fenced, pool=1048576, GPU=222 MHz, xbar=166 MHz
+337 First launch language: system 1 -> en
+517 Battle lens 960x544, GXM render target, dedicated=1 opaque=1
+602 Actor loop surfaces: 6 private, 2 shared, 10.31 MiB extra
+623 Short effects: 88 cached, 1099808 bytes in 15.35 ms including transitions
+623 Transition audio: 22 compressed starts, 1515784 bytes
+699 Mouth and glass preload: 40 cels, 337933 bytes
+701 Interface preload: 26 cels, 652508 bytes
+809 Journal: health=0 slot=-1 seq=0
+809 Settings: saved=0 cap=60 swap=1 prompts=1 icons=1 confirm=○ quality=3 language=en
+810 Content ready, 1442 text entries, 891 sounds, 85 clips
+834 Display limit 60 FPS, vsync on
+886 GXM frame=1 screen=0 layer=0 phase=0 lens=0 draws=1 poolMax=0 artKiB=5284 skips=0
+886 Limit 60 fps, quality=3 screen=0
+1862 Movie preload: 79 surfaces, 41.85 MiB, extra=24, compressed=8 MiB
+10862 Perf cap=60 fps=57.87 frames=579 p95_ms=18 max_ms=192.2 late=8 main_ms=1.29 gfx_wait_ms=1.16 flip_wait_ms=14.81 drawMax=10 poolMax=30080 skips=0 screen=1 phase=0 gpuMHz=222 slow_screen=0 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=0.37 slow_gfx_ms=191.82 slow_flip_ms=0.01 quality=3 sceneW=960 sceneH=544 reused=0
+
+VPK 889af3b9d9445ea560f662f0ff8d32a5adbe9813dc8b7333d1ff486273ccd238
+Run repeat
+184 PGST Vita 0.9.28, play
+277 GXM constant storage: 1, projection=64 tint=16
+278 Solid material program available
+279 GXM fenced, pool=1048576, GPU=222 MHz, xbar=166 MHz
+459 Battle lens 960x544, GXM render target, dedicated=1 opaque=1
+536 Actor loop surfaces: 6 private, 2 shared, 10.31 MiB extra
+561 Short effects: 88 cached, 1099808 bytes in 19.60 ms including transitions
+561 Transition audio: 22 compressed starts, 1515784 bytes
+632 Mouth and glass preload: 40 cels, 337933 bytes
+635 Interface preload: 26 cels, 652508 bytes
+737 Journal: health=0 slot=-1 seq=0
+738 Settings: saved=0 cap=60 swap=1 prompts=1 icons=1 confirm=○ quality=3 language=en
+739 Content ready, 1442 text entries, 891 sounds, 85 clips
+764 Display limit 60 FPS, vsync on
+803 GXM frame=1 screen=0 layer=0 phase=0 lens=0 draws=1 poolMax=0 artKiB=5284 skips=0
+804 Limit 60 fps, quality=3 screen=0
+1999 Movie preload: 79 surfaces, 41.85 MiB, extra=24, compressed=8 MiB
+10786 Perf cap=60 fps=58.29 frames=583 p95_ms=18 max_ms=126.6 late=7 main_ms=1.58 gfx_wait_ms=1.05 flip_wait_ms=14.50 drawMax=10 poolMax=30080 skips=0 screen=1 phase=0 gpuMHz=222 slow_screen=0 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=0.59 slow_gfx_ms=125.95 slow_flip_ms=0.00 quality=3 sceneW=960 sceneH=544 reused=0
+20804 Perf cap=60 fps=59.31 frames=594 p95_ms=18 max_ms=89.8 late=4 main_ms=0.53 gfx_wait_ms=1.00 flip_wait_ms=15.31 drawMax=6 poolMax=1024 skips=0 screen=1 phase=0 gpuMHz=222 slow_screen=1 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=0.89 slow_gfx_ms=88.86 slow_flip_ms=0.00 quality=3 sceneW=960 sceneH=544 reused=0
+30817 Perf cap=60 fps=59.01 frames=591 p95_ms=18 max_ms=122.1 late=4 main_ms=0.55 gfx_wait_ms=1.15 flip_wait_ms=15.22 drawMax=6 poolMax=1024 skips=0 screen=1 phase=0 gpuMHz=222 slow_screen=1 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=1.11 slow_gfx_ms=120.92 slow_flip_ms=0.01 quality=3 sceneW=960 sceneH=544 reused=0
+40817 Perf cap=60 fps=59.30 frames=593 p95_ms=18 max_ms=82.4 late=3 main_ms=0.54 gfx_wait_ms=0.94 flip_wait_ms=15.37 drawMax=6 poolMax=1024 skips=0 screen=1 phase=0 gpuMHz=222 slow_screen=1 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=1.03 slow_gfx_ms=81.38 slow_flip_ms=0.01 quality=3 sceneW=960 sceneH=544 reused=0
+50833 Perf cap=60 fps=59.41 frames=595 p95_ms=18 max_ms=74.8 late=4 main_ms=0.53 gfx_wait_ms=0.98 flip_wait_ms=15.31 drawMax=38 poolMax=11168 skips=0 screen=2 phase=0 gpuMHz=222 slow_screen=1 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=0.96 slow_gfx_ms=73.86 slow_flip_ms=0.01 quality=3 sceneW=960 sceneH=544 reused=0
+60849 Perf cap=60 fps=59.40 frames=595 p95_ms=18 max_ms=84.4 late=4 main_ms=0.54 gfx_wait_ms=0.91 flip_wait_ms=15.36 drawMax=38 poolMax=11168 skips=0 screen=2 phase=0 gpuMHz=222 slow_screen=2 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=0.51 slow_gfx_ms=83.90 slow_flip_ms=0.01 quality=3 sceneW=960 sceneH=544 reused=0
+
+VPK 889af3b9d9445ea560f662f0ff8d32a5adbe9813dc8b7333d1ff486273ccd238
+Run rdpool1
+229 PGST Vita 0.9.28, play
+330 GXM constant storage: 1, projection=64 tint=16
+331 Solid material program available
+332 GXM fenced, pool=1048576, GPU=222 MHz, xbar=166 MHz
+528 Battle lens 960x544, GXM render target, dedicated=1 opaque=1
+610 Actor loop surfaces: 6 private, 2 shared, 10.31 MiB extra
+696 Short effects: 88 cached, 1099808 bytes in 77.97 ms including transitions
+697 Transition audio: 22 compressed starts, 1515784 bytes
+777 Mouth and glass preload: 40 cels, 337933 bytes
+789 Interface preload: 26 cels, 652508 bytes
+916 Journal: health=0 slot=-1 seq=0
+917 Settings: saved=0 cap=60 swap=1 prompts=1 icons=1 confirm=○ quality=3 language=en
+919 Content ready, 1442 text entries, 891 sounds, 85 clips
+947 Display limit 60 FPS, vsync on
+971 GXM frame=1 screen=0 layer=0 phase=0 lens=0 draws=1 poolMax=0 artKiB=5284 skips=0
+972 Limit 60 fps, quality=3 screen=0
+1972 Movie preload: 79 surfaces, 41.85 MiB, extra=24, compressed=8 MiB
+10980 Perf cap=60 fps=57.66 frames=577 p95_ms=18 max_ms=264.1 late=7 main_ms=1.11 gfx_wait_ms=1.46 flip_wait_ms=14.75 drawMax=10 poolMax=30080 skips=0 screen=1 phase=0 gpuMHz=222 slow_screen=0 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=0.77 slow_gfx_ms=263.29 slow_flip_ms=0.00 quality=3 sceneW=960 sceneH=544 reused=0
+20992 Perf cap=60 fps=59.60 frames=597 p95_ms=18 max_ms=62.2 late=3 main_ms=0.57 gfx_wait_ms=0.90 flip_wait_ms=15.28 drawMax=6 poolMax=1024 skips=0 screen=1 phase=0 gpuMHz=222 slow_screen=1 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=0.92 slow_gfx_ms=61.27 slow_flip_ms=0.01 quality=3 sceneW=960 sceneH=544 reused=0
+31007 Perf cap=60 fps=59.10 frames=592 p95_ms=18 max_ms=99.4 late=3 main_ms=0.59 gfx_wait_ms=1.01 flip_wait_ms=15.30 drawMax=6 poolMax=1024 skips=0 screen=1 phase=0 gpuMHz=222 slow_screen=1 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=0.21 slow_gfx_ms=99.15 slow_flip_ms=0.01 quality=3 sceneW=960 sceneH=544 reused=0
+41023 Perf cap=60 fps=59.51 frames=596 p95_ms=18 max_ms=80.0 late=4 main_ms=0.55 gfx_wait_ms=0.98 flip_wait_ms=15.26 drawMax=6 poolMax=1024 skips=0 screen=1 phase=0 gpuMHz=222 slow_screen=1 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=0.17 slow_gfx_ms=79.83 slow_flip_ms=0.01 quality=3 sceneW=960 sceneH=544 reused=0
+51023 Perf cap=60 fps=59.60 frames=596 p95_ms=18 max_ms=64.1 late=2 main_ms=0.54 gfx_wait_ms=0.82 flip_wait_ms=15.40 drawMax=38 poolMax=11168 skips=0 screen=2 phase=0 gpuMHz=222 slow_screen=2 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=0.21 slow_gfx_ms=63.91 slow_flip_ms=0.01 quality=3 sceneW=960 sceneH=544 reused=0
+61039 Perf cap=60 fps=59.60 frames=597 p95_ms=18 max_ms=64.7 late=3 main_ms=0.51 gfx_wait_ms=0.78 flip_wait_ms=15.48 drawMax=38 poolMax=11168 skips=0 screen=2 phase=0 gpuMHz=222 slow_screen=2 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=0.40 slow_gfx_ms=64.27 slow_flip_ms=0.01 quality=3 sceneW=960 sceneH=544 reused=0
+
+VPK 889af3b9d9445ea560f662f0ff8d32a5adbe9813dc8b7333d1ff486273ccd238
+Run rdpool2
+198 PGST Vita 0.9.28, play
+292 GXM constant storage: 1, projection=64 tint=16
+293 Solid material program available
+293 GXM fenced, pool=1048576, GPU=222 MHz, xbar=166 MHz
+484 Battle lens 960x544, GXM render target, dedicated=1 opaque=1
+564 Actor loop surfaces: 6 private, 2 shared, 10.31 MiB extra
+586 Short effects: 88 cached, 1099808 bytes in 16.96 ms including transitions
+586 Transition audio: 22 compressed starts, 1515784 bytes
+645 Mouth and glass preload: 40 cels, 337933 bytes
+647 Interface preload: 26 cels, 652508 bytes
+747 Journal: health=0 slot=-1 seq=0
+748 Settings: saved=0 cap=60 swap=1 prompts=1 icons=1 confirm=○ quality=3 language=en
+749 Content ready, 1442 text entries, 891 sounds, 85 clips
+772 Display limit 60 FPS, vsync on
+797 GXM frame=1 screen=0 layer=0 phase=0 lens=0 draws=1 poolMax=0 artKiB=5284 skips=0
+798 Limit 60 fps, quality=3 screen=0
+1827 Movie preload: 79 surfaces, 41.85 MiB, extra=24, compressed=8 MiB
+10810 Perf cap=60 fps=58.72 frames=588 p95_ms=18 max_ms=110.5 late=6 main_ms=1.37 gfx_wait_ms=0.92 flip_wait_ms=14.72 drawMax=10 poolMax=30080 skips=0 screen=1 phase=0 gpuMHz=222 slow_screen=0 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=110.12 slow_gfx_ms=0.38 slow_flip_ms=0.00 quality=3 sceneW=960 sceneH=544 reused=0
+20807 Perf cap=60 fps=59.50 frames=595 p95_ms=18 max_ms=70.5 late=3 main_ms=0.52 gfx_wait_ms=0.97 flip_wait_ms=15.30 drawMax=6 poolMax=1024 skips=0 screen=1 phase=0 gpuMHz=222 slow_screen=1 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=0.16 slow_gfx_ms=70.29 slow_flip_ms=0.01 quality=3 sceneW=960 sceneH=544 reused=0
+30825 Perf cap=60 fps=59.31 frames=594 p95_ms=18 max_ms=97.8 late=3 main_ms=0.53 gfx_wait_ms=1.01 flip_wait_ms=15.31 drawMax=6 poolMax=1024 skips=0 screen=1 phase=0 gpuMHz=222 slow_screen=1 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=0.20 slow_gfx_ms=97.61 slow_flip_ms=0.01 quality=3 sceneW=960 sceneH=544 reused=0
+40839 Perf cap=60 fps=59.20 frames=593 p95_ms=18 max_ms=74.3 late=4 main_ms=0.56 gfx_wait_ms=1.07 flip_wait_ms=15.24 drawMax=6 poolMax=1024 skips=0 screen=1 phase=0 gpuMHz=222 slow_screen=1 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=0.14 slow_gfx_ms=74.17 slow_flip_ms=0.00 quality=3 sceneW=960 sceneH=544 reused=0
+50854 Perf cap=60 fps=59.30 frames=594 p95_ms=18 max_ms=81.0 late=3 main_ms=0.54 gfx_wait_ms=0.93 flip_wait_ms=15.39 drawMax=38 poolMax=11168 skips=0 screen=2 phase=0 gpuMHz=222 slow_screen=2 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=0.75 slow_gfx_ms=80.23 slow_flip_ms=0.01 quality=3 sceneW=960 sceneH=544 reused=0
+60871 Perf cap=60 fps=59.30 frames=594 p95_ms=18 max_ms=79.3 late=3 main_ms=0.61 gfx_wait_ms=0.93 flip_wait_ms=15.30 drawMax=38 poolMax=11168 skips=0 screen=2 phase=0 gpuMHz=222 slow_screen=2 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=0.37 slow_gfx_ms=78.88 slow_flip_ms=0.01 quality=3 sceneW=960 sceneH=544 reused=0
+70888 Perf cap=60 fps=59.51 frames=596 p95_ms=18 max_ms=69.2 late=3 main_ms=0.54 gfx_wait_ms=0.82 flip_wait_ms=15.43 drawMax=38 poolMax=11168 skips=0 screen=2 phase=0 gpuMHz=222 slow_screen=2 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=0.39 slow_gfx_ms=68.76 slow_flip_ms=0.01 quality=3 sceneW=960 sceneH=544 reused=0
+
+VPK 889af3b9d9445ea560f662f0ff8d32a5adbe9813dc8b7333d1ff486273ccd238
+Run rdpool3
+214 PGST Vita 0.9.28, play
+314 GXM constant storage: 1, projection=64 tint=16
+522 Solid material program available
+522 GXM fenced, pool=1048576, GPU=222 MHz, xbar=166 MHz
+692 Battle lens 960x544, GXM render target, dedicated=1 opaque=1
+767 Actor loop surfaces: 6 private, 2 shared, 10.31 MiB extra
+786 Short effects: 88 cached, 1099808 bytes in 15.03 ms including transitions
+786 Transition audio: 22 compressed starts, 1515784 bytes
+842 Mouth and glass preload: 40 cels, 337933 bytes
+844 Interface preload: 26 cels, 652508 bytes
+1020 Journal: health=0 slot=-1 seq=0
+1020 Settings: saved=0 cap=60 swap=1 prompts=1 icons=1 confirm=○ quality=3 language=en
+1021 Content ready, 1442 text entries, 891 sounds, 85 clips
+1054 Display limit 60 FPS, vsync on
+1078 GXM frame=1 screen=0 layer=0 phase=0 lens=0 draws=1 poolMax=0 artKiB=5284 skips=0
+1078 Limit 60 fps, quality=3 screen=0
+2143 Movie preload: 79 surfaces, 41.85 MiB, extra=24, compressed=8 MiB
+11081 Perf cap=60 fps=58.48 frames=585 p95_ms=18 max_ms=102.9 late=7 main_ms=1.44 gfx_wait_ms=0.86 flip_wait_ms=14.78 drawMax=10 poolMax=30080 skips=0 screen=1 phase=0 gpuMHz=222 slow_screen=0 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=0.73 slow_gfx_ms=102.17 slow_flip_ms=0.01 quality=3 sceneW=960 sceneH=544 reused=0
+21100 Perf cap=60 fps=59.10 frames=592 p95_ms=18 max_ms=108.8 late=3 main_ms=0.57 gfx_wait_ms=1.01 flip_wait_ms=15.32 drawMax=6 poolMax=1024 skips=0 screen=1 phase=0 gpuMHz=222 slow_screen=1 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=0.16 slow_gfx_ms=108.56 slow_flip_ms=0.01 quality=3 sceneW=960 sceneH=544 reused=0
+31111 Perf cap=60 fps=59.21 frames=593 p95_ms=18 max_ms=97.9 late=4 main_ms=0.58 gfx_wait_ms=1.11 flip_wait_ms=15.18 drawMax=6 poolMax=1024 skips=0 screen=1 phase=0 gpuMHz=222 slow_screen=1 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=0.14 slow_gfx_ms=97.71 slow_flip_ms=0.01 quality=3 sceneW=960 sceneH=544 reused=0
+41112 Perf cap=60 fps=59.50 frames=595 p95_ms=18 max_ms=70.6 late=3 main_ms=0.54 gfx_wait_ms=0.95 flip_wait_ms=15.30 drawMax=6 poolMax=1024 skips=0 screen=1 phase=0 gpuMHz=222 slow_screen=1 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=0.92 slow_gfx_ms=69.70 slow_flip_ms=0.01 quality=3 sceneW=960 sceneH=544 reused=0
+51129 Perf cap=60 fps=59.30 frames=594 p95_ms=18 max_ms=94.5 late=2 main_ms=0.54 gfx_wait_ms=0.91 flip_wait_ms=15.40 drawMax=38 poolMax=11168 skips=0 screen=2 phase=0 gpuMHz=222 slow_screen=2 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=0.30 slow_gfx_ms=94.13 slow_flip_ms=0.01 quality=3 sceneW=960 sceneH=544 reused=0
+61144 Perf cap=60 fps=59.31 frames=594 p95_ms=18 max_ms=74.7 late=3 main_ms=0.57 gfx_wait_ms=0.89 flip_wait_ms=15.39 drawMax=38 poolMax=11168 skips=0 screen=2 phase=0 gpuMHz=222 slow_screen=2 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=0.74 slow_gfx_ms=73.95 slow_flip_ms=0.01 quality=3 sceneW=960 sceneH=544 reused=0
+
+VPK 889af3b9d9445ea560f662f0ff8d32a5adbe9813dc8b7333d1ff486273ccd238
+Run rdpool4
+250 PGST Vita 0.9.28, play
+379 GXM constant storage: 1, projection=64 tint=16
+380 Solid material program available
+380 GXM fenced, pool=1048576, GPU=222 MHz, xbar=166 MHz
+582 Battle lens 960x544, GXM render target, dedicated=1 opaque=1
+672 Actor loop surfaces: 6 private, 2 shared, 10.31 MiB extra
+703 Short effects: 88 cached, 1099808 bytes in 24.46 ms including transitions
+703 Transition audio: 22 compressed starts, 1515784 bytes
+792 Mouth and glass preload: 40 cels, 337933 bytes
+794 Interface preload: 26 cels, 652508 bytes
+901 Journal: health=0 slot=-1 seq=0
+902 Settings: saved=0 cap=60 swap=1 prompts=1 icons=1 confirm=○ quality=3 language=en
+904 Content ready, 1442 text entries, 891 sounds, 85 clips
+929 Display limit 60 FPS, vsync on
+949 GXM frame=1 screen=0 layer=0 phase=0 lens=0 draws=1 poolMax=0 artKiB=5284 skips=0
+950 Limit 60 fps, quality=3 screen=0
+2133 Movie preload: 79 surfaces, 41.85 MiB, extra=24, compressed=8 MiB
+10952 Perf cap=60 fps=59.00 frames=590 p95_ms=18 max_ms=77.5 late=5 main_ms=1.33 gfx_wait_ms=0.92 flip_wait_ms=14.67 drawMax=10 poolMax=30080 skips=0 screen=1 phase=0 gpuMHz=222 slow_screen=0 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=0.73 slow_gfx_ms=76.71 slow_flip_ms=0.01 quality=3 sceneW=960 sceneH=544 reused=0
+20949 Perf cap=60 fps=59.40 frames=594 p95_ms=18 max_ms=87.1 late=2 main_ms=0.57 gfx_wait_ms=0.95 flip_wait_ms=15.30 drawMax=6 poolMax=1024 skips=0 screen=1 phase=0 gpuMHz=222 slow_screen=1 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=0.20 slow_gfx_ms=86.86 slow_flip_ms=0.01 quality=3 sceneW=960 sceneH=544 reused=0
+30964 Perf cap=60 fps=59.50 frames=596 p95_ms=18 max_ms=73.1 late=4 main_ms=0.52 gfx_wait_ms=0.95 flip_wait_ms=15.32 drawMax=6 poolMax=1024 skips=0 screen=1 phase=0 gpuMHz=222 slow_screen=1 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=0.90 slow_gfx_ms=72.16 slow_flip_ms=0.01 quality=3 sceneW=960 sceneH=544 reused=0
+40980 Perf cap=60 fps=59.30 frames=594 p95_ms=18 max_ms=75.9 late=3 main_ms=0.56 gfx_wait_ms=1.05 flip_wait_ms=15.24 drawMax=6 poolMax=1024 skips=0 screen=1 phase=0 gpuMHz=222 slow_screen=1 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=0.14 slow_gfx_ms=75.72 slow_flip_ms=0.01 quality=3 sceneW=960 sceneH=544 reused=0
+50997 Perf cap=60 fps=59.11 frames=592 p95_ms=18 max_ms=92.3 late=4 main_ms=0.68 gfx_wait_ms=1.05 flip_wait_ms=15.18 drawMax=38 poolMax=11168 skips=0 screen=2 phase=0 gpuMHz=222 slow_screen=1 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=0.18 slow_gfx_ms=92.07 slow_flip_ms=0.01 quality=3 sceneW=960 sceneH=544 reused=0
+61017 Perf cap=60 fps=59.10 frames=592 p95_ms=18 max_ms=97.3 late=4 main_ms=0.66 gfx_wait_ms=1.14 flip_wait_ms=15.11 drawMax=38 poolMax=11168 skips=0 screen=2 phase=0 gpuMHz=222 slow_screen=2 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=0.73 slow_gfx_ms=96.55 slow_flip_ms=0.01 quality=3 sceneW=960 sceneH=544 reused=0
+
+VPK 889af3b9d9445ea560f662f0ff8d32a5adbe9813dc8b7333d1ff486273ccd238
+Run rdpoolja
+205 PGST Vita 0.9.28, play
+283 GXM constant storage: 1, projection=64 tint=16
+284 Solid material program available
+284 GXM fenced, pool=1048576, GPU=222 MHz, xbar=166 MHz
+294 First launch language: system 0 -> ja
+513 Battle lens 960x544, GXM render target, dedicated=1 opaque=1
+597 Actor loop surfaces: 6 private, 2 shared, 10.31 MiB extra
+626 Short effects: 88 cached, 1099808 bytes in 20.25 ms including transitions
+626 Transition audio: 22 compressed starts, 1515784 bytes
+695 Mouth and glass preload: 40 cels, 337933 bytes
+697 Interface preload: 26 cels, 652508 bytes
+802 Journal: health=0 slot=-1 seq=0
+803 Settings: saved=0 cap=60 swap=1 prompts=1 icons=1 confirm=○ quality=3 language=ja
+804 Content ready, 1442 text entries, 891 sounds, 85 clips
+829 Display limit 60 FPS, vsync on
+852 GXM frame=1 screen=0 layer=0 phase=0 lens=0 draws=1 poolMax=0 artKiB=5145 skips=0
+852 Limit 60 fps, quality=3 screen=0
+1876 Movie preload: 79 surfaces, 41.85 MiB, extra=24, compressed=8 MiB
+10849 Perf cap=60 fps=59.20 frames=592 p95_ms=19 max_ms=71.6 late=6 main_ms=1.28 gfx_wait_ms=0.79 flip_wait_ms=14.80 drawMax=9 poolMax=9800 skips=0 screen=1 phase=0 gpuMHz=222 slow_screen=0 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=1.26 slow_gfx_ms=70.37 slow_flip_ms=0.00 quality=3 sceneW=960 sceneH=544 reused=0
+20863 Perf cap=60 fps=59.41 frames=595 p95_ms=18 max_ms=75.7 late=4 main_ms=0.55 gfx_wait_ms=1.07 flip_wait_ms=15.20 drawMax=6 poolMax=1024 skips=0 screen=1 phase=0 gpuMHz=222 slow_screen=1 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=0.91 slow_gfx_ms=74.78 slow_flip_ms=0.01 quality=3 sceneW=960 sceneH=544 reused=0
+30880 Perf cap=60 fps=59.21 frames=593 p95_ms=18 max_ms=99.3 late=5 main_ms=0.59 gfx_wait_ms=1.16 flip_wait_ms=15.13 drawMax=6 poolMax=1024 skips=0 screen=1 phase=0 gpuMHz=222 slow_screen=1 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=1.03 slow_gfx_ms=98.27 slow_flip_ms=0.01 quality=3 sceneW=960 sceneH=544 reused=0
+40880 Perf cap=60 fps=59.59 frames=596 p95_ms=19 max_ms=61.7 late=4 main_ms=0.56 gfx_wait_ms=0.92 flip_wait_ms=15.28 drawMax=6 poolMax=1024 skips=0 screen=1 phase=0 gpuMHz=222 slow_screen=1 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=1.04 slow_gfx_ms=60.69 slow_flip_ms=0.01 quality=3 sceneW=960 sceneH=544 reused=0
+50898 Perf cap=60 fps=59.31 frames=594 p95_ms=18 max_ms=66.8 late=4 main_ms=0.53 gfx_wait_ms=0.96 flip_wait_ms=15.36 drawMax=38 poolMax=6608 skips=0 screen=2 phase=0 gpuMHz=222 slow_screen=1 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=0.13 slow_gfx_ms=66.66 slow_flip_ms=0.01 quality=3 sceneW=960 sceneH=544 reused=0
+60915 Perf cap=60 fps=59.41 frames=595 p95_ms=18 max_ms=75.8 late=4 main_ms=0.57 gfx_wait_ms=0.88 flip_wait_ms=15.37 drawMax=38 poolMax=6608 skips=0 screen=2 phase=0 gpuMHz=222 slow_screen=2 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=1.07 slow_gfx_ms=74.70 slow_flip_ms=0.01 quality=3 sceneW=960 sceneH=544 reused=0
+70928 Perf cap=60 fps=59.50 frames=596 p95_ms=18 max_ms=57.6 late=3 main_ms=0.54 gfx_wait_ms=0.76 flip_wait_ms=15.49 drawMax=38 poolMax=6608 skips=0 screen=2 phase=0 gpuMHz=222 slow_screen=2 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=0.78 slow_gfx_ms=56.84 slow_flip_ms=0.01 quality=3 sceneW=960 sceneH=544 reused=0
+
+VPK 889af3b9d9445ea560f662f0ff8d32a5adbe9813dc8b7333d1ff486273ccd238
+Run rdpoolhans
+191 PGST Vita 0.9.28, play
+269 GXM constant storage: 1, projection=64 tint=16
+270 Solid material program available
+270 GXM fenced, pool=1048576, GPU=222 MHz, xbar=166 MHz
+281 First launch language: system 11 -> zh-hans
+535 Battle lens 960x544, GXM render target, dedicated=1 opaque=1
+612 Actor loop surfaces: 6 private, 2 shared, 10.31 MiB extra
+648 Short effects: 88 cached, 1099808 bytes in 31.12 ms including transitions
+649 Transition audio: 22 compressed starts, 1515784 bytes
+708 Mouth and glass preload: 40 cels, 337933 bytes
+711 Interface preload: 26 cels, 652508 bytes
+813 Journal: health=0 slot=-1 seq=0
+813 Settings: saved=0 cap=60 swap=1 prompts=1 icons=1 confirm=○ quality=3 language=zh-hans
+815 Content ready, 1442 text entries, 891 sounds, 85 clips
+838 Display limit 60 FPS, vsync on
+863 GXM frame=1 screen=0 layer=0 phase=0 lens=0 draws=1 poolMax=0 artKiB=5405 skips=0
+863 Limit 60 fps, quality=3 screen=0
+1933 Movie preload: 79 surfaces, 41.85 MiB, extra=24, compressed=8 MiB
+10864 Perf cap=60 fps=59.29 frames=593 p95_ms=18 max_ms=79.7 late=6 main_ms=1.19 gfx_wait_ms=0.78 flip_wait_ms=14.87 drawMax=8 poolMax=6680 skips=0 screen=1 phase=0 gpuMHz=222 slow_screen=0 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=0.41 slow_gfx_ms=79.25 slow_flip_ms=0.01 quality=3 sceneW=960 sceneH=544 reused=0
+20875 Perf cap=60 fps=59.50 frames=596 p95_ms=18 max_ms=75.6 late=3 main_ms=0.52 gfx_wait_ms=0.93 flip_wait_ms=15.33 drawMax=6 poolMax=1024 skips=0 screen=1 phase=0 gpuMHz=222 slow_screen=1 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=1.60 slow_gfx_ms=73.99 slow_flip_ms=0.01 quality=3 sceneW=960 sceneH=544 reused=0
+30891 Perf cap=60 fps=59.31 frames=594 p95_ms=18 max_ms=71.8 late=3 main_ms=0.53 gfx_wait_ms=0.94 flip_wait_ms=15.38 drawMax=6 poolMax=1024 skips=0 screen=1 phase=0 gpuMHz=222 slow_screen=1 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=0.13 slow_gfx_ms=71.63 slow_flip_ms=0.01 quality=3 sceneW=960 sceneH=544 reused=0
+40890 Perf cap=60 fps=59.40 frames=594 p95_ms=18 max_ms=63.6 late=4 main_ms=0.53 gfx_wait_ms=0.96 flip_wait_ms=15.34 drawMax=6 poolMax=1024 skips=0 screen=1 phase=0 gpuMHz=222 slow_screen=1 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=0.13 slow_gfx_ms=63.44 slow_flip_ms=0.01 quality=3 sceneW=960 sceneH=544 reused=0
+50890 Perf cap=60 fps=58.90 frames=589 p95_ms=18 max_ms=126.2 late=3 main_ms=0.54 gfx_wait_ms=1.06 flip_wait_ms=15.36 drawMax=38 poolMax=3608 skips=0 screen=2 phase=0 gpuMHz=222 slow_screen=2 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=0.27 slow_gfx_ms=125.93 slow_flip_ms=0.01 quality=3 sceneW=960 sceneH=544 reused=0
+60907 Perf cap=60 fps=59.31 frames=594 p95_ms=18 max_ms=97.0 late=2 main_ms=0.52 gfx_wait_ms=0.90 flip_wait_ms=15.42 drawMax=38 poolMax=2288 skips=0 screen=2 phase=0 gpuMHz=222 slow_screen=2 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=0.37 slow_gfx_ms=96.59 slow_flip_ms=0.01 quality=3 sceneW=960 sceneH=544 reused=0
+70906 Perf cap=60 fps=59.30 frames=593 p95_ms=18 max_ms=85.6 late=4 main_ms=0.55 gfx_wait_ms=0.90 flip_wait_ms=15.40 drawMax=38 poolMax=2288 skips=0 screen=2 phase=0 gpuMHz=222 slow_screen=2 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=0.50 slow_gfx_ms=85.03 slow_flip_ms=0.01 quality=3 sceneW=960 sceneH=544 reused=0
+
+VPK 889af3b9d9445ea560f662f0ff8d32a5adbe9813dc8b7333d1ff486273ccd238
+Run rdpoolhant
+192 PGST Vita 0.9.28, play
+265 GXM constant storage: 1, projection=64 tint=16
+267 Solid material program available
+267 GXM fenced, pool=1048576, GPU=222 MHz, xbar=166 MHz
+278 First launch language: system 10 -> zh-hant
+570 Battle lens 960x544, GXM render target, dedicated=1 opaque=1
+645 Actor loop surfaces: 6 private, 2 shared, 10.31 MiB extra
+664 Short effects: 88 cached, 1099808 bytes in 15.03 ms including transitions
+664 Transition audio: 22 compressed starts, 1515784 bytes
+719 Mouth and glass preload: 40 cels, 337933 bytes
+721 Interface preload: 26 cels, 652508 bytes
+819 Journal: health=0 slot=-1 seq=0
+820 Settings: saved=0 cap=60 swap=1 prompts=1 icons=1 confirm=○ quality=3 language=zh-hant
+821 Content ready, 1442 text entries, 891 sounds, 85 clips
+870 Display limit 60 FPS, vsync on
+889 GXM frame=1 screen=0 layer=0 phase=0 lens=0 draws=1 poolMax=0 artKiB=5405 skips=0
+890 Limit 60 fps, quality=3 screen=0
+1896 Movie preload: 79 surfaces, 41.85 MiB, extra=24, compressed=8 MiB
+10907 Perf cap=60 fps=59.20 frames=593 p95_ms=18 max_ms=85.7 late=4 main_ms=1.27 gfx_wait_ms=0.63 flip_wait_ms=14.97 drawMax=8 poolMax=3800 skips=0 screen=1 phase=0 gpuMHz=222 slow_screen=0 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=85.27 slow_gfx_ms=0.43 slow_flip_ms=0.00 quality=3 sceneW=960 sceneH=544 reused=0
+20924 Perf cap=60 fps=59.51 frames=596 p95_ms=18 max_ms=65.6 late=3 main_ms=0.54 gfx_wait_ms=0.88 flip_wait_ms=15.37 drawMax=6 poolMax=1024 skips=0 screen=1 phase=0 gpuMHz=222 slow_screen=1 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=0.15 slow_gfx_ms=65.38 slow_flip_ms=0.01 quality=3 sceneW=960 sceneH=544 reused=0
+30921 Perf cap=60 fps=59.60 frames=596 p95_ms=18 max_ms=53.5 late=4 main_ms=0.51 gfx_wait_ms=0.88 flip_wait_ms=15.37 drawMax=6 poolMax=1024 skips=0 screen=1 phase=0 gpuMHz=222 slow_screen=1 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=0.14 slow_gfx_ms=53.38 slow_flip_ms=0.01 quality=3 sceneW=960 sceneH=544 reused=0
+40937 Perf cap=60 fps=59.51 frames=596 p95_ms=18 max_ms=70.1 late=2 main_ms=0.54 gfx_wait_ms=0.89 flip_wait_ms=15.36 drawMax=6 poolMax=1024 skips=0 screen=1 phase=0 gpuMHz=222 slow_screen=1 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=0.93 slow_gfx_ms=69.20 slow_flip_ms=0.01 quality=3 sceneW=960 sceneH=544 reused=0
+50952 Perf cap=60 fps=59.50 frames=596 p95_ms=18 max_ms=60.8 late=3 main_ms=0.55 gfx_wait_ms=0.87 flip_wait_ms=15.36 drawMax=38 poolMax=2288 skips=0 screen=2 phase=0 gpuMHz=222 slow_screen=1 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=1.07 slow_gfx_ms=59.73 slow_flip_ms=0.01 quality=3 sceneW=960 sceneH=544 reused=0
+60969 Perf cap=60 fps=59.30 frames=594 p95_ms=18 max_ms=88.2 late=2 main_ms=0.56 gfx_wait_ms=0.92 flip_wait_ms=15.37 drawMax=38 poolMax=1808 skips=0 screen=2 phase=0 gpuMHz=222 slow_screen=2 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=0.36 slow_gfx_ms=87.77 slow_flip_ms=0.01 quality=3 sceneW=960 sceneH=544 reused=0
+70985 Perf cap=60 fps=57.20 frames=573 p95_ms=18 max_ms=390.3 late=3 main_ms=0.54 gfx_wait_ms=1.49 flip_wait_ms=15.44 drawMax=38 poolMax=1808 skips=0 screen=2 phase=0 gpuMHz=222 slow_screen=2 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=0.36 slow_gfx_ms=389.88 slow_flip_ms=0.01 quality=3 sceneW=960 sceneH=544 reused=0
+
+VPK 889af3b9d9445ea560f662f0ff8d32a5adbe9813dc8b7333d1ff486273ccd238
+Run rdpoolen
+194 PGST Vita 0.9.28, play
+292 GXM constant storage: 1, projection=64 tint=16
+294 Solid material program available
+294 GXM fenced, pool=1048576, GPU=222 MHz, xbar=166 MHz
+481 Battle lens 960x544, GXM render target, dedicated=1 opaque=1
+561 Actor loop surfaces: 6 private, 2 shared, 10.31 MiB extra
+582 Short effects: 88 cached, 1099808 bytes in 16.67 ms including transitions
+583 Transition audio: 22 compressed starts, 1515784 bytes
+639 Mouth and glass preload: 40 cels, 337933 bytes
+642 Interface preload: 26 cels, 652508 bytes
+740 Journal: health=0 slot=-1 seq=0
+741 Settings: saved=0 cap=60 swap=1 prompts=1 icons=1 confirm=○ quality=3 language=en
+742 Content ready, 1442 text entries, 891 sounds, 85 clips
+771 Display limit 60 FPS, vsync on
+796 GXM frame=1 screen=0 layer=0 phase=0 lens=0 draws=1 poolMax=0 artKiB=5284 skips=0
+796 Limit 60 fps, quality=3 screen=0
+1881 Movie preload: 79 surfaces, 41.85 MiB, extra=24, compressed=8 MiB
+10796 Perf cap=60 fps=58.79 frames=588 p95_ms=18 max_ms=94.5 late=6 main_ms=1.29 gfx_wait_ms=0.96 flip_wait_ms=14.74 drawMax=10 poolMax=30080 skips=0 screen=1 phase=0 gpuMHz=222 slow_screen=0 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=1.11 slow_gfx_ms=93.36 slow_flip_ms=0.00 quality=3 sceneW=960 sceneH=544 reused=0
+20808 Perf cap=60 fps=59.01 frames=591 p95_ms=18 max_ms=98.9 late=6 main_ms=0.55 gfx_wait_ms=1.28 flip_wait_ms=15.10 drawMax=6 poolMax=1024 skips=0 screen=1 phase=0 gpuMHz=222 slow_screen=1 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=1.06 slow_gfx_ms=97.80 slow_flip_ms=0.00 quality=3 sceneW=960 sceneH=544 reused=0
+30824 Perf cap=60 fps=58.91 frames=590 p95_ms=18 max_ms=90.4 late=5 main_ms=0.55 gfx_wait_ms=1.25 flip_wait_ms=15.16 drawMax=6 poolMax=1024 skips=0 screen=1 phase=0 gpuMHz=222 slow_screen=1 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=0.19 slow_gfx_ms=90.18 slow_flip_ms=0.01 quality=3 sceneW=960 sceneH=544 reused=0
+40823 Perf cap=60 fps=59.50 frames=595 p95_ms=18 max_ms=69.9 late=3 main_ms=0.54 gfx_wait_ms=0.88 flip_wait_ms=15.38 drawMax=6 poolMax=1024 skips=0 screen=1 phase=0 gpuMHz=222 slow_screen=1 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=0.15 slow_gfx_ms=69.75 slow_flip_ms=0.01 quality=3 sceneW=960 sceneH=544 reused=0
+50841 Perf cap=60 fps=59.40 frames=595 p95_ms=18 max_ms=61.6 late=4 main_ms=0.55 gfx_wait_ms=0.88 flip_wait_ms=15.39 drawMax=38 poolMax=11168 skips=0 screen=2 phase=0 gpuMHz=222 slow_screen=1 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=0.17 slow_gfx_ms=61.40 slow_flip_ms=0.01 quality=3 sceneW=960 sceneH=544 reused=0
+60856 Perf cap=60 fps=59.41 frames=595 p95_ms=18 max_ms=77.1 late=2 main_ms=0.56 gfx_wait_ms=0.87 flip_wait_ms=15.38 drawMax=38 poolMax=11168 skips=0 screen=2 phase=0 gpuMHz=222 slow_screen=2 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=0.82 slow_gfx_ms=76.24 slow_flip_ms=0.01 quality=3 sceneW=960 sceneH=544 reused=0
+70873 Perf cap=60 fps=59.30 frames=594 p95_ms=18 max_ms=79.6 late=4 main_ms=0.51 gfx_wait_ms=0.90 flip_wait_ms=15.44 drawMax=38 poolMax=11168 skips=0 screen=2 phase=0 gpuMHz=222 slow_screen=2 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=0.37 slow_gfx_ms=79.24 slow_flip_ms=0.01 quality=3 sceneW=960 sceneH=544 reused=0

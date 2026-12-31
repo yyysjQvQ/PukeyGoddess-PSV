@@ -1,0 +1,55 @@
+Unmodified 0.9.32 release VPK. Intact vs truncated latest main save (249 bytes).
+Base profiles were created with ordinary in-game checkpoints in ARM QA runs.
+The rescue file matches the newest primary before each truncation. No files written back on startup.
+fb5dd15d701abf3613448b5804b7b3f03ebd056026e355ac54d0325e0af4e127  PukeyGoddess-PSV-0.9.32.vpk
+
+campaign 0.9.31 11383 completed updates
+progress-a.dat 11382 e4e835a8294c84c38888cbbab475abd38b3ab605852120c22e32df92e3f5609a
+progress-b.dat 11383 7ffd0e6a37f8d6f06ad9a9cbe127eee635bdc7fa62f2ce1d8e7bdfe64ce1665b
+progress-rescue.dat 11383 7ffd0e6a37f8d6f06ad9a9cbe127eee635bdc7fa62f2ce1d8e7bdfe64ce1665b
+long-campaign
+231 PGST Vita 0.9.32, play
+769 Journal: health=0 slot=1 seq=11383
+770 Settings: saved=1 cap=60 swap=1 prompts=1 icons=1 confirm=○ quality=3 language=en
+772 Content ready, 1442 text entries, 891 sounds, 85 clips
+PASS long-campaign health=0 slot=1 seq=11383 preserved=3
+long-campaign-cut
+105 PGST Vita 0.9.32, play
+409 Journal: health=1 slot=0 seq=11383
+410 Settings: saved=1 cap=60 swap=1 prompts=1 icons=1 confirm=○ quality=3 language=en
+410 Content ready, 1442 text entries, 891 sounds, 85 clips
+PASS long-campaign-cut health=1 slot=0 seq=11383 preserved=3
+
+endurance 0.9.31 73 completed updates
+progress-a.dat 72 7c9712b71e2c5a3c72b9c74580084056421f4e64ea2973d1e088e19986fae161
+progress-b.dat 73 85b18686063ae62ef315b74c308b52b044b09710b0dd846db9c7b62f0458a96a
+progress-rescue.dat 73 85b18686063ae62ef315b74c308b52b044b09710b0dd846db9c7b62f0458a96a
+long-endurance
+174 PGST Vita 0.9.32, play
+712 Journal: health=0 slot=1 seq=73
+714 Settings: saved=1 cap=60 swap=1 prompts=1 icons=1 confirm=○ quality=3 language=en
+714 Content ready, 1442 text entries, 891 sounds, 85 clips
+PASS long-endurance health=0 slot=1 seq=73 preserved=3
+long-endurance-cut
+196 PGST Vita 0.9.32, play
+743 Journal: health=1 slot=0 seq=73
+744 Settings: saved=1 cap=60 swap=1 prompts=1 icons=1 confirm=○ quality=3 language=en
+745 Content ready, 1442 text entries, 891 sounds, 85 clips
+PASS long-endurance-cut health=1 slot=0 seq=73 preserved=3
+
+soak32 0.9.32 51 completed updates
+progress-a.dat 50 3d20c275caef7fa1f4a26b8928eddc43d171eac5636bc521a538f4e6f81ec360
+progress-b.dat 51 c4e0220eb998cf7bcdcb03b04cd311f1c01632a77bdde123b520b76930ab1bc4
+progress-rescue.dat 51 c4e0220eb998cf7bcdcb03b04cd311f1c01632a77bdde123b520b76930ab1bc4
+long-soak32
+221 PGST Vita 0.9.32, play
+811 Journal: health=0 slot=1 seq=51
+811 Settings: saved=1 cap=60 swap=1 prompts=1 icons=1 confirm=○ quality=3 language=en
+812 Content ready, 1442 text entries, 891 sounds, 85 clips
+PASS long-soak32 health=0 slot=1 seq=51 preserved=3
+long-soak32-cut
+199 PGST Vita 0.9.32, play
+781 Journal: health=1 slot=0 seq=51
+783 Settings: saved=1 cap=60 swap=1 prompts=1 icons=1 confirm=○ quality=3 language=en
+786 Content ready, 1442 text entries, 891 sounds, 85 clips
+PASS long-soak32-cut health=1 slot=0 seq=51 preserved=3

@@ -1,0 +1,9 @@
+PGST90001 0.9.36 960x544 60 FPS CPU=444 GPU=222
+Action totals exclude setup. The red row is a subset of the total.
+action frames=8889 time_us=229935266 fps=38.659 p95_ms=35.597 max_ms=1557.459 over25=1151 sync=8889 compact=0
+film frames=6345 time_us=179179022 fps=35.412 p95_ms=45.908 max_ms=931.790 over25=914 sync=6345 compact=0
+target frames=696 time_us=14656722 fps=47.487 p95_ms=31.367 max_ms=588.060 over25=67 sync=696 compact=0
+coin frames=498 time_us=8915872 fps=55.855 p95_ms=30.771 max_ms=78.454 over25=52 sync=498 compact=0
+effect frames=1350 time_us=27183650 fps=49.662 p95_ms=31.013 max_ms=1557.459 over25=118 sync=1350 compact=0
+red_action frames=2963 time_us=72123490 fps=41.082 p95_ms=31.616 max_ms=448.427 over25=420 sync=2963 compact=0
+frames=8889 errors=0 audio_gaps=0

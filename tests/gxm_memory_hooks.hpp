@@ -21,7 +21,7 @@ static_assert(SCE_GXM_MEMORY_ATTRIB_READ==1);
 static Memory memory;
 static unsigned maps,unmaps,peak,drawCount,textured,clears,colours,programs,textures;
 static uint64_t indices;
-static unsigned whiteBindings,blackBindings;
+static unsigned whiteBindings,blackBindings,grainBindings,smokeBindings;
 struct Bound {
  uint32_t base=0,bytes=0,id=0;
  void bind(const void* ptr,unsigned length){
@@ -101,10 +101,14 @@ int __wrap_sceGxmSetFragmentTexture(SceGxmContext* c,unsigned n,const SceGxmText
  const bool dark=format==SCE_GXM_TEXTURE_FORMAT_U8_R000&&w==480&&h==272;
  if(light&&((w==256&&h==256)||(w==480&&h==270)))++whiteBindings;
  if(dark)++blackBindings;
+ const bool grain=format==SCE_GXM_TEXTURE_FORMAT_U8_1RRR&&w==256&&h==256;
+ const bool smoke=format==SCE_GXM_TEXTURE_FORMAT_U8U8_GRRR&&w==480&&h==270;
+ if(grain)++grainBindings;
+ if(smoke)++smokeBindings;
  bool opaqueLens=format==SCE_GXM_TEXTURE_FORMAT_X8U8U8U8_1BGR&&(w==pg::W&&h==pg::H);
- check((light||dark||opaqueLens||format==SCE_GXM_TEXTURE_FORMAT_A8B8G8R8)&&sceGxmTextureGetType(t)==SCE_GXM_TEXTURE_LINEAR,"texture format");
+ check((light||dark||grain||smoke||opaqueLens||format==SCE_GXM_TEXTURE_FORMAT_A8B8G8R8)&&sceGxmTextureGetType(t)==SCE_GXM_TEXTURE_LINEAR,"texture format");
  isScene=opaqueLens;
- texture.bind(sceGxmTextureGetData(t),((w+7u)&~7u)*h*((light||dark)?1u:4u));
+ texture.bind(sceGxmTextureGetData(t),((w+7u)&~7u)*h*((light||dark||grain)?1u:smoke?2u:4u));
  return __real_sceGxmSetFragmentTexture(c,n,t);
 }
 int __wrap_sceGxmDraw(SceGxmContext* c,SceGxmPrimitiveType p,SceGxmIndexFormat fmt,const void* src,unsigned n){
@@ -154,6 +158,8 @@ int __wrap_sceGxmTerminate(){
  pg::log("GPU bindings: vertex_program=%u texture=%u",programs,textures);
  pg::log("Overlay bindings: white=%u black=%u",whiteBindings,blackBindings);
  check(whiteBindings&&blackBindings,"missing overlay formats");
+ pg::log("Atmosphere bindings: grain=%u smoke=%u",grainBindings,smokeBindings);
+ check(grainBindings&&smokeBindings,"missing battle overlays");
  pg::log("GPU memory: maps=%u unmaps=%u live=%u peak=%u draws=%u texture=%u color=%u clear=%u indices=%llu",maps,unmaps,memory.size(),peak,drawCount,textured,colours,clears,(unsigned long long)indices);
  pg::log("Verified full-screen replacements: %u",verifiedFills);
  check(ranges&&order&&maps&&maps==unmaps&&!memory.size()&&drawCount==textured+colours+clears&&textured&&colours&&clears+verifiedFills==ends&&indices,"audit result");

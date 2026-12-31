@@ -1,4 +1,4 @@
-"""Precompute zero-alpha holes in the player's full-screen action films.
+"""Precompute zero-alpha holes in hand actions and character animation.
 Always retain adjacent texels and use a single draw per sample. This runs on
 the packed frames, and never modifies a clip or the artwork bank.
 """
@@ -6,16 +6,16 @@ import struct
 from fill import ROOT,entries,tag,lz,np,alpha_coverage
 
 def main():
- selected={tag(name):name for name in (ROOT/'packaging/movie-names.txt').read_text('utf8').splitlines() if name.startswith('T_PLAYER_')}
+ selected={tag(name):name for name in (ROOT/'packaging/movie-names.txt').read_text('utf8').splitlines() if name.startswith(('T_PLAYER_','T_FAM_'))}
  frames=[];pieces=[];total=saved=unique=0
  for key,data in entries('movie'):
   if key not in selected:continue
   w,h,rate,n,masked=struct.unpack_from('<HHIII',data)
-  assert masked and w<=768 and h<=432
+  assert masked and (w,h) in ((768,432),(960,540))
   rows=sorted({struct.unpack_from('<III4H',data,16+20*i) for i in range(n)})
   start=16+20*n;before=after=0
   for off,jpeg,mask,x,y,width,height in rows:
-   assert mask and x+width<=w and y+height<=h
+   assert mask and x+width<=w and y+height<=h and width<=(608 if w==960 else 768) and height<=540
    p=start+off+jpeg
    a=np.frombuffer(lz.decompress(data[p:p+mask],width*height),'u1').reshape(height,width)
    # Four-pixel tiles fit in a byte. A nonzero alpha keeps its entire
@@ -28,7 +28,7 @@ def main():
    bounds=np.zeros_like(a)
    assert len(strips)<=20
    for l,t,r,b in strips:
-    assert 0<=l<r<=192 and 0<=t<b<=108
+    assert 0<=l<r<=192 and 0<=t<b<=135
     bounds[t*4:b*4,l*4:r*4]+=1
    assert int(bounds.max())==1 and not np.any((a!=0)&(bounds==0))
    after+=int(bounds.sum())

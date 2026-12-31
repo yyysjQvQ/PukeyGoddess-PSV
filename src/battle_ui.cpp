@@ -1,5 +1,6 @@
 #include "game.hpp"
 #include "flipbooks.inc"
+#include "score_pose.hpp"
 #include "table_motion.inc"
 #include "rack_beam.inc"
 #include "item_layout.inc"
@@ -53,7 +54,124 @@ void Game::drawWallet(int before,int after,float age,float dx,float opacity,bool
  p.score.draw(fmt("%+d",after-before),x+choice::coinAmountX,bottom-choice::coinSize*.5f,
               choice::coinSize,alpha(tint,fade),1,112);
 }
-void Game::drawHud(){
+void Game::drawRackHeading(){
+ // Left and right have disjoint text boxes after the counters land.
+ // Keep the title above the ribbon, in the same order as during arrival.
+ auto& h=rackHeading;
+ const int round=run.displayRound();
+ if(h.lang!=device.language||h.level!=run.tier||h.round!=round||
+    h.turn!=d.turn||h.challenge!=bool(run.challenge)||
+    h.rules[0]!=d.rules[0]||h.rules[1]!=d.rules[1]){
+  h.lang=device.language;h.level=run.tier;h.round=round;h.turn=d.turn;
+  h.challenge=bool(run.challenge);
+  h.tier=roundTitle();h.number=fmt("TURN  %d",d.turn);
+  h.ruleLabel=get("SYS_05BTN_ING_060");
+  for(int j=0;j<2;++j){h.rules[j]=d.rules[j];h.ruleName[j]=ruleText(d.rules[j]);}
+ }
+ const int n=!h.rules[0]?0:h.rules[1]?2:1;
+ const int count=n?2:1;
+ Font::Run text[]={{&h.number,807,130,17,188,1,0},{&h.ruleLabel,150,18,15,193,1,0}};
+ Font::Run shadow[2];
+ for(int i=0;i<count;i++){shadow[i]=text[i];shadow[i].centerX+=1;shadow[i].baseline+=1.6f;}
+ p.title.drawRuns(shadow,count,alpha(black,.86f));
+ p.title.drawRuns(text,count,white);
+ const Paint::Stamp ribbon[]={{150,49,249,21},{150,89,249,21}};
+ if(n)p.stamps("pink",ribbon,n,white);
+ p.center("white",810,116,250,18);
+ Font::Run ink[]={{&h.tier,810,109,12,180,1,0},{&h.ruleName[0],148,36,20,153,1,0},
+                  {&h.ruleName[1],148,76,20,153,1,0}};
+ p.title.drawRuns(ink,n+1,black);
+ drawWallet(profile.coins,profile.coins,0,0,1,false);
+ const Paint::Stamp marks[]={{908,116,0,20},{198,205,0,20},{242,48,0,19},{242,88,0,19}};
+ p.stamps("helpIcon",marks,n+2,white);
+}
+bool Game::settleScore(bool shareLiquid){
+ // Only at these stops are the two liquid strips clear of the letters,
+ // labels and icons. All motion, impact, fades and pauses draw in order.
+ if(!p.deferred||layer!=Layer::None||transition>0)return false;
+ int mode=0,bottle=0;
+ if(phase==P::Bottle){
+  if(!d.changes&&opts.animation&&opts.effects&&
+     (pt<.01f+choice::turnEnter||pt<choice::coinDelay+max(choice::coinDuration,choice::coinFade)))return false;
+  if(boardFlip==0.f&&bottleFocus<0)mode=1;
+  else if(boardFlip==1.f&&boardIndex>=0&&boardIndex<3){
+   mode=2;bottle=d.bottles[boardIndex];
+  }else return false;
+ }else if(phase==P::Hand&&camTilt==1.f&&seatTilt()==1.f&&p.handInset)mode=3;
+ else{
+  // Restrict the projected dial to exact, stable endpoints. Never
+  // bake a moving payment, a camera cut, the impact or a reveal.
+  switch(phase){
+  case P::Start:case P::Cheers:case P::Drink:break;
+  case P::Skill:
+   if(closingTarget()||skillFocus()!=1.f)return false;
+   break;
+  case P::Target:
+   if(leavingHand())return false;
+   break;
+  case P::FlipCoin:case P::CoinResult:case P::SkillEffect:
+   if(d.tax)return false;
+   break;
+  case P::Glass:
+   if(intoGlass()!=1.f)return false;
+   break;
+  case P::Reveal:
+   // The lower camera also holds while the chosen cup bounces.
+   // Include the shadows only with a stationary pair of liquid strips.
+   if(!d.breakCup&&shareLiquid&&pickupCamera()==0.f&&pickupBlend()==0.f){
+    mode=4; // lower pickup, distinct from the upper view
+    break;
+   }
+   if(awaitingSmashChoice()||pickupCamera()!=1.f||pickupBlend()!=1.f)return false;
+   break;
+  default:return false;
+  }
+  if(!mode)mode=8+int(phase);
+ }
+ auto& a=p.recording.panel;
+ a.mode=mode;a.flow=shareLiquid;a.look=run.look;a.effects=opts.effects;a.bottle=bottle;
+ a.limitP=d.cap;a.limitF=d.fcap;a.lights=d.drinks;a.ruleA=d.rules[0];a.ruleB=d.rules[1];
+ a.coins=profile.coins;a.tier=run.tier;a.round=run.displayRound();a.turn=d.turn;
+ a.challenge=run.challenge;a.language=int(device.language);
+ // The three number planes and every prompt remain live. Once the rail
+ // is down, its shadows, light cone and fog can share a lamp tick with
+ // the table. Draw any bouncing bottles (and their shadows) live.
+ if(phase==P::Bottle&&shareLiquid&&(d.changes||!opts.animation||pt>=choice::travel)){
+  bool steady=true;
+  for(int i=0;i<3;i++)if(d.bottles[i]<=0||rackLift(i)!=0.f)steady=false;
+  if(steady){
+   for(int i=0;i<3;i++)a.rack[i]=d.bottles[i];
+   a.rackTime=opts.animation?lampClock():-1.f-lampClock();
+  }
+ }
+ // During a stationary film the three unrevealed glasses and the
+ // full-strength shadow can share the completed table. Check the actual
+ // glass cels because their loop is independent of the candle clock.
+ // A picked, labelled or multiplying cup always keeps its live layers.
+ if(shareLiquid&&!landing&&
+    ((phase==P::Skill&&p.art.trickShade.handle)||phase==P::FlipCoin||phase==P::CoinResult)){
+  bool idle=true;
+  for(const auto& cup:d.cups)if(cup.side||cup.known||cup.factor>1)idle=false;
+  if(idle){
+   a.falloff=phase==P::Skill?p.art.trickShade.generation:0;
+   for(int i=0;i<3;++i)a.cups[i]=tag(flips::GLASS_A_TYPEA_LOOP.at(time+i*.125f,true));
+  }
+ }
+ // A separately drawn tube can be partway through a pour while the
+ // numeral is unchanged. Match the rounding used by drawBoard. When
+ // the liquid itself is captured its full level still belongs in the key.
+ a.player=shareLiquid?visualP:float(int(visualP+.5f));
+ a.femme=shareLiquid?visualF:float(int(visualF+.5f));
+ a.body=p.body.atlas.generation;a.title=p.title.atlas.generation;a.score=p.score.atlas.generation;a.price=p.price.atlas.generation;
+ return true;
+}
+void Game::drawHud(BoardPart part){
+ if(part==BoardPart::Liquid&&(phase==P::Bottle||phase==P::Hand)){
+  if(phase==P::Bottle)drawBottleBack(part);
+  else drawBoard(744,47,1.04f,-1,nullptr,0,part);
+  return;
+ }
+ if(phase==P::Start){drawBoard(713,256,.9f,-1,nullptr,0,part);return;}
  if(phase==P::Judge){drawScoreGlass();drawBoard(555,273,1.79f);return;}
  if(phase==P::Rules||phase==P::RulesPick||phase==P::Cutin){
   drawBoard(713,256,.9f);
@@ -64,9 +182,9 @@ void Game::drawHud(){
  }
  if(leavingHand()){drawBoard(744,47,1.04f);return;}
  if(closingTarget()){drawBoard(713,256,.9f);return;}
- if(phase==P::Skill){float k=skillFocus();drawBoard(mix(713,691,k),mix(256,259,k),mix(.9f,.80f,k));return;}
+ if(phase==P::Skill){float k=skillFocus();drawBoard(mix(713,691,k),mix(256,259,k),mix(.9f,.80f,k),-1,nullptr,0,part);return;}
  if(phase==P::SkillEffect||phase==P::Target||phase==P::FlipCoin||phase==P::CoinResult||awaitingSmashChoice()){
-  drawBoard(713,256,.9f);
+  drawBoard(713,256,.9f,-1,nullptr,0,part);
   if(d.tax&&(phase==P::FlipCoin||phase==P::CoinResult||phase==P::SkillEffect||awaitingSmashChoice())){
    // The debit runs from the moment the card takes effect. Keep its
    // clock across the transition from flying shards to the empty slot.
@@ -80,23 +198,31 @@ void Game::drawHud(){
  }
  bool table=onTable(phase)&&phase!=P::Shuffle,close=closeUp(phase);
  float k=camTilt;
- if(phase==P::Bottle||phase==P::BottlePick)drawBottleBack();
+ if(phase==P::Bottle||phase==P::BottlePick)drawBottleBack(part);
  else if(phase==P::Glass||pickupCamera()<1){
   float k=phase==P::Glass?0.f:pickupCamera();
   float approach=intoGlass();
   bool low=phase==P::Glass&&duelLead>0;
-  drawBoard(mix(low?744:713,mix(800,765,k),approach),mix(low?47:256,mix(132,233,k),approach),mix(low?1.04f:.9f,mix(1.28f,1.1f,k),approach));
+  drawBoard(mix(low?744:713,mix(800,765,k),approach),mix(low?47:256,mix(132,233,k),approach),mix(low?1.04f:.9f,mix(1.28f,1.1f,k),approach),-1,nullptr,0,part);
+  // These shadows can cover the tubes. Keep them after the live
+  // liquid, or include everything when the whole dial is stationary.
+  if(part==BoardPart::Panel)return;
   if(opts.effects){
    p.img("shade",659,223,301,-223,alpha(rgb(0,0,0,187),approach*(1-k)));
    p.center("shade",874,162,326,172,alpha(rgb(0,0,0,155),approach*(1-k)),-.5f*Pi);
   }
  }
- else if(phase==P::Reveal||close)drawBoard(765,233,1.1f);
+ else if(phase==P::Reveal||close)drawBoard(765,233,1.1f,-1,nullptr,0,part);
  else if(phase==P::DrawCards&&d.drawn){
   float back=dealExit();
   drawBoard(mix(mix(765,713,back),744,k),mix(mix(233,256,back),47,k),mix(mix(1.1f,.9f,back),1.04f,k));
- }else drawBoard(mix(713,744,k),mix(256,47,k),mix(.9f,1.04f,k));
+ }else drawBoard(mix(713,744,k),mix(256,47,k),mix(.9f,1.04f,k),-1,nullptr,0,part);
  if(phase==P::Skill||phase==P::Target||phase==P::FlipCoin||close||phase==P::Reveal||phase==P::DrawCards||phase==P::Discard)return;
+ const bool rackIntro=phase==P::Bottle&&!d.changes&&opts.animation&&opts.effects;
+ if(phase==P::Bottle&&(!rackIntro||(pt>=.01f+choice::turnEnter&&
+    pt>=choice::coinDelay+max(choice::coinDuration,choice::coinFade)))){
+  drawRackHeading();return;
+ }
  float ox=table?55:0,oy=table?54:0;
  if(d.rules[0]){
   for(int i=0;i<2&&d.rules[i];++i){
@@ -107,7 +233,6 @@ void Game::drawHud(){
    p.pic("helpIcon",ox+242,base+1,19);
   }
  }
- const bool rackIntro=phase==P::Bottle&&!d.changes&&opts.animation&&opts.effects;
  // The counters stay over the first part of the shuffle. Their help
  // buttons disappear first, then the widgets leave on opposite edges.
  const bool shuffle=phase==P::Shuffle;
@@ -274,7 +399,7 @@ float Game::rackLift(int i)const{
  // Five centimetres project to about nineteen pixels on the rack.
  return opts.animation?3.81f*drinkMotion::sample(drinkMotion::popup,time-poppedAt[i]):0.f;
 }
-void Game::drawRack(float center,float y,float movement,bool selected){
+void Game::drawRackBase(float center,float y,float movement){
  if(!bareRack())p.center("shadow",center,y-39,301,145,rgb(17,0,15,122));
  p.img("rack",center-118,y-610,236,616,rgb(36,24,33));
  for(int i=0;i<3;i++){
@@ -289,12 +414,15 @@ void Game::drawRack(float center,float y,float movement,bool selected){
   p.center("shadow",x+3,y-59,87,176,rgb(30,0,16,136));
   if(id>=5){
    p.center("soft",x,y-61-lift,133,203,alpha(mint,.52f));
-   if(opts.effects)p.pic("bottleAura",x,y-77-lift,185+7*sinf(time*3+i),alpha(white,.90f));
+   if(opts.effects)p.pic("bottleAura",x,y-77-lift,185+7*sinf(atmosphereClock()*3+i),alpha(white,.90f));
   }
   p.pic(fmt("bottle%d",id),x,y-h*.5f-(id==1?1.f:2.f)-lift,h);
  }
  // Bottle strength is drawn by the foreground widget, outside the lamp.
  if(center==480)drawRackLight(y-327);
+}
+void Game::drawRack(float center,float y,float movement,bool selected,bool baseReady){
+ if(!baseReady)drawRackBase(center,y,movement);
  for(int i=0;i<3&&!bareRack();++i){
   bool old=rackOld()&&priorRack[i]>0,active=selected&&i==bottleFocus;
   int id=old?priorRack[i]:d.bottles[i];
@@ -314,7 +442,7 @@ void Game::drawRackLight(float rise){
  // T_DrinkDeck_Smoke and the shelf's light remain visible when the
  // card inspection hides the two hands and the bonus information.
  if(rise<-412)return;
- float age=opts.animation?time:0.f;
+ float age=opts.animation?atmosphereClock():0.f;
  // The long lamp variation and shorter highlight above the shelf run
  // continuously. They do not restart with the next offer.
  float pulse=.5f+.5f*cosf((age-6.75f)*.620f);
@@ -343,7 +471,7 @@ void Game::drawRackLight(float rise){
  gpu::glyphs(*map,vertices,count,hue);
  gpu::additive(false);
 }
-void Game::drawBottles(){
+void Game::drawBottles(bool baseReady){
  bool pick=phase==P::BottlePick,swapping=pick&&!sel;
  float u=pick?sat(pt/max(.01f,phaseLen)):0;
  float rise=0;
@@ -353,18 +481,20 @@ void Game::drawBottles(){
  if(phase==P::Bottle&&!d.changes)rise=opts.animation?-586.f*(1-sat(pt/choice::travel)):0.f;
  if(swapping)rise=rackOld()?0.f:-586.f*(sat((at-.024f)/choice::travel)-sat((at-.517f)/choice::travel));
  else if(pick&&bareRack())rise=-586.f*sat((at-.835f)/choice::travel);
- drawRack(480,327+rise,0,phase==P::Bottle||confirmingBottle());
+ drawRack(480,327+rise,0,phase==P::Bottle||confirmingBottle(),baseReady);
  if(layer==Layer::None&&phase==P::Bottle)padMark(bottleFocus<0?Down:Back,603,320+rise,25);
  // The bonus plate fades independently of the hand's next price.
- Duel display=d;
+ int base=d.base,same=d.same,special=d.special,bonus=d.bonus;
  int focus=rackSelection();
  float opacity=1,dy=0;
  if(swapping){
   float seconds=u*rackChange;
   if(u<.5f){
    opacity=1-ease((seconds-.051f)/choice::plateOut);
-   memcpy(display.bottles,priorRack,sizeof(priorRack));display.budget=priorBudget;
-   display.tallyBottles();
+   Duel old=d;
+   memcpy(old.bottles,priorRack,sizeof(priorRack));old.budget=priorBudget;
+   old.tallyBottles();
+   base=old.base;same=old.same;special=old.special;bonus=old.bonus;
   }else{
    opacity=ease((seconds-.542f)/choice::plateIn);
    dy=(1-opacity)*choice::plateLift;
@@ -376,13 +506,28 @@ void Game::drawBottles(){
   p.img("box",234,347+dy,492,117,tint);
   p.center("pink",480,372+dy,285,20,tint);
   p.text(get("SYS_05BTN_ING_010"),480,364+dy,15,alpha(black,opacity),1,250,true);
-  label(get("SYS_05BTN_ING_011")+fmt("：%d",display.base),285,401+dy,16,tint,0,114);
-  label(get("SYS_05BTN_ING_012")+(display.same==1?"：0":display.same==3?"：× 2":"：× 1.5"),402,401+dy,16,tint,0,152);
-  label(get("SYS_05BTN_ING_013")+fmt("：%d",display.special),285,430+dy,16,tint,0,210);
+  // The three independent labels have non-overlapping line boxes.
+  // Cache only text; the score, opacity and slide remain live.
+  auto& plate=rackPlate;
+  if(plate.base!=base||plate.same!=same||plate.special!=special||plate.bonus!=bonus||
+     plate.lang!=device.language){
+   plate.base=base;plate.same=same;plate.special=special;plate.bonus=bonus;plate.lang=device.language;
+   plate.rows[0]=get("SYS_05BTN_ING_011")+fmt("：%d",base);
+   plate.rows[1]=get("SYS_05BTN_ING_012")+(same==1?"：0":same==3?"：× 2":"：× 1.5");
+   plate.rows[2]=get("SYS_05BTN_ING_013")+fmt("：%d",special);
+   plate.total=fmt("%d",bonus);
+  }
+  Font::Run labels[]={{&plate.rows[0],285,401+dy,16,114,1,0},{&plate.rows[1],402,401+dy,16,152,1,0},
+                      {&plate.rows[2],285,430+dy,16,210,1,0}};
+  Font::Run shade[3];
+  for(int i=0;i<3;++i){shade[i]=labels[i];shade[i].centerX+=1;shade[i].baseline+=1.6f;}
+  const u32 shadow=alpha(black,.86f*(tint>>24)/255.f);
+  if(shadow>>24)p.body.drawRuns(shade,3,shadow,0);
+  if(tint>>24)p.body.drawRuns(labels,3,tint,0);
   p.pic("helpIcon",698,369+dy,23,tint);
   p.pic("bonusCoin",602,424+dy,40,tint);
-  p.price.draw("+",642,412+dy,24,tint,1,16);
-  p.price.draw(fmt("%d",display.bonus),665,413+dy,24,tint,1,51);
+  Font::Run price[]={{&plate.plus,642,412+dy,24,16,1,0},{&plate.total,665,413+dy,24,51,1,0}};
+  p.price.drawRuns(price,2,tint);
  }
  // The confirming hand passes in front of the plate and its amount.
  drawBothHands(get("SYS_05BTN_ING_050"),get("SYS_05BTN_ING_001"),focus,rackPrice(),u);
@@ -480,6 +625,21 @@ void Game::drawGlasses(bool includeFire){
   base=mix(410,base,k);step=mix(146,step,k);h=mix(77,h,k);
   labelY=mix(261,labelY,k);size=mix(60,size,k);
  }
+ // These settled glasses are more than a cup width apart. Marks
+ // and shadows can be submitted as two layers around the animated
+ // cups. Keep the original order as soon as any trick intervenes.
+ bool row=phase==P::Hand&&handView&&!shuffling&&seatTilt()==1.f&&!includeFire;
+ if(row)for(const auto& cup:d.cups)if(cup.side||cup.known||cup.factor>1)row=false;
+ if(row){
+  Paint::Stamp shades[3];
+  for(int i=0;i<3;++i){
+   const Vec& end=shufflePose[70][i];
+   if(end.z!=0){row=false;break;}
+   shades[i]={480+end.x*(step/26),base,1.3f*h,h*.25f};
+  }
+  if(row)p.stamps("shadow",shades,3,rgb(0,0,0,184));
+ }
+ Paint::Stamp unknown[3];
  for(int i=0;i<3;i++){
   const auto&c=d.cups[i];
   if(c.side==3)continue;
@@ -500,7 +660,7 @@ void Game::drawGlasses(bool includeFire){
   if(shuffling)lift-=pose.y*.97f;
   if(c.side&&!beforePick&&!seated)lift+=12;
   float bottom=base-lift;
-  p.center("shadow",x,bottom,1.3f*h,h*.25f,alpha(rgb(0,0,0,184),1-sat(lift/32)));
+  if(!row)p.center("shadow",x,bottom,1.3f*h,h*.25f,alpha(rgb(0,0,0,184),1-sat(lift/32)));
   if(opts.effects&&(circle>0||(c.known&&!shuffling))){
    // The two recorded checks rotate independently at about one radian
    // per second. During the shuffle the material starts five ticks later.
@@ -555,11 +715,13 @@ void Game::drawGlasses(bool includeFire){
     int id=d.bottles[(i+2)%3];
     int power=(id==12?d.budget:strength[id])*d.multi();
     numbers(power,x,y,size,inkTone,false,NumberArt::Array);
-   }else p.pic(active?"ink21":"ink10",x,y,size*(active?1.10f:1),active?white:inkTone);
+   }else if(row)unknown[i]={x,y,0,size};
+   else p.pic(active?"ink21":"ink10",x,y,size*(active?1.10f:1),active?white:inkTone);
    if(!charging&&c.factor>1&&!known)label(fmt("×%d",c.factor),x+32,y+6,18,gold);
   }
   if(ignite&&i==1)fire();
  }
+ if(row)p.stamps("ink10",unknown,3,inkTone);
 }
 void Game::drawCard(int at,float x,float y,float height,float angle,bool selected,bool concealed,float opacity){
  if(at<0||at>=d.count||opacity<=0)return;
@@ -588,25 +750,47 @@ void Game::showCardInfo(int at,bool discard,float opacity){
  if(at<0||at>=d.count)return;
  const auto& c=d.cards[at];int lv=d.levelFor(run,c);
  bool cover=inspectingHidden(at)&&!discard;
- string name=cover?"？？？":cardText(c.id,lv);
- if(!cover&&c.id<Liver)name+=lv==4?"  MAX":fmt("  Lv. %d",lv);
- string detail=cover?ruleText(Blind,1):cardText(c.id,lv,1);
  namespace l=panelLayout;
+ // Focus can move every frame. Reflow only when the chosen print,
+ // translation or font has changed. A blind slot never keys by its face.
+ auto& panel=handText[at%5];
+ const int id=cover?0:c.id,level=cover?0:lv;
+ const u32 atlas=p.body.atlas.generation;
+ if(panel.lang!=device.language||panel.atlas!=atlas||
+    panel.id!=id||panel.level!=level||panel.hidden!=cover){
+  panel.lang=device.language;panel.atlas=atlas;panel.hidden=cover;
+  panel.id=id;panel.level=level;panel.need=-1;
+  panel.heading=get("SYS_05BTN_ING_020");
+  panel.name=cover?"？？？":cardText(id,lv);
+  if(!cover&&id<Liver)panel.name+=lv==4?"  MAX":fmt("  Lv. %d",lv);
+  const string detail=cover?ruleText(Blind,1):cardText(id,lv,1);
+  const auto block=p.body.layout(detail,l::cardBodySize,451,4);
+  panel.count=block.count;panel.size=block.size;
+  for(int i=0;i<block.count;i++){
+   const auto& line=block.rows[i];
+   panel.body[i].assign(detail,line.start,line.end-line.start);
+  }
+ }
  // WB_CommonDialogue anchors the bottom edge. The original size box
  // vertically centres one or two lines, with 16 px between baselines.
  const auto state=d.status(profile,run,at);
  const bool passive=state==Passive;
  const bool unavailable=state!=Usable||discard;
  const u32 ink=passive?rgb(128,128,128):unavailable?rgb(190,190,190):white;
- const int lines=p.paragraph(detail,0,0,l::cardBodySize,451,4,0);
+ const int lines=panel.count;
  const float by=537.f-l::cardInfoH-16.f*max(0,lines-2);
  p.img("box",480-l::cardInfoW*.5f,by,l::cardInfoW,537-by,alpha(white,opacity));
- label(get("SYS_05BTN_ING_020"),480,by+8,l::cardTypeSize,alpha(ink,opacity),1,171);
+ label(panel.heading,480,by+8,l::cardTypeSize,alpha(ink,opacity),1,171);
  p.center("cardObi",480,by+31.5f,l::cardRibbonW,l::cardRibbonH,alpha(ink,opacity));
- p.title.draw(name,480,by+25,l::cardNameSize*l::cardNameScale,alpha(black,opacity),1,243,1.f/l::cardNameScale);
+ p.title.draw(panel.name,480,by+25,l::cardNameSize*l::cardNameScale,alpha(black,opacity),1,243,1.f/l::cardNameScale);
  if(!discard)p.pic("helpIcon",698.5f,by+22.5f,22,alpha(ink,opacity));
  u32 body=passive?rgb(0,118,70):unavailable?rgb(0,177,104):l::cardInk;
- p.paragraph(detail,253.5f,by+(lines>1?50.5f:58.5f),l::cardBodySize,451,4,alpha(body,opacity),0,16.f/l::cardBodySize);
+ if(auto color=alpha(body,opacity);color>>24){
+  const float y=by+(lines>1?50.5f:58.5f),step=panel.size*(16.f/l::cardBodySize);
+  Font::Run rows[4];
+  for(int i=0;i<lines;i++)rows[i]={&panel.body[i],253.5f,y+i*step,panel.size,451,1,0};
+  if(lines)p.body.drawRuns(rows,lines,color,0);
+ }
  p.center("ruleDivider",480,505.5f,l::cardDividerW,l::cardDividerH,alpha(white,.7f*opacity));
  // Trick tax has its own coin and figure at the right of the ribbon.
  // The lower row is reserved for the alcohol requirement, even when
@@ -622,8 +806,11 @@ void Game::showCardInfo(int at,bool discard,float opacity){
    p.pic("coin",right-width-l::taxSpace-l::taxCoin*.5f,cy,l::taxCoin,alpha(white,opacity));
    p.price.draw(amount,right,cy-.46f*l::taxSize,l::taxSize,alpha(l::taxColour,opacity),2,42);
   }
-  string cost=get("SYS_05BTN_ING_021")+fmt("：%d",d.req(run,c.id,lv));
-  label(cost,480,514,l::cardNeedSize,alpha(state==NeedDrunk?rgb(164,16,19):ink,opacity),1,445);
+  const int need=d.req(run,c.id,lv);
+  if(need!=panel.need){
+   panel.need=need;panel.cost=get("SYS_05BTN_ING_021")+fmt("：%d",need);
+  }
+  label(panel.cost,480,514,l::cardNeedSize,alpha(state==NeedDrunk?rgb(164,16,19):ink,opacity),1,445);
  }
 }
 void Game::drawDiscardFire(int index,float x,float y,float a,float progress){
@@ -890,9 +1077,25 @@ float Game::coinOffsetAt(float age){
  }
  return frames[3].y;
 }
-void Game::drawSkill(){
+void Game::drawSkillBase(){
+ drawGlasses(false);
+ if(phase==P::Skill&&!closingTarget()&&opts.effects&&layer==Layer::None){
+  // Shade the edges in place. Do not blur, warp or re-sample the
+  // bartender, board and glasses under the action.
+  float strength=skillFocus();
+  // During a fade the two alphas have separate curves. Only combine
+  // them at full strength, bypassing the transparent-centre mesh.
+  auto& shade=p.art.trickShade;
+  if(strength==1.f&&shade.handle)gpu::quad(shade,0,0,W,H,white,0,0,0,shade.w,shade.h);
+  else if(strength>0){
+   p.rect(0,0,W,H,alpha(rgb(0,0,10,53),strength));
+   p.img("focusEdge",0,0,W,H,alpha(white,strength));
+  }
+ }
+ if(phase==P::FlipCoin||phase==P::CoinResult)p.rect(0,0,W,H,alpha(black,choice::flipDim));
+}
+void Game::drawSkill(gpu::Quad& action){
  if(phase==P::FlipCoin||phase==P::CoinResult){
-  p.rect(0,0,W,H,alpha(black,choice::flipDim));
   if(phase==P::CoinResult){
    float age=opts.effects&&opts.animation?pt:choice::resultMotion[3].t;
    float q=ease(age/choice::resultMotion[1].t);
@@ -915,7 +1118,10 @@ void Game::drawSkill(){
   return;
  }
  float s=skillClock();
- p.film(actionMovie(used),s);
+ if(action.film)Movie::drawFilmPieces(action);
+ else if(action.texture.handle)gpu::submitQuad(action.texture,action.x,action.y,action.w,action.h,action.color,
+                                              action.angle,action.sx,action.sy,action.sw,action.sh);
+ else p.film(actionMovie(used),s);
  if(target<0)drawBurn();
  actionButton(get("SYS_05BTN_EVT_000"),690);
  actionButton(get("SYS_05BTN_SET_052"),810,441,Back);
@@ -999,6 +1205,12 @@ void nextCells(Art&art,const flips::Sheet&back,float sec,const flips::Sheet* fro
 // ends. A missed texture must not stop later already-resident poses
 // from having their LRU time refreshed during the first long hold.
 void prepareResult(Art& art,const string& clip,int grade){
+ if(auto* native=scorePose::lookup(clip,art)){
+  native->warm(art,grade);
+  if(grade==Art::sleeveLight||grade==Art::secondSleeveLight)
+   art.anticipate(grade==Art::sleeveLight?tag("sleeveEdge1"):tag("sleeveEdge2"),0);
+  return;
+ }
  using namespace flips;
  auto layers=[&](const Sheet& back,const Sheet& front){
   u32 lastBack=0,lastFront=0;
@@ -1031,15 +1243,30 @@ void Game::battleCaption(float y,float maxWidth){
  };
  layerText(-.83f,-.5f,rgb(5,1,10,190));layerText(.87f,1.3f,rgb(5,1,10,232));layerText(0,0,white);
 }
+// Use the targeting and hand animation to stage the twelve rotating
+// images and two faces. Stop at the first new request so foreground
+// art keeps priority, including when a player skips the hand movie.
+static void anticipateCoin(Art& art){
+ u32 previous=0;
+ for(const char* cell:flips::COINFLIP_A_1212_cells){
+  const u32 id=tag(cell);
+  if(id==previous)continue;
+  if(!art.anticipate(id,art.grade))return;
+  previous=id;
+ }
+ if(art.anticipate(tag("coinFace"),art.grade))art.anticipate(tag("coinTail"),art.grade);
+}
 void Game::drawBattle(){
+ if(p.art.worker&&used==Flip&&(phase==P::Target||phase==P::Skill||phase==P::FlipCoin))
+  anticipateCoin(p.art);
 #if defined(PGST_ENDURANCE) || defined(PGST_TRANSITIONS)
  u64 traceStart=micros();
 #endif
- string clip;float ht=pt;
+ string& clip=battleClip;clip.clear();float ht=pt;
  // Choose each performance from its own PC row. The same score can map
  // to an entirely different take after a level change or a tenth round.
  using F=FamMotion;
- bool looping=false;
+ bool looping=false,blinking=false;
  // The player's skill movie has its own stream. Do this only after
  // selection settles, so running across several cards stays responsive.
  if(p.art.worker&&opts.animation&&(phase==P::Hand||phase==P::Target)&&
@@ -1048,19 +1275,26 @@ void Game::drawBattle(){
   if(id>=Check&&id<=Reset){
    u32 movie=tag(actionMovie(id));
    if(p.overlay.clip!=movie||p.overlay.preferSmall)
-    p.overlay.prime(p.movies,movie,0,-1,true);
+    p.overlay.hintAction(p.movies,movie);
   }
  }
  if(p.art.worker&&(phase==P::Reveal||phase==P::Rules||(phase==P::DrawCards&&d.ruleDue()))){
   u32 next=tag(phase==P::Reveal?(finalToast()?"T_FAM_CHEERS_A_TYPEC_02":famMotion(F::Cheers).clip):
                famMotion(phase==P::Rules?F::SuggestYes:F::Suggest).clip);
   const int light=phase==P::Reveal?toastLighting(p.actor.grade):p.actor.grade;
-  if(p.overlay.clip!=next)p.overlay.prime(p.movies,next,next==tag("T_FAM_CHEERS_A_TYPEA")?23:0,light);
+  // Consecutive rounds can leave the very same toast at its final
+  // frame. The reveal owns this stream until the next toast starts.
+  // prime() checks the decoded picture and the pending queue.
+  if(phase==P::Reveal||p.overlay.clip!=next)
+   p.overlay.prime(p.movies,next,next==tag("T_FAM_CHEERS_A_TYPEA")?23:0,light);
  }
  // The first second of the regular toast uses seven hand-painted
  // poses. The default light is resident. Other looks need their own
  // upload before each cel appears, even on a return to the same table.
- if(p.art.worker&&(phase==P::Reveal||(phase==P::Cheers&&pt<1.f))&&
+ // Use the idle worker during cup selection before the movie stream
+ // starts seeking. Do not start a seek or wait on it on this path.
+ const bool choosingCup=phase==P::Glass&&!d.breakCup&&intoGlass()==1.f;
+ if(p.art.worker&&(choosingCup||phase==P::Reveal||(phase==P::Cheers&&pt<1.f))&&
     !finalToast()&&!strcmp(famMotion(F::Cheers).clip,"T_FAM_CHEERS_A_TYPEA")){
   static constexpr auto poses=[]{
    std::array<u32,flips::FAM_CHEERS_A_TYPEA.size> result{};
@@ -1089,7 +1323,17 @@ void Game::drawBattle(){
   // The PC result take repeats its thirteen cells in about 0.57 s.
   // Position the short head tilt at the same beat as the first tick.
   looping=true;ht=keepResult()?scoreDuration()+dealClock():scoreClock();
-  if(clip=="T_FAM_RESULT_A_TYPEA_02")ht=min(ht,scoreDuration()-.05f)*.946f+.072f;
+  if(clip=="T_FAM_RESULT_A_TYPEA_02"){
+   // Use the measured 0.572 s cycle and 83 ms lead. The first
+   // request is still cel 1. Only the picture follows this clock.
+   const auto at=[](float s){return s*.947f+.083f;};
+   const float stop=scoreDuration()-.05f;
+   ht=at(min(ht,stop));
+#ifdef __vita__
+   if(phase==P::Judge&&opts.animation&&d.result==Continue&&phaseLen-pt<.5f&&p.actor.clip==tag(clip))
+    p.actor.prepareHeldLight(at(stop),p.actor.grade);
+#endif
+  }
  }
  else if(phase==P::Rules||phase==P::RulesPick){
   bool accept=phase==P::RulesPick&&sel&&pt>=.82f;
@@ -1102,7 +1346,8 @@ void Game::drawBattle(){
  else if(actorFace==1){
   clip=famMotion(F::Idle).clip;ht=stageTime;looping=true;
   if(clip=="T_FAM_STANDBY_A_TYPEA_01"&&fmodf(stageTime,5.75f)<.24f&&stageTime>2){
-   clip="T_FAM_STANDBY_A_TYPEA_MABATAKI";ht=fmodf(stageTime,5.75f);looping=false;
+   clip="T_FAM_STANDBY_A_TYPEA_MABATAKI";looping=false;blinking=true;
+   ht=Movie::blinkFirst/24.f+fmodf(stageTime,5.75f);
   }
  }
  if(p.art.worker&&opts.animation){
@@ -1118,6 +1363,9 @@ void Game::drawBattle(){
  if(p.art.worker){
   if(phase==P::Judge){
    prepareResult(p.art,clip,scoreLighting(p.art.grade,clip.c_str()));
+   if(d.result==Continue&&opts.animation&&phaseLen-pt<.55f){
+    if(auto* native=scorePose::lookup(clip,p.art))native->handoff(p.art,p.art.grade,scoreDuration());
+   }
    if(d.result!=Continue&&phaseLen-pt<2.1f)prepareReaction(d.result);
   }
   else if((phase==P::Drink||phase==P::KissAction)&&phaseLen-pt<2.1f&&nextResult[0]){
@@ -1141,14 +1389,47 @@ void Game::drawBattle(){
  }
 
  if(phase==P::RulesPick&&finalMotion()&&phaseLen>0)ht=pt*.79f/phaseLen;
- if(phaseLen>0&&!opts.animation)ht*=max(1.f,2.4f/phaseLen);
+ if(phaseLen>0&&!opts.animation&&!blinking)ht*=max(1.f,2.4f/phaseLen);
  float zoom=closeUp(phase)?1.32f:1.f;
  if(phase==P::Cheers)zoom=mix(1.f,1.32f,ease(pt*2.7f));
 #if defined(PGST_ENDURANCE) || defined(PGST_TRANSITIONS)
  u64 traceScene=micros();u32 traceLoads=p.art.foregroundLoads;
 #endif
- backdropScene(camTilt,actorFace,clip,ht,looping,zoom);
- p.finishTable();
+ const float transferAt=phase==P::KissAction?pt*skillDuration/max(.05f,phaseLen):0;
+ const bool covered=phase==P::KissAction&&layer==Layer::None&&
+                    p.coverTable("T_PLAYER_PUKEYKISS_A",transferAt);
+ // Use the exposed centre only when the hand frame drawn below is
+ // completely opaque around the outside. Never clip a fade or a menu.
+ gpu::Quad action{};
+ if(layer==Layer::None&&p.allowReuse){
+  if(phase==P::Skill&&!closingTarget()&&!p.overlay.grade&&p.overlay.bottom==H){
+   p.overlay.play(p.movies,tag(actionMovie(used)),skillClock(),false,0,0,W,H,white,0,
+                  p.world.quality==Quality::Fast,&action);
+   p.startHandWindow(&action);
+  }else if(closingTarget()||((phase==P::Hand||phase==P::Target||phase==P::Discard)&&
+                              (!firstHand||handIn()==1.f)))p.startHandWindow();
+ }
+ if(!covered)backdropScene(camTilt,actorFace,clip,ht,looping,zoom);
+#ifdef __vita__
+ // Prepare the blink only in the tail of the idle interval. Keep
+ // stageTime and the original six-cel playback above untouched.
+ if(looping&&actorFace==1&&fmodf(stageTime,5.75f)>=5.3f)p.actor.anticipateBlink(p.movies);
+#endif
+ // During a pour the level can move without changing the displayed
+ // integer. Keep the two liquid strips live until both settle. The
+ // exact float still participates in the key when close to an integer.
+ auto steady=[](float v){return fabsf(v-float(int(v+.5f)))<.001f;};
+ const bool sharedFlow=syncAtmosphere()&&steady(visualP)&&steady(visualF);
+ const bool settled=settleScore(sharedFlow);
+ const bool rackReady=settled&&p.recording.panel.rack[0]!=0;
+ const bool cupsReady=settled&&p.recording.panel.cups[0]!=0;
+ const bool boardOnTable=settled?
+   p.finishTable([](void* game){
+    auto& owner=*static_cast<Game*>(game);
+    owner.drawHud(owner.p.recording.panel.flow?BoardPart::All:BoardPart::Panel);
+    if(owner.p.recording.panel.rack[0])owner.drawRackBase(480,327,0);
+    if(owner.p.recording.panel.cups[0])owner.drawSkillBase();
+   },this):p.finishTable();
 #if defined(PGST_ENDURANCE) || defined(PGST_TRANSITIONS)
  u64 traceTable=micros();
  if(phase==P::Judge&&clip.compare(0,5,"pair:")==0&&traceLoads!=p.art.foregroundLoads){
@@ -1172,8 +1453,8 @@ void Game::drawBattle(){
   return;
  }
  if(phase==P::KissAction){
-  float seconds=pt*skillDuration/max(.05f,phaseLen);
-  p.film("T_PLAYER_PUKEYKISS_A",seconds);
+  float seconds=transferAt;
+  if(!covered)p.film("T_PLAYER_PUKEYKISS_A",seconds);
   constexpr float start[]={1.5f,1.3f,1.35f,1.35f},next[]={4.2f,4.25f,4.25f,4.25f},end[]={9.25f,9.45f,9.85f,9.2f};
   if(seconds>start[kissVariant]&&seconds<end[kissVariant]){
    int id=kissVariant*10+(seconds>=next[kissVariant]);
@@ -1185,7 +1466,9 @@ void Game::drawBattle(){
  if(phase==P::Start){
   // Both the opening and subsequent rounds show the table and
   // the live board alone. The tier and round enter in the upper right.
-  drawBoard(713,256,.9f);return;
+  if(!boardOnTable)drawHud();
+  else if(!sharedFlow)drawHud(BoardPart::Liquid);
+  return;
  }
  if(phase==P::Cutin){
   const auto cut=famCut(d.choices[0],d.choices[1]);
@@ -1200,15 +1483,17 @@ void Game::drawBattle(){
   if(!saying.empty())battleCaption(35,787);
   return;
  }
- drawHud();
+ if(!boardOnTable)drawHud();
+ else if(!sharedFlow)drawHud(BoardPart::Liquid);
 #if defined(PGST_ENDURANCE) || defined(PGST_TRANSITIONS)
  u64 traceHud=micros();
  if(traceHud-traceTable>16000)log("Battle HUD phase %d at %.3f %.2f ms",int(phase),pt,(traceHud-traceTable)*.001f);
 #endif
+ if(phase!=P::Skill)p.endHandWindow();
  if(phase==P::Hand||phase==P::Target||phase==P::Discard)p.img("cutin",0,0,W,H,alpha(white,firstHand?handIn():1.f));
  switch(phase){
  case P::Bottle:case P::BottlePick:
-  drawBottles();
+  drawBottles(boardOnTable&&rackReady);
   break;
  case P::Rules:case P::RulesPick:
   drawRules(true);
@@ -1269,21 +1554,8 @@ void Game::drawBattle(){
   break;
  }
  case P::FlipCoin:case P::CoinResult:case P::Skill:
-  drawGlasses(false);
-  if(phase==P::Skill&&!closingTarget()&&opts.effects&&layer==Layer::None){
-   // Shade the edges in place. Do not blur, warp or re-sample the
-   // bartender, board and glasses under the action.
-   float strength=skillFocus();
-   // During a fade the two alphas have separate curves. Only combine
-   // them at full strength, bypassing the transparent-centre mesh.
-   auto& shade=p.art.trickShade;
-   if(strength==1.f&&shade.handle)gpu::quad(shade,0,0,W,H,white,0,0,0,shade.w,shade.h);
-   else if(strength>0){
-    p.rect(0,0,W,H,alpha(rgb(0,0,10,53),strength));
-    p.img("focusEdge",0,0,W,H,alpha(white,strength));
-   }
-  }
-  drawSkill();break;
+  if(!boardOnTable||!cupsReady)drawSkillBase();
+  p.endHandWindow();drawSkill(action);break;
  case P::SkillEffect:
   drawGlasses(used==Check);drawSkillEffect();
   if(fadeFromSkill&&used!=Flip&&opts.effects&&opts.animation&&pt<.32f)

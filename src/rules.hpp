@@ -49,17 +49,23 @@ constexpr const char* famCutSound(FamCut cut,int level){
  }
 }
 constexpr int trophyDrink[]={0,0,0,4,22,15,21,17,20,16,18,19,23};
-constexpr int trophyEnd[]={5,6,7,33,9,10,11,12,13,14,28};
+// Ten story endings have medals. Challenge entry is separate from
+// both its epilogue and the event in which a glass reaches 99.
+constexpr int trophyEnd[]={5,6,7,8,9,10,11,12,13,14,0};
 constexpr const char* trickNames[]={"","CHECK","TWOHAND","COOLDOWN","DEMONBLESSING","MADNESSBELL","BREAKTHROUGH","DOPING","HEAVENHELL","PUKEYKISS","RESETSHOT"};
 constexpr const char* ruleNames[]={"","DOUBLE","TRIPLE","CHASER","SPIRYTUS","SEVEN","ASTARQUIL","CHAOS","SUDDENDEATH","FOG","","ARMAGEDDON","LIMIT","DECREE","LAST","HANGOVER","BLIND","BLESS","NG","TAX"};
 constexpr const char* soulNames[]={"PRIDE","SLOTH","LUST","WRATH","GREED","ENVY","GLUTTONY","DAREKA","MISER","REJECTION","DRUNKARD","BLESSED","CHARITY","HOPE","FAITH","PRUDENCE","JUSTICE","COURAGE","ORDER","ICE","SILVER","GOLD"};
-constexpr int MaxCards=24;
+constexpr int MaxCards=24,AchievementCount=35;
 struct Profile{
  int level=1,xp=0,coins=100,totalWins=0,totalLosses=0,drinkCount=0,highest=0;
  int endings=0,unlockedLust=0,memos=0,hasIntro=0,seenHelp=0;
  u32 trophies[2]{},talks[4]{};
- bool trophy(int i)const{return (trophies[(i-1)/32]>>(i-1)%32)&1;}
- void award(int i){if(i>0&&i<=35)trophies[(i-1)/32]|=1u<<((i-1)%32);}
+ bool trophy(int i)const{return i>0&&i<=AchievementCount&&((trophies[(i-1)/32]>>((i-1)%32))&1u);}
+ int trophyCount()const{
+  int n=0;for(int i=1;i<=AchievementCount;++i)n+=trophy(i);
+  return n;
+ }
+ void award(int i){if(i>0&&i<=AchievementCount)trophies[(i-1)/32]|=1u<<((i-1)%32);}
  void earn(int amount){
   // The PC wallet stops at 999. Never truncate a balance imported from an older build.
   coins=clamp(coins+amount,0,max(999,coins));
@@ -154,12 +160,12 @@ struct Duel{
  void start(Profile&,const Run&,Random&);
  void turnStart();
  void rollRules(const Run&,Random&);
- void acceptRules(const Run&,Random&);
+ void acceptRules(Profile&,Random&);
  void roll(const Profile&,const Run&,Random&);
  void tallyBottles();
  void shuffle(Profile&,Random&);
  bool useCard(Profile&,const Run&,Random&,int at,int target);
- bool settleCoin(bool devil);
+ bool settleCoin(Profile&,bool devil);
  bool choose(int target,Random&);
  void judge(Profile&,const Run&,Random&);
  void deal(const Run&,Random&);

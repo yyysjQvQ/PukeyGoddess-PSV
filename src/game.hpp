@@ -2,12 +2,13 @@
 #include "render.hpp"
 #include "audio.hpp"
 #include "store.hpp"
+#include "battle_load.hpp"
 #include "reactions.inc"
 #include "choice_motion.inc"
 namespace pg {
-enum class Screen:int{Notice,Logo,Title,Difficulty,Opening,Script,Explore,Bar,Soul,Memo,Battle,Result,Ending,Credits};
+enum class Screen:int{Notice,Logo,Title,Difficulty,Opening,Script,Explore,Bar,Soul,Memo,Battle,Result,Ending,Credits,Disclaimer};
 enum class Layer:int{None,Pause,Settings,Book,Guide,Confirm,Jump,Status,Backlog,Inspect,Challenge,Link,ItemRead};
-enum class Prompt:int{Quit,Overwrite,Challenge,ReturnTitle,Skip,Reset,Door,Rest,Documents,Finish,Restart};
+enum class Prompt:int{Quit,Overwrite,Challenge,ReturnTitle,Skip,Reset,Door,Rest,Documents,Finish,Restart,Unsaved};
 float bottleHeight(int id);
 enum class Phase:int{Start,Bottle,BottlePick,Shuffle,Hand,Target,FlipCoin,Skill,Glass,Reveal,Cheers,Drink,Judge,DrawCards,Discard,Cutin,Rules,RulesPick,KissAction,SkillEffect,CoinResult};
 enum class Story:int{
@@ -30,6 +31,43 @@ struct Cue{
 };
 struct Game{
  Paint p;
+ BattleLoad battleLoad;
+ string battleClip; // Render scratch. Reuse storage between idle frames.
+ bool monitorSelection()const{
+  return screen==Screen::Battle&&layer==Layer::None&&transition<=0&&!loadPending&&
+    opts.fpsLimit==60&&opts.effects&&device.quality==Quality::Fast&&
+    (phase==Phase::Bottle||phase==Phase::Hand||phase==Phase::Glass||
+     phase==Phase::Target||phase==Phase::Discard||phase==Phase::Skill||
+     phase==Phase::SkillEffect||phase==Phase::FlipCoin||phase==Phase::CoinResult||
+     (phase==Phase::Reveal&&!d.breakCup));
+ }
+ float battleDose()const{return float(d.player)/max(1,d.cap);}
+ // Once an interactive camera settles, it can reuse the lit room,
+ // liquid, lamps and idle prop layers together. Keep the 30 Hz path,
+ // pause screens, dialogue, transitions and disabled effects independent.
+ bool syncAtmosphere()const{return monitorSelection();}
+ // The candle sheet holds each unique picture for two 24 Hz cels.
+ // Once the rack arrives, sample each distinct candle picture behind
+ // it as we already do behind a settled fan. Keep the simple rack's
+ // entrance, camera tilt and films at full cadence under normal load.
+ // The camera path, input, portrait, lips, cards, score levels and focus
+ // changes always use their own clocks.
+ float lampRate()const{
+  if(!syncAtmosphere())return 24.f;
+  const bool fan=phase==Phase::Hand&&seatTilt()==1.f;
+  const bool rack=phase==Phase::Bottle&&(pt>=choice::travel||run.look!=0||battleDose()>.5f);
+  // The hand starts before the lens. Require both endpoints to
+  // coincide. Never step the animated camera or the actual cup.
+  const bool cups=(phase==Phase::Glass&&intoGlass()==1.f)||
+     (phase==Phase::Reveal&&((pickupCamera()==0.f&&pickupBlend()==0.f)||
+                              (pickupCamera()==1.f&&pickupBlend()==1.f)));
+  return (battleLoad.reduced&&phase!=Phase::Reveal)||fan||rack||cups?12.f:24.f;
+ }
+ float lampClock()const{
+  const float rate=lampRate();
+  return floorf(time*rate)*(1.f/rate);
+ }
+ float atmosphereClock()const{return syncAtmosphere()?lampClock():time;}
  // Only valid clips from the currently loaded bank. A held story
  // illustration can ask for its ending time every display frame.
  std::unordered_map<u32,float> clipTimes;
@@ -52,6 +90,24 @@ struct Game{
  string keyName(u32 action)const;
  string numberText(const char* key,int number);
  string controlsText(const char* key);
+ // Presentation state is not part of the on-disk Record. Every ID
+ // can enter the queue only once between a load and a confirmed reset.
+ struct AwardFeed{
+  u32 seen[2]{};
+  u8 queue[AchievementCount]{};
+  int next=0,end=0;
+  float elapsed=0;
+  int active()const{return next<end?queue[next]:0;}
+  static constexpr float seconds=2.65f;
+ } awards;
+ void restoreAchievements();
+ void updateAchievements();
+ bool canShowAward()const;
+ void drawAward();
+ void medal(bool unlocked,float x,float y,float size,float opacity=1);
+ void drawAchievements();
+ void selectAchievement(const Input&);
+ void advanceFrame(const Input&,float);
  Save saved;
  Record live;
  Record& record=live;
@@ -104,7 +160,7 @@ struct Game{
  bool fully=false,frozen=false,started=false,touchChoice=false,endingCredit=false;
  // A return to the bar has already displayed the last battle's payout.
  // The final battle instead replays its counter on WB_GameOver.
- bool pendingGrowth=false,endingSaved=false;
+ bool pendingGrowth=false,endingSaved=false,saveTip=false;
  float endAction=-1.f,endFocus[2]{},saveSpan=1.35f;
  int hand=0,glass=1,used=0,usedLv=1,usedAt=0,target=-1,actorFace=1,lastVoice=-1;
  float phaseLen=0,skillDuration=0,coinTime=0,camTilt=0,stageTime=0,damageTime=0,visualP=0,visualF=0;
@@ -112,7 +168,7 @@ struct Game{
  // into and out of the film consumes part of the target selection.
  float checkLead=0,duelLead=0,handEnter=0,duelRaise=0;
  bool firstHand=false,duelReady=false,returningHand=false,landing=false;
- float seatTilt()const{return phase==Phase::Hand&&opts.animation&&opts.effects?ease((handEnter+(returningHand?-.052f:.015f))/.495f):1.f;}
+ float seatTilt(float ahead=0.f)const{return phase==Phase::Hand&&opts.animation&&opts.effects?ease((handEnter+(returningHand?-.052f:.015f)+ahead)/.495f):1.f;}
  float handIn()const{return phase==Phase::Hand&&opts.animation&&opts.effects?ease((handEnter+.03f)/.50f):1.f;}
  bool fadeFromSkill=false;
  float skillClock()const{return opts.animation?pt-checkLead:pt*skillDuration/max(.05f,phaseLen);}
@@ -168,9 +224,16 @@ struct Game{
  void resume(bool retry=false);
  void checkpoint(int id,bool write=true);
  bool save();
+ void journalNotice();
+ void reportSaveFailure();
+ void dismissSaveFailure();
  void mergeProgress();
  void updateMenu(const Input&);
  void drawMenu();
+ Font noticeFont;
+ void enterDisclaimer();
+ void releaseDisclaimer();
+ void drawDisclaimer();
  void drawTitle(float clock,bool departing=false);
  bool shortPrompt()const;
  void drawShortPrompt();
@@ -206,7 +269,12 @@ struct Game{
  void bgm(bool encounter);
  void speak(const string& key,float minimum=2);
  void speakAny(const string& prefix,float minimum=2);
- string get(const string& k){return words.get(k);}
+ // The game thread can look up several long label IDs per draw. Only
+ // the lookup key reuses scratch storage. Returned text always belongs
+ // to the current language dictionary, independent of the next lookup.
+ string labelKey;
+ const string& get(const char* k){labelKey.assign(k);return words.get(labelKey);}
+ const string& get(const string& k){return words.get(k);}
  string drinkName(int id){return get(fmt("SYS_02BOT_%d_00",id*10));}
  string cardText(int id,int level,int detail=0);
  string ruleText(int id,int detail=0){return id?get(fmt("SYS_01RUL_%02d_%02d",id,detail)):"";}
@@ -237,7 +305,7 @@ struct Game{
  void menuIcon(bool inset=false,float opacity=1);
  void backdropScene(float tilt=0,int face=1,const string& clip="",float playAt=0,bool loop=true,float distance=1);
  void femme(const string& clip,float sec,float x,float y,float w,float h,bool loop,u32 tint=white);
- void aura(bool drunk=false);
+ void aura(bool drunk=false,int sleeve=0);
  void barPortrait(int face,const string& clip="",float seconds=0);
  void storyTable(const string& view,int face);
  void subtitle(const string&,float y,bool ready=false,float size=18,float width=776,float centerX=480);
@@ -251,6 +319,7 @@ struct Game{
  void endScript();
  void updateScript(const Input&);
  bool comicCue()const;
+ bool noSkipComic()const;
  bool comicSkip()const;
  void drawScript();
  void startEnding(int id);
@@ -317,6 +386,7 @@ struct Game{
   return !strcmp(famMotion(FamMotion::Cheers).clip,"T_FAM_CHEERS_A_TYPEA")?6:base;
  }
  int scoreLighting(int base,const char* clip)const{
+  if(opts.effects==2&&run.look==1&&base==1&&!strcmp(clip,"pair:judgeB"))return Art::secondSleeveLight;
   if(!opts.effects||run.look||base!=4)return base;
   if(!strcmp(clip,"pair:judgeB"))return Art::sleeveLight;
   return !strcmp(clip,"T_FAM_RESULT_A_TYPEA_02")?6:base;
@@ -339,7 +409,8 @@ struct Game{
  float endingReadyAge()const{return opts.animation?cueTime-experienceEnd()-.16f:2.f;}
  void drawExperience(bool retry=false);
  bool showingLevel()const{return screen==Screen::Script&&current<int(lines.size())&&lines[current].view=="level";}
- void drawBoard(float x=730,float y=248,float scale=1,float preview=-1.f,const Camera* mesh=nullptr,float angle=0);
+ enum class BoardPart {All,Panel,Liquid};
+ void drawBoard(float x=730,float y=248,float scale=1,float preview=-1.f,const Camera* mesh=nullptr,float angle=0,BoardPart part=BoardPart::All);
  static constexpr float rackChange=.745f,rackKeep=1.1f,rackSwapSound=.60f;
  // The last glass of LS_GlassShuffle is still moving when play resumes.
  static constexpr float shuffleLead=47.f/60,shuffleDuration=47.f/30;
@@ -393,29 +464,55 @@ struct Game{
  static CoinDisplay coinDisplay(int before,int after,float age);
  void drawWallet(int before,int after,float age,float dx,float opacity,bool help);
  void boardNumber(int value,float cx,float cy,float height,float width,bool glow=true,u32 tint=white,float sx=1.f,float angle=0.f);
- void drawBottleBack();
+ void drawBottleBack(BoardPart part=BoardPart::All);
  void drawDrinkResult(float at=-1);
- void drawHud();
+ void drawHud(BoardPart part=BoardPart::All);
+ bool settleScore(bool shareLiquid);
  void drawHand(bool discard=false);
  void drawDuelHand();
  size_t dialogueEnd(float elapsed)const;
  size_t battleEnd()const;
  void battleCaption(float y=32.f,float maxWidth=780.f);
  void drawFan(int focus,bool discard,bool inspect);
+ // Text keyed by fields that can change between offers.
+ struct RackHeading{
+  Language lang=Language::Count;
+  int level=0,round=0,turn=0,rules[2]{};
+  bool challenge=false;
+  string tier,number,ruleLabel,ruleName[2];
+ } rackHeading;
+ void drawRackHeading();
+ struct RackPlate{
+  int base=0,same=0,special=0,bonus=0;
+  Language lang=Language::Count;
+  string rows[3],plus="+",total;
+ } rackPlate;
+ // Localised typesetting only. No gameplay or GPU state is retained.
+ struct CardPanel{
+  Language lang=Language::Count;
+  u32 atlas=0;
+  int id=-1,level=0,need=-1,count=0;
+  bool hidden=false;
+  float size=0;
+  string name,body[4],cost,heading;
+ };
+ CardPanel handText[5];
  void showCardInfo(int at,bool discard,float opacity=1);
  void drawHandExit();
  float dealExit()const{return d.drawn?1.f-ease((dealDuration()-dealClock())/.31f):1.f;}
  float dealDuration()const{return d.drawn?2.63f:.20f;}
  float dealClock()const{return pt*dealDuration()/max(.01f,phaseLen);}
  void drawDeal();
- void drawBottles();
- void drawRack(float center,float y,float movement,bool selected);
+ void drawBottles(bool baseReady=false);
+ void drawRackBase(float center,float y,float movement);
+ void drawRack(float center,float y,float movement,bool selected,bool baseReady=false);
  void drawGlasses(bool includeFire);
  void drawRules(bool choose);
  bool handInput(const Input&in,float x,float y,float width,float gap);
  void drawBothHands(const string&left,const string&right,int index,int cost=-1,float move=0,bool payRight=false);
  void drawCard(int at,float x,float y,float height,float angle,bool selected,bool concealed,float opacity=1);
- void drawSkill();
+ void drawSkillBase();
+ void drawSkill(gpu::Quad& action);
  void startSkillEffect();
  int coinFrame()const;
  static float coinOffsetAt(float age);
@@ -460,6 +557,7 @@ struct Game{
  void lossScene(float seconds);
  void lossSound(float before,float now);
  void viewExplore();
+ void anticipateWave(int cel);
  void drawStanding(bool wave,float seconds);
  float jumpSpacing()const{return min(30.f,413.f/max(1,int(points.size())-1));}
  void refreshPoints();

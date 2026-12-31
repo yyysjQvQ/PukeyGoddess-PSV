@@ -1,6 +1,10 @@
 #include "base.hpp"
+#include "save_io.hpp"
+#include <cerrno>
 #ifdef __vita__
 #include <psp2/io/fcntl.h>
+#include <psp2/kernel/threadmgr.h>
+#include <atomic>
 #endif
 #if defined(__vita__) && defined(PGST_ENDURANCE)
 #include <vitasdk.h>
@@ -15,7 +19,7 @@ static bool onMainThread(){
  return owner==sceKernelGetThreadId();
 }
 #endif
-#if defined(__vita__) && !defined(PGST_CHECK) && !defined(PGST_METER)
+#if defined(__vita__) && !defined(PGST_CHECK) && !defined(PGST_METER) && !defined(PGST_SAVE_PROBE)
 static FILE* openRunLog(){
  const char* current="ux0:data/PGST00001/run.log";
  const char* backup="ux0:data/PGST00001/run-prev.log";
@@ -32,9 +36,17 @@ static FILE* openRunLog(){
 }
 #endif
 void log(const char *s,...){
- char msg[840]; va_list a;va_start(a,s);vsnprintf(msg,sizeof(msg),s,a);va_end(a);
 #ifdef __vita__
-#ifdef PGST_METER
+ // The loader and main thread share one stdio buffer. Keep an entire
+ // line, including its flush, together. Yield only on contention.
+ static std::atomic_flag busy=ATOMIC_FLAG_INIT;
+ while(busy.test_and_set(std::memory_order_acquire))sceKernelDelayThread(250);
+#endif
+ char msg[1024]; va_list a;va_start(a,s);vsnprintf(msg,sizeof(msg),s,a);va_end(a);
+#ifdef __vita__
+#if defined(PGST_SAVE_PROBE)
+ FILE *f=fopen("ux0:data/PGST90002/run.log","a");
+#elif defined(PGST_METER)
  static FILE *f=fopen("ux0:data/PGST90001/run.log","w");
 #elif defined(PGST_CHECK)
  static FILE *f=fopen("ux0:data/PGST00001/run.log","w");
@@ -46,6 +58,10 @@ void log(const char *s,...){
  const u64 stamp=main?micros():0;
 #endif
  if(f){fprintf(f,"%llu %s\n",(unsigned long long)(micros()/1000),msg);fflush(f);}
+#ifdef PGST_SAVE_PROBE
+ if(f)fclose(f);
+#endif
+ busy.clear(std::memory_order_release);
 #if defined(__vita__) && defined(PGST_ENDURANCE)
  if(main){auto& io=mainTiming();io.logTime+=micros()-stamp;++io.messages;}
 #endif
@@ -53,12 +69,18 @@ void log(const char *s,...){
  fprintf(stderr,"%s\n",msg);fflush(stderr);
 #endif
 }
-bool FileReader::open(const string&path){
+bool FileReader::open(const string&path,bool* missing,int* error){
  close();
 #ifdef __vita__
  file=sceIoOpen(path.c_str(),SCE_O_RDONLY,0);
+ // SCE_ERROR_ERRNO_ENOENT. Treat every other open error as an I/O
+ // failure, including a temporarily unavailable mount or full fd table.
+ if(missing)*missing=u32(file)==0x80010002u;
+ if(error&&file<0)*error=file;
 #else
  file=fopen(path.c_str(),"rb");
+ if(missing)*missing=!file&&errno==ENOENT;
+ if(error&&!file)*error=-errno;
 #endif
  return bool(*this);
 }
@@ -70,7 +92,7 @@ void FileReader::close(){
  fclose(file);file=nullptr;
 #endif
 }
-bool FileReader::read(u32 at,void* ptr,u32 n)const{
+bool FileReader::read(u32 at,void* ptr,u32 n,int* error)const{
  if(!*this||(!ptr&&n))return false;
  if(!n)return true;
 #ifdef __vita__
@@ -78,40 +100,76 @@ bool FileReader::read(u32 at,void* ptr,u32 n)const{
  SceOff offset=at;
  while(n){
   int done=sceIoPread(file,out,n,offset);
-  if(done<=0||u32(done)>n)return false;
+  if(done<=0||u32(done)>n){if(error&&done<0)*error=done;return false;}
   n-=done;out+=done;offset+=done;
  }
  return true;
 #else
- return fseek(file,long(at),SEEK_SET)==0&&fread(ptr,1,n,file)==n;
+ if(fseek(file,long(at),SEEK_SET)==0&&fread(ptr,1,n,file)==n)return true;
+ if(error&&ferror(file))*error=-errno;
+ return false;
 #endif
 }
-int64_t FileReader::size()const{
+int64_t FileReader::size(int* error)const{
  if(!*this)return -1;
 #ifdef __vita__
- return sceIoLseek(file,0,SCE_SEEK_END);
+ const auto n=sceIoLseek(file,0,SCE_SEEK_END);
+ if(error&&n<0)*error=int(n);
+ return n;
 #else
- if(fseek(file,0,SEEK_END))return -1;
- return ftell(file);
+ long n=fseek(file,0,SEEK_END)?-1:ftell(file);
+ if(error&&n<0)*error=-errno;
+ return n;
 #endif
 }
-bool writeFileExact(const string&path,const void* ptr,u32 n){
- if(!ptr||!n)return false;
+namespace {
+struct OutputFile {
+ const string& path;
 #ifdef __vita__
- SceUID file=sceIoOpen(path.c_str(),SCE_O_WRONLY|SCE_O_CREAT|SCE_O_TRUNC,0666);
- if(file<0)return false;
- const auto* src=static_cast<const u8*>(ptr);
- while(n){
-  int done=sceIoWrite(file,src,n);
-  if(done<=0||u32(done)>n)break;
-  n-=done;src+=done;
+ SceUID file=-1;
+ int open(bool truncate){
+  file=sceIoOpen(path.c_str(),SCE_O_WRONLY|SCE_O_CREAT|(truncate?SCE_O_TRUNC:0),0666);
+  return file<0?file:0;
  }
- return sceIoClose(file)>=0&&!n;
+ int64_t seekEnd(){return sceIoLseek(file,0,SCE_SEEK_END);}
+ int seekStart(){return int(sceIoLseek(file,0,SCE_SEEK_SET));}
+ int put(const u8* src,u32 n){return sceIoWrite(file,src,n);}
+ int flush(){return 0;} // no stdio buffer in the kernel I/O path
+ int close(){return sceIoClose(file);}
 #else
- FILE*f=fopen(path.c_str(),"wb");if(!f)return false;
- bool ok=fwrite(ptr,1,n,f)==n&&fflush(f)==0;
- return fclose(f)==0&&ok;
+ FILE* file=nullptr;
+ static int error(){return errno?-errno:-EIO;}
+ int open(bool truncate){
+  errno=0;
+  file=fopen(path.c_str(),truncate?"wb":"r+b");
+  if(!file&&!truncate&&errno==ENOENT)file=fopen(path.c_str(),"wb");
+  return file?0:error();
+ }
+ int64_t seekEnd(){
+  errno=0;
+  if(fseek(file,0,SEEK_END))return error();
+  auto n=ftell(file);
+  return n<0?error():n;
+ }
+ int seekStart(){errno=0;return fseek(file,0,SEEK_SET)?error():0;}
+ int put(const u8* src,u32 n){
+  errno=0;
+  auto done=fwrite(src,1,n,file);
+  if(done<n&&ferror(file))return error();
+  return int(done);
+ }
+ int flush(){errno=0;return fflush(file)?error():0;}
+ int close(){errno=0;return fclose(file)?error():0;}
 #endif
+};
+}
+bool writeFileExact(const string& path,const void* ptr,u32 n){
+ OutputFile out{path};FileFault fault;
+ return saveio::writeExact(out,static_cast<const u8*>(ptr),n,false,fault);
+}
+bool saveio::writeJournal(const string& path,const void* ptr,u32 n,FileFault& fault){
+ OutputFile out{path};
+ return writeExact(out,static_cast<const u8*>(ptr),n,true,fault);
 }
 bool Bank::open(const char* name){
  close();string path=string(content)+name+".bin";u32 header[2];

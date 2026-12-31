@@ -1,0 +1,68 @@
+Unmodified 0.9.31 release package in an isolated Vita3K installation
+c9935996ef8c17ddcda08ec850a3f8dab09926277e049e2702ce86f9f5755d8b  PukeyGoddess-PSV-0.9.31.vpk
+All files are synthetic variations on dual-mode v5 journals from 0.9.30.
+One launch per case. Checkpoint evidence is taken after boot, without advancing gameplay.
+
+one
+276 PGST Vita 0.9.31, play
+1184 Journal: health=1 slot=1 seq=2
+1185 Settings: saved=1 cap=30 swap=1 prompts=1 icons=1 confirm=○ quality=3 language=en
+1187 Content ready, 1442 text entries, 891 sounds, 85 clips
+11257 Perf cap=30 fps=27.75 frames=278 p95_ms=35 max_ms=513.7 late=4 main_ms=2.44 gfx_wait_ms=3.20 flip_wait_ms=0.09 drawMax=10 poolMax=30080 skips=0 screen=1 phase=0 gpuMHz=222 slow_screen=0 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=2.79 slow_gfx_ms=510.92 slow_flip_ms=0.01 quality=3 sceneW=960 sceneH=544 reused=0
+PASS one health=1 slot=1 seq=2 preserved=3
+
+both
+221 PGST Vita 0.9.31, play
+818 Journal: health=1 slot=-1 seq=2
+819 Settings: saved=1 cap=30 swap=1 prompts=1 icons=1 confirm=○ quality=3 language=en
+820 Content ready, 1442 text entries, 891 sounds, 85 clips
+10875 Perf cap=30 fps=29.34 frames=294 p95_ms=35 max_ms=104.8 late=1 main_ms=2.04 gfx_wait_ms=1.16 flip_wait_ms=0.04 drawMax=10 poolMax=30080 skips=0 screen=1 phase=0 gpuMHz=222 slow_screen=0 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=0.55 slow_gfx_ms=104.22 slow_flip_ms=0.01 quality=3 sceneW=960 sceneH=544 reused=0
+PASS both health=1 slot=-1 seq=2 preserved=3
+
+missing
+208 PGST Vita 0.9.31, play
+869 Journal: health=1 slot=-1 seq=2
+870 Settings: saved=1 cap=30 swap=1 prompts=1 icons=1 confirm=○ quality=3 language=en
+872 Content ready, 1442 text entries, 891 sounds, 85 clips
+10938 Perf cap=30 fps=29.51 frames=296 p95_ms=35 max_ms=50.7 late=1 main_ms=1.92 gfx_wait_ms=0.96 flip_wait_ms=0.01 drawMax=10 poolMax=30080 skips=0 screen=1 phase=0 gpuMHz=222 slow_screen=0 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=27.35 slow_gfx_ms=22.23 slow_flip_ms=0.10 quality=3 sceneW=960 sceneH=544 reused=0
+PASS missing health=1 slot=-1 seq=2 preserved=1
+
+bare
+212 PGST Vita 0.9.31, play
+859 Journal: health=1 slot=1 seq=1
+861 Settings: saved=1 cap=30 swap=1 prompts=1 icons=1 confirm=○ quality=3 language=en
+862 Content ready, 1442 text entries, 891 sounds, 85 clips
+10921 Perf cap=30 fps=29.44 frames=295 p95_ms=35 max_ms=56.4 late=1 main_ms=1.84 gfx_wait_ms=0.89 flip_wait_ms=0.08 drawMax=10 poolMax=30080 skips=0 screen=1 phase=0 gpuMHz=222 slow_screen=1 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=1.87 slow_gfx_ms=0.56 slow_flip_ms=0.00 quality=3 sceneW=960 sceneH=544 reused=0
+PASS bare health=1 slot=1 seq=1 preserved=2
+
+stale
+203 PGST Vita 0.9.31, play
+768 Journal: health=0 slot=0 seq=2
+769 Settings: saved=1 cap=30 swap=1 prompts=1 icons=1 confirm=○ quality=3 language=en
+770 Content ready, 1442 text entries, 891 sounds, 85 clips
+10833 Perf cap=30 fps=29.53 frames=296 p95_ms=35 max_ms=50.2 late=1 main_ms=1.94 gfx_wait_ms=0.91 flip_wait_ms=0.08 drawMax=10 poolMax=30080 skips=0 screen=1 phase=0 gpuMHz=222 slow_screen=0 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=0.39 slow_gfx_ms=49.83 slow_flip_ms=0.00 quality=3 sceneW=960 sceneH=544 reused=0
+PASS stale health=0 slot=0 seq=2 preserved=3
+
+invalid
+186 PGST Vita 0.9.31, play
+735 Journal: health=2 slot=-1 seq=0
+736 Settings: saved=0 cap=60 swap=1 prompts=1 icons=1 confirm=○ quality=3 language=en
+737 Content ready, 1442 text entries, 891 sounds, 85 clips
+10855 Perf cap=60 fps=59.57 frames=596 p95_ms=18 max_ms=57.6 late=4 main_ms=1.07 gfx_wait_ms=0.61 flip_wait_ms=15.09 drawMax=10 poolMax=30080 skips=0 screen=1 phase=0 gpuMHz=222 slow_screen=0 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=0.79 slow_gfx_ms=56.76 slow_flip_ms=0.01 quality=3 sceneW=960 sceneH=544 reused=0
+PASS invalid health=2 slot=-1 seq=0 preserved=3
+
+future
+195 PGST Vita 0.9.31, play
+731 Journal: health=3 slot=1 seq=1
+732 Settings: saved=1 cap=30 swap=1 prompts=1 icons=1 confirm=○ quality=3 language=en
+733 Content ready, 1442 text entries, 891 sounds, 85 clips
+10794 Perf cap=30 fps=29.53 frames=296 p95_ms=35 max_ms=46.5 late=0 main_ms=1.74 gfx_wait_ms=0.81 flip_wait_ms=0.01 drawMax=10 poolMax=30080 skips=0 screen=1 phase=0 gpuMHz=222 slow_screen=0 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=0.48 slow_gfx_ms=45.97 slow_flip_ms=0.01 quality=3 sceneW=960 sceneH=544 reused=0
+PASS future health=3 slot=1 seq=1 preserved=3
+
+future-copy
+214 PGST Vita 0.9.31, play
+848 Journal: health=3 slot=0 seq=2
+849 Settings: saved=1 cap=30 swap=1 prompts=1 icons=1 confirm=○ quality=3 language=en
+851 Content ready, 1442 text entries, 891 sounds, 85 clips
+10908 Perf cap=30 fps=29.46 frames=295 p95_ms=35 max_ms=65.7 late=3 main_ms=2.07 gfx_wait_ms=1.02 flip_wait_ms=0.05 drawMax=10 poolMax=30080 skips=0 screen=1 phase=0 gpuMHz=222 slow_screen=0 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=0.69 slow_gfx_ms=65.00 slow_flip_ms=0.01 quality=3 sceneW=960 sceneH=544 reused=0
+PASS future-copy health=3 slot=0 seq=2 preserved=3

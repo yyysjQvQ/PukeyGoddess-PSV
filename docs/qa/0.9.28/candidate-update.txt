@@ -1,0 +1,15 @@
+Game
+Before decoded pixel runs  fe3a21a44971b0efa49eaeffcbf1497c595d24d4987ce067708ad8a05968b01d
+After decoded pixel runs   889af3b9d9445ea560f662f0ff8d32a5adbe9813dc8b7333d1ff486273ccd238
+Changed member: eboot.bin only. 21 members including the 11 game banks match.
+
+Diagnostic
+Before decoded pixel runs  45b79f71b316462fd202c90d1adea09a32c3eb141f6f38371998d92fe02e1b3a
+After decoded pixel runs   3e96cd32cfad2173fa6d009720734597394cbf2439ecc28473828f1286457f5c
+Changed member: eboot.bin only. 21 members including the 11 game banks match.
+
+Reinstalled the game over the last pilot package, same title ID and version 01.18. Verified all 22 files from the latest VPK.
+Latest v5 snapshot loaded, seq=2, original 30 FPS setting. No changes to either main or the rescue file.
+progress-a.dat 832 AD04DFFB07346DCC016421F0340E4D3600268C1CAAC0EE4E3D04A9A0E42C5AA8
+progress-b.dat 832 BF5FB748549453655918591B97F80BD01F020915EE3C5051DB5EB12DE51E70FB
+progress-rescue.dat 832 AD04DFFB07346DCC016421F0340E4D3600268C1CAAC0EE4E3D04A9A0E42C5AA8

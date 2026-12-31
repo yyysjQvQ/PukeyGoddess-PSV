@@ -6,7 +6,7 @@ import struct
 import numpy as np
 import pyclipper as pc
 
-def parts(data):
+def parts(data, all_materials=False):
     count,size=struct.unpack_from('<II',data)
     a,extra=8,8+size+count*36
     assert data[extra:extra+4]==b'LOD1'
@@ -46,11 +46,11 @@ def parts(data):
     assert ptr==len(data)
     flat=2166136261
     for b in b'flat':flat=((flat^b)*16777619)&0xffffffff
-    return [q for q in chunks if q and q[1]==flat and not q[2] and
+    return [q for q in chunks if q and (all_materials or q[1]==flat and not q[2]) and
         abs(q[3])<170 and -177<=q[4]<=-107 and (115<=q[5]<160 or 52<=q[5]<64 and abs(q[3])<1)]
 
 views=[[(0,40,170),(0,65,170)],[(0,0,165),(0,20,165)]]
-def mask(tri,eye,margin=.0002,depth=.000004):
+def mask(tri,eye,margin=.0002,depth=.000004,writes=None):
     scale=1<<27
     p=tri-np.array(eye)
     z=-p[:,:,1]
@@ -78,6 +78,11 @@ def mask(tri,eye,margin=.0002,depth=.000004):
     # Process front to back. Use only faces which stay in the output.
     for i in np.argsort(np.mean(z,axis=1),kind='stable'):
         test=keep & valid & (near<far[i])
+        if writes is not None:
+            # Sprites without a depth write cannot hide earlier depth
+            # writers. Among these opaque, ordered draws an occluder must
+            # also be later in the command stream and closer to the eye.
+            test &= writes | ((~writes[i]) & (np.arange(len(tri)) > i))
         rect=np.all((lo<=hi[i]) & (hi>=lo[i]),axis=1)
         refs=np.nonzero(test & rect)[0]
         if len(refs) and valid[i]:

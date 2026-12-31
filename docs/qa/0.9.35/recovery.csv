@@ -1,0 +1,8 @@
+stage,injected,faults
+open,0x8001000d,4
+open,0x80010010,5
+open,0x80010013,6
+open,0x80010018,4
+write,0x80010009,5
+verify,0x80010005,4
+verify,0x80010002,6

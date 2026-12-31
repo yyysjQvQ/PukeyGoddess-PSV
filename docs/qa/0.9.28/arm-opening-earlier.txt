@@ -1,0 +1,59 @@
+240 PGST Vita 0.9.28, check
+360 GXM constant storage: 1, projection=64 tint=16
+363 Solid material program available
+363 GXM fenced, pool=1048576, GPU=222 MHz, xbar=166 MHz
+669 Image sync eb02e49a 585x273 23.02 ms
+739 Battle lens 960x544, GXM render target, dedicated=1 opaque=1
+846 Actor loop surfaces: 6 private, 2 shared, 10.31 MiB extra
+914 Short effects: 88 cached, 1099808 bytes in 59.97 ms including transitions
+914 Transition audio: 17 compressed starts, 1126604 bytes
+1002 Mouth and glass preload: 40 cels, 337933 bytes
+1015 Interface preload: 26 cels, 652508 bytes
+1112 Image sync ccfe4c45 811x465 34.95 ms
+1146 Content ready, 1442 text entries, 891 sounds, 85 clips
+1234 IO frame=1 reads=0 bytes=0 bank_ms=0.000 log_lines=0 log_ms=0.000
+1236 LONG FRAME n=1 screen=0 phase=0 story=0 cue=0 view=- duration_ms=52.24 step=6.96 draw=43.98 swap=1.30
+1497 Movie index: 85 headers and frame tables, 171360 bytes
+1564 Movie preload: 45 surfaces, 42.90 MiB, extra=11
+2293 Render begin 0.03 cmds 0.18 end 61.80 ms
+2294 IO frame=62 reads=0 bytes=0 bank_ms=0.000 log_lines=1 log_ms=0.163
+2295 LONG FRAME n=62 screen=0 phase=0 story=0 cue=0 view=- duration_ms=64.63 step=1.49 draw=63.12 swap=0.02
+3712 Image unpack 5b52081a 106x332 69.60 ms
+3812 Image unpack 4e51f3a3 139x332 72.08 ms
+3878 Image unpack 4d51f210 136x332 48.96 ms
+3944 Image unpack e813c948 143x332 43.09 ms
+5920 Menu prepare world=25.36 art=0.01 ms
+50119 Scene preloaded 146 textures before play
+50130 Prepared 878/878 geometry ranges before entering
+50177 Scene 62.5 MiB materials, 878 batches, counter 1, 57 ms
+50189 IO frame=2932 reads=4 bytes=3664 bank_ms=0.273 log_lines=3 log_ms=0.541
+50189 LONG FRAME n=2932 screen=4 phase=0 story=0 cue=0 view=- duration_ms=69.92 step=64.92 draw=4.96 swap=0.05
+61309 Minute 1 fps=59.87 max_ms=69.92 free=63.0 art=48.9 wins=0 losses=0 saves=1 round=1 turn=0 scene=5
+79365 Render begin 0.04 cmds 37.72 end 18.41 ms
+79365 IO frame=4681 reads=0 bytes=0 bank_ms=0.000 log_lines=1 log_ms=0.204
+79365 LONG FRAME n=4681 screen=5 phase=0 story=0 cue=4 view=entry-light duration_ms=56.66 step=0.21 draw=56.42 swap=0.03
+121339 Minute 2 fps=59.97 max_ms=56.66 free=64.0 art=47.3 wins=0 losses=0 saves=2 round=1 turn=0 scene=5
+180873 IO frame=10770 reads=1 bytes=65548 bank_ms=0.515 log_lines=0 log_ms=0.000
+180873 LONG FRAME n=10770 screen=10 phase=0 story=2 cue=2 view=- duration_ms=52.74 step=10.23 draw=42.44 swap=0.07
+181371 Minute 3 fps=59.97 max_ms=52.74 free=64.0 art=47.3 wins=0 losses=0 saves=3 round=1 turn=1 scene=10
+181372 ENDURANCE frames=10800 seconds=180.19 actions=24 W/L/D=0/0/0 f_battle=31 f_walk=63 f_script=7453 f_speech=6774
+181373 ENDURANCE fps=59.935 >33ms=6 >50ms=5 max_ms=69.92
+181374 Frames over 25 ms: 11
+181374 Processing + swap ceil ms p50=17 p95=18 p99=19 (>500 grouped in 501)
+181375 Score foreground loads: 0
+181375 Main frame IO: 7 bank reads max_frame_ms=1.964, 10 log lines max_frame_ms=0.541
+181386 Final endurance journal read back, 3 updates
+181387 Art high 50.8 MiB, misses art=0 text=0 audio=0
+181387 Prepared 196 illustrations, unavailable glyphs 0
+181387 Video frames: 1119 prefetched, 0 immediate, 0 from prepared starts
+181388 Film transfers: uploads=1119 reused=28 saved=40347648 shared=5661184
+181388 Hand transfers: masked=0 saved=0
+181388 Movie lighting: 0 prepared, 1 immediate
+181389 Journal worker writes=3 peak_queue=1 worst_io=17.03 ms error=0
+181408 Prepared sound starts 22, used 20
+181408 Short effects: 33 memory starts
+181408 Transition audio: 3 memory starts
+181803 Resident graphics memory peak=25165824 left=0
+181804 GXM finished frames=10800 passes=10800 poolMax=13360 skips=0
+181848 Audio prefetch 213 pages, 0 gaps
+181849 Exit 0

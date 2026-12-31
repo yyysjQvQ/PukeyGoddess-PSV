@@ -1,0 +1,69 @@
+304 PGST Vita 0.9.31, check
+445 GXM constant storage: 1, projection=64 tint=16
+446 Solid material program available
+447 GXM fenced, pool=1048576, GPU=222 MHz, xbar=166 MHz
+765 Battle lens 960x544, GXM render target, dedicated=1 opaque=1
+876 Actor loop surfaces: 6 private, 2 shared, 10.31 MiB extra
+902 Short effects: 88 cached, 1099808 bytes in 21.12 ms including transitions
+903 Transition audio: 22 compressed starts, 1515784 bytes
+993 Mouth and glass preload: 40 cels, 337933 bytes
+996 Interface preload: 26 cels, 652508 bytes
+1135 Content ready, 1442 text entries, 891 sounds, 85 clips
+2396 REWARD 00 default19=48/54/54 min=19.00/18.98/18.65 card=9 soul=SOULS_UNIQUE_ENVY01_TEXT
+2397 Journal text zh-hans: 5 notices max=414.0, exit rows=1
+2453 Movie preload: 79 surfaces, 41.85 MiB, extra=24, compressed=8 MiB
+4322 Locale zh-hans: 1442 IDs, font 2048x1272 / 2048x1488, missing 0
+4449 REWARD 01 default19=48/54/54 min=19.00/18.83/19.00 card=9 soul=SOULS_UNIQUE_GREED01_TEXT
+4449 Journal text zh-hant: 5 notices max=406.7, exit rows=1
+6133 Locale zh-hant: 1442 IDs, font 2048x1272 / 2048x1392, missing 0
+6249 REWARD 02 default19=48/54/54 min=19.00/18.43/18.79 card=9 soul=SOULS_UNIQUE_ENVY01_TEXT
+6249 Journal text ja: 5 notices max=594.0, exit rows=1
+7954 Locale ja: 1442 IDs, font 2048x1048 / 2048x1072, missing 0
+8021 REWARD 03 default19=48/54/54 min=19.00/19.00/19.00 card=9 soul=SOULS_UNIQUE_PRIDE01_TEXT
+8022 Journal text en: 5 notices max=508.5, exit rows=1
+9722 Locale en: 1442 IDs, font 2048x712 / 1024x360, missing 0
+9817 REWARD 04 default19=48/54/54 min=19.00/18.88/19.00 card=6 soul=SOULS_UNIQUE_WRATH01_TEXT
+9817 Journal text ko: 5 notices max=501.2, exit rows=1
+11496 Locale ko: 1442 IDs, font 2048x1040 / 2048x952, missing 0
+11561 REWARD 05 default19=37/54/54 min=16.08/18.93/19.00 card=9 soul=SOULS_UNIQUE_ENVY01_TEXT
+11562 Journal text fr: 5 notices max=601.3, exit rows=1
+13311 Locale fr: 1442 IDs, font 2048x712 / 1024x368, missing 0
+13371 REWARD 06 default19=47/54/54 min=17.42/19.00/19.00 card=9 soul=SOULS_COMMON_BLESSED01_TEXT
+13371 Journal text de: 5 notices max=603.6, exit rows=1
+15077 Locale de: 1442 IDs, font 2048x712 / 1024x360, missing 0
+15138 REWARD 07 default19=48/54/54 min=19.00/18.81/18.97 card=9 soul=SOULS_UNIQUE_DAREKA03_TEXT
+15142 Journal text es: 5 notices max=546.8, exit rows=2
+16832 Locale es: 1442 IDs, font 2048x712 / 1024x368, missing 0
+16894 REWARD 08 default19=48/54/54 min=19.00/18.78/19.00 card=9 soul=SOULS_UNIQUE_GREED01_TEXT
+16894 Journal text es-419: 5 notices max=536.1, exit rows=2
+18635 Locale es-419: 1442 IDs, font 2048x712 / 1024x368, missing 0
+18696 REWARD 09 default19=47/54/54 min=17.48/18.64/19.00 card=9 soul=SOULS_UNIQUE_GREED01_TEXT
+18696 Journal text it: 5 notices max=541.7, exit rows=1
+20471 Locale it: 1442 IDs, font 2048x712 / 1024x360, missing 0
+20537 REWARD 10 default19=38/54/54 min=16.08/18.88/19.00 card=9 soul=SOULS_UNIQUE_GREED01_TEXT
+20537 Journal text pl: 5 notices max=547.9, exit rows=1
+22264 Locale pl: 1442 IDs, font 2048x712 / 1024x368, missing 0
+22334 REWARD 11 default19=48/54/54 min=19.00/19.00/18.97 card=9 soul=SOULS_UNIQUE_LUST01_TEXT
+22334 Journal text ru: 5 notices max=537.2, exit rows=1
+24616 Locale ru: 1442 IDs, font 2048x752 / 1024x448, missing 0
+24712 REWARD 12 default19=48/54/54 min=19.00/18.74/19.00 card=9 soul=SOULS_UNIQUE_GREED01_TEXT
+24738 Journal text pt-br: 5 notices max=563.6, exit rows=1
+27425 Locale pt-br: 1442 IDs, font 2048x712 / 1024x368, missing 0
+27539 REWARD 13 default19=48/54/54 min=19.00/18.88/19.00 card=9 soul=SOULS_UNIQUE_GREED01_TEXT
+27540 Journal text tr: 5 notices max=554.1, exit rows=1
+30530 Locale tr: 1442 IDs, font 2048x712 / 1024x368, missing 0
+30666 REWARD 14 default19=48/54/54 min=19.00/19.00/19.00 card=8 soul=SOULS_UNIQUE_DAREKA03_TEXT
+30667 Journal text th: 5 notices max=561.9, exit rows=1
+33520 Locale th: 1442 IDs, font 2048x864 / 1024x1000, missing 0
+33735 Device integration 351 frames, 0 errors
+33738 Art high 24.1 MiB, misses art=0 text=0 audio=0
+33738 Prepared 47 illustrations, unavailable glyphs 0
+33738 Video frames: 17 prefetched, 31 immediate, 0 from prepared starts
+33739 Movie lighting: 0 prepared, 0 immediate
+33768 Prepared sound starts 4, used 16
+33769 Short effects: 111 memory starts
+33769 Transition audio: 0 memory starts
+34001 Resident graphics memory peak=25165824 left=0
+34002 GXM finished frames=351 passes=351 poolMax=42680 skips=0
+34053 Audio prefetch 293 pages, 0 gaps
+34053 Exit 0

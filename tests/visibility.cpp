@@ -89,7 +89,10 @@ int main(){
      float dot=d.x*n[0]+d.y*n[1]+d.z*n[2];
      float u=.5f+dot*(.5f/127)/std::max(1.f,d.norm());
      const Vtx want{v.x,v.y,v.z,u,(tone+.5f)*.25f};
-     const auto& got=w.rimVertices[r?r->indices[j]:whole[j]];
+     // Inspect the exact vertices now submitted by drawRim. Compact
+     // meshes keep their own cache across multiple visible outlines.
+     if(r&&r->lit.size()!=r->points.size())return 25;
+     const auto& got=r?r->lit[r->indices[j]]:w.rimVertices[whole[j]];
      if(memcmp(&got,&want,sizeof(want)))return 25;
      ++references;
     }

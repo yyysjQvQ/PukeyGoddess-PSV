@@ -3,7 +3,7 @@ from pathlib import Path
 import zipfile,json,os,sys,hashlib
 from restore import BANKS,ROOT,digest
 from captures import SHOTS
-VERSION='0.9.27'
+VERSION='0.9.38'
 def manifest():
  m={}
  for key in BANKS:
@@ -14,9 +14,20 @@ def manifest():
 def source():
  out=ROOT/'dist'/('PukeyGoddess-PSV-'+VERSION+'-source.zip')
  out.parent.mkdir(exist_ok=True)
- files=[ROOT/'README.md',ROOT/'work/stb_image.h',ROOT/'dist/安装和操作说明.txt',ROOT/'dist/PSV快速上手.html',ROOT/'dist/画面与素材核对.html',ROOT/'diagnostic/性能检查说明.txt',ROOT/'diagnostic/真机帧率查看.html']
- files.extend(ROOT/name for name in ('.gitattributes','.gitignore') if (ROOT/name).is_file())
+ files=[ROOT/'README.md',ROOT/'work/stb_image.h',ROOT/'dist/安装和操作说明.txt',ROOT/'dist/PSV快速上手.html',ROOT/'dist/画面与素材核对.html',ROOT/'diagnostic/性能检查说明.txt',ROOT/'diagnostic/真机帧率查看.html',ROOT/'diagnostic/存档自检.html',ROOT/'diagnostic/模拟器限额对照-0.9.28.txt',ROOT/'diagnostic/模拟器限额对照-0.9.30.txt']
+ files.extend([ROOT/'docs/screens/detail-smile.png',ROOT/'docs/screens/v0927/detail-smile.png'])
  files.extend(ROOT/'docs/screens'/(name+'.png') for name in SHOTS)
+ files.append(ROOT/'diagnostic'/'模拟器限额对照-0.9.31.txt')
+ files.append(ROOT/'diagnostic'/'自动存档检测说明.txt')
+ files.append(ROOT/'docs/qa/0.9.36/disclaimer.png')
+ files.append(ROOT/'docs/qa/0.9.36/战斗帧率对照.html')
+ files.extend(ROOT/'docs/qa/0.9.32'/(name+'.png') for name in (
+   'arm-quit-access','arm-quit-full','probe-first','probe-stale'))
+ files.extend(ROOT/'docs/qa/0.9.31'/(name+'.png') for name in (
+   'save-failed-quit','save-full','arm-quit-access','arm-quit-full',
+   'frame-150-prev','frame-150-arm','frame-150-control','frame-150-host'))
+ files.extend(ROOT/'docs/qa/0.9.28'/('blink-'+s+'.png') for s in ('open','closed','back'))
+ files.extend(ROOT/'docs/screens/v0928'/(name+'.png') for name in ('ref-judge3','ref-soul','ref-trick-book','ref-trick-detail'))
  files.extend(ROOT/'docs/screens/v091'/(name+'.png') for name in ('bottles','hand','locations'))
  for folder,extensions in {
    'src':{'.cpp','.hpp','.inc'},'tests':{'.cpp','.hpp'},

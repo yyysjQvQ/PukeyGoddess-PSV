@@ -1,0 +1,49 @@
+new
+214 PGST Vita 0.9.28, play
+801 Journal: health=0 slot=0 seq=2
+1904 Movie preload: 79 surfaces, 41.85 MiB, extra=24, compressed=8 MiB
+
+mirror
+276 PGST Vita 0.9.28, play
+7078 Journal: health=1 slot=1 seq=2
+7218 Movie preload: 79 surfaces, 41.85 MiB, extra=24, compressed=8 MiB
+
+single
+182 PGST Vita 0.9.28, play
+715 Journal: health=1 slot=1 seq=1
+1818 Movie preload: 79 surfaces, 41.85 MiB, extra=24, compressed=8 MiB
+
+pair
+195 PGST Vita 0.9.28, play
+778 Journal: health=1 slot=-1 seq=2
+2009 Movie preload: 79 surfaces, 41.85 MiB, extra=24, compressed=8 MiB
+
+future
+216 PGST Vita 0.9.28, play
+824 Journal: health=3 slot=1 seq=1
+2187 Movie preload: 79 surfaces, 41.85 MiB, extra=24, compressed=8 MiB
+
+broken
+236 PGST Vita 0.9.28, play
+1090 Journal: health=2 slot=-1 seq=0
+2306 Movie preload: 79 surfaces, 41.85 MiB, extra=24, compressed=8 MiB
+
+relaunch
+195 PGST Vita 0.9.28, play
+741 Journal: health=2 slot=-1 seq=0
+1872 Movie preload: 79 surfaces, 41.85 MiB, extra=24, compressed=8 MiB
+
+healthy
+191 PGST Vita 0.9.28, play
+777 Journal: health=0 slot=0 seq=2
+1935 Movie preload: 79 surfaces, 41.85 MiB, extra=24, compressed=8 MiB
+
+Offline log viewer reads from the eight isolated startup records above
+new health=0 slot=0 seq=2 OK
+mirror health=1 slot=1 seq=2 本次启动发现存档异常，已读到有效进度。建议先备份整个存档目录。
+single health=1 slot=1 seq=1 本次启动发现存档异常，已读到有效进度。建议先备份整个存档目录。
+pair health=1 slot=-1 seq=2 本次启动发现存档异常，已读到有效进度。建议先备份整个存档目录。
+future health=3 slot=1 seq=1 本次启动有文件无法读取或版本较新，已暂停写入。请检查存储卡和游戏版本，勿删除存档。
+broken health=2 slot=-1 seq=0 本次启动未找到可用的有效进度，已暂停写入。请保留原件，用存档自检检查备份。
+relaunch health=2 slot=-1 seq=0 本次启动未找到可用的有效进度，已暂停写入。请保留原件，用存档自检检查备份。
+healthy health=0 slot=0 seq=2 OK

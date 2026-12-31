@@ -381,7 +381,7 @@ small,.counter{font:600 .86rem/1.6 Consolas,monospace;letter-spacing:.09em;color
 article{padding:16px 0 18px;display:grid;gap:4px}p,footer{color:#d8c8d2}footer{font-size:.91rem;padding:16px 0 24px;border-top:1px solid var(--line)}.kbd{color:var(--mint)}
 @media(max-width:850px){#view{grid-template-columns:1fr}header{padding-top:10px}button,select{font-size:.9em;padding:5px 9px}figure{border-radius:4px}}
 </style></head>
-<body><header><div><small>PUKEY GODDESS SHOT TRICK　/　PS VITA 0.9.27</small><h1>原版录屏与掌机版对照</h1></div>
+<body><header><div><small>PUKEY GODDESS SHOT TRICK　/　PS VITA 0.9.31</small><h1>原版录屏与掌机版对照</h1></div>
 <div class="group"><button id="sides" aria-pressed="true">并排</button><button id="wipe" aria-pressed="false">滑动对照</button></div></header>
 <nav id="tags" aria-label="按场景跳转"></nav>
 <section id="controls"><div class="group"><button id="prev" aria-label="上一个画面">←</button><select id="jump" aria-label="选择画面"></select><button id="next" aria-label="下一个画面">→</button></div><b class="counter" id="counter"></b></section>

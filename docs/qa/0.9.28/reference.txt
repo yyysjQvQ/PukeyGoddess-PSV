@@ -1,0 +1,7 @@
+Counter foreground, 30 consecutive frames: maximum mean RGB change 0.0
+113 cached input frames from the supplied 1.0.2 recording. Timestamps and lossless RGB checked against the earlier private comparison. Six more from the 1.0.0 prologue re-decoded.
+Four control labels verified with icons on and off.
+Card colour checks: 12 passed on the aligned card faces.
+Drink strength regions: 6 worst registration delta 0 px
+Settlement numeric regions: 9 worst registration delta 0 px
+Verified 230 regions in 119 paired scenes.

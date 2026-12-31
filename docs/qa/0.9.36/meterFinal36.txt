@@ -1,0 +1,4 @@
+8916 Content ready, 1442 text entries, 891 sounds, 85 clips
+108870 CHOICE REPORT frames=4590 bottle=57.635 hand=58.862 errors=0 gaps=0 saved=1
+169874 GXM finished frames=5894 passes=7011 poolMax=23020 skips=0
+170405 Exit 0

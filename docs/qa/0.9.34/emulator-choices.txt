@@ -1,0 +1,9 @@
+PGST90001 0.9.34 960x544 60 FPS CPU=444 GPU=222
+Selection totals exclude entry. The red rows are a subset of the totals.
+bottle frames=2400 time_us=44482614 fps=53.954 p95_ms=22.990 max_ms=405.232 over25=114 sync=0 compact=0
+hand frames=1830 time_us=34794629 fps=52.594 p95_ms=26.744 max_ms=932.341 over25=97 sync=0 compact=0
+red_bottle frames=800 time_us=15391689 fps=51.976 p95_ms=22.361 max_ms=172.284 over25=32 sync=0 compact=0
+red_hand frames=610 time_us=12699318 fps=48.034 p95_ms=21.473 max_ms=932.341 over25=23 sync=0 compact=0
+enter_bottle frames=180 time_us=6660862 fps=27.024 p95_ms=71.659 max_ms=1811.825 over25=20 sync=0 compact=0
+enter_hand frames=180 time_us=3513748 fps=51.227 p95_ms=32.803 max_ms=174.017 over25=21 sync=0 compact=0
+frames=4590 errors=0 audio_gaps=0

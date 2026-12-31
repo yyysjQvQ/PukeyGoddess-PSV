@@ -1,0 +1,54 @@
+PGST Vita 0.9.29, check
+Host GL NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2
+Short effects: 88 cached, 1099808 bytes in 10.94 ms including transitions
+Transition audio: 22 compressed starts, 1515784 bytes
+Mouth and glass preload: 40 cels, 337933 bytes
+Interface preload: 26 cels, 652508 bytes
+Content ready, 1442 text entries, 891 sounds, 85 clips
+Scene 62.5 MiB materials, 878 batches, counter 1, 168 ms
+336 story cues inspected
+Reward audit: 54 soul rows, 52 rejected payments, 24 card results, 28 stat results, 2 hand reveals, 22 icon selectors
+Reaction matrix 14 turns including 1/1, doubles, player 5, threshold 4 and mixed glasses
+Coverage 33243 checks, 0 failed
+Art high 54.6 MiB, misses art=0 text=0 audio=0
+Prepared 0 illustrations, unavailable glyphs 0
+Video frames: 0 prefetched, 181 immediate, 0 from prepared starts
+Short effects: 4805 memory starts
+Transition audio: 298 memory starts
+Image lookups: 13748 hits from 16868 requests
+Vertex reuse: text=4606 masks=471 stores=1851 saved=3083160 films=110
+Audio prefetch 2177 pages, 0 gaps
+Exit 0
+
+PGST Vita 0.9.29, check
+Host GL NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2
+Short effects: 88 cached, 1099808 bytes in 4.34 ms including transitions
+Transition audio: 22 compressed starts, 1515784 bytes
+Mouth and glass preload: 40 cels, 337933 bytes
+Interface preload: 26 cels, 652508 bytes
+Content ready, 1442 text entries, 891 sounds, 85 clips
+Scene 62.5 MiB materials, 878 batches, counter 1, 181 ms
+Reference result clock 0.667 channel=actor clip=ae19aa1b frame=4
+Reference result clock 0.700 channel=actor clip=ae19aa1b frame=4
+Reference result clock 1.067 channel=actor clip=ae19aa1b frame=0
+Reference result clock 1.200 channel=actor clip=ae19aa1b frame=3
+Reference result clock 1.233 channel=actor clip=ae19aa1b frame=4
+Reference result clock 1.633 channel=actor clip=ae19aa1b frame=0
+Reference result clock 2.700 channel=actor clip=ae19aa1b frame=11
+Reference result clock 2.400 channel=actor clip=ae19aa1b frame=4
+Reference chin pose pair:judgeB totals=44/9 multi=1
+Reference chin pose pair:judgeB totals=45/10 multi=2
+Native score readback 10 projected poses
+Reference match: 5 adjudications, 2 deck rewards, side order and half-turn board covered
+First table fade 0.800 left at 0.767
+Launch: notice, intro movie, title, overwrite, both difficulties, 252 XP, door, skip and first board
+Journey finished, 215 rendered, 2879 ms, 0 assertions failed
+Art high 54.0 MiB, misses art=0 text=0 audio=0
+Prepared 0 illustrations, unavailable glyphs 0
+Video frames: 0 prefetched, 69 immediate, 0 from prepared starts
+Short effects: 100 memory starts
+Transition audio: 20 memory starts
+Image lookups: 7989 hits from 8948 requests
+Vertex reuse: text=1508 masks=64 stores=869 saved=1348560 films=54
+Audio prefetch 64 pages, 0 gaps
+Exit 0

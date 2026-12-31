@@ -1,0 +1,83 @@
+168 PGST Vita 0.9.28, check
+256 GXM constant storage: 1, projection=64 tint=16
+257 Solid material program available
+258 GXM fenced, pool=1048576, GPU=222 MHz, xbar=166 MHz
+489 Compressed buffer: free before preload=253 MiB, capacity=8 MiB
+520 Battle lens 960x544, GXM render target, dedicated=1 opaque=1
+594 Actor loop surfaces: 6 private, 2 shared, 10.31 MiB extra
+648 Short effects: 88 cached, 1099808 bytes in 48.38 ms including transitions
+648 Transition audio: 22 compressed starts, 1515784 bytes
+711 Mouth and glass preload: 40 cels, 337933 bytes
+721 Interface preload: 26 cels, 652508 bytes
+820 Content ready, 1442 text entries, 891 sounds, 85 clips
+1545 Movie index: 85 headers and frame tables, 171360 bytes
+1863 Movie preload: 79 surfaces, 41.85 MiB, extra=24, compressed=8 MiB
+1871 Compressed starts: 20 records, 8309765 bytes
+1926 Compressed source comparison: 20 records, 220 frame references, 15264797 bytes
+1927 Early hand references: 110/110 resident
+2572 Dialogue cache T_FAM_STANDBY_A_TYPEA_01: 6/6
+3217 Dialogue cache T_FAM_STANDBY_A_TYPEA_02: 6/6
+3887 Dialogue cache T_FAM_STANDBY_A_TYPEA_03: 6/6
+4538 Dialogue cache T_FAM_BOW_A: 9/9
+4627 Dialogue cache T_FAM_CHEERS_A_TYPEA_Still: 1/1
+4628 Dialogue frames resident: 28/28, bytes=43885940 limit=45088768
+5719 Verified movie starts: 79 surfaces (66 encoded) 43885940 bytes stored, 97140096 decoded
+5720 Prepared dialogue timings: frames=28 passes=5 JPEG=14471 us cached=1073 us
+5746 Pixel kernels: 22 lengths x four alignments, mask, alpha, in-place and separate light.
+5747 Actor surface budget: 9 allocated, 16711680 bytes
+21271 Action quality: 1293 RGBA matches, 0 half, 1293 native, hand upload bytes 600481664 -> 369494656
+21272 Film bounds: 6467 guarded windows, 26 whole-frame restores, 230987008 saved
+22232 Repeated film: 48 comparisons, 6 distinct uploads
+22233 Repeated portrait: CPU frame acquisitions 6, cold frames 6
+24714 Loop lighting: 156 RGBA checks including grade changes and eviction
+26152 Shared actor surfaces: eight poses, protected draw and one overwritten frame restored
+27353 Quick action T_PLAYER_LIGHTER_A cache=55 direct_reads=0 foreground=0
+28975 Quick action T_PLAYER_TWOHAND_A cache=54 direct_reads=0 foreground=0
+30027 Quick action T_PLAYER_ICEPICK_A cache=51 direct_reads=0 foreground=0
+31419 Quick action T_PLAYER_PRAY_A cache=66 direct_reads=0 foreground=0
+32367 Quick action T_PLAYER_BELL_A cache=46 direct_reads=0 foreground=0
+33262 Quick action T_PLAYER_HAMMER_A cache=47 direct_reads=0 foreground=0
+34417 Quick action T_PLAYER_DOPING_A cache=50 direct_reads=0 foreground=0
+35815 Quick action T_PLAYER_RESETSHOT_A cache=53 direct_reads=0 foreground=0
+39210 Quick action T_PLAYER_PUKEYKISS_A cache=230 direct_reads=0 foreground=0
+39210 Quick actions: 1103 comparisons, 652 hits, 0 demand reads, worst 0
+39210 Quick action transfers: 232 reads after frame delivery
+39210 Action sources: 22 shared, 652 compressed, 0 demand out of 674
+40637 Long action T_PLAYER_PRAY_A frames=99 bytes=5013950 cache=65 direct_reads=0 foreground=0
+44212 Long action T_PLAYER_PUKEYKISS_A frames=294 bytes=13540613 cache=229 direct_reads=0 foreground=0
+44297 Long action transfers: 95 reads after frame delivery
+44298 Long actions: no demand reads after priming, 12 seek checks.
+44301 Movie index: 85 durations without the foreground file and clocks identical
+46624 Worker light test: ready=38 fallback=126
+58510 Video check 8 clips, 485 frames, 129 seeks
+63578 Video check 16 clips, 872 frames, 258 seeks
+76109 Video check 24 clips, 1546 frames, 380 seeks
+84365 Video check 32 clips, 2160 frames, 509 seeks
+91795 Video check 40 clips, 2461 frames, 645 seeks
+100150 Video check 48 clips, 2868 frames, 781 seeks
+131707 Video check 56 clips, 5694 frames, 896 seeks
+146295 Video check 64 clips, 7026 frames, 1011 seeks
+158500 Video check 72 clips, 7885 frames, 1126 seeks
+165351 Video check 80 clips, 8440 frames, 1248 seeks
+168984 Title quality: 112 samples, 100 half, 12 native, all pixels equal to independent decode
+169308 Movie metadata: 9 primes without foreground file access, first and last RGBA matched
+174768 Skill prefetch: 404 RGBA matches, 219 cache hits, 64 focus changes
+179963 Score handoff: three loops, 195 RGBA checks, relights and simultaneous actions
+179963 VIDEO clips=85 frames=8500 distinct=5992 seeks=1333 matched RGBA with direct decode
+179964 Art high 5.3 MiB, misses art=0 text=0 audio=0
+179964 Prepared 0 illustrations, unavailable glyphs 0
+179964 Video frames: 8352 prefetched, 432 immediate, 100 from prepared starts
+179964 Film transfers: uploads=9557 reused=374 saved=450936960 shared=59792192
+179964 Hand transfers: masked=410 saved=247557248
+179965 Movie lighting: 478 prepared, 1220 immediate
+179978 Prepared sound starts 1, used 0
+179978 Short effects: 0 memory starts
+179978 Transition audio: 0 memory starts
+179980 Opening packets from RAM: 0
+179981 Action packets from RAM: 284
+179996 Opening packets from RAM: 0
+179996 Action packets from RAM: 470
+180038 Resident graphics memory peak=7340032 left=0
+180039 GXM finished frames=0 passes=0 poolMax=0 skips=0
+180069 Audio prefetch 0 pages, 0 gaps
+180069 Exit 0

@@ -46,8 +46,14 @@ inline u32 checksum(const void* data,size_t n){
  return h;
 }
 #ifdef __vita__
+#ifdef PGST_EXTERNAL_DATA
+constexpr const char* content="ux0:data/PukeyGoddess/";
+#else
 constexpr const char* content="app0:assets/";
-#ifdef PGST_METER
+#endif
+#if defined(PGST_SAVE_PROBE)
+constexpr const char* userdir="ux0:data/PGST90002/";
+#elif defined(PGST_METER)
 constexpr const char* userdir="ux0:data/PGST90001/";
 #else
 constexpr const char* userdir="ux0:data/PGST00001/";
@@ -108,10 +114,10 @@ public:
   return file!=nullptr;
 #endif
  }
- bool open(const string&);
+ bool open(const string&,bool* missing=nullptr,int* error=nullptr);
  void close();
- bool read(u32 at,void* ptr,u32 n)const;
- int64_t size()const;
+ bool read(u32 at,void* ptr,u32 n,int* error=nullptr)const;
+ int64_t size(int* error=nullptr)const;
 };
 bool writeFileExact(const string& path,const void* ptr,u32 n);
 struct Bank {
@@ -179,5 +185,5 @@ struct Repeat{
  }
 };
 inline int cycle(int v,int d,int n){return n?(v+d+n)%n:0;}
-constexpr char appVersion[]="0.9.27";
+constexpr char appVersion[]="0.9.38";
 }

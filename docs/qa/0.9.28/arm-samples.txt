@@ -1,0 +1,72 @@
+200 PGST Vita 0.9.28, check
+376 GXM constant storage: 1, projection=64 tint=16
+377 Solid material program available
+378 GXM fenced, pool=1048576, GPU=222 MHz, xbar=166 MHz
+633 Battle lens 960x544, GXM render target, dedicated=1 opaque=1
+711 Actor loop surfaces: 6 private, 2 shared, 10.31 MiB extra
+732 Short effects: 88 cached, 1099808 bytes in 17.66 ms including transitions
+733 Transition audio: 22 compressed starts, 1515784 bytes
+752 Mouth and glass preload: 40 cels, 337933 bytes
+755 Interface preload: 26 cels, 652508 bytes
+851 Content ready, 1442 text entries, 891 sounds, 85 clips
+1948 Movie preload: 79 surfaces, 41.85 MiB, extra=24, compressed=8 MiB
+1977 Scene 62.5 MiB materials, 878 batches, counter 1, 1100 ms
+1988 Clip 0 source=540 duration=3030
+2808 Step 19 @ 18.633 phase 0 -> 1, totals 0 0
+32849 Step 331 @ 29.033 phase 1 -> 2, totals 0 0
+35032 Step 354 @ 29.800 phase 2 -> 1, totals 0 0
+37412 Step 376 @ 30.533 phase 1 -> 2, totals 0 0
+41216 Step 409 @ 31.633 phase 2 -> 3, totals 0 0
+46934 Step 456 @ 33.200 phase 3 -> 4, totals 0 0
+66330 Step 634 @ 39.133 phase 4 -> 8, totals 0 0
+75340 Step 719 @ 41.967 phase 8 -> 9, totals 0 0
+84116 Step 802 @ 44.733 phase 9 -> 10, totals 0 0
+90520 Step 863 @ 46.767 phase 10 -> 11, totals 0 0
+102646 Step 999 @ 51.300 phase 11 -> 12, totals 1 5
+112194 Step 1089 @ 54.300 phase 12 -> 13, totals 1 5
+120834 Step 1168 @ 56.933 phase 13 -> 0, totals 1 5
+124925 Step 1205 @ 58.167 phase 0 -> 1, totals 1 5
+144548 Step 1395 @ 64.500 phase 1 -> 2, totals 1 5
+146959 Step 1418 @ 65.267 phase 2 -> 1, totals 1 5
+150704 Step 1454 @ 66.467 phase 1 -> 2, totals 1 5
+154192 Step 1487 @ 67.567 phase 2 -> 3, totals 1 5
+159805 Step 1534 @ 69.133 phase 3 -> 4, totals 1 5
+161763 Step 1551 @ 69.700 phase 4 -> 5, totals 1 5
+165289 Step 1582 @ 70.733 phase 5 -> 7, totals 1 5
+168911 Step 1614 @ 71.800 phase 7 -> 19, totals 1 5
+173694 Step 1658 @ 73.267 phase 19 -> 4, totals 1 5
+175635 Step 1676 @ 73.867 phase 4 -> 5, totals 1 5
+179271 Step 1710 @ 75.000 phase 5 -> 7, totals 1 5
+194139 Step 1819 @ 78.633 phase 7 -> 19, totals 1 5
+198507 Step 1863 @ 80.100 phase 19 -> 8, totals 1 5
+204015 Step 1898 @ 81.267 phase 8 -> 9, totals 1 5
+215948 Step 1981 @ 84.033 phase 9 -> 10, totals 1 5
+225648 Step 2042 @ 86.067 phase 10 -> 11, totals 1 5
+245277 Step 2178 @ 90.600 phase 11 -> 12, totals 2 10
+255922 Step 2268 @ 93.600 phase 12 -> 13, totals 2 10
+266563 Step 2322 @ 95.400 phase 13 -> 0, totals 2 10
+271691 Step 2359 @ 96.633 phase 0 -> 1, totals 2 10
+282059 Step 2443 @ 99.433 phase 1 -> 2, totals 2 10
+285723 Step 2476 @ 100.533 phase 2 -> 3, totals 2 10
+291399 Step 2523 @ 102.100 phase 3 -> 4, totals 2 10
+293712 Step 2548 @ 102.933 phase 4 -> 8, totals 2 10
+298061 Step 2590 @ 104.333 phase 8 -> 9, totals 2 10
+306643 Step 2673 @ 107.100 phase 9 -> 10, totals 2 10
+313961 Step 2734 @ 109.133 phase 10 -> 11, totals 2 10
+328933 Step 2870 @ 113.667 phase 11 -> 12, totals 3 11
+337769 Step 2944 @ 116.133 phase 12 -> 13, totals 3 11
+347556 Step 3023 @ 118.767 phase 13 -> 16, totals 3 11
+348264 Timed comparison: 3030 frames, 44 automatic/input transitions, 0 failures
+348264 Art high 50.0 MiB, misses art=0 text=0 audio=0
+348264 Prepared 44 illustrations, unavailable glyphs 0
+348265 Video frames: 212 prefetched, 0 immediate, 37 from prepared starts
+348265 Movie lighting: 124 prepared, 68 immediate
+348265 Short effects: 153 memory starts
+348265 Transition audio: 0 memory starts
+348679 Resident graphics memory peak=25165824 left=0
+348679 GXM finished frames=3034 passes=3673 poolMax=29304 skips=0
+348718 Audio prefetch 98 pages, 0 gaps
+348718 Exit 0
+
+Vita3K internal resolution multiplier 1
+Readback verified for 214 frames (0 black)

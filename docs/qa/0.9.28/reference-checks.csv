@@ -1,0 +1,231 @@
+shot,ROI,dx,dy,NCC or Dice
+launch-046,mascot,0,0,0.9797
+launch-046,notice title,0,3,0.9554
+launch-050,mascot,0,0,0.9808
+launch-054,mascot,0,0,0.9806
+launch-088,Alliance Arts,0,0,0.9419
+launch-088,skip,0,-1,0.9136
+launch-113,title,0,0,0.9616
+launch-113,border,0,-4,0.8913
+launch-118,door,1,1,0.9736
+launch-118,title,0,0,0.9624
+launch-124,continue,0,1,0.8804
+launch-124,title,0,0,0.9617
+launch-134,start,0,1,0.8653
+launch-134,social,0,0,0.674
+launch-146,left options,0,0,0.687
+launch-146,menu,0,1,0.853
+launch-174,yes,0,1,0.9368
+launch-174,dialog,0,0,0.9388
+launch-200,profile,0,0,0.8773
+launch-200,regular,0,0,0.8977
+launch-200,coin,0,0,0.8008
+launch-264,profile,1,0,0.8604
+launch-264,strong,0,-1,0.8819
+launch-264,confirm,-1,0,0.881
+launch-284,door,0,0,0.942
+launch-284,window,0,0,0.802
+launch-293,window,0,0,0.9601
+launch-293,title,0,0,0.9328
+launch-305,door logo,1,2,0.8865
+launch-305,door,0,2,0.8624
+launch-315,door logo,1,2,0.9717
+launch-315,opening,0,2,0.7788
+launch-335,hinge,0,2,0.906
+launch-335,left door,2,2,0.8968
+launch-375,line,1,2,0.8599
+launch-470,skip,0,1,0.9286
+launch-470,dialog,0,0,0.9452
+launch-536,board,0,0,0.8835
+launch-536,eyes,0,-1,0.9425
+opening-board,skull,1,-1,0.8044
+opening-board,face,0,-1,0.9428
+offer-in,tier,-1,0,0.8557
+offer-in,incoming,0,0,0.8554
+first-bounce,bottle,0,1,0.733
+first-bounce,digit,1,1,0.7792
+offer-icon,bottle,0,1,0.7421
+offer-icon,name,0,0,0.8059
+bounce-end,lowest,0,0,0.7466
+bounce-end,rest,0,0,0.9105
+offer-lamp,bottles,0,0,0.7781
+offer-lamp,board,0,0,0.8669
+bottles,board,0,0,0.9051
+inspect-card,card,0,2,0.8839
+inspect-card,details,0,0,0.9299
+inspect-card,back,0,-1,0.8998
+inspect-back,back,0,-1,0.7871
+inspect-back,lower,1,3,0.9038
+coin-help,OK,0,1,0.8212
+coin-help,caption,0,0,0.9754
+coin-help,body,-1,0,0.864
+old-rack,face,0,1,0.8876
+old-rack,bonus,0,2,0.703
+half-away,oak,0,0,0.8742
+turn-side,oak,0,0,0.9131
+rack-confirm,face,0,0,0.7257
+rack-confirm,board,0,0,0.7892
+rack-confirm,rack,0,-1,0.7525
+board-back,returning,0,0,0.7631
+turn-front,oak,-1,0,0.7633
+shuffle-lights,resting pose,0,-2,0.8687
+shuffle-lights,wine,0,0,0.8693
+turn-leave,heading,1,0,0.8543
+turn-leave,balance,-1,-2,0.8995
+shuffle-switch,resting pose,0,0,0.8569
+shuffle-switch,black cup,0,-1,0.8452
+duel-in,duel,1,3,0.8496
+duel-in,middle glass,0,0,0.826
+card-word,caption,1,0,0.856
+card-word,card,0,0,0.8264
+duel-rest,duel,1,-1,0.8619
+peek,board,0,0,0.8955
+snap-duel,card,1,1,0.8421
+snap-duel,snap,0,0,0.9902
+guide,guide (hints off),0,1,0.8738
+guide,cup,0,0,0.9532
+glass-press,pressed left,0,1,0.947
+glass-press,mark,0,0,0.8516
+glass-up,lift,0,4,0.9831
+glass-up,middle glass,0,-3,0.9342
+femme-choice,right glass,0,-2,0.8679
+femme-choice,player hand,0,0,0.9631
+hold,held glass,0,0,0.9861
+toast-start,tray,0,0,0.9242
+toast-start,fingers,0,-1,0.9543
+toast-start,neck,0,-1,0.9695
+toast-lift,tray,0,0,0.9248
+toast-lift,toast,1,-1,0.9313
+toast,cheers,0,0,0.9661
+drink,sip,-1,0,0.9924
+sip-tail,rim,-1,0,0.9825
+sip-tail,closed eyes,0,0,0.9492
+left-arrival,cork L,0,-1,0.82
+count1,FEMME,0,0,0.9887
+count1,YOU,1,0,0.9833
+count1,limits,0,0,0.9786
+count1,board,0,0,0.9134
+count1,badge,0,0,0.9153
+right-arrival,cork R,1,3,0.9195
+count3,FEMME,-2,2,0.9615
+count3,YOU,-2,-2,0.8878
+count3,limits,1,-1,0.8405
+count3,board,0,0,0.7228
+count3,badge,4,2,0.874
+judge,power L,0,0,0.9862
+judge,power R,0,0,0.9674
+judge,left,0,0,0.8643
+judge,right,1,1,0.9396
+judge,FEMME,0,0,0.9883
+judge,YOU,0,0,0.9848
+judge,limits,0,0,0.978
+judge,board,0,0,0.919
+judge,badge,0,0,0.9148
+judge,right eye,0.01,-0.83,
+deal-glass,symbol,2,0,0.9075
+deal-glass,first card,1,0,0.7879
+deal-flip,second card,1,0,0.6988
+deal-flip,first card,1,0,0.7953
+rest-two,eyes,0,-3,0.7741
+rest-two,femme,0,0,0.8236
+bonus-help,ok,0,-2,0.9325
+bonus-help,bonus,-1,0,0.9125
+rack-two,balance,-1,1,0.8431
+rack-two,deck,0,0,0.7036
+rack-two,line,1,1,0.8444
+read-two,card,0,0,0.8605
+read-two,one,1,2,0.7537
+change-two,left,0,0,0.8818
+change-two,table,0,0,0.9227
+away-two,idle,0,1,0.8918
+away-two,next cost,2,0,0.9278
+repeat-two,deck,0,0,0.6595
+repeat-two,price,0,0,0.7744
+repeat-two,bonus,0,1,0.8971
+earn-two,balance,-1,0,0.8413
+earn-two,cup,0,0,0.8578
+two-card-hand,right card,0,2,0.7516
+two-card-hand,detail,1,0,0.9015
+two-card-hand,glass,0,2,0.8674
+card-exit,palm,0,1,0.8669
+card-exit,luma (includes cursor),-1,3,0.5616
+card-exit,card chroma,-1,4,0.7761
+middle-choice,return (hints off),0,1,0.7474
+middle-choice,cup,0,0,0.8965
+skip-lighter,lighter,0,-1,0.8448
+first-fire,glass,0,0,0.9313
+first-fire,flame overlap,,,0.9575
+first-ribbon,glass,0,0,0.9337
+first-ribbon,flame overlap,,,0.879
+return-hand,check,1,7,0.7746
+return-hand,gesture,0,-1,0.8713
+last-card,check,0,-2,0.7501
+last-card,detail,1,0,0.8885
+second-exit,cup,0,0,0.918
+second-exit,palm,0,-1,0.8789
+last-target,one,0,-1,0.8436
+last-target,return (hints off),0,1,0.7454
+skill,lighter,0,-1,0.9488
+fire,board,0,0,0.8236
+fire,flame overlap,,,0.9539
+flame-peak,one,0,-1,0.9317
+flame-peak,flame overlap,,,0.9534
+ribbon,board,0,0,0.8452
+ribbon,flame overlap,,,0.9021
+check-show,power,0,-1,0.8215
+check-show,sign,0,0,0.8547
+pick-two,guide (hints off),0,1,0.881
+pick-two,one,0,0,0.9104
+pick-two,five,1,0,0.8452
+take-two,remaining,0,0,0.9086
+take-two,held,0,0,0.9766
+middle-away,held,0,0,0.975
+middle-away,last,0,-1,0.8433
+toast-two,arm,1,-1,0.9565
+toast-two,glass,0,0,0.9551
+sip-two,rim,-1,0,0.9821
+reaction-two,hand,1,-1,0.9594
+reaction-two,last,0,0,0.8888
+judge2,power L,0,0,0.9837
+judge2,power R,0,0,0.9663
+judge2,FEMME,0,0,0.9853
+judge2,YOU,0,0,0.9847
+judge2,limits,0,0,0.9776
+judge2,board,0,0,0.9254
+judge2,badge,0,0,0.9145
+judge2,right eye,0.04,-1.02,
+judge2,left eye,-0.23,-0.69,
+settled-two,slot,1,1,0.9153
+settled-two,board,0,0,0.9321
+double-deal,card,0,0,0.7768
+rest-three,board,0,0,0.8453
+rest-three,eyes,0,-1,0.8418
+rack-three,wallet,-1,1,0.8777
+rack-three,name,1,0,0.8199
+hold-card,retained,1,-2,0.9157
+hold-card,duel,0,1,0.8694
+snap-three,snap,0,0,0.9393
+take-three,cup,1,0,0.9357
+take-three,held,0,0,0.9508
+sip-three,rim,-1,0,0.9826
+sip-three,score,0,-1,0.7488
+third-early,face,0,0,0.9615
+third-early,score,-1,2,0.7218
+judge3,power L,0,0,0.952
+judge3,power R,0,0,0.9852
+judge3,FEMME,0,0,0.9873
+judge3,YOU,0,0,0.9863
+judge3,limits,0,0,0.9781
+judge3,board,0,0,0.9004
+judge3,badge,0,0,0.9096
+judge3,right eye,0.01,-0.83,
+judge3,left eye,-0.03,-0.27,
+judge3,centre eye,-0.19,-0.68,
+third-deal,new,1,0,0.7057
+third-deal,old,1,1,0.8521
+next-hand,first,2,1,0.8356
+next-hand,second,4,0,0.8133
+entry-wave,stool,0,-2,0.9167
+entry-wave,hand,-3,-1,0.6814
+stool,seat,-5,-4,0.9307
+rear,star light,-1,2,0.8649

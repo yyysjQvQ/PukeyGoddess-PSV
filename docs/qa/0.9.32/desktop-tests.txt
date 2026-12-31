@@ -1,0 +1,22 @@
+native Windows MSVC, isolated synthetic profiles
+Passed 37 modes: unit, visibility, suite, recovery, achievements, portraits, locales, workload, films, focus, cardlight, reuse, portals, walk, walkTest, roam, motion, flow, longcheck, transitions, lipcheck, recorded, lighting, pairs, preview, journals, ending-0, ending-1, ending-2, ending-3, ending-4, ending-5, ending-6, ending-7, ending-8, ending-9, ending-10
+all passed, 1442 game strings and 121 port labels per language
+Clipped transparent panes: 3611 verified with all vertices
+Coverage 33276 checks, 0 failed
+All 11 endings verified from fresh profiles, 7615 journal updates
+99 wins, both endings preserved, 11383 journal updates
+
+asan Windows MSVC, isolated synthetic profiles
+Passed 37 modes: unit, visibility, suite, recovery, achievements, portraits, locales, workload, films, focus, cardlight, reuse, portals, walk, walkTest, roam, motion, flow, longcheck, transitions, lipcheck, recorded, lighting, pairs, preview, journals, ending-0, ending-1, ending-2, ending-3, ending-4, ending-5, ending-6, ending-7, ending-8, ending-9, ending-10
+all passed, 1442 game strings and 121 port labels per language
+Clipped transparent panes: 3611 verified with all vertices
+Coverage 33276 checks, 0 failed
+All 11 endings verified from fresh profiles, 7615 journal updates
+99 wins, both endings preserved, 11383 journal updates
+
+PASS automatic checkpoint, seven attempts, blocked progress, unavailable mirror and latest session.
+PASS isolated autosave reports, two rounds, stale vs fresh handles, interrupted tail, return code and storage counters.
+PASS exact 64-bit free bytes, full vs access, short write, failed verification, invalid state, legacy messages, transient recovery and untrusted fields.
+PASS preload and journal diagnostics, fixed 0.9.27 and 0.9.31 panel reports, 30/60 limits, prior graphics logs, 9 matched scenes, incomplete, untrusted, mismatched and alert reports
+GPU trace readers: two app IDs, four versions, bounded main stack, invalid metadata, plain and gzip passed.
+Frame reports: version accounting, weighted FPS, mixed caps, invalid clocks, incomplete windows and spikes passed.

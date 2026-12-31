@@ -1,0 +1,50 @@
+Earlier desktop without covered-frame savings. Intentional regression failure.
+COVER pairs=382 eligible=271 hidden=0 wrong=271 pixelDiff=0 misses=0 draws=13145->13390 errors=0
+Exit 32
+
+Earlier desktop candidate.
+COVER pairs=382 eligible=271 hidden=271 wrong=0 pixelDiff=0 misses=0 draws=13145->731 errors=0
+Exit 0
+
+0.9.31 desktop.
+COVER pairs=382 eligible=271 hidden=271 wrong=0 pixelDiff=0 misses=0 draws=13145->731 errors=0
+Exit 0
+
+0.9.31 ARM. Full-screen colour readback enabled.
+196353 COVER pairs=382 eligible=271 hidden=271 wrong=0 pixelDiff=0 misses=0 draws=13416->1002 errors=0
+196353 COVER 960x544 RGB first cycle changes=257 varied=294 of 294
+196761 Exit 0
+
+Repeated toast before preload, expected regression failure.
+14533 CHEER_REPEAT hz=60 lap=0 selected=1 frames=140 player=9 femme=44 main=0 ready=1 allSync=0 firstUs=12584 maxUs=18081 rgb=995df2e3
+33933 CHEER_REPEAT hz=60 lap=1 selected=1 frames=140 player=11 femme=46 main=1 ready=0 allSync=1 firstUs=66971 maxUs=66971 rgb=995df2e3
+46025 CHEER_REPEAT hz=30 lap=0 selected=1 frames=70 player=9 femme=44 main=0 ready=1 allSync=0 firstUs=2451 maxUs=3678 rgb=995df2e3
+65731 CHEER_REPEAT hz=30 lap=1 selected=1 frames=70 player=11 femme=46 main=1 ready=0 allSync=1 firstUs=13600 maxUs=13600 rgb=995df2e3
+65731 Consecutive toast checks failed=2
+66124 Exit 26
+
+Repeated toast after preload.
+14616 CHEER_REPEAT hz=60 lap=0 selected=1 frames=140 player=9 femme=44 main=0 ready=1 allSync=0 firstUs=14402 maxUs=18420 rgb=995df2e3
+33965 CHEER_REPEAT hz=60 lap=1 selected=1 frames=140 player=11 femme=46 main=0 ready=1 allSync=0 firstUs=16592 maxUs=18438 rgb=995df2e3
+46035 CHEER_REPEAT hz=30 lap=0 selected=1 frames=70 player=9 femme=44 main=0 ready=1 allSync=0 firstUs=2178 maxUs=2885 rgb=995df2e3
+65780 CHEER_REPEAT hz=30 lap=1 selected=1 frames=70 player=11 femme=46 main=0 ready=1 allSync=0 firstUs=2736 maxUs=2736 rgb=995df2e3
+65780 Consecutive toast checks failed=0
+66067 Exit 0
+
+Integrated 0.9.31 prefetch test.
+29439 Cache toast hz=60 seen=7/7 synchronous=0 total=0 prepared=71
+35029 Cache first toast hz=60 seen=7/7 synchronous=0 total=0 prepared=88
+35542 Toast light hz=60 turn=1 cheers=4 drink=4 expected=4
+39052 Cache return toast hz=60 seen=7/7 synchronous=0 total=0 prepared=95
+39563 Toast light hz=60 turn=2 cheers=6 drink=6 expected=6
+71943 Cache toast hz=30 seen=7/7 synchronous=0 total=0 prepared=206
+79782 Cache first toast hz=30 seen=7/7 synchronous=0 total=0 prepared=223
+80484 Toast light hz=30 turn=1 cheers=4 drink=4 expected=4
+85389 Cache return toast hz=30 seen=7/7 synchronous=0 total=0 prepared=230
+86086 Toast light hz=30 turn=2 cheers=6 drink=6 expected=6
+113036 CHEER_REPEAT hz=60 lap=0 selected=1 frames=140 player=9 femme=44 main=0 ready=1 allSync=0 firstUs=13646 maxUs=31386 rgb=995df2e3
+132461 CHEER_REPEAT hz=60 lap=1 selected=1 frames=140 player=11 femme=46 main=0 ready=1 allSync=0 firstUs=15627 maxUs=31978 rgb=995df2e3
+149125 CHEER_REPEAT hz=30 lap=0 selected=1 frames=70 player=9 femme=44 main=0 ready=1 allSync=0 firstUs=2618 maxUs=3574 rgb=995df2e3
+176289 CHEER_REPEAT hz=30 lap=1 selected=1 frames=70 player=11 femme=46 main=0 ready=1 allSync=0 firstUs=3086 maxUs=3755 rgb=995df2e3
+176289 Consecutive toast checks failed=0
+176830 Exit 0

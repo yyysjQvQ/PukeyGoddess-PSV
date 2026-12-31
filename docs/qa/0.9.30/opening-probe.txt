@@ -1,0 +1,170 @@
+entry-desktop-1
+PGST Vita 0.9.30, check
+ENTRY pass=1 cue=4 age=0 world=23.424 actor=0.367 light=0.105 wait=0.000 step=0.005 draw=23.954 total=24.225 scene=517 tris=43167 calls=0 foreground=0 inc=0
+ENTRY pass=1 cue=4 age=1 world=1.378 actor=0.010 light=0.011 wait=0.000 step=0.004 draw=1.448 total=1.665 scene=517 tris=43167 calls=0 foreground=0 inc=0
+ENTRY pass=1 cue=4 age=2 world=1.380 actor=0.008 light=0.012 wait=0.000 step=0.003 draw=1.446 total=1.667 scene=517 tris=43167 calls=0 foreground=0 inc=0
+ENTRY pass=1 cue=5 age=0 world=1.075 actor=0.899 light=0.014 wait=0.000 step=0.099 draw=2.068 total=2.427 scene=517 tris=43167 calls=0 foreground=0 inc=173056
+ENTRY pass=1 cue=5 age=1 world=1.099 actor=0.640 light=0.016 wait=0.000 step=0.002 draw=1.850 total=2.052 scene=517 tris=43167 calls=0 foreground=0 inc=173056
+ENTRY pass=1 cue=5 age=2 world=1.150 actor=0.535 light=0.017 wait=0.000 step=0.003 draw=1.818 total=2.015 scene=517 tris=43167 calls=0 foreground=0 inc=173056
+ENTRY pass=1 cue=5 age=16 world=1.138 actor=0.459 light=0.013 wait=0.000 step=0.003 draw=1.706 total=1.892 scene=517 tris=43167 calls=0 foreground=0 inc=173056
+ENTRY pass=2 cue=4 age=0 world=1.414 actor=0.010 light=0.011 wait=0.000 step=0.005 draw=1.513 total=1.709 scene=517 tris=43167 calls=0 foreground=0 inc=0
+ENTRY pass=2 cue=4 age=1 world=2.407 actor=0.010 light=0.013 wait=0.000 step=0.004 draw=2.552 total=2.751 scene=517 tris=43167 calls=0 foreground=0 inc=0
+ENTRY pass=2 cue=4 age=2 world=2.914 actor=0.010 light=0.011 wait=0.000 step=0.004 draw=3.040 total=3.237 scene=517 tris=43167 calls=0 foreground=0 inc=0
+ENTRY pass=2 cue=5 age=0 world=1.392 actor=0.012 light=0.011 wait=0.000 step=0.197 draw=1.539 total=1.927 scene=517 tris=43167 calls=0 foreground=0 inc=0
+ENTRY pass=2 cue=5 age=1 world=1.099 actor=0.009 light=0.012 wait=0.000 step=0.003 draw=1.202 total=1.386 scene=517 tris=43167 calls=0 foreground=0 inc=0
+ENTRY pass=2 cue=5 age=2 world=1.403 actor=0.010 light=0.015 wait=0.000 step=0.004 draw=1.556 total=1.725 scene=517 tris=43167 calls=0 foreground=0 inc=0
+ENTRY pass=2 cue=5 age=16 world=1.839 actor=0.086 light=0.022 wait=0.000 step=0.002 draw=2.105 total=2.265 scene=517 tris=43167 calls=0 foreground=0 inc=0
+ENTRY pass=3 cue=4 age=0 world=1.339 actor=0.009 light=0.010 wait=0.000 step=0.004 draw=1.398 total=1.552 scene=517 tris=43167 calls=0 foreground=0 inc=0
+ENTRY pass=3 cue=4 age=1 world=4.010 actor=0.010 light=0.011 wait=0.000 step=0.004 draw=4.129 total=4.328 scene=517 tris=43167 calls=0 foreground=0 inc=0
+ENTRY pass=3 cue=4 age=2 world=1.177 actor=0.008 light=0.009 wait=0.000 step=0.002 draw=1.272 total=1.450 scene=517 tris=43167 calls=0 foreground=0 inc=0
+ENTRY pass=3 cue=5 age=0 world=1.143 actor=0.009 light=0.012 wait=0.000 step=0.115 draw=1.261 total=1.579 scene=517 tris=43167 calls=0 foreground=0 inc=0
+ENTRY pass=3 cue=5 age=1 world=1.091 actor=0.009 light=0.015 wait=0.000 step=0.002 draw=1.208 total=1.429 scene=517 tris=43167 calls=0 foreground=0 inc=0
+ENTRY pass=3 cue=5 age=2 world=1.087 actor=0.010 light=0.012 wait=0.000 step=0.003 draw=1.201 total=1.388 scene=517 tris=43167 calls=0 foreground=0 inc=0
+ENTRY pass=3 cue=5 age=16 world=1.045 actor=0.006 light=0.007 wait=0.000 step=0.001 draw=1.100 total=1.223 scene=517 tris=43167 calls=0 foreground=0 inc=0
+ENTRYCHECK passes=3 frames=372 missing=0
+Art high 49.1 MiB, misses art=0 text=0 audio=0
+Audio prefetch 16 pages, 0 gaps
+Exit 0
+
+entry-desktop-2
+PGST Vita 0.9.30, check
+ENTRY pass=1 cue=4 age=0 world=14.800 actor=0.440 light=0.118 wait=0.000 step=0.004 draw=15.419 total=15.746 scene=517 tris=43167 calls=0 foreground=0 inc=0
+ENTRY pass=1 cue=4 age=1 world=1.617 actor=0.011 light=0.013 wait=0.000 step=0.004 draw=1.695 total=1.933 scene=517 tris=43167 calls=0 foreground=0 inc=0
+ENTRY pass=1 cue=4 age=2 world=1.378 actor=0.009 light=0.011 wait=0.000 step=0.003 draw=1.446 total=1.673 scene=517 tris=43167 calls=0 foreground=0 inc=0
+ENTRY pass=1 cue=5 age=0 world=1.550 actor=0.510 light=0.014 wait=0.000 step=0.163 draw=2.288 total=2.982 scene=517 tris=43167 calls=0 foreground=0 inc=173056
+ENTRY pass=1 cue=5 age=1 world=1.183 actor=0.257 light=0.014 wait=0.000 step=0.003 draw=1.553 total=1.921 scene=517 tris=43167 calls=0 foreground=0 inc=173056
+ENTRY pass=1 cue=5 age=2 world=1.098 actor=0.239 light=0.012 wait=0.000 step=0.003 draw=1.465 total=1.728 scene=517 tris=43167 calls=0 foreground=0 inc=173056
+ENTRY pass=1 cue=5 age=16 world=1.090 actor=0.229 light=0.009 wait=0.000 step=0.002 draw=1.384 total=1.551 scene=517 tris=43167 calls=0 foreground=0 inc=173056
+ENTRY pass=2 cue=4 age=0 world=1.412 actor=0.009 light=0.012 wait=0.000 step=0.004 draw=1.489 total=1.663 scene=517 tris=43167 calls=0 foreground=0 inc=0
+ENTRY pass=2 cue=4 age=1 world=1.309 actor=0.007 light=0.010 wait=0.000 step=0.002 draw=1.378 total=1.541 scene=517 tris=43167 calls=0 foreground=0 inc=0
+ENTRY pass=2 cue=4 age=2 world=1.255 actor=0.007 light=0.011 wait=0.000 step=0.003 draw=1.339 total=1.530 scene=517 tris=43167 calls=0 foreground=0 inc=0
+ENTRY pass=2 cue=5 age=0 world=1.349 actor=0.010 light=0.012 wait=0.000 step=0.133 draw=1.488 total=1.863 scene=517 tris=43167 calls=0 foreground=0 inc=0
+ENTRY pass=2 cue=5 age=1 world=1.114 actor=0.009 light=0.016 wait=0.000 step=0.003 draw=1.228 total=1.427 scene=517 tris=43167 calls=0 foreground=0 inc=0
+ENTRY pass=2 cue=5 age=2 world=1.294 actor=0.010 light=0.017 wait=0.000 step=0.003 draw=1.438 total=1.713 scene=517 tris=43167 calls=0 foreground=0 inc=0
+ENTRY pass=2 cue=5 age=16 world=1.166 actor=0.009 light=0.011 wait=0.000 step=0.002 draw=1.264 total=1.440 scene=517 tris=43167 calls=0 foreground=0 inc=0
+ENTRY pass=3 cue=4 age=0 world=1.378 actor=0.008 light=0.011 wait=0.000 step=0.006 draw=1.511 total=1.848 scene=517 tris=43167 calls=0 foreground=0 inc=0
+ENTRY pass=3 cue=4 age=1 world=1.273 actor=0.006 light=0.009 wait=0.000 step=0.003 draw=1.347 total=1.516 scene=517 tris=43167 calls=0 foreground=0 inc=0
+ENTRY pass=3 cue=4 age=2 world=1.147 actor=0.007 light=0.012 wait=0.000 step=0.003 draw=1.247 total=1.447 scene=517 tris=43167 calls=0 foreground=0 inc=0
+ENTRY pass=3 cue=5 age=0 world=1.112 actor=0.009 light=0.011 wait=0.000 step=0.098 draw=1.233 total=1.528 scene=517 tris=43167 calls=0 foreground=0 inc=0
+ENTRY pass=3 cue=5 age=1 world=1.399 actor=0.011 light=0.013 wait=0.000 step=0.004 draw=1.542 total=1.738 scene=517 tris=43167 calls=0 foreground=0 inc=0
+ENTRY pass=3 cue=5 age=2 world=1.414 actor=0.011 light=0.012 wait=0.000 step=0.004 draw=1.549 total=1.733 scene=517 tris=43167 calls=0 foreground=0 inc=0
+ENTRY pass=3 cue=5 age=16 world=1.108 actor=0.007 light=0.008 wait=0.000 step=0.003 draw=1.208 total=1.357 scene=517 tris=43167 calls=0 foreground=0 inc=0
+ENTRYCHECK passes=3 frames=372 missing=0
+Art high 49.1 MiB, misses art=0 text=0 audio=0
+Audio prefetch 16 pages, 0 gaps
+Exit 0
+
+entry-desktop-3
+PGST Vita 0.9.30, check
+ENTRY pass=1 cue=4 age=0 world=14.542 actor=0.364 light=0.110 wait=0.000 step=0.007 draw=15.106 total=15.371 scene=517 tris=43167 calls=0 foreground=0 inc=0
+ENTRY pass=1 cue=4 age=1 world=1.571 actor=0.011 light=0.011 wait=0.000 step=0.005 draw=1.669 total=1.903 scene=517 tris=43167 calls=0 foreground=0 inc=0
+ENTRY pass=1 cue=4 age=2 world=1.492 actor=0.007 light=0.011 wait=0.000 step=0.004 draw=1.560 total=2.478 scene=517 tris=43167 calls=0 foreground=0 inc=0
+ENTRY pass=1 cue=5 age=0 world=1.367 actor=0.546 light=0.018 wait=0.000 step=0.101 draw=2.049 total=2.426 scene=517 tris=43167 calls=0 foreground=0 inc=173056
+ENTRY pass=1 cue=5 age=1 world=1.348 actor=0.272 light=0.017 wait=0.000 step=0.021 draw=1.751 total=2.023 scene=517 tris=43167 calls=0 foreground=0 inc=173056
+ENTRY pass=1 cue=5 age=2 world=1.208 actor=0.244 light=0.014 wait=0.000 step=0.003 draw=1.615 total=1.874 scene=517 tris=43167 calls=0 foreground=0 inc=173056
+ENTRY pass=1 cue=5 age=16 world=1.101 actor=0.242 light=0.010 wait=0.000 step=0.002 draw=1.411 total=1.584 scene=517 tris=43167 calls=0 foreground=0 inc=173056
+ENTRY pass=2 cue=4 age=0 world=1.360 actor=0.009 light=0.013 wait=0.000 step=0.005 draw=1.453 total=1.652 scene=517 tris=43167 calls=0 foreground=0 inc=0
+ENTRY pass=2 cue=4 age=1 world=1.328 actor=0.008 light=0.011 wait=0.000 step=0.002 draw=1.417 total=1.608 scene=517 tris=43167 calls=0 foreground=0 inc=0
+ENTRY pass=2 cue=4 age=2 world=1.282 actor=0.007 light=0.011 wait=0.000 step=0.002 draw=1.365 total=1.562 scene=517 tris=43167 calls=0 foreground=0 inc=0
+ENTRY pass=2 cue=5 age=0 world=2.263 actor=0.011 light=0.011 wait=0.000 step=0.141 draw=2.406 total=2.737 scene=517 tris=43167 calls=0 foreground=0 inc=0
+ENTRY pass=2 cue=5 age=1 world=1.142 actor=0.009 light=0.013 wait=0.000 step=0.002 draw=1.262 total=1.459 scene=517 tris=43167 calls=0 foreground=0 inc=0
+ENTRY pass=2 cue=5 age=2 world=1.070 actor=0.008 light=0.016 wait=0.000 step=0.002 draw=1.198 total=1.386 scene=517 tris=43167 calls=0 foreground=0 inc=0
+ENTRY pass=2 cue=5 age=16 world=1.119 actor=0.008 light=0.044 wait=0.000 step=0.002 draw=1.257 total=1.450 scene=517 tris=43167 calls=0 foreground=0 inc=0
+ENTRY pass=3 cue=4 age=0 world=2.429 actor=0.011 light=0.012 wait=0.000 step=0.006 draw=2.539 total=2.748 scene=517 tris=43167 calls=0 foreground=0 inc=0
+ENTRY pass=3 cue=4 age=1 world=2.456 actor=0.009 light=0.011 wait=0.000 step=0.003 draw=2.578 total=2.768 scene=517 tris=43167 calls=0 foreground=0 inc=0
+ENTRY pass=3 cue=4 age=2 world=3.634 actor=0.009 light=0.013 wait=0.000 step=0.004 draw=3.757 total=3.972 scene=517 tris=43167 calls=0 foreground=0 inc=0
+ENTRY pass=3 cue=5 age=0 world=1.058 actor=0.009 light=0.011 wait=0.000 step=0.092 draw=1.177 total=1.463 scene=517 tris=43167 calls=0 foreground=0 inc=0
+ENTRY pass=3 cue=5 age=1 world=1.073 actor=0.008 light=0.036 wait=0.000 step=0.003 draw=1.221 total=1.479 scene=517 tris=43167 calls=0 foreground=0 inc=0
+ENTRY pass=3 cue=5 age=2 world=1.072 actor=0.009 light=0.013 wait=0.000 step=0.002 draw=1.194 total=1.386 scene=517 tris=43167 calls=0 foreground=0 inc=0
+ENTRY pass=3 cue=5 age=16 world=1.058 actor=0.007 light=0.006 wait=0.000 step=0.001 draw=1.115 total=1.243 scene=517 tris=43167 calls=0 foreground=0 inc=0
+ENTRYCHECK passes=3 frames=372 missing=0
+Art high 49.1 MiB, misses art=0 text=0 audio=0
+Audio prefetch 16 pages, 0 gaps
+Exit 0
+
+entry-arm-1
+285 PGST Vita 0.9.30, check
+6545 ENTRY pass=1 cue=4 age=0 world=17.060 actor=4.587 light=1.370 wait=126.596 step=0.172 draw=151.286 total=151.480 scene=517 tris=43167 calls=523 foreground=0 inc=0
+6553 ENTRY pass=1 cue=4 age=1 world=0.933 actor=0.036 light=0.071 wait=4.558 step=0.059 draw=5.664 total=7.224 scene=517 tris=43167 calls=523 foreground=0 inc=0
+6582 ENTRY pass=1 cue=4 age=2 world=0.754 actor=0.036 light=0.017 wait=1.392 step=0.076 draw=2.270 total=2.370 scene=517 tris=43167 calls=523 foreground=0 inc=0
+6990 ENTRY pass=1 cue=5 age=0 world=1.160 actor=0.489 light=0.036 wait=1.982 step=0.115 draw=3.883 total=4.035 scene=517 tris=43167 calls=525 foreground=0 inc=0
+7031 ENTRY pass=1 cue=5 age=1 world=0.745 actor=0.056 light=0.019 wait=1.851 step=1.596 draw=9.476 total=11.119 scene=517 tris=43167 calls=525 foreground=0 inc=0
+7059 ENTRY pass=1 cue=5 age=2 world=0.928 actor=0.065 light=0.022 wait=1.799 step=0.194 draw=4.729 total=4.946 scene=517 tris=43167 calls=527 foreground=0 inc=0
+7528 ENTRY pass=1 cue=5 age=16 world=0.770 actor=0.044 light=0.020 wait=1.806 step=0.047 draw=2.740 total=2.810 scene=517 tris=43167 calls=526 foreground=0 inc=0
+10707 ENTRY pass=2 cue=4 age=0 world=0.909 actor=0.042 light=0.022 wait=1.773 step=0.042 draw=2.820 total=2.945 scene=517 tris=43167 calls=523 foreground=0 inc=0
+10742 ENTRY pass=2 cue=4 age=1 world=0.926 actor=0.045 light=0.020 wait=1.826 step=0.017 draw=2.903 total=2.947 scene=517 tris=43167 calls=523 foreground=0 inc=0
+10776 ENTRY pass=2 cue=4 age=2 world=0.922 actor=0.044 light=0.021 wait=1.929 step=0.020 draw=3.010 total=3.056 scene=517 tris=43167 calls=523 foreground=0 inc=0
+11178 ENTRY pass=2 cue=5 age=0 world=0.978 actor=0.077 light=0.021 wait=1.873 step=0.041 draw=3.030 total=3.099 scene=517 tris=43167 calls=525 foreground=0 inc=0
+11214 ENTRY pass=2 cue=5 age=1 world=1.174 actor=0.098 light=0.024 wait=1.661 step=0.018 draw=4.989 total=5.029 scene=517 tris=43167 calls=525 foreground=0 inc=0
+11247 ENTRY pass=2 cue=5 age=2 world=0.800 actor=0.065 light=0.019 wait=1.698 step=0.022 draw=3.177 total=3.230 scene=517 tris=43167 calls=527 foreground=0 inc=0
+11722 ENTRY pass=2 cue=5 age=16 world=0.744 actor=0.040 light=0.016 wait=1.734 step=0.016 draw=2.617 total=2.660 scene=517 tris=43167 calls=526 foreground=0 inc=0
+14910 ENTRY pass=3 cue=4 age=0 world=1.076 actor=0.053 light=0.022 wait=1.670 step=0.036 draw=2.895 total=2.960 scene=517 tris=43167 calls=523 foreground=0 inc=0
+14946 ENTRY pass=3 cue=4 age=1 world=0.946 actor=0.044 light=0.022 wait=1.878 step=0.018 draw=2.967 total=3.008 scene=517 tris=43167 calls=523 foreground=0 inc=0
+14979 ENTRY pass=3 cue=4 age=2 world=0.810 actor=0.036 light=0.017 wait=1.646 step=0.061 draw=2.647 total=2.736 scene=517 tris=43167 calls=523 foreground=0 inc=0
+15385 ENTRY pass=3 cue=5 age=0 world=0.739 actor=0.052 light=0.018 wait=1.701 step=0.045 draw=2.579 total=2.647 scene=517 tris=43167 calls=525 foreground=0 inc=0
+15420 ENTRY pass=3 cue=5 age=1 world=0.800 actor=0.065 light=0.020 wait=1.682 step=0.027 draw=4.296 total=4.392 scene=517 tris=43167 calls=525 foreground=0 inc=0
+15453 ENTRY pass=3 cue=5 age=2 world=0.767 actor=0.055 light=0.019 wait=1.605 step=0.020 draw=2.956 total=2.995 scene=517 tris=43167 calls=527 foreground=0 inc=0
+15932 ENTRY pass=3 cue=5 age=16 world=0.740 actor=0.042 light=0.017 wait=1.754 step=0.018 draw=2.641 total=2.690 scene=517 tris=43167 calls=526 foreground=0 inc=0
+16131 ENTRYCHECK passes=3 frames=372 missing=0
+16131 Art high 49.6 MiB, misses art=0 text=0 audio=0
+16441 GXM finished frames=372 passes=372 poolMax=1936 skips=0
+16493 Audio prefetch 45 pages, 0 gaps
+16494 Exit 0
+
+entry-arm-2
+240 PGST Vita 0.9.30, check
+6846 ENTRY pass=1 cue=4 age=0 world=19.342 actor=3.888 light=1.075 wait=114.984 step=0.179 draw=141.267 total=141.466 scene=517 tris=43167 calls=523 foreground=0 inc=0
+6859 ENTRY pass=1 cue=4 age=1 world=0.969 actor=0.039 light=0.074 wait=11.712 step=0.059 draw=12.857 total=12.936 scene=517 tris=43167 calls=523 foreground=0 inc=0
+6882 ENTRY pass=1 cue=4 age=2 world=0.742 actor=0.036 light=0.018 wait=1.731 step=0.062 draw=2.594 total=2.680 scene=517 tris=43167 calls=523 foreground=0 inc=0
+7291 ENTRY pass=1 cue=5 age=0 world=0.906 actor=0.277 light=0.026 wait=1.840 step=0.272 draw=3.210 total=3.507 scene=517 tris=43167 calls=525 foreground=0 inc=0
+7330 ENTRY pass=1 cue=5 age=1 world=0.753 actor=0.056 light=0.019 wait=1.977 step=0.016 draw=8.979 total=9.015 scene=517 tris=43167 calls=525 foreground=0 inc=0
+7361 ENTRY pass=1 cue=5 age=2 world=0.736 actor=0.061 light=0.019 wait=1.960 step=0.200 draw=4.857 total=5.075 scene=517 tris=43167 calls=527 foreground=0 inc=0
+7832 ENTRY pass=1 cue=5 age=16 world=0.775 actor=0.054 light=0.023 wait=2.055 step=0.018 draw=3.026 total=3.077 scene=517 tris=43167 calls=526 foreground=0 inc=0
+11021 ENTRY pass=2 cue=4 age=0 world=0.752 actor=0.036 light=0.018 wait=1.822 step=0.036 draw=2.687 total=2.750 scene=517 tris=43167 calls=523 foreground=0 inc=0
+11055 ENTRY pass=2 cue=4 age=1 world=0.923 actor=0.048 light=0.021 wait=1.896 step=0.015 draw=2.980 total=3.023 scene=517 tris=43167 calls=523 foreground=0 inc=0
+11089 ENTRY pass=2 cue=4 age=2 world=0.990 actor=0.051 light=0.023 wait=1.665 step=0.020 draw=2.811 total=2.862 scene=517 tris=43167 calls=523 foreground=0 inc=0
+11494 ENTRY pass=2 cue=5 age=0 world=0.894 actor=0.061 light=0.020 wait=1.873 step=0.038 draw=2.921 total=2.981 scene=517 tris=43167 calls=525 foreground=0 inc=0
+11530 ENTRY pass=2 cue=5 age=1 world=0.768 actor=0.059 light=0.019 wait=1.662 step=0.172 draw=4.313 total=4.573 scene=517 tris=43167 calls=525 foreground=0 inc=0
+11562 ENTRY pass=2 cue=5 age=2 world=0.923 actor=0.062 light=0.020 wait=1.855 step=0.020 draw=3.513 total=3.562 scene=517 tris=43167 calls=527 foreground=0 inc=0
+12033 ENTRY pass=2 cue=5 age=16 world=0.804 actor=0.050 light=0.021 wait=2.291 step=0.023 draw=3.251 total=3.297 scene=517 tris=43167 calls=526 foreground=0 inc=0
+15214 ENTRY pass=3 cue=4 age=0 world=0.900 actor=0.044 light=0.022 wait=1.739 step=0.041 draw=2.773 total=2.854 scene=517 tris=43167 calls=523 foreground=0 inc=0
+15249 ENTRY pass=3 cue=4 age=1 world=0.899 actor=0.045 light=0.020 wait=2.276 step=0.018 draw=3.320 total=3.361 scene=517 tris=43167 calls=523 foreground=0 inc=0
+15282 ENTRY pass=3 cue=4 age=2 world=0.926 actor=0.044 light=0.021 wait=1.760 step=0.020 draw=2.826 total=2.871 scene=517 tris=43167 calls=523 foreground=0 inc=0
+15689 ENTRY pass=3 cue=5 age=0 world=0.837 actor=0.061 light=0.019 wait=1.870 step=0.049 draw=2.861 total=2.948 scene=517 tris=43167 calls=525 foreground=0 inc=0
+15724 ENTRY pass=3 cue=5 age=1 world=0.856 actor=0.062 light=0.021 wait=1.943 step=0.017 draw=4.797 total=4.837 scene=517 tris=43167 calls=525 foreground=0 inc=0
+15756 ENTRY pass=3 cue=5 age=2 world=0.965 actor=0.054 light=0.017 wait=1.711 step=0.019 draw=3.422 total=3.464 scene=517 tris=43167 calls=527 foreground=0 inc=0
+16231 ENTRY pass=3 cue=5 age=16 world=0.739 actor=0.042 light=0.017 wait=1.768 step=0.018 draw=2.649 total=2.761 scene=517 tris=43167 calls=526 foreground=0 inc=0
+16431 ENTRYCHECK passes=3 frames=372 missing=0
+16432 Art high 49.6 MiB, misses art=0 text=0 audio=0
+16680 GXM finished frames=372 passes=372 poolMax=1936 skips=0
+16709 Audio prefetch 45 pages, 0 gaps
+16709 Exit 0
+
+entry-arm-3
+186 PGST Vita 0.9.30, check
+6084 ENTRY pass=1 cue=4 age=0 world=19.667 actor=4.485 light=1.188 wait=55.321 step=0.185 draw=81.843 total=82.050 scene=517 tris=43167 calls=523 foreground=0 inc=0
+6102 ENTRY pass=1 cue=4 age=1 world=1.036 actor=0.053 light=0.363 wait=15.617 step=0.056 draw=17.144 total=17.229 scene=517 tris=43167 calls=523 foreground=0 inc=0
+6121 ENTRY pass=1 cue=4 age=2 world=0.757 actor=0.038 light=0.018 wait=1.585 step=0.062 draw=2.463 total=2.551 scene=517 tris=43167 calls=523 foreground=0 inc=0
+6529 ENTRY pass=1 cue=5 age=0 world=1.470 actor=0.373 light=0.049 wait=2.110 step=0.118 draw=4.218 total=4.375 scene=517 tris=43167 calls=525 foreground=0 inc=0
+6572 ENTRY pass=1 cue=5 age=1 world=0.936 actor=0.062 light=0.019 wait=1.880 step=1.842 draw=10.217 total=12.085 scene=517 tris=43167 calls=525 foreground=0 inc=0
+6599 ENTRY pass=1 cue=5 age=2 world=0.815 actor=0.061 light=0.018 wait=2.093 step=0.407 draw=5.138 total=5.568 scene=517 tris=43167 calls=527 foreground=0 inc=0
+7075 ENTRY pass=1 cue=5 age=16 world=0.744 actor=0.042 light=0.017 wait=2.090 step=0.017 draw=2.977 total=3.020 scene=517 tris=43167 calls=526 foreground=0 inc=0
+10262 ENTRY pass=2 cue=4 age=0 world=0.926 actor=0.044 light=0.022 wait=1.767 step=0.043 draw=2.827 total=2.905 scene=517 tris=43167 calls=523 foreground=0 inc=0
+10296 ENTRY pass=2 cue=4 age=1 world=0.915 actor=0.044 light=0.020 wait=2.035 step=0.022 draw=3.092 total=3.133 scene=517 tris=43167 calls=523 foreground=0 inc=0
+10329 ENTRY pass=2 cue=4 age=2 world=0.744 actor=0.049 light=0.017 wait=1.580 step=0.015 draw=2.457 total=2.490 scene=517 tris=43167 calls=523 foreground=0 inc=0
+10734 ENTRY pass=2 cue=5 age=0 world=0.847 actor=0.064 light=0.018 wait=1.681 step=0.052 draw=2.676 total=2.747 scene=517 tris=43167 calls=525 foreground=0 inc=0
+10770 ENTRY pass=2 cue=5 age=1 world=0.991 actor=0.065 light=0.023 wait=1.787 step=0.018 draw=4.676 total=4.717 scene=517 tris=43167 calls=525 foreground=0 inc=0
+10803 ENTRY pass=2 cue=5 age=2 world=0.996 actor=0.067 light=0.020 wait=1.736 step=0.023 draw=3.414 total=3.461 scene=517 tris=43167 calls=527 foreground=0 inc=0
+11275 ENTRY pass=2 cue=5 age=16 world=0.912 actor=0.049 light=0.021 wait=1.941 step=0.021 draw=3.030 total=3.072 scene=517 tris=43167 calls=526 foreground=0 inc=0
+14455 ENTRY pass=3 cue=4 age=0 world=0.759 actor=0.042 light=0.018 wait=1.694 step=0.127 draw=2.576 total=2.726 scene=517 tris=43167 calls=523 foreground=0 inc=0
+14490 ENTRY pass=3 cue=4 age=1 world=1.050 actor=0.050 light=0.020 wait=1.852 step=0.019 draw=3.059 total=3.108 scene=517 tris=43167 calls=523 foreground=0 inc=0
+14523 ENTRY pass=3 cue=4 age=2 world=0.912 actor=0.044 light=0.020 wait=1.914 step=0.020 draw=2.980 total=3.026 scene=517 tris=43167 calls=523 foreground=0 inc=0
+14929 ENTRY pass=3 cue=5 age=0 world=0.744 actor=0.054 light=0.017 wait=1.733 step=0.031 draw=2.610 total=2.668 scene=517 tris=43167 calls=525 foreground=0 inc=0
+14965 ENTRY pass=3 cue=5 age=1 world=0.989 actor=0.069 light=0.022 wait=1.952 step=0.018 draw=5.127 total=5.166 scene=517 tris=43167 calls=525 foreground=0 inc=0
+14998 ENTRY pass=3 cue=5 age=2 world=0.932 actor=0.073 light=0.019 wait=1.851 step=0.022 draw=3.529 total=3.575 scene=517 tris=43167 calls=527 foreground=0 inc=0
+15468 ENTRY pass=3 cue=5 age=16 world=0.952 actor=0.055 light=0.020 wait=1.874 step=0.021 draw=3.007 total=3.064 scene=517 tris=43167 calls=526 foreground=0 inc=0
+15669 ENTRYCHECK passes=3 frames=372 missing=0
+15669 Art high 49.6 MiB, misses art=0 text=0 audio=0
+15917 GXM finished frames=372 passes=372 poolMax=1936 skips=0
+15947 Audio prefetch 45 pages, 0 gaps
+15947 Exit 0

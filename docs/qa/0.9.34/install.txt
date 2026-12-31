@@ -1,0 +1,21 @@
+Installed contents verified 11 entries
+PASS missing external=True notice=True preserved=3 app_banks=False
+PASS short external=True notice=True preserved=3 app_banks=False
+PASS first external=True notice=False preserved=3 app_banks=False
+Installed contents verified 22 entries
+PASS standalone external=False notice=False preserved=3 app_banks=True
+Installed contents verified 22 entries
+PASS full external=False notice=False preserved=3 app_banks=True
+Installed contents verified 11 entries
+PASS reverse external=True notice=False preserved=3 app_banks=False
+Installed contents verified 11 entries
+PASS previous external=True notice=False preserved=3 app_banks=False
+Installed contents verified 11 entries
+PASS update external=True notice=False preserved=3 app_banks=False
+PASS played external=True notice=False preserved=3 app_banks=False
+251856 ENDURANCE frames=10800 seconds=241.18 actions=35 W/L/D=0/0/0 f_battle=2054 f_walk=43 f_script=7084 f_speech=7236
+251862 Final endurance journal read back, 3 updates
+251863 Art high 50.9 MiB, misses art=0 text=0 audio=0
+253078 GXM finished frames=10800 passes=11575 poolMax=20576 skips=0
+253203 Audio prefetch 232 pages, 0 gaps
+253203 Exit 0

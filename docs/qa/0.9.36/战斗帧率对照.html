@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>酒鬼女神的酒诡 · 0.9.36 战斗帧率对照</title>
+<style>
+:root{color-scheme:light dark;--background:#fcfafb;--foreground:#251821;--muted:#665560;--line:#ded5da;--soft:#efe7eb;--a:#897e8c;--b:#ae2360;--plus:#136953;--minus:#aa3026;--surface:#f6eff3}
+@media (prefers-color-scheme:dark){:root{--background:#19151a;--foreground:#fcf4f6;--muted:#c8bcc5;--line:#493c45;--soft:#362b35;--a:#a49ba8;--b:#ff8cb8;--plus:#7ee5c9;--minus:#ff9e88;--surface:#241d25}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--background);color:var(--foreground);font:16px/1.6 "Segoe UI","Microsoft YaHei UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(980px,100%);margin:auto;padding:32px clamp(14px,4vw,36px) 46px}
+header{padding-bottom:24px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--b);font-weight:650;font-size:14px;letter-spacing:.035em}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,5vw,43px);line-height:1.32;margin:10px 0}
+h2{font-size:clamp(20px,4vw,25px);line-height:1.35}
+section{margin:28px 0 32px}
+p,small,footer,caption,.aside{color:var(--muted)}
+p{font-size:15px;max-width:84ch;line-height:1.75}small,.aside,caption,footer{font-size:13px;font-weight:400}
+h2+p,p+p{margin-top:.45em}
+.row{display:grid;grid-template-columns:165px minmax(0,1fr) 143px;align-items:center;gap:8px 20px;padding:13px 0;border-bottom:1px solid var(--line)}
+.row h3{line-height:1.4;font-size:16px;font-weight:650}
+.pair{display:grid;grid-template-columns:max-content minmax(36px,1fr) 60px;align-items:center;gap:2px 12px}
+.pair strong{font-size:16px;text-align:right;font-weight:600;white-space:nowrap}
+.pair span{font-size:13px}
+.track{background:var(--soft);height:9px;border-radius:3px;overflow:hidden}
+.bar{background:var(--a);height:100%;border-radius:3px}
+.bar.now{background:var(--b)}.new{color:var(--b);font-weight:600}
+.shift{text-align:right;font-weight:650;white-space:nowrap}.shift small{display:block;color:var(--muted)}
+.better{color:var(--plus)}.worse{color:var(--minus)}
+details{border-bottom:1px solid var(--line)}
+summary{padding:14px 0;font-weight:600;cursor:pointer}
+summary:focus-visible{outline:2px solid var(--b);outline-offset:3px}
+details>p{margin:0 0 10px}
+.table-place{overflow:auto;max-width:100%;margin-bottom:20px}
+table{width:100%;font-size:14px;border-spacing:0;border-collapse:collapse;line-height:1.45}
+th,td{border-bottom:1px solid var(--line);text-align:right;padding:10px 9px;white-space:nowrap}
+th{font-weight:600}
+thead th{font-weight:500;color:var(--muted);background:var(--surface)}
+th:first-child,td:first-child{text-align:left;padding-left:4px}
+caption{text-align:left;padding:5px 0}
+small.block{display:block}.course{display:grid;grid-template-columns:30px minmax(0,1fr);margin:20px 0 10px}
+.yaxis{height:138px;display:flex;flex-direction:column;justify-content:space-between;font-size:12px;line-height:1}
+.history{height:138px;display:flex;align-items:flex-end;gap:1px;background:linear-gradient(to bottom,var(--line),var(--line) 1px,transparent 1px,transparent calc(50% - .5px),var(--line) 50%,transparent calc(50% + .5px),transparent calc(100% - 1px),var(--line))}
+.history span{background:var(--b);flex:1}
+.ticks{grid-column:2;display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.panel{padding:16px 18px;background:var(--surface);border-radius:5px;margin:12px 0}
+.panel p{color:var(--foreground)}
+footer{border-top:1px solid var(--line);padding-top:15px}
+@media(max-width:620px){
+ .row{grid-template-columns:1fr max-content;gap:9px}
+ .pair{grid-row:2;grid-column:1/3;gap:2px 9px}
+ .shift{grid-column:2;grid-row:1;align-self:start}
+ .panel{padding:13px}.shift small{font-size:12px}th,td{padding:9px 5px}
+ .row h3{font-size:16px}.history{gap:0}
+}
+@media print{body{font-size:12px}.row,details,table{break-inside:avoid}*{print-color-adjust:exact}main{padding:0}summary{cursor:default}.panel{padding:6px}details[open] summary{font-size:17px}}
+</style>
+</head><body>
+<main id="vita-battle-036">
+<header>
+<div class="eyebrow">酒鬼女神的酒诡　/　PS Vita 非官方移植版</div>
+<h1>0.9.36 战斗帧率对照</h1>
+<p>Vita3K 限速实测　·　960 × 544　·　上限 60 FPS</p>
+<p>同一台电脑依次运行旧版、新版、新版、旧版。每版重复两次，按总帧数和总用时计算平均帧率。掌机的实际表现还需实测。</p>
+</header>
+<section>
+<h2>选酒、选牌和用牌</h2>
+<p>每行的样本数按单个版本的两轮合计。进场单列，慢帧指超过 25 毫秒的帧。</p>
+<div class="row"><div><h3>选酒</h3><small>4,800 帧 / 版</small></div>
+<div class="pair" aria-label="平均 FPS"><span class="old">0.9.35</span><div aria-hidden="true" class="track"><div class="bar old" style="width:83.5567%"></div></div><strong class="old">50.13</strong><span class="now new">0.9.36</span><div aria-hidden="true" class="track"><div class="bar now new" style="width:96.3367%"></div></div><strong class="now new">57.80</strong></div>
+<div class="shift better">+7.67 FPS<small>慢帧 622 → 56</small></div></div><div class="row"><div><h3>选牌</h3><small>3,660 帧 / 版</small></div>
+<div class="pair" aria-label="平均 FPS"><span class="old">0.9.35</span><div aria-hidden="true" class="track"><div class="bar old" style="width:94.4967%"></div></div><strong class="old">56.70</strong><span class="now new">0.9.36</span><div aria-hidden="true" class="track"><div class="bar now new" style="width:98.4817%"></div></div><strong class="now new">59.09</strong></div>
+<div class="shift better">+2.39 FPS<small>慢帧 267 → 53</small></div></div><div class="row"><div><h3>用牌</h3><small>17,778 帧 / 版</small></div>
+<div class="pair" aria-label="平均 FPS"><span class="old">0.9.35</span><div aria-hidden="true" class="track"><div class="bar old" style="width:63.4317%"></div></div><strong class="old">38.06</strong><span class="now new">0.9.36</span><div aria-hidden="true" class="track"><div class="bar now new" style="width:65.9517%"></div></div><strong class="now new">39.57</strong></div>
+<div class="shift better">+1.51 FPS<small>慢帧 2,119 → 1,560</small></div></div>
+<details><summary>查看高醉意场景和进场用时</summary>
+<p>高醉意的帧已计入对应的总数。进场包括每次进入选酒或选牌后的前 60 帧。</p>
+<div class="row"><div><h3>高醉意 · 选酒与选牌</h3><small>2,820 帧 / 版</small></div>
+<div class="pair" aria-label="平均 FPS"><span class="old">0.9.35</span><div aria-hidden="true" class="track"><div class="bar old" style="width:93.4733%"></div></div><strong class="old">56.08</strong><span class="now new">0.9.36</span><div aria-hidden="true" class="track"><div class="bar now new" style="width:98.3917%"></div></div><strong class="now new">59.03</strong></div>
+<div class="shift better">+2.95 FPS<small>慢帧 219 → 35</small></div></div><div class="row"><div><h3>高醉意 · 用牌</h3><small>5,926 帧 / 版</small></div>
+<div class="pair" aria-label="平均 FPS"><span class="old">0.9.35</span><div aria-hidden="true" class="track"><div class="bar old" style="width:66.5233%"></div></div><strong class="old">39.91</strong><span class="now new">0.9.36</span><div aria-hidden="true" class="track"><div class="bar now new" style="width:69.4283%"></div></div><strong class="now new">41.66</strong></div>
+<div class="shift better">+1.74 FPS<small>慢帧 527 → 811</small></div></div><div class="row"><div><h3>进入选酒</h3><small>360 帧 / 版</small></div>
+<div class="pair" aria-label="平均 FPS"><span class="old">0.9.35</span><div aria-hidden="true" class="track"><div class="bar old" style="width:34.3867%"></div></div><strong class="old">20.63</strong><span class="now new">0.9.36</span><div aria-hidden="true" class="track"><div class="bar now new" style="width:42.7550%"></div></div><strong class="now new">25.65</strong></div>
+<div class="shift better">+5.02 FPS<small>慢帧 74 → 27</small></div></div><div class="row"><div><h3>进入手牌</h3><small>360 帧 / 版</small></div>
+<div class="pair" aria-label="平均 FPS"><span class="old">0.9.35</span><div aria-hidden="true" class="track"><div class="bar old" style="width:76.8867%"></div></div><strong class="old">46.13</strong><span class="now new">0.9.36</span><div aria-hidden="true" class="track"><div class="bar now new" style="width:75.3633%"></div></div><strong class="now new">45.22</strong></div>
+<div class="shift worse">-0.91 FPS<small>慢帧 62 → 23</small></div></div>
+</details>
+<details><summary>查看各轮计时和绘制量</summary><div class="table-place"><table><caption>每个阶段按运行顺序显示。慢帧指超过 25 毫秒的帧。</caption><thead><tr><th scope="col">阶段</th><th scope="col">版本</th><th scope="col">轮次</th><th scope="col">帧数</th><th scope="col">秒</th><th scope="col">FPS</th><th scope="col">慢帧</th><th scope="col">绘制 / 帧</th></tr></thead><tbody><tr><th scope="row">选酒</th><td>0.9.35</td><td>1</td><td>2400</td><td>43.20</td><td>55.55</td><td>330</td><td>119.02</td></tr>
+<tr><th scope="row">选酒</th><td>0.9.36</td><td>1</td><td>2400</td><td>41.14</td><td>58.34</td><td>20</td><td>71.86</td></tr>
+<tr><th scope="row">选酒</th><td>0.9.36</td><td>2</td><td>2400</td><td>41.90</td><td>57.28</td><td>36</td><td>71.91</td></tr>
+<tr><th scope="row">选酒</th><td>0.9.35</td><td>2</td><td>2400</td><td>52.54</td><td>45.68</td><td>292</td><td>119.17</td></tr>
+<tr><th scope="row">选牌</th><td>0.9.35</td><td>1</td><td>1830</td><td>31.46</td><td>58.17</td><td>181</td><td>101.67</td></tr>
+<tr><th scope="row">选牌</th><td>0.9.36</td><td>1</td><td>1830</td><td>30.81</td><td>59.39</td><td>15</td><td>59.36</td></tr>
+<tr><th scope="row">选牌</th><td>0.9.36</td><td>2</td><td>1830</td><td>31.13</td><td>58.79</td><td>38</td><td>59.32</td></tr>
+<tr><th scope="row">选牌</th><td>0.9.35</td><td>2</td><td>1830</td><td>33.10</td><td>55.30</td><td>86</td><td>101.79</td></tr>
+<tr><th scope="row">用牌</th><td>0.9.35</td><td>1</td><td>8889</td><td>225.16</td><td>39.48</td><td>1080</td><td>88.63</td></tr>
+<tr><th scope="row">用牌</th><td>0.9.36</td><td>1</td><td>8889</td><td>219.93</td><td>40.42</td><td>965</td><td>63.4</td></tr>
+<tr><th scope="row">用牌</th><td>0.9.36</td><td>2</td><td>8889</td><td>229.35</td><td>38.76</td><td>595</td><td>65.33</td></tr>
+<tr><th scope="row">用牌</th><td>0.9.35</td><td>2</td><td>8889</td><td>241.96</td><td>36.74</td><td>1039</td><td>91.77</td></tr>
+<tr><th scope="row">进入选酒</th><td>0.9.35</td><td>1</td><td>180</td><td>12.03</td><td>14.97</td><td>26</td><td>125.42</td></tr>
+<tr><th scope="row">进入选酒</th><td>0.9.36</td><td>1</td><td>180</td><td>6.56</td><td>27.45</td><td>10</td><td>89.13</td></tr>
+<tr><th scope="row">进入选酒</th><td>0.9.36</td><td>2</td><td>180</td><td>7.48</td><td>24.08</td><td>17</td><td>89.13</td></tr>
+<tr><th scope="row">进入选酒</th><td>0.9.35</td><td>2</td><td>180</td><td>5.42</td><td>33.19</td><td>48</td><td>123.2</td></tr>
+<tr><th scope="row">进入手牌</th><td>0.9.35</td><td>1</td><td>180</td><td>3.98</td><td>45.28</td><td>34</td><td>116.83</td></tr>
+<tr><th scope="row">进入手牌</th><td>0.9.36</td><td>1</td><td>180</td><td>3.98</td><td>45.22</td><td>9</td><td>95.36</td></tr>
+<tr><th scope="row">进入手牌</th><td>0.9.36</td><td>2</td><td>180</td><td>3.98</td><td>45.22</td><td>14</td><td>95.81</td></tr>
+<tr><th scope="row">进入手牌</th><td>0.9.35</td><td>2</td><td>180</td><td>3.83</td><td>47.02</td><td>28</td><td>116.45</td></tr>
+</tbody></table></div></details>
+</section>
+<section>
+<h2>用牌的四个阶段</h2>
+<p>三种场景，每种场景使用九张不同的卡。动画、指定目标、硬币和效果的帧数相加等于用牌总数。</p>
+<p>高醉意用牌的平均帧率提高了，超过 25 毫秒的帧从 527 增至 811，其中超过 50 毫秒的帧从 284 降至 173。测试中仍有卡顿。</p>
+<div class="row"><div><h3>出牌动画</h3><small>12,690 帧 / 版</small></div>
+<div class="pair" aria-label="平均 FPS"><span class="old">0.9.35</span><div aria-hidden="true" class="track"><div class="bar old" style="width:58.9733%"></div></div><strong class="old">35.38</strong><span class="now new">0.9.36</span><div aria-hidden="true" class="track"><div class="bar now new" style="width:60.0433%"></div></div><strong class="now new">36.03</strong></div>
+<div class="shift better">+0.64 FPS<small>慢帧 1,667 → 1,308</small></div></div><div class="row"><div><h3>选择目标</h3><small>1,392 帧 / 版</small></div>
+<div class="pair" aria-label="平均 FPS"><span class="old">0.9.35</span><div aria-hidden="true" class="track"><div class="bar old" style="width:81.5967%"></div></div><strong class="old">48.96</strong><span class="now new">0.9.36</span><div aria-hidden="true" class="track"><div class="bar now new" style="width:84.7317%"></div></div><strong class="now new">50.84</strong></div>
+<div class="shift better">+1.88 FPS<small>慢帧 119 → 68</small></div></div><div class="row"><div><h3>抛硬币</h3><small>996 帧 / 版</small></div>
+<div class="pair" aria-label="平均 FPS"><span class="old">0.9.35</span><div aria-hidden="true" class="track"><div class="bar old" style="width:81.6017%"></div></div><strong class="old">48.96</strong><span class="now new">0.9.36</span><div aria-hidden="true" class="track"><div class="bar now new" style="width:94.9800%"></div></div><strong class="now new">56.99</strong></div>
+<div class="shift better">+8.03 FPS<small>慢帧 93 → 10</small></div></div><div class="row"><div><h3>出牌效果</h3><small>2,700 帧 / 版</small></div>
+<div class="pair" aria-label="平均 FPS"><span class="old">0.9.35</span><div aria-hidden="true" class="track"><div class="bar old" style="width:75.3683%"></div></div><strong class="old">45.22</strong><span class="now new">0.9.36</span><div aria-hidden="true" class="track"><div class="bar now new" style="width:86.2600%"></div></div><strong class="now new">51.76</strong></div>
+<div class="shift better">+6.54 FPS<small>慢帧 240 → 174</small></div></div>
+<details><summary>查看九张牌各自的表现</summary><div class="row"><div><h3>查验</h3><small>2,178 帧 / 版</small></div>
+<div class="pair" aria-label="平均 FPS"><span class="old">0.9.35</span><div aria-hidden="true" class="track"><div class="bar old" style="width:53.6853%"></div></div><strong class="old">32.21</strong><span class="now new">0.9.36</span><div aria-hidden="true" class="track"><div class="bar now new" style="width:54.7733%"></div></div><strong class="now new">32.86</strong></div>
+<div class="shift better">+0.65 FPS<small>慢帧 403 → 216</small></div></div><div class="row"><div><h3>双杯双饮</h3><small>2,148 帧 / 版</small></div>
+<div class="pair" aria-label="平均 FPS"><span class="old">0.9.35</span><div aria-hidden="true" class="track"><div class="bar old" style="width:67.1576%"></div></div><strong class="old">40.29</strong><span class="now new">0.9.36</span><div aria-hidden="true" class="track"><div class="bar now new" style="width:68.1841%"></div></div><strong class="now new">40.91</strong></div>
+<div class="shift better">+0.62 FPS<small>慢帧 168 → 163</small></div></div><div class="row"><div><h3>冷静</h3><small>1,218 帧 / 版</small></div>
+<div class="pair" aria-label="平均 FPS"><span class="old">0.9.35</span><div aria-hidden="true" class="track"><div class="bar old" style="width:57.8172%"></div></div><strong class="old">34.69</strong><span class="now new">0.9.36</span><div aria-hidden="true" class="track"><div class="bar now new" style="width:58.4137%"></div></div><strong class="now new">35.05</strong></div>
+<div class="shift better">+0.36 FPS<small>慢帧 213 → 144</small></div></div><div class="row"><div><h3>恶魔的祝福</h3><small>2,436 帧 / 版</small></div>
+<div class="pair" aria-label="平均 FPS"><span class="old">0.9.35</span><div aria-hidden="true" class="track"><div class="bar old" style="width:61.5202%"></div></div><strong class="old">36.91</strong><span class="now new">0.9.36</span><div aria-hidden="true" class="track"><div class="bar now new" style="width:62.9188%"></div></div><strong class="now new">37.75</strong></div>
+<div class="shift better">+0.84 FPS<small>慢帧 314 → 310</small></div></div><div class="row"><div><h3>错乱之钟</h3><small>2,058 帧 / 版</small></div>
+<div class="pair" aria-label="平均 FPS"><span class="old">0.9.35</span><div aria-hidden="true" class="track"><div class="bar old" style="width:65.9928%"></div></div><strong class="old">39.60</strong><span class="now new">0.9.36</span><div aria-hidden="true" class="track"><div class="bar now new" style="width:66.9749%"></div></div><strong class="now new">40.18</strong></div>
+<div class="shift better">+0.59 FPS<small>慢帧 196 → 228</small></div></div><div class="row"><div><h3>碎杯破局</h3><small>1,746 帧 / 版</small></div>
+<div class="pair" aria-label="平均 FPS"><span class="old">0.9.35</span><div aria-hidden="true" class="track"><div class="bar old" style="width:66.6680%"></div></div><strong class="old">40.00</strong><span class="now new">0.9.36</span><div aria-hidden="true" class="track"><div class="bar now new" style="width:68.5782%"></div></div><strong class="now new">41.15</strong></div>
+<div class="shift better">+1.15 FPS<small>慢帧 111 → 196</small></div></div><div class="row"><div><h3>兴奋剂</h3><small>1,500 帧 / 版</small></div>
+<div class="pair" aria-label="平均 FPS"><span class="old">0.9.35</span><div aria-hidden="true" class="track"><div class="bar old" style="width:61.3242%"></div></div><strong class="old">36.79</strong><span class="now new">0.9.36</span><div aria-hidden="true" class="track"><div class="bar now new" style="width:63.5652%"></div></div><strong class="now new">38.14</strong></div>
+<div class="shift better">+1.34 FPS<small>慢帧 259 → 71</small></div></div><div class="row"><div><h3>天堂地狱</h3><small>2,346 帧 / 版</small></div>
+<div class="pair" aria-label="平均 FPS"><span class="old">0.9.35</span><div aria-hidden="true" class="track"><div class="bar old" style="width:68.2889%"></div></div><strong class="old">40.97</strong><span class="now new">0.9.36</span><div aria-hidden="true" class="track"><div class="bar now new" style="width:80.6318%"></div></div><strong class="now new">48.38</strong></div>
+<div class="shift better">+7.41 FPS<small>慢帧 251 → 79</small></div></div><div class="row"><div><h3>重置一饮</h3><small>2,148 帧 / 版</small></div>
+<div class="pair" aria-label="平均 FPS"><span class="old">0.9.35</span><div aria-hidden="true" class="track"><div class="bar old" style="width:69.5936%"></div></div><strong class="old">41.76</strong><span class="now new">0.9.36</span><div aria-hidden="true" class="track"><div class="bar now new" style="width:71.9640%"></div></div><strong class="now new">43.18</strong></div>
+<div class="shift better">+1.42 FPS<small>慢帧 204 → 153</small></div></div></details>
+<details><summary>查看用牌时的慢帧与最长等待</summary>
+<p>95% 的帧耗时不超过 P95。最长单帧可能受电脑调度、图形驱动和模拟器即时编译影响。</p>
+<div class="table-place"><table><caption>单帧耗时单位为毫秒。最右列是超过 50 毫秒的帧数。</caption><thead><tr><th scope="col">阶段</th><th scope="col">版本</th><th scope="col">中位数</th><th scope="col">P95</th><th scope="col">P99</th><th scope="col">最长</th><th scope="col">超过 50 ms</th></tr></thead><tbody><tr><th scope="row">用牌</th><td>0.9.35</td><td>16.72</td><td>55.58</td><td>299.20</td><td>3299.79</td><td>919</td></tr>
+<tr><th scope="row">用牌</th><td>0.9.36</td><td>16.68</td><td>36.38</td><td>317.17</td><td>2100.48</td><td>728</td></tr>
+<tr><th scope="row">出牌动画</th><td>0.9.35</td><td>16.73</td><td>85.33</td><td>342.73</td><td>2497.74</td><td>766</td></tr>
+<tr><th scope="row">出牌动画</th><td>0.9.36</td><td>16.69</td><td>47.50</td><td>358.57</td><td>2100.48</td><td>625</td></tr>
+<tr><th scope="row">选择目标</th><td>0.9.35</td><td>16.68</td><td>32.23</td><td>108.78</td><td>502.37</td><td>38</td></tr>
+<tr><th scope="row">选择目标</th><td>0.9.36</td><td>16.65</td><td>24.14</td><td>114.52</td><td>363.95</td><td>35</td></tr>
+<tr><th scope="row">抛硬币</th><td>0.9.35</td><td>16.73</td><td>32.99</td><td>118.11</td><td>218.44</td><td>30</td></tr>
+<tr><th scope="row">抛硬币</th><td>0.9.36</td><td>16.63</td><td>18.10</td><td>26.14</td><td>280.08</td><td>6</td></tr>
+<tr><th scope="row">出牌效果</th><td>0.9.35</td><td>16.68</td><td>32.03</td><td>125.53</td><td>3299.79</td><td>85</td></tr>
+<tr><th scope="row">出牌效果</th><td>0.9.36</td><td>16.67</td><td>30.51</td><td>102.49</td><td>307.49</td><td>62</td></tr>
+</tbody></table></div>
+</details>
+</section>
+<section><h2>再次进入同一场景</h2><p>单独启动模拟器，在同一进程内连续跑两遍选择路线。另开一组专门从高醉意状态开始，连续用完九张卡，再重复一次。两组都交换版本顺序复测，数据未并入前面的主表。</p><div class="table-place"><table><caption>慢帧数按旧版 → 新版排列。</caption><thead><tr><th scope="col">阶段</th><th scope="col">帧数 / 版</th><th scope="col">0.9.35 FPS</th><th scope="col">0.9.36 FPS</th><th scope="col">超过 25 ms</th><th scope="col">超过 33.33 ms</th></tr></thead><tbody><tr><th scope="row">选酒 · 再次进入</th><td>4,800</td><td>57.35</td><td>59.50</td><td>141 → 170</td><td>77 → 4</td></tr>
+<tr><th scope="row">选牌 · 再次进入</th><td>3,660</td><td>56.30</td><td>58.80</td><td>98 → 191</td><td>74 → 25</td></tr>
+<tr><th scope="row">高醉意 · 再次选择</th><td>2,820</td><td>55.69</td><td>59.12</td><td>95 → 137</td><td>63 → 11</td></tr>
+<tr><th scope="row">高醉意 · 首次用牌</th><td>5,926</td><td>39.10</td><td>37.10</td><td>507 → 996</td><td>386 → 476</td></tr>
+<tr><th scope="row">高醉意 · 再次用牌</th><td>5,926</td><td>40.80</td><td>41.65</td><td>896 → 581</td><td>399 → 295</td></tr>
+</tbody></table></div><p>这组高醉意用牌合计从 39.93 到 39.24 FPS。新版第一次测试首张牌时有 7 帧超过 500 毫秒，合计 7.92 秒。再次启动后没有复现，表中保留这些慢帧。</p></section><section><h2>0.9.36 连续运行 30 分钟</h2>
+<p>自动输入依次经过探索、剧情和战斗。下面每条柱表示约 10 秒的平均帧率，最后不足一个统计窗口的帧只计入总数。</p>
+<div class="course" role="img" aria-label="共 179 个窗口，平均帧率最低 8.93，最高 60.01"><div class="yaxis"><span>60</span><span>30</span><span>0</span></div><div class="history"><span style="height:33.767%"></span><span style="height:32.350%"></span><span style="height:14.883%"></span><span style="height:31.783%"></span><span style="height:38.600%"></span><span style="height:33.383%"></span><span style="height:36.800%"></span><span style="height:34.983%"></span><span style="height:41.450%"></span><span style="height:42.650%"></span><span style="height:93.767%"></span><span style="height:100.000%"></span><span style="height:90.183%"></span><span style="height:86.200%"></span><span style="height:99.833%"></span><span style="height:89.850%"></span><span style="height:99.667%"></span><span style="height:100.000%"></span><span style="height:100.000%"></span><span style="height:99.983%"></span><span style="height:100.000%"></span><span style="height:100.000%"></span><span style="height:100.000%"></span><span style="height:92.517%"></span><span style="height:88.033%"></span><span style="height:91.333%"></span><span style="height:82.333%"></span><span style="height:91.550%"></span><span style="height:84.033%"></span><span style="height:84.833%"></span><span style="height:88.350%"></span><span style="height:83.667%"></span><span style="height:100.000%"></span><span style="height:99.833%"></span><span style="height:91.017%"></span><span style="height:77.883%"></span><span style="height:92.167%"></span><span style="height:60.233%"></span><span style="height:73.550%"></span><span style="height:91.750%"></span><span style="height:93.500%"></span><span style="height:89.000%"></span><span style="height:79.100%"></span><span style="height:71.333%"></span><span style="height:86.033%"></span><span style="height:87.033%"></span><span style="height:92.350%"></span><span style="height:84.033%"></span><span style="height:74.533%"></span><span style="height:73.383%"></span><span style="height:83.667%"></span><span style="height:92.683%"></span><span style="height:92.350%"></span><span style="height:78.217%"></span><span style="height:77.883%"></span><span style="height:85.400%"></span><span style="height:66.233%"></span><span style="height:91.867%"></span><span style="height:93.000%"></span><span style="height:92.017%"></span><span style="height:58.067%"></span><span style="height:91.450%"></span><span style="height:80.183%"></span><span style="height:65.950%"></span><span style="height:87.833%"></span><span style="height:79.700%"></span><span style="height:55.417%"></span><span style="height:81.667%"></span><span style="height:93.700%"></span><span style="height:61.233%"></span><span style="height:81.867%"></span><span style="height:86.667%"></span><span style="height:91.850%"></span><span style="height:76.217%"></span><span style="height:74.050%"></span><span style="height:93.517%"></span><span style="height:93.667%"></span><span style="height:94.350%"></span><span style="height:99.350%"></span><span style="height:99.667%"></span><span style="height:93.517%"></span><span style="height:99.350%"></span><span style="height:94.817%"></span><span style="height:100.000%"></span><span style="height:74.383%"></span><span style="height:87.017%"></span><span style="height:77.717%"></span><span style="height:64.733%"></span><span style="height:72.000%"></span><span style="height:86.367%"></span><span style="height:84.417%"></span><span style="height:91.967%"></span><span style="height:55.967%"></span><span style="height:87.000%"></span><span style="height:85.167%"></span><span style="height:70.583%"></span><span style="height:85.033%"></span><span style="height:77.283%"></span><span style="height:90.917%"></span><span style="height:96.000%"></span><span style="height:84.783%"></span><span style="height:95.400%"></span><span style="height:83.867%"></span><span style="height:81.700%"></span><span style="height:76.833%"></span><span style="height:59.333%"></span><span style="height:59.600%"></span><span style="height:67.183%"></span><span style="height:84.150%"></span><span style="height:86.850%"></span><span style="height:75.033%"></span><span style="height:75.467%"></span><span style="height:75.083%"></span><span style="height:91.250%"></span><span style="height:90.167%"></span><span style="height:69.667%"></span><span style="height:63.850%"></span><span style="height:71.267%"></span><span style="height:74.333%"></span><span style="height:78.733%"></span><span style="height:72.333%"></span><span style="height:78.133%"></span><span style="height:88.017%"></span><span style="height:79.883%"></span><span style="height:76.817%"></span><span style="height:85.217%"></span><span style="height:89.017%"></span><span style="height:87.500%"></span><span style="height:80.067%"></span><span style="height:84.467%"></span><span style="height:97.350%"></span><span style="height:71.800%"></span><span style="height:75.633%"></span><span style="height:94.167%"></span><span style="height:85.033%"></span><span style="height:81.167%"></span><span style="height:89.300%"></span><span style="height:78.717%"></span><span style="height:88.683%"></span><span style="height:77.383%"></span><span style="height:88.500%"></span><span style="height:86.200%"></span><span style="height:78.150%"></span><span style="height:82.517%"></span><span style="height:61.717%"></span><span style="height:63.717%"></span><span style="height:86.800%"></span><span style="height:95.467%"></span><span style="height:83.717%"></span><span style="height:89.683%"></span><span style="height:65.233%"></span><span style="height:78.700%"></span><span style="height:85.150%"></span><span style="height:92.183%"></span><span style="height:67.267%"></span><span style="height:95.117%"></span><span style="height:76.717%"></span><span style="height:74.050%"></span><span style="height:76.050%"></span><span style="height:89.017%"></span><span style="height:90.350%"></span><span style="height:93.217%"></span><span style="height:58.817%"></span><span style="height:82.567%"></span><span style="height:68.183%"></span><span style="height:80.683%"></span><span style="height:87.067%"></span><span style="height:74.933%"></span><span style="height:83.817%"></span><span style="height:90.933%"></span><span style="height:87.517%"></span><span style="height:94.183%"></span><span style="height:82.367%"></span><span style="height:84.450%"></span><span style="height:76.167%"></span><span style="height:81.233%"></span><span style="height:96.000%"></span><span style="height:83.200%"></span><span style="height:97.350%"></span></div><div class="ticks"><span>开始</span><span>约 15 分钟</span><span>约 30 分钟</span></div></div>
+<div class="panel"><p>总计 87,429 帧，其中战斗 53,490 帧。全部 51 次自动存档通过回读核验。没有记录到跳过绘制、音频缓冲中断或程序崩溃。</p></div>
+<div class="table-place"><table><thead><tr><th scope="col">阶段</th><th scope="col">样本数</th><th scope="col">平均 FPS</th><th scope="col">超过 25 ms</th></tr></thead><tbody><tr><th scope="row">选酒</th><td>1,703</td><td>54.61</td><td>63</td></tr>
+<tr><th scope="row">选牌</th><td>1,403</td><td>51.93</td><td>86</td></tr>
+<tr><th scope="row">用牌</th><td>5,943</td><td>33.87</td><td>812</td></tr>
+</tbody></table></div>
+<p>连续运行采用相同的游戏源码，通过自动输入经过开场、剧情、探索和多场战斗。各阶段包括进场过渡，和上面的固定路线分开统计。</p></section>
+<section>
+<h2>怎样看这些数字</h2>
+<p>测试在单个逻辑处理器上运行 Vita3K，给模拟器进程分配整机 CPU 的 60 / 10,000 配额。Vulkan 使用一倍分辨率并开启垂直同步。限速便于比较相同输入下的变化，无法换算出 PS Vita 的真实帧率。</p>
+<p>旧版为 0.9.35。选酒、选牌路线每轮共 4,590 帧。用牌路线每轮推进 10,644 帧，其中 8,889 帧属于用牌操作。绘制次数反映提交给渲染器的工作量，和帧率的变化幅度可能不同。</p>
+</section>
+<footer>本地测试记录　·　不读取个人存档　·　数据来自本次 0.9.35 与 0.9.36 对照</footer>
+</main></body></html>

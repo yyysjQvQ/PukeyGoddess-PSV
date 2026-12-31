@@ -1,0 +1,152 @@
+0.9.27 / 1 (retime-27-2)
+10325 Movie b9d2406b frame 16 opened 0.00 decode 86.15 ms
+10329 Frame intro #48 phase=0 step 0.0 draw 87.7 present 0.0
+16576 Frame counter #0 phase=0 step 1.7 draw 63.2 present 0.1
+79877 Movie bb411098 frame 1 opened 0.00 decode 41.19 ms
+79956 Movie bb411098 frame 2 opened 0.00 decode 69.91 ms
+79957 Frame skills #316 phase=7 step 0.0 draw 71.9 present 0.0
+107746 Frame endings #420 phase=7 step 78.4 draw 0.6 present 0.0
+123134 STRESS 7104 frames, 4 above 50 ms, 0 assertions failed
+123134 Video frames: 606 prefetched, 0 immediate, 33 from prepared starts
+123135 Film transfers: uploads=529 reused=121 saved=78166400 shared=139647232
+123135 Hand transfers: masked=242 saved=119939968
+123135 Journal worker writes=5 peak_queue=1 worst_io=8.57 ms error=0
+123394 GXM finished frames=7104 passes=8704 poolMax=65280 skips=0
+123397 Vertex reuse: text=51474 masks=2166 stores=3082 saved=48378840
+123435 Audio prefetch 340 pages, 0 gaps
+123435 Exit 0
+
+0.9.27 / 2 (retime-27-3)
+14171 Frame counter #0 phase=0 step 1.6 draw 59.3 present 0.0
+70923 Frame talk #192 phase=9 step 505.0 draw 2.0 present 0.0
+121098 STRESS 7104 frames, 2 above 50 ms, 0 assertions failed
+121099 Video frames: 606 prefetched, 0 immediate, 33 from prepared starts
+121099 Film transfers: uploads=529 reused=121 saved=78166400 shared=139647232
+121100 Hand transfers: masked=242 saved=119939968
+121100 Journal worker writes=5 peak_queue=1 worst_io=12.83 ms error=0
+121355 GXM finished frames=7104 passes=8700 poolMax=65280 skips=0
+121358 Vertex reuse: text=51486 masks=2166 stores=3082 saved=48391200
+121388 Audio prefetch 341 pages, 0 gaps
+121388 Exit 0
+
+0.9.27 / 3 (retime-27-5)
+14264 Frame counter #0 phase=0 step 2.6 draw 83.0 present 0.0
+95791 Movie 4e43c33d frame 2 opened 0.00 decode 59.62 ms
+95792 Frame skills #1408 phase=7 step 0.0 draw 61.5 present 0.0
+95862 Movie 4e43c33d frame 3 opened 0.00 decode 47.13 ms
+120714 STRESS 7104 frames, 2 above 50 ms, 0 assertions failed
+120715 Video frames: 606 prefetched, 0 immediate, 33 from prepared starts
+120715 Film transfers: uploads=529 reused=121 saved=78166400 shared=139647232
+120715 Hand transfers: masked=242 saved=119939968
+120716 Journal worker writes=5 peak_queue=1 worst_io=15.79 ms error=0
+120972 GXM finished frames=7104 passes=8701 poolMax=65280 skips=0
+120975 Vertex reuse: text=51482 masks=2166 stores=3082 saved=48388680
+121008 Audio prefetch 340 pages, 0 gaps
+121008 Exit 0
+
+0.9.27 / 4 (retime-27-8)
+14262 Frame counter #0 phase=0 step 1.6 draw 73.1 present 0.0
+67442 Movie 7929dcb7 frame 2 opened 0.00 decode 113.63 ms
+67443 Frame talk #4 phase=9 step 0.0 draw 115.8 present 0.0
+77654 Movie bb411098 frame 1 opened 0.00 decode 59.67 ms
+77655 Frame skills #314 phase=7 step 0.0 draw 61.5 present 0.0
+77755 Movie bb411098 frame 2 opened 0.00 decode 95.23 ms
+77758 Frame skills #316 phase=7 step 0.0 draw 96.6 present 0.0
+77843 Movie bb411098 frame 4 opened 0.00 decode 32.33 ms
+77931 Movie bb411098 frame 5 opened 0.00 decode 53.81 ms
+77932 Frame skills #324 phase=7 step 0.0 draw 55.8 present 0.0
+78026 Movie bb411098 frame 7 opened 0.00 decode 31.33 ms
+82994 Movie c41cfbd3 frame 1 opened 0.00 decode 34.46 ms
+83096 Movie c41cfbd3 frame 2 opened 0.00 decode 85.84 ms
+83097 Frame skills #628 phase=7 step 0.0 draw 87.6 present 0.1
+84097 Movie c41cfbd3 frame 19 opened 0.00 decode 303.58 ms
+84098 Frame skills #671 phase=7 step 0.0 draw 304.9 present 0.0
+86211 Movie c4f50218 frame 5 opened 0.00 decode 116.80 ms
+86212 Frame skills #792 phase=7 step 0.0 draw 118.6 present 0.0
+86421 Movie c4f50218 frame 6 opened 0.00 decode 195.15 ms
+121576 STRESS 7104 frames, 9 above 50 ms, 0 assertions failed
+121576 Video frames: 606 prefetched, 0 immediate, 33 from prepared starts
+121576 Film transfers: uploads=529 reused=121 saved=78166400 shared=139647232
+121577 Hand transfers: masked=242 saved=119939968
+121577 Journal worker writes=5 peak_queue=1 worst_io=25.21 ms error=0
+121846 GXM finished frames=7104 passes=8706 poolMax=65280 skips=0
+121849 Vertex reuse: text=51466 masks=2167 stores=3082 saved=48370680
+121881 Audio prefetch 341 pages, 0 gaps
+121881 Exit 0
+
+0.9.28 / 1 (retime-28-1)
+632 Transition audio: 17 compressed starts, 1126604 bytes
+33314 Frame duel #358 phase=9 step 0.0 draw 1059.0 present 0.0
+33389 Frame duel #359 phase=9 step 0.0 draw 74.7 present 0.0
+33493 Frame duel #362 phase=9 step 0.0 draw 71.4 present 0.0
+33565 Frame duel #364 phase=9 step 0.0 draw 62.2 present 0.0
+33640 Frame duel #367 phase=9 step 0.0 draw 53.5 present 0.0
+33721 Frame duel #369 phase=9 step 0.0 draw 68.2 present 0.0
+55672 Movie ae19aa1b frame 6 opened 0.00 decode 12568.35 ms
+89871 Frame talk #282 phase=9 step 0.0 draw 53.6 present 0.0
+97870 Movie 42b21091 frame 7 opened 0.00 decode 4184.57 ms
+97871 Frame skills #43 phase=7 step 0.0 draw 4186.6 present 0.0
+115442 Movie e9a9d272 frame 1 opened 0.00 decode 57.49 ms
+115443 Frame skills #1094 phase=7 step 0.0 draw 59.7 present 0.0
+116715 Frame skills #1166 phase=6 step 65.3 draw 33.1 present 0.0
+116817 Frame skills #1168 phase=6 step 0.0 draw 99.1 present 0.0
+116914 Frame skills #1169 phase=6 step 0.0 draw 96.7 present 0.0
+117008 Frame skills #1171 phase=6 step 0.0 draw 91.2 present 0.0
+121509 Movie 4e43c33d frame 2 opened 0.00 decode 59.10 ms
+121718 Movie 4e43c33d frame 6 opened 0.00 decode 67.95 ms
+146467 STRESS 7104 frames, 25 above 50 ms, 0 assertions failed
+146467 Video frames: 497 prefetched, 0 immediate, 28 from prepared starts
+146467 Film transfers: uploads=531 reused=119 saved=171383168 shared=109019968
+146468 Hand transfers: masked=242 saved=119939968
+146468 Journal worker writes=5 peak_queue=1 worst_io=18.29 ms error=0
+146474 Transition audio: 56 memory starts
+146724 GXM finished frames=7104 passes=8694 poolMax=65552 skips=0
+146727 Vertex reuse: text=53706 masks=2166 stores=4073 saved=52961400 films=2523
+146758 Audio prefetch 364 pages, 0 gaps
+146758 Exit 0
+
+0.9.28 / 2 (retime-28-4)
+572 Transition audio: 17 compressed starts, 1126604 bytes
+120423 STRESS 7104 frames, 0 above 50 ms, 0 assertions failed
+120423 Video frames: 497 prefetched, 0 immediate, 28 from prepared starts
+120423 Film transfers: uploads=531 reused=119 saved=171383168 shared=109019968
+120424 Hand transfers: masked=242 saved=119939968
+120424 Journal worker writes=5 peak_queue=1 worst_io=10.48 ms error=0
+120448 Transition audio: 56 memory starts
+120722 GXM finished frames=7104 passes=8688 poolMax=65552 skips=0
+120725 Vertex reuse: text=53970 masks=2165 stores=4073 saved=53322600 films=2520
+120758 Audio prefetch 347 pages, 0 gaps
+120758 Exit 0
+
+0.9.28 / 3 (retime-28-6)
+591 Transition audio: 17 compressed starts, 1126604 bytes
+30176 Frame duel #362 phase=9 step 0.0 draw 63.2 present 0.0
+30315 Frame duel #367 phase=9 step 0.0 draw 84.1 present 0.0
+80148 Movie 1863cdca frame 2 opened 0.00 decode 70.26 ms
+80149 Frame skills #472 phase=7 step 0.0 draw 72.7 present 0.0
+120659 STRESS 7104 frames, 3 above 50 ms, 0 assertions failed
+120660 Video frames: 497 prefetched, 0 immediate, 28 from prepared starts
+120660 Film transfers: uploads=531 reused=119 saved=171383168 shared=109019968
+120660 Hand transfers: masked=242 saved=119939968
+120661 Journal worker writes=5 peak_queue=1 worst_io=14.07 ms error=0
+120674 Transition audio: 56 memory starts
+120956 GXM finished frames=7104 passes=8695 poolMax=65552 skips=0
+120960 Vertex reuse: text=53978 masks=2166 stores=4073 saved=53338320 films=2522
+120997 Audio prefetch 347 pages, 0 gaps
+120997 Exit 0
+
+0.9.28 / 4 (retime-28-7)
+599 Transition audio: 17 compressed starts, 1126604 bytes
+31092 Frame duel #357 phase=9 step 0.3 draw 61.8 present 0.0
+89118 Movie 9c700a47 frame 6 opened 0.00 decode 125.30 ms
+89120 Frame skills #950 phase=7 step 0.0 draw 128.0 present 0.0
+121659 STRESS 7104 frames, 2 above 50 ms, 0 assertions failed
+121660 Video frames: 497 prefetched, 0 immediate, 28 from prepared starts
+121660 Film transfers: uploads=531 reused=119 saved=171383168 shared=109019968
+121660 Hand transfers: masked=242 saved=119939968
+121661 Journal worker writes=5 peak_queue=1 worst_io=33.65 ms error=0
+121683 Transition audio: 56 memory starts
+121935 GXM finished frames=7104 passes=8691 poolMax=65552 skips=0
+121939 Vertex reuse: text=53978 masks=2165 stores=4073 saved=53331960 films=2519
+121972 Audio prefetch 347 pages, 0 gaps
+121973 Exit 0

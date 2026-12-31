@@ -1,0 +1,87 @@
+Standalone dual-campaign ARM test in a disposable directory. Synthetic IO results and reported capacities, real scheduler, input, UI, local file read/write, and readback. A failure is expected for each of the 30 probes, prior to one successful commit.
+
+236 PGST Vita 0.9.31, check
+382 GXM constant storage: 1, projection=64 tint=16
+384 Solid material program available
+384 GXM fenced, pool=1048576, GPU=222 MHz, xbar=166 MHz
+651 Battle lens 960x544, GXM render target, dedicated=1 opaque=1
+733 Actor loop surfaces: 6 private, 2 shared, 10.31 MiB extra
+753 Short effects: 88 cached, 1099808 bytes in 16.11 ms including transitions
+753 Transition audio: 22 compressed starts, 1515784 bytes
+811 Mouth and glass preload: 40 cels, 337933 bytes
+813 Interface preload: 26 cels, 652508 bytes
+916 Content ready, 1442 text entries, 891 sounds, 85 clips
+1235 Journal failure slot=b kind=access stage=open code=0x8001000d bytes=0 seq=3 attempts=4 free=1900000000 total=137438953472
+1553 Save probe 00 zh-hans access free=1900000000 hits=4 queries=1 failures=0
+1607 Journal failure slot=b kind=full stage=open code=0x8001001c bytes=0 seq=3 attempts=1 free=0 total=137438953472
+1735 Save probe 00 zh-hans full free=0 hits=1 queries=1 failures=0
+2110 Journal failure slot=b kind=access stage=open code=0x8001000d bytes=0 seq=3 attempts=4 free=1999999999 total=137438953472
+2271 Movie preload: 79 surfaces, 41.85 MiB, extra=24, compressed=8 MiB
+2298 Save probe 01 zh-hant access free=1999999999 hits=4 queries=1 failures=0
+2339 Journal failure slot=b kind=full stage=open code=0x8001001c bytes=0 seq=3 attempts=1 free=0 total=137438953472
+2449 Save probe 01 zh-hant full free=0 hits=1 queries=1 failures=0
+2799 Journal failure slot=b kind=access stage=open code=0x8001000d bytes=0 seq=3 attempts=4 free=2000000000 total=137438953472
+2899 Save probe 02 ja access free=2000000000 hits=4 queries=1 failures=0
+2934 Journal failure slot=b kind=full stage=open code=0x8001001c bytes=0 seq=3 attempts=1 free=0 total=137438953472
+3049 Save probe 02 ja full free=0 hits=1 queries=1 failures=0
+3331 Journal failure slot=b kind=access stage=open code=0x8001000d bytes=0 seq=3 attempts=4 free=2000000001 total=137438953472
+3450 Save probe 03 en access free=2000000001 hits=4 queries=1 failures=0
+3501 Journal failure slot=b kind=full stage=open code=0x8001001c bytes=0 seq=3 attempts=1 free=0 total=137438953472
+3599 Save probe 03 en full free=0 hits=1 queries=1 failures=0
+3926 Journal failure slot=b kind=access stage=open code=0x8001000d bytes=0 seq=3 attempts=4 free=2147483647 total=137438953472
+4036 Save probe 04 ko access free=2147483647 hits=4 queries=1 failures=0
+4092 Journal failure slot=b kind=full stage=open code=0x8001001c bytes=0 seq=3 attempts=1 free=0 total=137438953472
+4217 Save probe 04 ko full free=0 hits=1 queries=1 failures=0
+4491 Journal failure slot=b kind=access stage=open code=0x8001000d bytes=0 seq=3 attempts=4 free=2147483648 total=137438953472
+4619 Save probe 05 fr access free=2147483648 hits=4 queries=1 failures=0
+4665 Journal failure slot=b kind=full stage=open code=0x8001001c bytes=0 seq=3 attempts=1 free=0 total=137438953472
+4767 Save probe 05 fr full free=0 hits=1 queries=1 failures=0
+5034 Journal failure slot=b kind=access stage=open code=0x8001000d bytes=0 seq=3 attempts=4 free=2147483649 total=137438953472
+5170 Save probe 06 de access free=2147483649 hits=4 queries=1 failures=0
+5210 Journal failure slot=b kind=full stage=open code=0x8001001c bytes=0 seq=3 attempts=1 free=0 total=137438953472
+5320 Save probe 06 de full free=0 hits=1 queries=1 failures=0
+5576 Journal failure slot=b kind=access stage=open code=0x8001000d bytes=0 seq=3 attempts=4 free=2250000000 total=137438953472
+5686 Save probe 07 es access free=2250000000 hits=4 queries=1 failures=0
+5746 Journal failure slot=b kind=full stage=open code=0x8001001c bytes=0 seq=3 attempts=1 free=0 total=137438953472
+5853 Save probe 07 es full free=0 hits=1 queries=1 failures=0
+6130 Journal failure slot=b kind=access stage=open code=0x8001000d bytes=0 seq=3 attempts=4 free=2500000000 total=137438953472
+6269 Save probe 08 es-419 access free=2500000000 hits=4 queries=1 failures=0
+6308 Journal failure slot=b kind=full stage=open code=0x8001001c bytes=0 seq=3 attempts=1 free=0 total=137438953472
+6436 Save probe 08 es-419 full free=0 hits=1 queries=1 failures=0
+6710 Journal failure slot=b kind=access stage=open code=0x8001000d bytes=0 seq=3 attempts=4 free=3000000000 total=137438953472
+6816 Save probe 09 it access free=3000000000 hits=4 queries=1 failures=0
+6865 Journal failure slot=b kind=full stage=open code=0x8001001c bytes=0 seq=3 attempts=1 free=0 total=137438953472
+6982 Save probe 09 it full free=0 hits=1 queries=1 failures=0
+7273 Journal failure slot=b kind=access stage=open code=0x8001000d bytes=0 seq=3 attempts=4 free=4294967295 total=137438953472
+7399 Save probe 10 pl access free=4294967295 hits=4 queries=1 failures=0
+7436 Journal failure slot=b kind=full stage=open code=0x8001001c bytes=0 seq=3 attempts=1 free=0 total=137438953472
+7533 Save probe 10 pl full free=0 hits=1 queries=1 failures=0
+7814 Journal failure slot=b kind=access stage=open code=0x8001000d bytes=0 seq=3 attempts=4 free=4294967296 total=137438953472
+7932 Save probe 11 ru access free=4294967296 hits=4 queries=1 failures=0
+7982 Journal failure slot=b kind=full stage=open code=0x8001001c bytes=0 seq=3 attempts=1 free=0 total=137438953472
+8084 Save probe 11 ru full free=0 hits=1 queries=1 failures=0
+8355 Journal failure slot=b kind=access stage=open code=0x8001000d bytes=0 seq=3 attempts=4 free=4294967297 total=137438953472
+8466 Save probe 12 pt-br access free=4294967297 hits=4 queries=1 failures=0
+8513 Journal failure slot=b kind=full stage=open code=0x8001001c bytes=0 seq=3 attempts=1 free=0 total=137438953472
+8615 Save probe 12 pt-br full free=0 hits=1 queries=1 failures=0
+8899 Journal failure slot=b kind=access stage=open code=0x8001000d bytes=0 seq=3 attempts=4 free=8589934592 total=137438953472
+9019 Save probe 13 tr access free=8589934592 hits=4 queries=1 failures=0
+9065 Journal failure slot=b kind=full stage=open code=0x8001001c bytes=0 seq=3 attempts=1 free=0 total=137438953472
+9185 Save probe 13 tr full free=0 hits=1 queries=1 failures=0
+9482 Journal failure slot=b kind=access stage=open code=0x8001000d bytes=0 seq=3 attempts=4 free=68719476736 total=137438953472
+9582 Save probe 14 th access free=68719476736 hits=4 queries=1 failures=0
+9638 Journal failure slot=b kind=full stage=open code=0x8001001c bytes=0 seq=3 attempts=1 free=0 total=137438953472
+9771 Save probe 14 th full free=0 hits=1 queries=1 failures=0
+9981 Save probe final decisions=30 seq=3 coins=903/504 failures=0
+9982 Journey finished, 30 rendered, 9038 ms, 0 assertions failed
+9982 Art high 8.4 MiB, misses art=0 text=0 audio=0
+9982 Prepared 0 illustrations, unavailable glyphs 0
+9982 Video frames: 0 prefetched, 1 immediate, 0 from prepared starts
+9982 Movie lighting: 0 prepared, 0 immediate
+9998 Prepared sound starts 4, used 1
+10052 Short effects: 91 memory starts
+10052 Transition audio: 0 memory starts
+10130 Resident graphics memory peak=14942208 left=0
+10130 GXM finished frames=30 passes=30 poolMax=26512 skips=0
+10169 Audio prefetch 20 pages, 0 gaps
+10169 Exit 0

@@ -1,0 +1,69 @@
+1226 PGST Vita 0.9.30, check
+1839 GXM constant storage: 1, projection=64 tint=16
+1841 Solid material program available
+1841 GXM fenced, pool=1048576, GPU=222 MHz, xbar=166 MHz
+3544 Compressed buffer: free before preload=252 MiB, capacity=8 MiB
+3575 Battle lens 960x544, GXM render target, dedicated=1 opaque=1
+4294 Actor loop surfaces: 6 private, 2 shared, 10.31 MiB extra
+4870 Short effects: 88 cached, 1099808 bytes in 561.30 ms including transitions
+4872 Transition audio: 22 compressed starts, 1515784 bytes
+6995 Mouth and glass preload: 40 cels, 337933 bytes
+6997 Interface preload: 26 cels, 652508 bytes
+9261 Content ready, 1442 text entries, 891 sounds, 85 clips
+20785 Movie preload: 79 surfaces, 41.85 MiB, extra=24, compressed=8 MiB
+22545 Scene 62.5 MiB materials, 878 batches, counter 1, 13034 ms
+25530 Free user memory 86.0 MiB, sprite resident 40.3 MiB
+27554 Movie 74ef5d20 frame 0 opened 45.59 decode 254.74 ms
+31277 Compressed starts: 20 records, 8309765 bytes
+35971 SEQ front reveal n=165 expected=2.750 played=2.750 us=5015551 p95=22587 worst=565851 frame=29 draw=484622 drawframe=0 wait=472066 slow=6 late=6 loads=0
+38173 SEQ front cheers n=122 expected=2.030 played=2.033 us=2201480 p95=17586 worst=169131 frame=1 draw=169109 drawframe=1 wait=168872 slow=1 late=1 loads=0
+43537 SEQ front drink n=272 expected=4.530 played=4.533 us=5363340 p95=17987 worst=224133 frame=9 draw=224108 drawframe=9 wait=223794 slow=5 late=5 loads=0
+46085 SEQ front judge n=147 expected=2.450 played=2.450 us=2546260 p95=18268 worst=101363 frame=15 draw=32115 drawframe=121 wait=31578 slow=1 late=1 loads=0
+46086 SCORE front pair:judgeB got=3/9 expected=3/9 drink=1
+46086 Free user memory 61.0 MiB, sprite resident 43.4 MiB
+50551 SEQ second reveal n=165 expected=2.750 played=2.750 us=2949478 p95=18706 worst=228098 frame=13 draw=227726 drawframe=13 wait=227099 slow=1 late=1 loads=0
+53684 SEQ second cheers n=140 expected=2.322 played=2.333 us=3132841 p95=20867 worst=320588 frame=9 draw=222625 drawframe=33 wait=221059 slow=4 late=3 loads=0
+58227 SEQ second drink n=232 expected=3.863 played=3.867 us=4542393 p95=18490 worst=199268 frame=121 draw=184566 drawframe=121 wait=184209 slow=5 late=5 loads=0
+60668 SEQ second judge n=147 expected=2.450 played=2.450 us=2441122 p95=17803 worst=25415 frame=136 draw=5940 drawframe=115 wait=5543 slow=0 late=0 loads=0
+60668 SCORE second pair:judgeB got=44/9 expected=44/9 drink=1
+60668 Free user memory 58.0 MiB, sprite resident 45.9 MiB
+64317 SEQ twice reveal n=165 expected=2.750 played=2.750 us=2766645 p95=18088 worst=37549 frame=114 draw=7533 drawframe=81 wait=2537 slow=1 late=0 loads=0
+64725 Movie f1b1ca86 frame 0 opened 0.00 decode 404.86 ms
+67868 SEQ twice cheers n=140 expected=2.322 played=2.333 us=3550542 p95=18484 worst=426232 frame=8 draw=425886 drawframe=8 wait=423346 slow=4 late=4 loads=0
+72267 SEQ twice drink n=232 expected=3.863 played=3.867 us=4398537 p95=18109 worst=215638 frame=38 draw=215372 drawframe=38 wait=213961 slow=4 late=4 loads=0
+75001 SEQ twice judge n=164 expected=2.725 played=2.733 us=2733844 p95=17863 worst=19039 frame=7 draw=4815 drawframe=45 wait=3326 slow=0 late=0 loads=0
+75001 SCORE twice pair:judgeB got=45/10 expected=45/10 drink=2
+75001 Free user memory 58.0 MiB, sprite resident 45.9 MiB
+78683 SEQ smile reveal n=165 expected=2.750 played=2.750 us=2917558 p95=18032 worst=147224 frame=2 draw=147080 drawframe=2 wait=146664 slow=2 late=2 loads=0
+80817 SEQ smile cheers n=122 expected=2.030 played=2.033 us=2133616 p95=18155 worst=114304 frame=7 draw=113974 drawframe=7 wait=113702 slow=1 late=1 loads=0
+86334 SEQ smile drink n=272 expected=4.530 played=4.533 us=5516318 p95=18101 worst=262929 frame=61 draw=262905 drawframe=61 wait=262294 slow=6 late=6 loads=0
+89632 SEQ smile judge n=180 expected=3.000 played=3.000 us=3298061 p95=19429 worst=212336 frame=6 draw=212317 drawframe=6 wait=210137 slow=2 late=2 loads=0
+89632 SCORE smile T_FAM_RESULT_A_TYPEA_02 got=1/13 expected=1/13 drink=1
+89632 Free user memory 58.0 MiB, sprite resident 45.9 MiB
+93900 SEQ transfer reveal n=165 expected=2.750 played=2.750 us=2917063 p95=18076 worst=190447 frame=13 draw=190422 drawframe=13 wait=189916 slow=1 late=1 loads=0
+96898 SEQ transfer cheers n=140 expected=2.322 played=2.333 us=2997853 p95=17812 worst=255346 frame=33 draw=255212 drawframe=33 wait=254340 slow=3 late=3 loads=0
+101317 SEQ transfer drink n=232 expected=3.863 played=3.867 us=4418572 p95=18046 worst=231954 frame=38 draw=231930 drawframe=38 wait=230504 slow=4 late=4 loads=0
+109209 Movie a4ddadae frame 81 opened 0.00 decode 377.42 ms
+126749 SEQ transfer kiss n=736 expected=12.250 played=12.267 us=25431739 p95=273624 worst=412786 frame=325 draw=410593 drawframe=325 wait=409355 slow=42 late=41 loads=0
+129347 SEQ transfer judge n=156 expected=2.588 played=2.600 us=2597751 p95=17965 worst=18568 frame=69 draw=5399 drawframe=44 wait=5103 slow=0 late=0 loads=0
+129347 SCORE transfer pair:judgeB got=45/8 expected=45/8 drink=1
+129347 Free user memory 58.0 MiB, sprite resident 45.9 MiB
+129347 STRESS 4259 frames, 90 above 50 ms, 0 assertions failed
+129349 Art high 45.9 MiB, misses art=0 text=0 audio=0
+129349 Prepared 12 illustrations, unavailable glyphs 0
+129349 Video frames: 362 prefetched, 2 immediate, 6 from prepared starts
+129349 Film transfers: uploads=372 reused=296 saved=433285952 shared=17289088
+129350 Hand transfers: masked=0 saved=0
+129350 Movie lighting: 125 prepared, 15 immediate
+129351 Journal worker writes=5 peak_queue=1 worst_io=11.62 ms error=0
+129362 Prepared sound starts 16, used 15
+129363 Short effects: 48 memory starts
+129363 Transition audio: 1 memory starts
+129384 Action packets from RAM: 6
+129408 Action packets from RAM: 29
+129434 Image lookups: 186958 hits from 189547 requests
+130641 Resident graphics memory peak=25165824 left=0
+130641 GXM finished frames=4459 passes=6378 poolMax=16016 skips=0
+130645 Vertex reuse: text=24594 masks=531 stores=2425 saved=30848160 films=1515
+130672 Audio prefetch 112 pages, 0 gaps
+130672 Exit 0

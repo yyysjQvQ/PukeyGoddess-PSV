@@ -43,9 +43,10 @@ def actor():
  full=(np.stack([red,green,blue],axis=3)*8+3.5).reshape((1024,32,3))
  table('u8','actorL4',map_rgb(full,'L4_Fam',1.06)[:,:,0].flatten(),48)
  keys=[line.split(' ')[0] for line in (WORK/'sprites.txt').read_text('utf8').splitlines()]
- want=[x for x in keys if x.startswith(('wave','stand','T_FamMouth_','T_FAM_')) and 'TRICK_TYPE-' not in x]
+ keys+= [k for k in (ROOT/'packaging/art-names.txt').read_text('utf8').splitlines() if k.startswith('scorePose') and k not in keys]
+ want=[x for x in keys if x.startswith(('wave','stand','T_FamMouth_','T_FAM_','scorePose')) and 'TRICK_TYPE-' not in x]
  ids=sorted(tag(x)for x in want)
- allkeys=[tag(k) for k in keys]+[x^((level*0x3c6ef365)&0xffffffff) for x in ids for level in (1,2,3,4,5,6,8,9,12)]
+ allkeys=[tag(k) for k in keys]+[x^((level*0x3c6ef365)&0xffffffff) for x in ids for level in (1,2,3,4,5,6,8,9,12,14)]
  assert len(allkeys)==len(set(allkeys))
  table('u32','actorLookIds',('0x%08xu'%x for x in ids),8)
  (ROOT/'src/looks.inc').write_text('\n'.join(lines)+'\n',encoding='utf8')

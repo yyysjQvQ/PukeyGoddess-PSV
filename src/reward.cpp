@@ -1,5 +1,6 @@
 #include "game.hpp"
 #include "flipbooks.inc"
+#include "reward_text.hpp"
 #include "item_layout.inc"
 namespace pg {
 namespace {
@@ -30,7 +31,7 @@ void Game::updateSoulResult(const Input&in){
  if(cueTime<.13f)return;
  if(receivedCard()){useCatalog(in);return;}
  int ids[SoulCount],n=rewardChoices(ids),old=sel;
- float y=n>11?428.f:345.f;
+ float y=bookDetail>=0?(n>11?465.f:357.f):(n>11?428.f:345.f);
  if(in.hit(Ok|Back)||in.tap(353,int(y-25),254,50)||in.tap(353,449,254,58)){
   if(bookDetail>=0){bookDetail=-1;sound.se("CancelSelected");return;}
   sound.se("ClickButton");nextCue();return;
@@ -85,15 +86,17 @@ void Game::drawSoulResult(){
  if(bookDetail>=0){
   int rank=index==0?acquiredRank:(id<=Gluttony&&(run.boost&(1<<id)))?5:run.soul[id];
   string key=run.soulKey(id,rank);
-  float y=compact?321:213;
-  box(234,y,492,120);
-  p.center("cardObi",480,y+22,287,20,rgb(0,200,163));
-  p.text(get(key+"_NAME"),480,y+13,16,black,1,248,true);
-  p.paragraph(get(key+"_TEXT"),254,y+47,14,450,4,rgb(0,211,148),0,1.17f);
-  btnY=y+144;
+  const string& detail=get(key+"_TEXT");
+  RewardBody block(p.body,detail,RewardBody::Owned);
+  const float bottom=compact?441:333,h=max(120.f,block.height()+47.f),y=bottom-h;
+  box(150,y,660,h);
+  p.center("cardObi",480,y+20,366,26,rgb(0,200,163));
+  p.text(get(key+"_NAME"),480,y+9,20,black,1,332,true);
+  block.draw(p.body,y+39,bottom-7,rgb(0,211,148));
+  btnY=bottom+24;
  }
  button(menu(60),480,btnY,191,28,bookDetail<0,true,16);
- label(keyName(Square)+"  "+get("PSV_DETAILS"),100,463,14,white,0,180);
+ label(keyName(Square)+"  "+get("PSV_DETAILS"),100,460,18,white,0,250);
 }
 
 }
@@ -180,6 +183,19 @@ void Game::drawRitual(const string&v){
 }
 void Game::searchDescription(const string& title,const string& body,bool help){
  namespace ui=itemLayout;
+ if(screen==Screen::Soul&&layer!=Layer::ItemRead){
+  // Keep the original question icon, hand targets and title anchored.
+  // Longer translations can grow down between the two hands.
+  RewardBody block(p.body,body,RewardBody::Soul);
+  const float height=max(ui::height,block.height()+62.f);
+  p.center("box",480,ui::top+height*.5f,ui::width,height);
+  p.center("turnStrip",480,ui::top+18.5f,344,26);
+  p.title.draw(title,480,ui::top+8,19,black,1,314,1.04f);
+  if(help)p.pic("helpIcon",698,ui::top+18.5f,23);
+  block.draw(p.body,ui::top+36,ui::top+height-18,rgb(0,235,139));
+  p.center("ruleDivider",480,ui::top+height-14,ui::lineW,ui::lineH,alpha(white,.82f));
+  return;
+ }
  p.center("box",480,ui::top+ui::height*.5f,ui::width,ui::height);
  p.center("turnStrip",480,ui::top+18.5f,ui::ribbonW,ui::ribbonH);
  p.title.draw(title,480,ui::top+11.5f,ui::heading*.94f,black,1,ui::ribbonW-22,1.066f);

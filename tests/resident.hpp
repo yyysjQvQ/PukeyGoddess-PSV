@@ -1,7 +1,34 @@
 #pragma once
 #include "render.hpp"
 #include "audio.hpp"
+#include "wave_cache.hpp"
 namespace pg {
+// Compare with the original compressed bytes, including a failed first
+// transfer. A short read must not publish a half-filled image.
+static bool verifyWaveCache(Bank& bank){
+ WaveCache warm,incomplete;
+ warm.plan(bank);incomplete.plan(bank);
+ FileReader handle;bank.file.swap(handle);
+ incomplete.readNext(bank);bank.file.swap(handle);
+ unsigned ticks=0;
+ while(warm.pending()&&ticks<28){
+  warm.readNext(bank);incomplete.readNext(bank);
+  ++ticks;
+ }
+ unsigned failed=0,exact=0,bytes=0;
+ Bytes raw;
+ for(int k=0;k<28;k++){
+  const u32 id=tag(fmt("wave%d",k));
+  const auto* a=warm.find(id);
+  const auto* b=incomplete.find(id);
+  if(!a||!bank.bytes(id,raw)||*a!=raw||(b&&*b!=raw))return false;
+  ++exact;bytes+=u32(a->size());
+  if(!b)++failed;
+ }
+ log("Entrance data: %u exact, %u bytes, %u failed reads kept unavailable",exact,bytes,failed);
+ return ticks==28&&!warm.pending()&&!incomplete.pending()&&failed==1&&bytes==379995&&
+   !warm.find(tag("wave28"))&&!incomplete.find(tag("wave28"));
+}
 static bool verifyShortAudio(Sound& sound){
  u32 count=0,total=0,last=0;
  Bytes data;
@@ -24,7 +51,8 @@ static bool verifyShortAudio(Sound& sound){
 static bool verifyInterfaceArt(Art& temp){
  int seen=0,exact=0;u32 total=0;
  FileReader saved;Bytes original,raw;
- for(auto name:{"cardObi","vignette","ruleDivider","pink","frameMenu","green",
+ for(auto name:{"focusOld","baseNormal","baseDown","boxCheck","cardCheck",
+  "cardObi","vignette","ruleDivider","pink","frameMenu","green",
   "button","turnStrip","barpos","menuGlyph","glass","key0",
   "key1","key2","T_TRICKEFFECT_SMOKE_A_0001","T_TRICKEFFECT_SMOKE_A_0003","T_TRICKEFFECT_SMOKE_A_0004","T_TRICKEFFECT_SMOKE_A_0005",
   "T_TRICKEFFECT_SMOKE_A_0007","T_TRICKEFFECT_SMOKE_A_0008","T_TRICKEFFECT_SMOKE_A_0011"}){
@@ -44,7 +72,7 @@ static bool verifyInterfaceArt(Art& temp){
   gpu::destroy(direct);
  }
  log("Interface art: %d available, %d identical with file detached, %u bytes",seen,exact,total);
- return seen==21&&seen==exact&&total==545519&&!temp.missing;
+ return seen==26&&seen==exact&&total==652508&&!temp.missing;
 }
 // Exercise a real texture eviction, with the original file detached for
 // the second pass. Keep compressed bytes only. All cels must go through
@@ -53,7 +81,7 @@ static bool verifyEffectArt(){
  Art temp;
  if(!temp.init())return false;
  temp.warm(false);
- if(!verifyInterfaceArt(temp)){temp.close();return false;}
+ if(!verifyWaveCache(temp.bank)||!verifyInterfaceArt(temp)){temp.close();return false;}
  vector<u32> ids;
  for(int n:{1,4,7,10})ids.push_back(tag(fmt("T_GLASS_A_TYPEA_LOOP_%04d",n)));
  for(int n=1;n<=9;n++)ids.push_back(tag(fmt("T_GLASS_A_TYPEA_SELECT_%04d",n)));

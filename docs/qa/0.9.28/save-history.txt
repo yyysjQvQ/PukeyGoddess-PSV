@@ -1,0 +1,29 @@
+Checks use generated data only. No player saves.
+
+0.9.1, v4    snapshots: 14, synthetic v3 prefixes: 12, journal pairs: 13. Read, migrate, save, recover exact mirrored record after payload damage, recover previous record without mirror: PASS.
+0.9.2, v4    snapshots: 14, synthetic v3 prefixes: 12, journal pairs: 13. Read, migrate, save, recover exact mirrored record after payload damage, recover previous record without mirror: PASS.
+0.9.3, v4    snapshots: 14, synthetic v3 prefixes: 12, journal pairs: 13. Read, migrate, save, recover exact mirrored record after payload damage, recover previous record without mirror: PASS.
+0.9.4, v5    snapshots: 14, synthetic v3 prefixes: 12, journal pairs: 13. Read, migrate, save, recover exact mirrored record after payload damage, recover previous record without mirror: PASS.
+0.9.5, v5    snapshots: 14, synthetic v3 prefixes: 12, journal pairs: 13. Read, migrate, save, recover exact mirrored record after payload damage, recover previous record without mirror: PASS.
+0.9.6, v5    snapshots: 14, synthetic v3 prefixes: 12, journal pairs: 13. Read, migrate, save, recover exact mirrored record after payload damage, recover previous record without mirror: PASS.
+0.9.7, v5    snapshots: 14, synthetic v3 prefixes: 12, journal pairs: 13. Read, migrate, save, recover exact mirrored record after payload damage, recover previous record without mirror: PASS.
+0.9.8, v5    snapshots: 14, synthetic v3 prefixes: 12, journal pairs: 13. Read, migrate, save, recover exact mirrored record after payload damage, recover previous record without mirror: PASS.
+0.9.9, v5    snapshots: 14, synthetic v3 prefixes: 12, journal pairs: 13. Read, migrate, save, recover exact mirrored record after payload damage, recover previous record without mirror: PASS.
+0.9.10, v5    snapshots: 14, synthetic v3 prefixes: 12, journal pairs: 13. Read, migrate, save, recover exact mirrored record after payload damage, recover previous record without mirror: PASS.
+0.9.11, v5    snapshots: 14, synthetic v3 prefixes: 12, journal pairs: 13. Read, migrate, save, recover exact mirrored record after payload damage, recover previous record without mirror: PASS.
+0.9.12, v5    snapshots: 14, synthetic v3 prefixes: 12, journal pairs: 13. Read, migrate, save, recover exact mirrored record after payload damage, recover previous record without mirror: PASS.
+0.9.13, v5    snapshots: 14, synthetic v3 prefixes: 12, journal pairs: 13. Read, migrate, save, recover exact mirrored record after payload damage, recover previous record without mirror: PASS.
+0.9.14, v5    snapshots: 14, synthetic v3 prefixes: 12, journal pairs: 13. Read, migrate, save, recover exact mirrored record after payload damage, recover previous record without mirror: PASS.
+0.9.15, v5    snapshots: 14, synthetic v3 prefixes: 12, journal pairs: 13. Read, migrate, save, recover exact mirrored record after payload damage, recover previous record without mirror: PASS.
+0.9.16, v5    snapshots: 14, synthetic v3 prefixes: 12, journal pairs: 13. Read, migrate, save, recover exact mirrored record after payload damage, recover previous record without mirror: PASS.
+0.9.17, v5    snapshots: 14, synthetic v3 prefixes: 12, journal pairs: 13. Read, migrate, save, recover exact mirrored record after payload damage, recover previous record without mirror: PASS.
+0.9.18, v5    snapshots: 14, synthetic v3 prefixes: 12, journal pairs: 13. Read, migrate, save, recover exact mirrored record after payload damage, recover previous record without mirror: PASS.
+0.9.19, v5    snapshots: 14, synthetic v3 prefixes: 12, journal pairs: 13. Read, migrate, save, recover exact mirrored record after payload damage, recover previous record without mirror: PASS.
+0.9.20, v5    snapshots: 14, synthetic v3 prefixes: 12, journal pairs: 13. Read, migrate, save, recover exact mirrored record after payload damage, recover previous record without mirror: PASS.
+0.9.21, v5    snapshots: 14, synthetic v3 prefixes: 12, journal pairs: 13. Read, migrate, save, recover exact mirrored record after payload damage, recover previous record without mirror: PASS.
+0.9.22, v5    snapshots: 14, synthetic v3 prefixes: 12, journal pairs: 13. Read, migrate, save, recover exact mirrored record after payload damage, recover previous record without mirror: PASS.
+0.9.23, v5    snapshots: 14, synthetic v3 prefixes: 12, journal pairs: 13. Read, migrate, save, recover exact mirrored record after payload damage, recover previous record without mirror: PASS.
+0.9.24, v5    snapshots: 14, synthetic v3 prefixes: 12, journal pairs: 13. Read, migrate, save, recover exact mirrored record after payload damage, recover previous record without mirror: PASS.
+0.9.25, v5    snapshots: 14, synthetic v3 prefixes: 12, journal pairs: 13. Read, migrate, save, recover exact mirrored record after payload damage, recover previous record without mirror: PASS.
+0.9.26, v5    snapshots: 14, synthetic v3 prefixes: 12, journal pairs: 13. Read, migrate, save, recover exact mirrored record after payload damage, recover previous record without mirror: PASS.
+0.9.27, v5    snapshots: 14, synthetic v3 prefixes: 12, journal pairs: 13. Read, migrate, save, recover exact mirrored record after payload damage, recover previous record without mirror: PASS.

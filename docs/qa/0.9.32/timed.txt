@@ -1,0 +1,71 @@
+Vita3K timed ARM QA run. Same game and storage sources as 0.9.32. Dedicated empty test directory, no fault injection.
+The QA harness uses a 1,800 second wall-clock cutoff and logs confirmed saves. Counters do not represent real Vita performance.
+One logical CPU, Windows job CPU rate 60/10000, 1x Vita3K rendering. PC only.
+Validated benchmark 0.9.32 for timed, 11 banks, program ab5fa3771bee2958f8e00f5a737787fdb09ae3e234380eb507f0e45c2aab566d
+Vita3K internal resolution multiplier 1
+LAB Job CPU rate 60/10000, mask 4
+
+642 PGST Vita 0.9.32, check
+71243 Confirmed autosave seq=1 challenge=0 checkpoint=5 round=1 frames=2185 screen=4
+130252 Confirmed autosave seq=2 challenge=0 checkpoint=5 round=1 frames=4891 screen=5
+214779 Confirmed autosave seq=3 challenge=0 checkpoint=1 round=1 frames=7806 screen=10
+303627 Confirmed autosave seq=4 challenge=0 checkpoint=1 round=1 frames=9589 screen=10
+308249 Confirmed autosave seq=5 challenge=0 checkpoint=6 round=2 frames=9714 screen=11
+355102 Confirmed autosave seq=6 challenge=0 checkpoint=2 round=2 frames=11836 screen=5
+358493 Confirmed autosave seq=7 challenge=0 checkpoint=2 round=2 frames=11990 screen=6
+360132 Confirmed autosave seq=8 challenge=0 checkpoint=2 round=2 frames=12033 screen=9
+365746 Confirmed autosave seq=9 challenge=0 checkpoint=2 round=2 frames=12279 screen=5
+380069 Confirmed autosave seq=10 challenge=0 checkpoint=2 round=2 frames=12866 screen=5
+394648 Confirmed autosave seq=11 challenge=0 checkpoint=2 round=2 frames=13418 screen=5
+408451 Confirmed autosave seq=12 challenge=0 checkpoint=1 round=2 frames=13901 screen=10
+438907 Confirmed autosave seq=13 challenge=0 checkpoint=1 round=2 frames=15378 screen=10
+516945 Confirmed autosave seq=14 challenge=0 checkpoint=6 round=3 frames=17986 screen=11
+528493 Confirmed autosave seq=15 challenge=0 checkpoint=2 round=3 frames=18576 screen=5
+529490 Confirmed autosave seq=16 challenge=0 checkpoint=2 round=3 frames=18633 screen=6
+530719 Confirmed autosave seq=17 challenge=0 checkpoint=2 round=3 frames=18704 screen=9
+536288 Confirmed autosave seq=18 challenge=0 checkpoint=2 round=3 frames=18988 screen=5
+550343 Confirmed autosave seq=19 challenge=0 checkpoint=2 round=3 frames=19679 screen=5
+564484 Confirmed autosave seq=20 challenge=0 checkpoint=2 round=3 frames=20297 screen=5
+578011 Confirmed autosave seq=21 challenge=0 checkpoint=1 round=3 frames=20956 screen=10
+711827 Confirmed autosave seq=22 challenge=0 checkpoint=6 round=4 frames=28066 screen=11
+723989 Confirmed autosave seq=23 challenge=0 checkpoint=2 round=4 frames=28723 screen=5
+724990 Confirmed autosave seq=24 challenge=0 checkpoint=2 round=4 frames=28771 screen=6
+726337 Confirmed autosave seq=25 challenge=0 checkpoint=2 round=4 frames=28837 screen=9
+731865 Confirmed autosave seq=26 challenge=0 checkpoint=2 round=4 frames=29136 screen=5
+832550 Confirmed autosave seq=27 challenge=0 checkpoint=2 round=4 frames=34976 screen=6
+835852 Confirmed autosave seq=28 challenge=0 checkpoint=2 round=4 frames=35170 screen=5
+849760 Confirmed autosave seq=29 challenge=0 checkpoint=2 round=4 frames=35940 screen=5
+863797 Confirmed autosave seq=30 challenge=0 checkpoint=2 round=4 frames=36744 screen=5
+877190 Confirmed autosave seq=31 challenge=0 checkpoint=1 round=4 frames=37497 screen=10
+1063113 Confirmed autosave seq=32 challenge=0 checkpoint=1 round=4 frames=47628 screen=10
+1100626 Confirmed autosave seq=33 challenge=0 checkpoint=6 round=5 frames=49727 screen=11
+1111028 Confirmed autosave seq=34 challenge=0 checkpoint=2 round=5 frames=50332 screen=5
+1112057 Confirmed autosave seq=35 challenge=0 checkpoint=2 round=5 frames=50392 screen=6
+1113306 Confirmed autosave seq=36 challenge=0 checkpoint=2 round=5 frames=50463 screen=9
+1118832 Confirmed autosave seq=37 challenge=0 checkpoint=2 round=5 frames=50783 screen=5
+1132975 Confirmed autosave seq=38 challenge=0 checkpoint=2 round=5 frames=51575 screen=5
+1149841 Confirmed autosave seq=39 challenge=0 checkpoint=2 round=5 frames=52406 screen=5
+1162657 Confirmed autosave seq=40 challenge=0 checkpoint=1 round=5 frames=53142 screen=10
+1467758 Confirmed autosave seq=41 challenge=0 checkpoint=6 round=6 frames=70184 screen=11
+1477963 Confirmed autosave seq=42 challenge=0 checkpoint=2 round=6 frames=70789 screen=5
+1479146 Confirmed autosave seq=43 challenge=0 checkpoint=2 round=6 frames=70857 screen=6
+1480408 Confirmed autosave seq=44 challenge=0 checkpoint=2 round=6 frames=70928 screen=9
+1485959 Confirmed autosave seq=45 challenge=0 checkpoint=2 round=6 frames=71254 screen=5
+1500455 Confirmed autosave seq=46 challenge=0 checkpoint=2 round=6 frames=72077 screen=5
+1514820 Confirmed autosave seq=47 challenge=0 checkpoint=2 round=6 frames=72770 screen=5
+1529916 Confirmed autosave seq=48 challenge=0 checkpoint=1 round=6 frames=73353 screen=10
+1647706 Confirmed autosave seq=49 challenge=0 checkpoint=1 round=6 frames=79409 screen=10
+1669167 Confirmed autosave seq=50 challenge=0 checkpoint=1 round=6 frames=80536 screen=10
+1718040 Confirmed autosave seq=51 challenge=0 checkpoint=1 round=6 frames=83232 screen=10
+1805423 ENDURANCE frames=88026 seconds=1800.01 actions=579 W/L/D=5/0/0 f_battle=57032 f_walk=1652 f_script=23694 f_speech=43807
+1805437 Final endurance journal read back, 51 updates
+1805441 Art high 52.7 MiB, misses art=0 text=0 audio=0
+1805444 Journal worker writes=51 peak_queue=1 worst_io=2198.78 ms error=0
+1807990 GXM finished frames=88026 passes=109587 poolMax=68320 skips=0
+1808020 Audio prefetch 1612 pages, 0 gaps
+1808021 Exit 0
+
+Observer used only directory metadata and PC host free space, without opening save files.
+Times in volume.csv are seconds relative to the observer. File changes are bracketed by adjacent observations under 2,000,000,000 free bytes, at most 3.5 s apart.
+These are counts of intervals with visible mtime changes, not exact measures at the moment of writing or actual PS Vita free space.
+Observed low-space intervals with changes (A / B / rescue) = [7, 7, 13]. Observed free bytes for those intervals 1245511680 to 1815605248.

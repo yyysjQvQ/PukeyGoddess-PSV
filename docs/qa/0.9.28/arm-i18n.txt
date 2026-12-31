@@ -1,0 +1,42 @@
+239 PGST Vita 0.9.28, check
+351 GXM constant storage: 1, projection=64 tint=16
+352 Solid material program available
+353 GXM fenced, pool=1048576, GPU=222 MHz, xbar=166 MHz
+807 Battle lens 960x544, GXM render target, dedicated=1 opaque=1
+1186 Actor loop surfaces: 6 private, 2 shared, 10.31 MiB extra
+1474 Short effects: 88 cached, 1099808 bytes in 152.06 ms including transitions
+1474 Transition audio: 22 compressed starts, 1515784 bytes
+1548 Mouth and glass preload: 40 cels, 337933 bytes
+1558 Interface preload: 26 cels, 652508 bytes
+1664 Content ready, 1442 text entries, 891 sounds, 85 clips
+2648 Movie preload: 79 surfaces, 41.85 MiB, extra=24, compressed=8 MiB
+4379 Locale zh-hans: 1442 IDs, font 2048x1272 / 2048x1488, missing 0
+6101 Locale zh-hant: 1442 IDs, font 2048x1272 / 2048x1392, missing 0
+9662 Locale ja: 1442 IDs, font 2048x1048 / 2048x1072, missing 0
+11477 Locale en: 1442 IDs, font 2048x712 / 1024x360, missing 0
+13771 Locale ko: 1442 IDs, font 2048x1040 / 2048x944, missing 0
+19655 Locale fr: 1442 IDs, font 2048x712 / 1024x368, missing 0
+21386 Locale de: 1442 IDs, font 2048x712 / 1024x360, missing 0
+23520 Locale es: 1442 IDs, font 2048x712 / 1024x368, missing 0
+29260 Locale es-419: 1442 IDs, font 2048x712 / 1024x368, missing 0
+35707 Locale it: 1442 IDs, font 2048x712 / 1024x360, missing 0
+37869 Locale pl: 1442 IDs, font 2048x712 / 1024x368, missing 0
+39566 Locale ru: 1442 IDs, font 2048x752 / 1024x448, missing 0
+42980 Locale pt-br: 1442 IDs, font 2048x712 / 1024x368, missing 0
+45130 Locale tr: 1442 IDs, font 2048x712 / 1024x368, missing 0
+46933 Locale th: 1442 IDs, font 2048x864 / 1024x1000, missing 0
+47053 Device integration 351 frames, 0 errors
+47055 Art high 24.0 MiB, misses art=0 text=0 audio=0
+47056 Prepared 45 illustrations, unavailable glyphs 0
+47056 Video frames: 17 prefetched, 31 immediate, 0 from prepared starts
+47056 Movie lighting: 0 prepared, 0 immediate
+47077 Prepared sound starts 4, used 16
+47077 Short effects: 111 memory starts
+47077 Transition audio: 0 memory starts
+47203 Resident graphics memory peak=24903680 left=0
+47203 GXM finished frames=351 passes=351 poolMax=42680 skips=0
+47232 Audio prefetch 338 pages, 0 gaps
+47232 Exit 0
+
+Vita3K internal resolution multiplier 1
+Readback verified for 129 frames (0 black)

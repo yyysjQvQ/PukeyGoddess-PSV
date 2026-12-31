@@ -141,7 +141,12 @@ void Game::updateSettings(const Input&in){
   case 16:opts.fov=clamp(opts.fov+delta*2,62,92);break;
   case 17:opts.pace=clamp(opts.pace+delta,1,10);break;
   case 18:if(choose){opts=Options{};keyHints=true;device.usePanel();padReset();}break;
-  case 19:if(choose)confirm(Prompt::Reset);break;
+  case 19:
+   if(choose){
+    if(disk.status==JournalStatus::Protected){journalNotice();sound.se("Error");}
+    else confirm(Prompt::Reset);
+   }
+   break;
  }
  sounds();sound.se("MoveSlider",65);
 }

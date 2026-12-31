@@ -33,7 +33,7 @@ struct Endurance {
   using S=Screen;
   if(g.layer!=Layer::None)return g.lt<(g.layer==Layer::Guide?2.35f:.47f);
   switch(g.screen){
-  case S::Notice:case S::Logo:case S::Opening:return true;
+  case S::Disclaimer:case S::Notice:case S::Logo:case S::Opening:return true;
   case S::Title:return g.t<1.6f;
   case S::Difficulty:return g.t<1.2f;
   case S::Credits:return g.t<8.f;

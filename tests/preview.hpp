@@ -132,6 +132,10 @@ struct Preview {
 #endif
   if(!dry){audio=fopen((folder+"/audio.pcm").c_str(),"wb");if(!audio)return 15;}
   Input tap;tap.held=tap.pressed=Ok;
+  check(g.screen==Screen::Disclaimer,"disclaimer at boot");
+  for(int n=0;n<18;++n)g.step(Input{},1.f/30);
+  g.step(tap,1.f/30);
+  check(g.screen==Screen::Notice,"preserve the game warning after the disclaimer");
   g.step(tap,1.f/30);g.step(tap,1.f/30);
   check(g.screen==Screen::Title,"title");
   wait(3.2f);frame(Ok);wait(1.75f);frame(Ok);wait(.3f);

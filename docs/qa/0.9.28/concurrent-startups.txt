@@ -1,0 +1,172 @@
+Reproduction on the previous candidate
+270 PGST Vita 0.9.28, play
+398 GXM constant storage: 1, projection=64 tint=16
+400 Solid material program available
+401 GXM fenced, pool=1048576, GPU=222 MHz, xbar=166 MHz
+1327 Movie preload: 45 surfaces, 42.90 MiB, extra=11, compressed=1327 Movie preload: 45 surfaces, 42.90 MiB, extra=11, compressed=8 MiB
+2037 Actor loop surfaces: 6 private, 2 shared, 10.31 MiB extra
+2070 Short effects: 88 cached, 1099808 bytes in 25.35 ms including transitions
+2070 Transition audio: 22 compressed starts, 1515784 bytes
+2162 Mouth and glass preload: 40 cels, 337933 bytes
+2166 Interface preload: 26 cels, 652508 bytes
+2307 Journal: health=2 slot=-1 seq=0
+2308 Settings: saved=0 cap=60 swap=1 prompts=1 icons=1 confirm=○ quality=3 language=en
+2310 Content ready, 1442 text entries, 891 sounds, 85 clips
+2349 Display limit 60 FPS, vsync on
+2402 GXM frame=1 screen=0 layer=0 phase=0 lens=0 draws=1 poolMax=0 artKiB=5284 skips=0
+2403 Limit 60 fps, quality=3 screen=0
+
+
+Current installed 0.9.28 startup logs, one complete record per case.
+
+new
+214 PGST Vita 0.9.28, play
+329 GXM constant storage: 1, projection=64 tint=16
+330 Solid material program available
+331 GXM fenced, pool=1048576, GPU=222 MHz, xbar=166 MHz
+511 Battle lens 960x544, GXM render target, dedicated=1 opaque=1
+601 Actor loop surfaces: 6 private, 2 shared, 10.31 MiB extra
+624 Short effects: 88 cached, 1099808 bytes in 18.96 ms including transitions
+625 Transition audio: 22 compressed starts, 1515784 bytes
+696 Mouth and glass preload: 40 cels, 337933 bytes
+700 Interface preload: 26 cels, 652508 bytes
+801 Journal: health=0 slot=0 seq=2
+802 Settings: saved=1 cap=30 swap=1 prompts=1 icons=1 confirm=○ quality=3 language=en
+803 Content ready, 1442 text entries, 891 sounds, 85 clips
+828 Display limit 30 FPS, vsync on
+877 GXM frame=1 screen=0 layer=0 phase=0 lens=0 draws=1 poolMax=0 artKiB=5284 skips=0
+878 Limit 30 fps, quality=3 screen=0
+1904 Movie preload: 79 surfaces, 41.85 MiB, extra=24, compressed=8 MiB
+
+mirror
+276 PGST Vita 0.9.28, play
+414 GXM constant storage: 1, projection=64 tint=16
+416 Solid material program available
+417 GXM fenced, pool=1048576, GPU=222 MHz, xbar=166 MHz
+654 Battle lens 960x544, GXM render target, dedicated=1 opaque=1
+1062 Actor loop surfaces: 6 private, 2 shared, 10.31 MiB extra
+6383 Short effects: 88 cached, 1099808 bytes in 5068.81 ms including transitions
+6383 Transition audio: 22 compressed starts, 1515784 bytes
+6506 Mouth and glass preload: 40 cels, 337933 bytes
+6629 Interface preload: 26 cels, 652508 bytes
+7078 Journal: health=1 slot=1 seq=2
+7079 Settings: saved=1 cap=30 swap=1 prompts=1 icons=1 confirm=○ quality=3 language=en
+7080 Content ready, 1442 text entries, 891 sounds, 85 clips
+7109 Display limit 30 FPS, vsync on
+7155 GXM frame=1 screen=0 layer=0 phase=0 lens=0 draws=1 poolMax=0 artKiB=5284 skips=0
+7155 Limit 30 fps, quality=3 screen=0
+7218 Movie preload: 79 surfaces, 41.85 MiB, extra=24, compressed=8 MiB
+
+single
+182 PGST Vita 0.9.28, play
+281 GXM constant storage: 1, projection=64 tint=16
+282 Solid material program available
+282 GXM fenced, pool=1048576, GPU=222 MHz, xbar=166 MHz
+464 Battle lens 960x544, GXM render target, dedicated=1 opaque=1
+539 Actor loop surfaces: 6 private, 2 shared, 10.31 MiB extra
+559 Short effects: 88 cached, 1099808 bytes in 16.16 ms including transitions
+559 Transition audio: 22 compressed starts, 1515784 bytes
+617 Mouth and glass preload: 40 cels, 337933 bytes
+619 Interface preload: 26 cels, 652508 bytes
+715 Journal: health=1 slot=1 seq=1
+716 Settings: saved=1 cap=30 swap=1 prompts=1 icons=1 confirm=○ quality=3 language=en
+717 Content ready, 1442 text entries, 891 sounds, 85 clips
+747 Display limit 30 FPS, vsync on
+902 GXM frame=1 screen=0 layer=0 phase=0 lens=0 draws=1 poolMax=0 artKiB=5284 skips=0
+902 Limit 30 fps, quality=3 screen=0
+1818 Movie preload: 79 surfaces, 41.85 MiB, extra=24, compressed=8 MiB
+
+pair
+195 PGST Vita 0.9.28, play
+293 GXM constant storage: 1, projection=64 tint=16
+295 Solid material program available
+296 GXM fenced, pool=1048576, GPU=222 MHz, xbar=166 MHz
+470 Battle lens 960x544, GXM render target, dedicated=1 opaque=1
+549 Actor loop surfaces: 6 private, 2 shared, 10.31 MiB extra
+576 Short effects: 88 cached, 1099808 bytes in 20.99 ms including transitions
+576 Transition audio: 22 compressed starts, 1515784 bytes
+647 Mouth and glass preload: 40 cels, 337933 bytes
+650 Interface preload: 26 cels, 652508 bytes
+778 Journal: health=1 slot=-1 seq=2
+779 Settings: saved=1 cap=30 swap=1 prompts=1 icons=1 confirm=○ quality=3 language=en
+781 Content ready, 1442 text entries, 891 sounds, 85 clips
+809 Display limit 30 FPS, vsync on
+855 GXM frame=1 screen=0 layer=0 phase=0 lens=0 draws=1 poolMax=0 artKiB=5284 skips=0
+855 Limit 30 fps, quality=3 screen=0
+2009 Movie preload: 79 surfaces, 41.85 MiB, extra=24, compressed=8 MiB
+
+future
+216 PGST Vita 0.9.28, play
+325 GXM constant storage: 1, projection=64 tint=16
+326 Solid material program available
+327 GXM fenced, pool=1048576, GPU=222 MHz, xbar=166 MHz
+530 Battle lens 960x544, GXM render target, dedicated=1 opaque=1
+617 Actor loop surfaces: 6 private, 2 shared, 10.31 MiB extra
+644 Short effects: 88 cached, 1099808 bytes in 20.91 ms including transitions
+644 Transition audio: 22 compressed starts, 1515784 bytes
+706 Mouth and glass preload: 40 cels, 337933 bytes
+708 Interface preload: 26 cels, 652508 bytes
+824 Journal: health=3 slot=1 seq=1
+826 Settings: saved=1 cap=30 swap=1 prompts=1 icons=1 confirm=○ quality=3 language=en
+827 Content ready, 1442 text entries, 891 sounds, 85 clips
+850 Display limit 30 FPS, vsync on
+932 GXM frame=1 screen=0 layer=0 phase=0 lens=0 draws=1 poolMax=0 artKiB=5284 skips=0
+932 Limit 30 fps, quality=3 screen=0
+2187 Movie preload: 79 surfaces, 41.85 MiB, extra=24, compressed=8 MiB
+
+broken
+236 PGST Vita 0.9.28, play
+371 GXM constant storage: 1, projection=64 tint=16
+373 Solid material program available
+374 GXM fenced, pool=1048576, GPU=222 MHz, xbar=166 MHz
+698 Battle lens 960x544, GXM render target, dedicated=1 opaque=1
+840 Actor loop surfaces: 6 private, 2 shared, 10.31 MiB extra
+886 Short effects: 88 cached, 1099808 bytes in 39.68 ms including transitions
+886 Transition audio: 22 compressed starts, 1515784 bytes
+964 Mouth and glass preload: 40 cels, 337933 bytes
+967 Interface preload: 26 cels, 652508 bytes
+1090 Journal: health=2 slot=-1 seq=0
+1091 Settings: saved=0 cap=60 swap=1 prompts=1 icons=1 confirm=○ quality=3 language=en
+1093 Content ready, 1442 text entries, 891 sounds, 85 clips
+1124 Display limit 60 FPS, vsync on
+1175 GXM frame=1 screen=0 layer=0 phase=0 lens=0 draws=1 poolMax=0 artKiB=5284 skips=0
+1176 Limit 60 fps, quality=3 screen=0
+2306 Movie preload: 79 surfaces, 41.85 MiB, extra=24, compressed=8 MiB
+
+relaunch
+195 PGST Vita 0.9.28, play
+292 GXM constant storage: 1, projection=64 tint=16
+293 Solid material program available
+293 GXM fenced, pool=1048576, GPU=222 MHz, xbar=166 MHz
+477 Battle lens 960x544, GXM render target, dedicated=1 opaque=1
+559 Actor loop surfaces: 6 private, 2 shared, 10.31 MiB extra
+581 Short effects: 88 cached, 1099808 bytes in 17.05 ms including transitions
+581 Transition audio: 22 compressed starts, 1515784 bytes
+642 Mouth and glass preload: 40 cels, 337933 bytes
+644 Interface preload: 26 cels, 652508 bytes
+741 Journal: health=2 slot=-1 seq=0
+742 Settings: saved=0 cap=60 swap=1 prompts=1 icons=1 confirm=○ quality=3 language=en
+743 Content ready, 1442 text entries, 891 sounds, 85 clips
+767 Display limit 60 FPS, vsync on
+806 GXM frame=1 screen=0 layer=0 phase=0 lens=0 draws=1 poolMax=0 artKiB=5284 skips=0
+807 Limit 60 fps, quality=3 screen=0
+1872 Movie preload: 79 surfaces, 41.85 MiB, extra=24, compressed=8 MiB
+
+healthy
+191 PGST Vita 0.9.28, play
+285 GXM constant storage: 1, projection=64 tint=16
+286 Solid material program available
+287 GXM fenced, pool=1048576, GPU=222 MHz, xbar=166 MHz
+476 Battle lens 960x544, GXM render target, dedicated=1 opaque=1
+554 Actor loop surfaces: 6 private, 2 shared, 10.31 MiB extra
+580 Short effects: 88 cached, 1099808 bytes in 21.53 ms including transitions
+580 Transition audio: 22 compressed starts, 1515784 bytes
+656 Mouth and glass preload: 40 cels, 337933 bytes
+659 Interface preload: 26 cels, 652508 bytes
+777 Journal: health=0 slot=0 seq=2
+777 Settings: saved=1 cap=30 swap=1 prompts=1 icons=1 confirm=○ quality=3 language=en
+778 Content ready, 1442 text entries, 891 sounds, 85 clips
+809 Display limit 30 FPS, vsync on
+861 GXM frame=1 screen=0 layer=0 phase=0 lens=0 draws=1 poolMax=0 artKiB=5284 skips=0
+861 Limit 30 fps, quality=3 screen=0
+1935 Movie preload: 79 surfaces, 41.85 MiB, extra=24, compressed=8 MiB

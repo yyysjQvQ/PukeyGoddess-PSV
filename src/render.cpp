@@ -4,6 +4,7 @@
 #include "flipbooks.inc"
 #ifdef __vita__
 #include <vitasdk.h>
+#include "wave_cache.hpp"
 #include <atomic>
 #endif
 namespace pg {
@@ -133,6 +134,12 @@ static bool uploadImage(Tex&t,u32 id,u8* rgba,int w,int h,u32 trim,bool repeat){
   }
  }
 #ifdef __vita__
+ // These two animated overlays use their existing luminance texel
+ // directly. Keep the independent smoke alpha and original colour tint.
+ if(!repeat&&(id==tag("lookSmoke")||id==tag("lookGrain"))&&
+    gpu::createLuma(t,rgba,w,h,id==tag("lookSmoke"))){
+  t.trim=trim;return true;
+ }
  // Six fixed overlays are pure white or pure black before tinting.
  // Coloured, repeating or unsupported textures retain the RGBA path.
  const bool dark=id==tag("focusEdge");
@@ -145,7 +152,8 @@ static bool uploadImage(Tex&t,u32 id,u8* rgba,int w,int h,u32 trim,bool repeat){
    id==tag("stageEdge0")||id==tag("counter_surface");
  if(!gpu::create(t,w,h,repeat,resident))return false;
  t.trim=trim;gpu::upload(t,rgba,w,h);
- if(repeat)t.solid=Tex::opaquePixels(rgba,w*h);
+ if(repeat||id==tag("board"))t.solid=Tex::opaquePixels(rgba,w*h);
+ if(id==tag("cutin")&&!trim)t.handBorder=Tex::coversBorder(rgba,w,h)?Tex::border:0;
  return true;
 }
 #include "looks.inc"
@@ -191,11 +199,11 @@ void applyActorLUT(u8* px,int count,int stage,const u8* source){
  // monochrome environment lookup, including on an already held cel.
  const u8* map=nullptr;
  if(stage==1||stage==2)map=actorCurves+(stage-1)*768;
- else if(stage==Art::victoryLight||stage==Art::secondTableLight||stage==Art::sleeveLight){
+ else if(stage==Art::victoryLight||stage==Art::secondTableLight||stage==Art::sleeveLight||stage==Art::secondSleeveLight){
   // Victory camera exposures from the original front/back layers.
   // The second table has warmer highlights than its wide shot.
   static const auto level=[](){
-   std::array<u8,2304> a{};
+   std::array<u8,3072> a{};
    auto fill=[&](int c,const int (&x)[10],const int (&y)[10]){
     for(int s=0;s<9;++s)for(int j=x[s];j<=x[s+1];++j){
      int d=x[s+1]-x[s];
@@ -214,9 +222,14 @@ void applyActorLUT(u8* px,int count,int stage,const u8* source){
    fill(6,{0,20,42,68,85,162,204,224,237,255},{0,10,24,44,61,150,210,234,255,255});
    fill(7,{0,20,42,62,126,154,177,190,222,255},{0,16,34,53,107,139,166,193,248,255});
    fill(8,{0,20,45,70,132,173,181,201,223,255},{0,13,33,57,113,161,173,207,248,255});
+   // Second room, raised hand only. Measure against the 44/63 shot.
+   // Keep the glove neutral and the dark cuff below the pink window.
+   fill(9, {0,20,45,68,84,162,207,223,236,255},{0,0,1,1,19,164,212,246,255,255});
+   fill(10,{0,20,35,52,66,119,153,178,190,255},{0,0,0,0,18,95,135,145,189,255});
+   fill(11,{0,20,38,61,79,132,169,181,202,255},{0,0,1,2,19,111,166,182,208,255});
    return a;
   }();
-  map=level.data()+(stage==Art::sleeveLight?1536:stage==Art::secondTableLight?768:0);
+  map=level.data()+(stage==Art::secondSleeveLight?2304:stage==Art::sleeveLight?1536:stage==Art::secondTableLight?768:0);
  }
  else if(stage==5){
   // The overhead view is dimmer. Lower the midtones without tinting
@@ -320,6 +333,7 @@ static bool recurringEffect(u32 id){
  static const vector<u32> keys=[](){
   vector<u32> v{tag("bonusCoin")};
   for(auto name:flips::GLASS_A_TYPEA_LOOP_cells)v.push_back(tag(name));
+  // Preserve the compressed fallback through explicit texture purges.
   for(auto name:flips::GLASS_A_TYPEA_SELECT_cells)v.push_back(tag(name));
   for(auto name:flips::TRICKEFFECT_FIRE_A_cells)v.push_back(tag(name));
   std::sort(v.begin(),v.end());
@@ -361,10 +375,14 @@ Tex* Art::get(u32 id,Variant variant){
 #endif
   Sprite& s=images[key];
   auto saved=retained.find(id);
-  bool ok=saved!=retained.end()?uploadPacked(id,s.t,saved->second,pixels,false,stage):
+  const Bytes* original=saved==retained.end()?nullptr:&saved->second;
+#ifdef __vita__
+  if(!original&&worker)original=static_cast<IllustrationWorker*>(worker)->entrance.find(id);
+#endif
+  bool ok=original?uploadPacked(id,s.t,*original,pixels,false,stage):
       unpackTex(bank,id,s.t,packed,pixels,false,stage);
   if(!ok){if(missing++<12)log("sprite unavailable %08x",id);return nullptr;}
-  if(saved==retained.end()&&!retained.empty()&&
+  if(!original&&!retained.empty()&&
      packed.size()<=560u*1024u-effectBytes&&recurringEffect(id)){
    retained.emplace(id,packed);
    effectBytes+=u32(packed.size());
@@ -386,6 +404,13 @@ static const vector<u32>& playArt(){
  static const vector<u32> keys=[](){
   vector<u32> v;
   for(const char*k:{"board","digit-","T_CloudNoise","flowField","lookSmoke","bottleAura","drinksFog","pcDrunkShade","drunkEdge","stageEdge0","stageEdge1","stageEdge2","stageEdge3","focusEdge","dialogueMain","dialogueSub","circleMat","fontShade","statusFill","lookGrain","staticNoise","money","coin","white","meter","meterHead","meterRear","tube","rack","cutin","stand1","Player_WaitCheer0","oneL","oneLFocus","oneR","oneRFocus","helpIcon","ink10","ink21","selL","selR","handL","handR","card1_1","card2_1","card3_1","pickNormal","pickFocus","pickDown","barneg"})v.push_back(tag(k));
+  // The first table uses these even under its fade. Avoid file reads
+  // inside the first draw and protect the common frames from eviction.
+  for(const char* k:{"barDivide","barLine","ruleicon"})v.push_back(tag(k));
+  for(const char* k:flips::FIRE_A_TYPEA_LOOP_cells)if(v.back()!=tag(k))v.push_back(tag(k));
+  // These nine small poses otherwise fault in one by one while the
+  // pickup camera is moving. Keep one copy shared by all table lights.
+  for(const char* k:flips::GLASS_A_TYPEA_SELECT_cells)if(v.back()!=tag(k))v.push_back(tag(k));
   for(int i=1;i<=12;i++)v.push_back(tag(fmt("bottle%d",i)));
   for(int i=0;i<10;i++){v.push_back(tag(fmt("digit%d",i)));v.push_back(tag(fmt("focusDigit%d",i)));v.push_back(tag(fmt("ink%d",i)));}
   for(int i=0;i<4;i++){v.push_back(tag(fmt("Choise_Wait%d",i)));v.push_back(tag(fmt("T_GLASS_A_TYPEA_LOOP_%04d",1+i*3)));}
@@ -452,15 +477,20 @@ static void warmSmallArt(Art& art){
  // Store the original compressed records of repeated HUD, key and skill
  // images. They still use the usual lighting, texture and eviction paths.
  ids.clear();
- for(auto key:{"cardObi","vignette","ruleDivider","pink","frameMenu","green",
+ // At first focus, press and difficulty selection these five brushes
+ // used to seek the data bank inside the draw. Only their original
+ // compressed records stay resident, including after texture eviction.
+ for(auto key:{"focusOld","baseNormal","baseDown","boxCheck","cardCheck",
+  "cardObi","vignette","ruleDivider","pink","frameMenu","green",
   "button","turnStrip","barpos","menuGlyph","glass","key0",
   "key1","key2","T_TRICKEFFECT_SMOKE_A_0001","T_TRICKEFFECT_SMOKE_A_0003","T_TRICKEFFECT_SMOKE_A_0004","T_TRICKEFFECT_SMOKE_A_0005",
   "T_TRICKEFFECT_SMOKE_A_0007","T_TRICKEFFECT_SMOKE_A_0008","T_TRICKEFFECT_SMOKE_A_0011"})ids.push_back(tag(key));
- retainBrushes(art,ids,544u*1024u,"Interface");
+ retainBrushes(art,ids,640u*1024u,"Interface");
 }
 // In the normal seated view, the upper and lower washes never move.
 // Fold them into the existing 480x272 vignette once, using the exact
 // source alpha of the shade ramp. The scene itself remains 960x544.
+#include "coverage.inc"
 void Art::prepareEdge(){
  if(tableEdge.handle)return;
  auto read=[&](u32 id,int w,int h){
@@ -477,6 +507,7 @@ void Art::prepareEdge(){
   for(int x=1;x<256;++x)if(row[x*4+3]!=ramp[y])return;
  }
  if(!read(tag("stageEdge0"),480,272))return;
+ edgeCoverage=checksum(pixels.data(),pixels.size())==edgeSource;
  for(int y=0;y<272;++y){
   const int mid=2*y+1;
   const bool upper=mid<204;
@@ -501,10 +532,11 @@ void Art::prepareEdge(){
 #endif
  bytes+=480*272*4;peak=max(bytes,peak);
 }
+#include "red_edge.inc"
 void Art::warm(bool play){
  if(!play){
   warmSmallArt(*this);
-  prepareEdge();
+  prepareEdge();prepareRedEdge();
   // Both precompositions are optional. Memory pressure must leave
   // the original multi-pass brushes available without a missing asset.
   if(!trickShade.handle&&unpackTex(bank,tag("focusEdge"),trickShade,packed,pixels,false,int(Variant::TrickShade))){
@@ -524,7 +556,7 @@ void Art::warm(bool play){
     }
    }
   }
-  for(const char*k:{"heading","logo","alliance","focus","button","soft","panel","box","pink","green","shade","vignette","wait","shadow"})get(tag(k));
+  for(const char*k:{"heading","alliance","focus","button","soft","panel","box","pink","green","shade","vignette","wait","shadow"})get(tag(k));
   return;
  }
  int restoreGrade=grade;
@@ -582,7 +614,7 @@ void Art::trim(){
 #endif
 }
 void Art::releaseImages(){
- forget();gpu::destroy(tableEdge);gpu::destroy(trickShade);
+ forget();gpu::destroy(tableEdge);gpu::destroy(trickShade);gpu::destroy(redEdge);
  for(auto& it:images)gpu::destroy(it.second.t);
  images.clear();bytes=0;
 }
@@ -650,7 +682,11 @@ bool World::readGeometry(u32 limit){
   const auto ordinary=need+(withOutlines?interactionBytes:0);
   // Optional aligned copies of immutable silhouette indices. On a
   // tight allocation keep the existing per-frame index copy path.
-  if(withOutlines)geometryData=gpu::arena(ordinary+4+TablePack::bytes+rimStorage);
+  if(withOutlines){
+   geometryData=gpu::arena(ordinary+4+TablePack::bytes+rimStorage+TablePack::focusBytes);
+   swatches.focusStorage=geometryData!=nullptr;
+   if(!geometryData)geometryData=gpu::arena(ordinary+4+TablePack::bytes+rimStorage);
+  }
   rimReserved=geometryData!=nullptr;
   if(!geometryData)geometryData=gpu::arena(ordinary+4+TablePack::bytes);
   swatches.reserved=geometryData!=nullptr;
@@ -682,14 +718,22 @@ bool World::bindGeometry(u32 limit){
   Chunk& c=item.head;
   if(left<sizeof(c))return false;
   memcpy(&c,ptr,sizeof(c));ptr+=sizeof(c);left-=sizeof(c);
-  if(!c.nv||c.nv>65535||!c.ni||c.ni%3||c.ni>1000000||!mats.count(c.id))return false;
+  if(!c.nv||c.nv>65535||!c.ni||c.ni%3||c.ni>1000000)return false;
   u32 n=(c.nv*20+c.ni*2+3)&~3u;
   if(n>left)return false;
-  item.t=&mats.at(c.id);
+  const int panel=Cabinet::slot(c.id);
+  if(panel>=0&&cabinet.loaded[panel]){
+   item.panel=panel;item.t=&cabinet.image;
+  }else{
+   auto found=mats.find(c.id);
+   if(found==mats.end())return false;
+   item.t=&found->second;
+  }
   if(onCounter(c))foreground.push_back(&item);
   item.v=(Vtx*)ptr;item.ind=(u16*)(ptr+c.nv*20);ptr+=n;left-=n;
   // Validate source indices once before publishing the shared GPU arena.
   for(u32 j=0;j<c.ni;++j)if(item.ind[j]>=c.nv)return false;
+  if(item.panel>=0&&!cabinet.remap(item.panel,item.v,c))return false;
   // Signed interval along the bar's diagonal, including the complete
   // sphere. The same interval test applies to a whole merged group.
   float along=.8660254f*c.pos.x+.5f*c.pos.y;
@@ -897,16 +941,19 @@ void World::stage(){
  u32 id=job->requested;
  bool repeat=id!=job->surface&&id!=job->reveal;
  int w=job->w,h=job->h;
- if(!job->ok||(!job->row&&!gpu::create(job->pending,w,h,repeat,true))){
-  log("Stage fallback at %08x",id);endStage();staged=true;return;
+ const int panel=Cabinet::slot(id);
+ if(!job->ok||job->row||!cabinet.store(panel,job->pixels.data(),w,h,mb)){
+  if(!job->ok||(!job->row&&!gpu::create(job->pending,w,h,repeat,true))){
+   log("Stage fallback at %08x",id);endStage();staged=true;return;
+  }
+  int rows=min(h-job->row,393216/(w*4));
+  gpu::uploadStrip(job->pending,job->pixels.data(),job->row,rows);
+  job->row+=rows;
+  if(job->row<h)return;
+  job->pending.solid=job->solid;
+  mats[id]=job->pending;job->pending={};
+  mb+=w*h*4.f/1048576;
  }
- int rows=min(h-job->row,393216/(w*4));
- gpu::uploadStrip(job->pending,job->pixels.data(),job->row,rows);
- job->row+=rows;
- if(job->row<h)return;
- job->pending.solid=job->solid;
- mats[id]=job->pending;job->pending={};
- mb+=w*h*4.f/1048576;
  job->row=0;job->requested=0;
  if(++job->next==job->queue.size()){endStage();staged=materialsReady=true;return;}
  job->submit(job->queue[job->next]);
@@ -961,7 +1008,8 @@ void World::drawRim(const Camera& cam,int spot,int tone,float amount){
  const auto& s=shapes[spot];Chunk h=s.head;
  if(!rim.handle||!h.nv||h.nv!=u32(rimFirst[spot+1]-rimFirst[spot])||h.nv>rimVertices.size())return;
  const auto* normal=rimNormal+rimFirst[spot];
- const auto* compact=quality==Quality::Native?nullptr:&rims[spot][int(quality)];
+ auto* compact=quality==Quality::Native?nullptr:&rims[spot][int(quality)];
+ const Vtx* vertices=rimVertices.data();
  const u16* indices=s.ind;
  const float row=(tone+.5f)*.25f;
  if(compact&&!compact->points.empty()){
@@ -969,12 +1017,24 @@ void World::drawRim(const Camera& cam,int spot,int tone,float amount){
   indices=compact->mapped?compact->mapped:compact->indices.data();
   // The ordered positions and converted normals are contiguous in CPU
   // memory. Preserve the exact dot product, square root and division.
-  for(u32 j=0;j<h.nv;j++){
-   const auto& point=compact->points[j];const auto& v=point.pos;
-   Vec d=cam.pos-v;
-   float u=.5f+d.dot(point.normal)*(.5f/127)/max(1.f,d.norm());
-   rimVertices[j]={v.x,v.y,v.z,u,row};
+  // Turning in place changes the view matrix but not the vector
+  // from an object to the eye. Brightness still animates at frame rate.
+  bool reuse=compact->lit.size()==h.nv&&compact->tone==tone&&
+    compact->eye.x==cam.pos.x&&compact->eye.y==cam.pos.y&&compact->eye.z==cam.pos.z;
+#ifndef __vita__
+  reuse=reuse&&holdRims;
+#endif
+  if(!reuse){
+   compact->lit.resize(h.nv);
+   for(u32 j=0;j<h.nv;j++){
+    const auto& point=compact->points[j];const auto& v=point.pos;
+    Vec d=cam.pos-v;
+    float u=.5f+d.dot(point.normal)*(.5f/127)/max(1.f,d.norm());
+    compact->lit[j]={v.x,v.y,v.z,u,row};
+   }
+   compact->eye=cam.pos;compact->tone=tone;
   }
+  vertices=compact->lit.data();
  }else{
   for(u32 j=0;j<h.nv;j++){
    const auto& v=rimPositions[spot][j];const auto* n=normal[j];
@@ -987,7 +1047,7 @@ void World::drawRim(const Camera& cam,int spot,int tone,float amount){
  // Zero ID requests a frame-local copy on the Vita. Retain the exact
  // positions and depth test from the solid geometry underneath.
  h.id=0;h.color=alpha(white,amount);h.flags=1;
- gpu::geometry(rim,h,rimVertices.data(),indices);calls++;tris+=h.ni/3;
+ gpu::geometry(rim,h,vertices,indices);calls++;tris+=h.ni/3;
 }
 #include "table.inc"
 bool World::load(){
@@ -1004,6 +1064,20 @@ bool World::load(){
  }
  for(auto& d:bank.list){
   if(std::find(variants,variants+16,d.id)!=variants+16||mats.count(d.id))continue;
+  const int panel=Cabinet::slot(d.id);
+  if(panel>=0){
+   if(cabinet.loaded[panel])continue;
+   bool pack=!cabinet.failed;
+#ifndef __vita__
+   pack=pack&&packCabinet;
+#endif
+   if(pack&&bank.bytes(d.id,packed)&&packed.size()>8&&
+      get16(packed.data())==Cabinet::side&&get16(packed.data()+2)==Cabinet::side){
+    raw.resize(Cabinet::side*Cabinet::side*4);
+    if(decompress(packed.data()+8,packed.size()-8,raw.data(),raw.size())&&
+       cabinet.store(panel,raw.data(),Cabinet::side,Cabinet::side,mb))continue;
+   }
+  }
   Tex& t=mats[d.id];if(!unpackTex(bank,d.id,t,packed,raw,true)){log("Material error %08x",d.id);bank.close();close();return false;}
   mb+=t.w*t.h*4.f/1048576;
  }
@@ -1050,7 +1124,17 @@ bool World::load(){
  if(swatches.reserved)prepareTable(prop+((boardSize+3)&~size_t(3)));
  if(rimReserved){
   auto* out=prop+((boardSize+3)&~size_t(3))+TablePack::bytes;
+  if(swatches.focusStorage)prepareChoices(out+rimStorage);
   size_t left=rimStorage;
+  // Only immutable vertices are shared. The sorted indices are copied
+  // by gpu::geometry into the current frame's pool, never edited in flight.
+  constexpr size_t panelBytes=Cabinet::maxVertices*sizeof(Vtx);
+  if(cabinet.image.handle&&left>=panelBytes){
+   cabinet.vertices=reinterpret_cast<Vtx*>(out);
+   for(const auto& part:items)if(part.panel>=0)
+    cabinet.add(part.panel,part.head,part.v,part.ind);
+   out+=panelBytes;left-=panelBytes;
+  }
   for(auto& shape:rims)for(auto& part:shape){
    size_t bytes=part.indices.size()*sizeof(u16),aligned=(bytes+3)&~size_t(3);
    if(!bytes||aligned>left)continue;
@@ -1145,9 +1229,11 @@ void World::close(){
 #endif
  preload=uploaded=0;
  for(auto& t:swatches.lookup)gpu::destroy(t);
+ for(auto& t:swatches.untinted)gpu::destroy(t);
  swatches=TablePack{};
  gpu::destroy(rim);rimVertices.clear();for(auto& r:rimPositions)r.clear();
  for(auto& shape:rims)for(auto& part:shape)part=CompactRim{};
+ gpu::destroy(cabinet.image);cabinet=Cabinet{};
  for(auto&kv:mats)gpu::destroy(kv.second);
  mats.clear();foreground.clear();items.clear();batches.clear();ordered.clear();outlined.clear();for(auto& shape:shapes)shape=Item{};gpu::releaseArena(data);data=nullptr;mb=0;
  counter=reveal=nullptr;planes=nullptr;boardVertices=nullptr;boardIndices=nullptr;
@@ -1254,13 +1340,22 @@ void World::drawTable(const Camera& cam,int paintings,int look,Shot shot){
   auto* img=shallow?(k?softPatch[mode]:softShelf[mode]):(k?shelfPatch[mode]:shelf[mode]);
   gpu::geometry(*img,quad,plane.v,plane.ind,farLight);
  }
- const auto& view=visibleSet(cam,true);
  bool packed=quality==Quality::Fast&&swatches.v;
 #ifndef __vita__
  packed=packed&&packTable;
 #endif
+ bool useFocus=packed;
+#ifndef __vita__
+ useFocus=useFocus&&maskTable;
+#endif
+ const int focus=useFocus?swatches.selection(cam):-1;
+ // The exact-stop lists already include a conservative frustum
+ // and depth test for every material. A different lens, a move,
+ // missing storage or a changed bank uses the regular camera path.
+ const auto& view=focus>=0?swatches.order:visibleSet(cam,true);
  for(size_t i=0;i<view.size();i++){
   auto* item=view[i];
+  const size_t slot=i;
   Chunk c=item->head;
   if(packed&&item->groupEnd){
    // Respect culling and material order. Never draw invisible triangles
@@ -1277,7 +1372,11 @@ void World::drawTable(const Camera& cam,int paintings,int look,Shot shot){
    complete=complete&&maskTable;
 #endif
    int viewID=complete?tableView::from(cam.pos):-1;
-   if(viewID>=0&&swatches.visible[viewID].count){
+   if(focus>=0){
+    const auto& range=swatches.focus[focus][slot];
+    ids=range.ptr;c.ni=range.count;
+    if(!c.ni)continue;
+   }else if(viewID>=0&&swatches.visible[viewID].count){
     ids=swatches.visible[viewID].ptr;
     c.ni=swatches.visible[viewID].count;
    }
@@ -1285,6 +1384,11 @@ void World::drawTable(const Camera& cam,int paintings,int look,Shot shot){
   }else{
    c.color=tableTint(c,look);
    const u16* indices=item->select(c,quality);
+   if(focus>=0){
+    const auto& range=swatches.focus[focus][slot];
+    indices=range.ptr;c.ni=range.count;
+    if(!c.ni)continue;
+   }
    gpu::geometry(*item->t,c,item->v,indices);
   }
   calls++;tris+=c.ni/3;
@@ -1392,10 +1496,7 @@ void World::draw(const Camera& cam,int paintings,int look,bool opening,u32 hints
    ++calls;tris+=total/3;
    return;
   }
-  if(look){
-   const u32 b=c.color;const auto&g=barTone;
-   int t=clamp(look,0,4);c.color=rgb(min(255,int((b&255)*g[t][0])),min(255,int(((b>>8)&255)*g[t][1])),min(255,int(((b>>16)&255)*g[t][2])));
-  }
+  c.color=roomTint(c.color,look);
    if(active!=-2){
     // Search cameras and the event camera share the static bar but not its
     // exposure. Preserve the checker pattern under the stool spotlight.
@@ -1514,10 +1615,31 @@ void World::draw(const Camera& cam,int paintings,int look,bool opening,u32 hints
      overlaps(item.zMin,item.zMax,cam.pos.z,123.f,201.f))return false;
   return true;
  };
- for(auto* candidate:visibleSet(cam,false)){
+ // Here the non-interactive counter props share one exposure. Keep
+ // the original submission order, cull tests and per-item lighting
+ // when the eye passes the counter or the opening camera takes over.
+ bool joinProps=quality==Quality::Fast&&viewLight&&room==0&&cam.pos.z>=0&&
+    cam.pos.y>=-136.f&&swatches.untinted[look].handle;
+#ifndef __vita__
+ joinProps=joinProps&&packCabinet;
+#endif
+ const auto& view=visibleSet(cam,false);
+ for(size_t i=0;i<view.size();++i){
+  auto* candidate=view[i];
   if(occluded(*candidate))continue;
   Item& item=*candidate;
   Chunk& c=item.head;
+  if(joinProps&&item.groupEnd){
+   u32 first=item.groupStart,end=item.groupEnd;
+   while(i+1<view.size()&&view[i+1]->groupStart==end&&!occluded(*view[i+1]))
+    end=view[++i]->groupEnd;
+   Chunk props=c;props.color=white;props.nv=swatches.nv;props.ni=end-first;
+   float light[]={.89f*1.04f,.89f*.91f,.89f*1.035f,1.f};
+   if(look==2){light[0]*=.81f;light[1]*=.71f;light[2]*=.74f;}
+   gpu::geometry(swatches.untinted[look],props,swatches.v,swatches.ind+first,light);
+   ++calls;tris+=props.ni/3;
+   continue;
+  }
   if(c.flags==5&&!opening)continue;
   if(c.flags>=2&&c.flags<=4&&int(c.flags-2)>=paintings){
    // The dormant event picture covers the generic artwork inside the
@@ -1589,7 +1711,40 @@ void World::draw(const Camera& cam,int paintings,int look,bool opening,u32 hints
  }
  if(active!=-2&&cam.pos.z>0&&cam.pos.x> -590)litFloor(*this,cam,opening,look);
  std::sort(ordered.begin(),ordered.end(),[](Item*a,Item*b){return a->depth>b->depth;});
- for(auto* item:ordered)if(!item->clippedPane)draw(*item);
+ // Avoid any change to the back-to-front order. Only consecutive
+ // cutouts with identical material and lighting can share a submission.
+ bool join=cabinet.vertices&&cabinet.used;
+#ifndef __vita__
+ join=join&&joinCabinet;
+#endif
+ alignas(4) u16 ids[Cabinet::maxIndices];
+ Item* first=nullptr;
+ u32 count=0;
+ auto flush=[&]{
+  if(!first)return;
+  if(count==first->head.ni)draw(*first);
+  else{
+   Item batch=*first;
+   batch.head.nv=cabinet.used;batch.head.ni=count;
+   batch.v=cabinet.vertices;batch.ind=ids;
+   batch.detail[0]={};batch.detail[1]={};
+   draw(batch);
+  }
+  first=nullptr;count=0;
+ };
+ for(auto* part:ordered){
+  if(part->clippedPane)continue;
+  const auto& c=part->head;
+  if(!join||part->panel<0||cabinet.pieces[part->panel].length!=c.ni||
+     (quality!=Quality::Native&&part->detail[int(quality)].count)){
+   flush();draw(*part);continue;
+  }
+  if(first&&(first->head.color!=c.color||c.ni>Cabinet::maxIndices-count))flush();
+  if(!first)first=part;
+  memcpy(ids+count,cabinet.pieces[part->panel].index,c.ni*sizeof(u16));
+  count+=c.ni;
+ }
+ flush();
  gpu::end3D();
 }
 u32 utf(const char*&p){
@@ -1599,15 +1754,20 @@ u32 utf(const char*&p){
  return c;
 }
 bool Font::load(Bank& bank,const char* key){
- Bytes data;if(!bank.bytes(tag(key),data)||data.size()<=16)return false;
- const u8* b=data.data();u32 count=get32(b);height=float(get32(b+4));int w=get32(b+8),h=get32(b+12);
- if(!count||count>12000||!height||w<=0||h<=0||w>2048||h>2048||16+count*18>=data.size())return false;
+ Bytes data;
+ return bank.bytes(tag(key),data)&&loadData(data.data(),data.size());
+}
+bool Font::loadData(const u8* b,size_t bytes){
+ if(!b||bytes<=16)return false;
+ u32 count=get32(b);height=float(get32(b+4));int w=get32(b+8),h=get32(b+12);
+ if(!count||count>12000||!height||w<=0||h<=0||w>2048||h>2048||16+count*18>=bytes)return false;
+ bytes-=16+count*18;
  b+=16;glyph.reserve(count);
  for(u32 i=0;i<count;++i,b+=18){
   Glyph g;memcpy(&g,b+4,14);glyph.emplace(get32(b),g);
  }
  Bytes a(w*h);
- return glyph.count('?')!=0&&decompress(b,data.size()-(b-data.data()),a.data(),a.size())&&
+ return glyph.count('?')!=0&&decompress(b,bytes,a.data(),a.size())&&
         gpu::createAlpha(atlas,a.data(),w,h);
 }
 float Font::width(const string&s,float sz)const{
@@ -1625,45 +1785,81 @@ void Font::draw(const string&s,float centerX,float baseline,float sz,u32 c,int a
 // glyph pointers. The hash selects a candidate only. Full equality
 // includes the atlas upload generation, advances and line boundaries.
 namespace {
+using Streams=gpu::DrawStreams;
+constexpr unsigned pageBytes=64;
+char labelText[Streams::labels*pageBytes]{};
 struct TextShape{
  struct Row{float x,y,sz,width,sx,angle,halo;u32 bytes;};
  u32 atlas;int count,align;float shear,tracking;
  Row rows[4];
- char text[64];
  bool make(const Tex& texture,const Font::Run* runs,int n,int anchor,float slant,float spacing,unsigned& index){
   if(!gpu::streams.base||!texture.generation||n<=0||n>4)return false;
   atlas=texture.generation;count=n;align=anchor;shear=slant;tracking=spacing;
   u32 h=atlas^u32(anchor),words=2166136261u;
-  unsigned used=0;
+  unsigned used=0,letters=0;
   for(int i=0;i<n;++i){
    const auto& r=runs[i];const auto& s=*r.text;
-   if(s.size()>sizeof(text)-used)return false;
+   if(s.size()>pageBytes*Streams::widePages-used)return false;
    rows[i]={r.centerX,r.baseline,r.sz,r.maxw,r.sx,r.angle,r.halo,u32(s.size())};
-   memcpy(text+used,s.data(),s.size());used+=unsigned(s.size());
-   for(unsigned char c:s)words=(words^c)*16777619u;
+   used+=unsigned(s.size());
+   unsigned points=0;
+   for(unsigned char c:s){words=(words^c)*16777619u;points+=(c&0xc0)!=0x80;}
+   letters+=points*(r.halo>0.f?4u:1u);
    h=(h^get32(&r.centerX))*16777619u;
    h=(h^get32(&r.baseline))*16777619u;
   }
   h^=words;h^=h>>16;h*=0x7feb352du;h^=h>>15;
-  index=h>>24;
+  // Count code points only to select a pool. submit() still checks
+  // the actual number of vertices, even for malformed UTF-8.
+  index=used>pageBytes||letters>Streams::capacity/6?Streams::shortCount:
+        ((h>>16)*Streams::shortCount)>>16;
   return true;
  }
- bool matches(const TextShape& other)const{
+ void save(const Font::Run* runs,unsigned slot)const{
+  char* out=labelText+slot*pageBytes;
+  for(int i=0;i<count;++i){
+   memcpy(out,runs[i].text->data(),rows[i].bytes);
+   out+=rows[i].bytes;
+  }
+ }
+ bool matches(const TextShape& other,const Font::Run* runs,unsigned slot)const{
   if(atlas!=other.atlas||count!=other.count||align!=other.align||
      shear!=other.shear||tracking!=other.tracking)return false;
   static_assert(sizeof(Row)==32,"layout key has no padding");
   if(memcmp(rows,other.rows,count*sizeof(Row)))return false;
-  unsigned bytes=0;for(int i=0;i<count;i++)bytes+=rows[i].bytes;
-  return !memcmp(text,other.text,bytes);
+  const char* data=labelText+slot*pageBytes;
+  for(int i=0;i<count;++i){
+   if(memcmp(data,runs[i].text->data(),rows[i].bytes))return false;
+   data+=rows[i].bytes;
+  }
+  return true;
  }
 };
 TextShape labels[gpu::DrawStreams::labels]{};
+// A score and its glow use different geometry at the same origin. Check
+// four neighbouring slots for an exact match, keeping the oldest unused
+// page as a candidate. The existing submit guard still forbids changing
+// anything already submitted this frame, including a previous GXM pass.
+bool findShape(const TextShape& shape,const Font::Run* runs,unsigned& slot){
+ const unsigned start=slot;
+ const bool wide=start==Streams::shortCount;
+ u32 oldest=0;
+ for(unsigned offset=0;offset<(wide?Streams::wideCount:4u);++offset){
+  const unsigned id=wide?start+offset*Streams::widePages:start^offset;
+  const auto& page=gpu::streams.pages[id];
+  if(!page.count){slot=id;return false;}
+  if(shape.matches(labels[id],runs,id)){slot=id;return true;}
+  const u32 age=gpu::streams.frame-page.frame;
+  if(age>oldest){slot=id;oldest=age;}
+ }
+ return false;
+}
 }
 void Font::drawRuns(const Run* runs,int count,u32 c,int align,float shear,float tracking){
  TextShape shape{};unsigned slot=0;
  bool remember=shape.make(atlas,runs,count,align,shear,tracking,slot);
  const int missingBefore=missing;
- const bool cached=remember&&shape.matches(labels[slot]);
+ const bool cached=remember&&findShape(shape,runs,slot);
 #ifndef PGST_GXM_AUDIT
  if(cached&&gpu::streams.submit(atlas,slot,c))return;
 #endif
@@ -1729,8 +1925,9 @@ void Font::drawRuns(const Run* runs,int count,u32 c,int align,float shear,float 
    if(gpu::streams.submit(atlas,slot,c))return;
   }
 #endif
-  if(remember&&missing==missingBefore&&gpu::streams.submit(atlas,slot,c,buffer,n))labels[slot]=shape;
-  else gpu::glyphs(atlas,buffer,n,c);
+  if(remember&&missing==missingBefore&&gpu::streams.submit(atlas,slot,c,buffer,n)){
+   labels[slot]=shape;shape.save(runs,slot);
+  }else gpu::glyphs(atlas,buffer,n,c);
  }
 }
 bool Paint::setLanguage(Language language){
@@ -1744,6 +1941,9 @@ bool Paint::setLanguage(Language language){
  bool ok=a.load(fonts,("normal"+suffix).c_str())&&b.load(fonts,("title"+suffix).c_str());
  if(ok){
   if(body.atlas.handle||title.atlas.handle)gpu::wait();
+  // Load the selected title with its fonts, before the first menu
+  // frame. Do not warm the Chinese title unconditionally at boot.
+  art.get(tag(titleArt(language)));
   a.missing=body.missing;b.missing=title.missing;
   std::swap(body,a);std::swap(title,b);
  }
@@ -1754,7 +1954,7 @@ bool Paint::init(Language language){
  Bank fonts;
  if(!art.init()||!movies.open("movie")||!fonts.open("fonts"))return false;
  if(!setLanguage(language)||!score.load(fonts,"score")||!price.load(fonts,"price"))return false;
- Movie::prepareShared();
+ Movie::prepareShared(tag(introMovie(language)));
  gpu::prepareLens(world.quality);
  // Prime both streams before the first interactive screen.
  if(!overlay.prime(movies,tag(introMovie(language)))||
@@ -1777,6 +1977,25 @@ void Paint::begin(gpu::Lens mode,bool tableBackdrop,bool blackBase,bool keep){
  // surface, temporary vertices or driver references exist while recording.
  deferred=pendingTable&&tableBackdrop&&allowReuse&&world.data;
  if(!deferred){cachedScene=nullptr;gpu::begin(mode,blackBase);}
+}
+void Paint::startHandWindow(const gpu::Quad* film){
+ // A missing frame, different resource, translucent edge, or diagnostic
+ // full redraw always takes the ordinary uncropped path.
+ if(!allowReuse)return;
+ if(film){
+  const auto& q=*film;
+  if(!q.texture.handle||!q.texture.generation||!Tex::scissor(q.texture.handBorder)||q.color!=white||
+     q.x||q.y||q.w!=W||q.h!=H||q.angle||q.sx!=.49f||q.sy!=.49f||
+     q.sw!=768-.98f||q.sh!=432-.98f)return;
+ }else{
+  auto* frame=art.get(tag("cutin"));
+  if(!frame||!frame->handBorder)return;
+ }
+ handInset=film?film->texture.handBorder:Tex::border;
+ if(!deferred)gpu::handWindow(true,handInset);
+}
+void Paint::endHandWindow(){
+ if(handInset){gpu::handWindow(false);handInset=0;}
 }
 void Paint::wicks(const Camera& camera,float time,bool effects,int look){
  if(deferred){
@@ -1803,48 +2022,84 @@ void Paint::wicks(const Camera& camera,float time,bool effects,int look){
 void Paint::table(const Camera& cam,int paintings,int look,World::Shot shot){
  if(!deferred){world.drawTable(cam,paintings,look,shot);return;}
  recording.view=cam;recording.paintings=paintings;recording.look=look;
- recording.shot=shot;recording.quality=world.quality;
- recording.wickAt=-1;recording.wickTime=0;recording.wickGlow=false;
+ recording.shot=shot;recording.quality=world.quality;recording.inset=handInset;
+ recording.wickAt=-1;recording.wickTime=0;recording.wickGlow=false;recording.panel={};
  recording.images.clear();gpu::captureLayer=&recording.images;
 }
 static bool sparseDraw(Tex&,u32,float,float,float,float,u32);
-void Paint::finishTable(){
- if(!pendingTable)return;
+// During a transfer the actor uses the other stream. Capture the actual
+// overlay quad first. If anything could expose the table, draw normally
+// with this already uploaded frame. A missing image never hides the room.
+bool Paint::coverTable(const char* filmName,float at){
+ if(!allowReuse||gpu::captureLayer||(pendingTable&&!deferred)||overlay.grade||overlay.bottom!=H)return false;
+ recording.images.clear();
+ gpu::captureLayer=&recording.images;
+ film(filmName,at);
+ gpu::captureLayer=nullptr;
+ if(recording.images.size()!=1||!overlay.opaqueFrame||overlay.partial||overlay.compact)return false;
+ auto& q=recording.images.front();
+ // The film is sampled at pixel centres inset from each edge. There
+ // must be a complete opaque rectangle under the bilinear footprint.
+ if(!q.texture.handle||!q.texture.generation||q.film||q.coverage||q.color!=white||
+    q.x!=0||q.y!=0||q.w!=W||q.h!=H||q.angle!=0||
+    q.sx!=.49f||q.sy!=.49f||q.sw!=overlay.head.w-.98f||q.sh!=overlay.head.h-.98f||
+    overlay.head.w!=768||overlay.head.h!=432)return false;
+ if(deferred){
+  pendingTable=deferred=false;cachedScene=nullptr;
+  gpu::begin(gpu::Lens::None);
+ }
+ world.calls=world.tris=0;
+ gpu::submitQuad(q.texture,q.x,q.y,q.w,q.h,q.color,q.angle,q.sx,q.sy,q.sw,q.sh);
+ return true;
+}
+bool Paint::finishTable(void (*foreground)(void*),void* owner){
+ if(!pendingTable)return false;
+ bool drawn=false;
  pendingTable=false;
  Tex* t=nullptr;
  if(deferred){
   deferred=false;
   bool complete=gpu::captureLayer==&recording.images;
   gpu::captureLayer=nullptr;
-  if(complete&&cachedScene&&cachedScene->handle&&recording==previous){
-   ++reuseCount;world.calls=world.tris=0;
+  if(complete&&cachedScene&&cachedScene->handle&&recording.canUse(previous)){
+   ++reuseCount;world.calls=world.tris=0;drawn=foreground!=nullptr;
    // The original target finished before the previous scanout. This
    // branch only reads that texture, then draws a fresh interface.
    gpu::begin(gpu::Lens::None,false,cachedScene);t=cachedScene;
   }else{
    gpu::begin(storeTable?gpu::Lens::Scene:gpu::Lens::None);
+   if(handInset)gpu::handWindow(true,handInset);
    if(complete){
     world.drawTable(recording.view,recording.paintings,recording.look,recording.shot);
     for(int i=0;i<=int(recording.images.size());i++){
      if(i==recording.wickAt)wicks(recording.view,recording.wickTime,recording.wickGlow,recording.look);
      if(i<int(recording.images.size())){
       auto& q=recording.images[i];
+      if(q.film){Movie::drawFilmPieces(q);continue;}
       if(q.coverage&&sparseDraw(q.texture,q.coverage,q.x,q.y,q.w,q.h,q.color))continue;
       gpu::submitQuad(q.texture,q.x,q.y,q.w,q.h,q.color,q.angle,q.sx,q.sy,q.sw,q.sh);
      }
     }
+    // The complete table is live now, with the original depth and
+    // clip state. Never retain the callback or the game pointer.
+    if(foreground){foreground(owner);drawn=true;}
    }
-   if(storeTable)t=gpu::resolveLens(true);
+   if(storeTable){
+    if(handInset)gpu::handWindow(false);
+    t=gpu::resolveLens(true);
+   }
    cachedScene=complete?t:nullptr;
    if(cachedScene)std::swap(previous,recording);
   }
+  if(handInset&&!gpu::inset)gpu::handWindow(true,handInset);
  }else t=gpu::resolveLens(true);
- if(!t)return;
+ if(!t)return drawn;
 #ifdef __vita__
  gpu::quad(*t,0,0,W,H,white,0,0,0,t->w,t->h);
 #else
  gpu::quad(*t,0,0,W,H,white,0,0,t->h,t->w,-t->h);
 #endif
+ return drawn;
 }
 #include "lens.inc"
 void Paint::finish(){
@@ -1911,9 +2166,9 @@ void Paint::note(const string&key,Vec pos,float yaw){
  constexpr u16 indices[]={0,1,2,0,2,3};
  gpu::geometry(*t,{0,white,4,6,1,pos,16},points,indices);
 }
-void Paint::upright(const string&key,const Camera&cam,Vec m,float w,float h,u32 tint){
+void Paint::upright(SpriteKey key,const Camera&cam,Vec m,float w,float h,u32 tint){
  if(!(tint>>24))return;
- u32 id=tag(key);
+ const u32 id=key.id;
  // The performance camera always samples the full standing portrait.
  Tex*t=art.get(id);if(!t)return;
  Vec left=m-cam.right*(w*.5f),right=m+cam.right*(w*.5f);
@@ -1921,13 +2176,12 @@ void Paint::upright(const string&key,const Camera&cam,Vec m,float w,float h,u32 
  const Vtx points[]={{left.x,left.y,lo,0,1},{left.x,left.y,hi,0,0},{right.x,right.y,hi,1,0},{right.x,right.y,lo,1,1}};
  constexpr u16 indices[]={0,1,2,0,2,3};
  if(world.quality==Quality::Fast&&clippedQuad(cam,points))return;
- if(key=="stand1"&&cam.pos.y< -150.f){
+ if(id==tag("stand1")&&cam.pos.y< -150.f){
   float k=ease((-150.f-cam.pos.y)/120.f);
   float reflection[4]={1+.19f*k,1+.145f*k,1+.18f*k,1.f};
   gpu::geometry(*t,{0,tint,4,6,1,m,h},points,indices,reflection);
  }else gpu::geometry(*t,{0,tint,4,6,1,m,h},points,indices);
 }
-#include "coverage.inc"
 // A single stream of non-overlapping rectangles leaves transparent
 // interiors untouched. The two-texel guard also covers bilinear edges.
 static bool sparseDraw(Tex& tex,u32 id,float x,float y,float w,float h,u32 tint){
@@ -1940,8 +2194,9 @@ static bool sparseDraw(Tex& tex,u32 id,float x,float y,float w,float h,u32 tint)
  if(it==std::end(sparseImages)||it->key!=id||it->w!=tex.w||it->h!=tex.h||it->n>20)return false;
  unsigned slot=gpu::DrawStreams::slots;
  if(x==0&&y==0&&w==W&&h==H){
-  constexpr u32 masks[]={tag("focusEdge"),tag("vignette"),tag("stageEdge0"),tag("stageEdge1"),tag("stageEdge2"),tag("stageEdge3")};
-  static_assert(gpu::DrawStreams::labels+std::size(masks)==gpu::DrawStreams::slots);
+  constexpr u32 masks[]={tag("focusEdge"),tag("vignette"),tag("stageEdge0"),tag("stageEdge1"),tag("stageEdge2"),tag("stageEdge3"),
+                         tag("lookEdge"),tag("pcDrunkShade"),tag("lookScreen"),tag("tableEdge"),tag("cutin")};
+  static_assert(gpu::DrawStreams::labels+std::size(masks)==gpu::DrawStreams::films);
   for(unsigned j=0;j<std::size(masks);++j)if(id==masks[j]){
    slot=gpu::DrawStreams::labels+j;
 #ifndef PGST_GXM_AUDIT
@@ -1952,7 +2207,8 @@ static bool sparseDraw(Tex& tex,u32 id,float x,float y,float w,float h,u32 tint)
  }
  Vtx pts[20*6];
  int n=0;
- const float iw=1.f/tex.w,ih=1.f/tex.h;
+ if(it->grid&&(x!=0||y!=0||w!=W||h!=H))return false;
+ const float iw=1.f/(it->grid?it->grid:tex.w),ih=1.f/(it->grid?it->grid:tex.h);
  for(int i=0;i<it->n;i++){
   const auto& src=sparseSpans[it->begin+i];
   float l=src.x*iw,r=src.end*iw,t=src.y*ih,b=src.bottom*ih;
@@ -1977,9 +2233,23 @@ static bool sparseDraw(Tex& tex,u32 id,float x,float y,float w,float h,u32 tint)
  }
  return true;
 }
-void Paint::img(const string& k,float x,float y,float w,float h,u32 c,float angle){
+void Paint::drawTableEdge(){
+ auto& tex=art.tableEdge;
+ // Only a verified source and the native full-panel projection may
+ // omit the transparent centre. Keep the same mask on deferred draws.
+ if(art.edgeCoverage){
+  constexpr u32 id=tag("tableEdge");
+  if(gpu::captureLayer){
+   gpu::captureLayer->push_back({tex,white,0,0,W,H,0,0,0,float(tex.w),float(tex.h),id});
+   return;
+  }
+  if(sparseDraw(tex,id,0,0,W,H,white))return;
+ }
+ gpu::quad(tex,0,0,W,H,white,0,0,0,tex.w,tex.h);
+}
+void Paint::img(SpriteKey k,float x,float y,float w,float h,u32 c,float angle){
  if(!(c>>24))return;
- u32 id=tag(k);
+ const u32 id=k.id;
  auto*t=art.get(id);if(!t)return;
  if(world.quality!=Quality::Native&&angle==0&&!t->trim&&t->w*t->h>=50000){
   // The tinted screen mask has transparent holes. Keep its exact span
@@ -2001,7 +2271,43 @@ void Paint::img(const string& k,float x,float y,float w,float h,u32 c,float angl
  }
  gpu::quad(*t,x,y,w,h,c,angle,0,0,float(t->w),float(t->h));
 }
-void Paint::center(const string& k,float x,float y,float w,float h,u32 c,float angle){img(k,x-w*.5f,y-h*.5f,w,h,c,angle);}
+void Paint::stamps(const char* key,const Stamp* marks,int count,u32 tint){
+ if(!(tint>>24))return;
+ const float top=gpu::inset?Tex::border-1.f:-1.f;
+ int high=0;
+ while(high<count&&marks[high].y+marks[high].h*.5f<top)++high;
+ if(high==count)return;
+ bool batch=count>1&&count<=4;
+ for(int i=0;i<count;++i)if(marks[i].w*marks[i].h>=32000.f)batch=false;
+ auto* t=batch?art.get(tag(key)):nullptr;
+ if(!t||t->trim){
+  for(int i=0;i<count;++i){
+   const auto& m=marks[i];
+   if(m.w)center(key,m.x,m.y,m.w,m.h,tint);
+   else pic(key,m.x,m.y,m.h,tint);
+  }
+  return;
+ }
+ Vtx verts[24];
+ for(int i=0;i<count;++i){
+  auto& m=marks[i];Vtx* v=verts+6*i;
+  const float w=m.w?m.w:t->w*m.h/t->h;
+  const float x=m.x-w*.5f,y=m.y-m.h*.5f;
+#ifdef __vita__
+  // Use exactly the scale rounding and strip diagonal of submitQuad.
+  const float x1=x+t->w*(w/t->w),y1=y+t->h*(m.h/t->h);
+#else
+  const float x1=x+w,y1=y+m.h;
+#endif
+  v[0]={x,y,.5f,0,0};v[1]={x1,y,.5f,1,0};v[2]={x,y1,.5f,0,1};
+  v[3]=v[2];v[4]=v[1];v[5]={x1,y1,.5f,1,1};
+ }
+#ifndef __vita__
+ gpu::measureSpans(verts,count*6);
+#endif
+ gpu::glyphs(*t,verts,count*6,tint);
+}
+void Paint::center(SpriteKey k,float x,float y,float w,float h,u32 c,float angle){img(k,x-w*.5f,y-h*.5f,w,h,c,angle);}
 void Paint::warmSpirit(int kind,float age){
  if(!art.worker||kind<0||kind>=13)return;
  const auto& sheet=flips::ghost[kind];
@@ -2028,9 +2334,9 @@ void Paint::spirit(int kind,float age,float x,float y,float side,float opacity,b
  // this draw so the worker never starts a duplicate read of its first cel.
  warmSpirit(kind,age);
 }
-void Paint::pic(const string& k,float cx,float cy,float h,u32 c,float angle,float sx){
+void Paint::pic(SpriteKey k,float cx,float cy,float h,u32 c,float angle,float sx){
  if(!(c>>24))return;
- auto*t=art.get(tag(k));if(!t)return;
+ auto*t=art.get(k.id);if(!t)return;
  float w=t->w*h/t->h*sx;
  gpu::quad(*t,cx-w*.5f,cy-h*.5f,w,h,c,angle,0,0,float(t->w),float(t->h));
 }
@@ -2093,7 +2399,10 @@ int Font::drawBlock(const string& s,const Block& block,float x,float y,float w,u
   const auto& row=block.rows[lines];
   if(row.start>=visible)break;
   size_t end=min(row.end,visible);
-  if((c>>24)&&end>row.start)draw(s.substr(row.start,end-row.start),x,y+lines*step,block.size,c,align,w,1,shear);
+  if(!(c>>24)||end<=row.start)continue;
+  const bool full=row.start==0&&end==s.size();
+  if(!full)visibleLine.assign(s,row.start,end-row.start);
+  draw(full?s:visibleLine,x,y+lines*step,block.size,c,align,w,1,shear);
  }
  return lines;
 }

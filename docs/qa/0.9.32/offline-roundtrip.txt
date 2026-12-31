@@ -1,0 +1,7 @@
+Journal reader: all three ARM files valid, both modes found, sequence 2/3/3 -> B. Simulated cuts in memory: 816 matching headers use the mirror, 16 shorter headers retain A.
+Log reader: all 30 ARM failure lines reported exact byte counts, typed causes, correct slot and driver codes.
+主档 B保存失败。请检查文件是否只读、被占用，或目录无法访问。失败步骤为打开文件，代码 0x8001000d，写入计数 0 B，共尝试 7 次。当时 ux0: 有 68,719,476,736 字节可用（约 64.00 GiB）。
+主档 B保存失败。系统无法分配所需空间，请检查 ux0:。失败步骤为打开文件，代码 0x8001001c，写入计数 0 B，共尝试 1 次。当时 ux0: 有 0 字节可用（约 0.00 GiB）。
+Direct emulator filesystem response from the transitions test: 3580137472 bytes.
+主档 A保存失败。请检查文件是否只读、被占用，或目录无法访问。失败步骤为打开文件，代码 0x80010015，写入计数 0 B，共尝试 1 次。当时 ux0: 有 3580137472 字节可用（约 3.33 GiB）。 进度数据校验未通过（探索位置），该次未写入。请保留现有存档并备份日志。
+All three journal file hashes unchanged after reading.

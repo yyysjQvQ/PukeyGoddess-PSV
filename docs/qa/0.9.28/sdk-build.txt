@@ -1,0 +1,18 @@
+0.9.28 / SDK JPEG fallback build check, not the NEON VPK speed runs.
+
+release
+JPEG: SDK
+   text	   data	    bss	    dec	    hex	filename
+1155948	   4240	 383840	1544028	 178f5c	build\release\port.elf
+Built build\release\app
+eboot.bin 4f944e0dfeb8aec17c5f7ec721d120da32be0e2432d28f16156c46ba6f4fbec7
+
+meter
+JPEG: SDK
+   text	   data	    bss	    dec	    hex	filename
+1165180	   4664	 383848	1553692	 17b51c	build\meter\port.elf
+Built build\meter\app
+eboot.bin 36df53937caaf2dd99b46ef52526fc07daab5135bc79496cbea7dc165d5dbcf7
+
+i18n NEON checker: Windows converter status at -Os on test entry 0xC0000374.
+Converted after setting the i18n entry to -O2. Game entry selection unchanged.

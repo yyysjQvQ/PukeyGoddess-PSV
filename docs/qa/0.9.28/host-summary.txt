@@ -1,0 +1,7 @@
+timer steps 100180 peak_us 19373 bookkeeping_us 258 noteworthy 0
+cache steps 19731 peak_us 13862764 read_us 13812283 noteworthy 225
+
+First eight runs: PDH 250ms nominal sampling, intervals over 400ms; no RAM-only timing process.
+Second eight: same sampler, independent memory-only 10ms timer, separate cached 256-byte local read every 50ms. All three are outside Vita3K.
+Columns: host polling gap and its approximate overlap with the game interval, plus maximum independent timer gap over 25ms or cached-read cost if a sampled delay is within 50 ms of that interval. Blank = not measured. Zero = no matching recorded interval. These are associations, not causes.
+Host captures aligned at game exit. Frame intervals derived from STEP, DRAW, PRESENT logged in tenths of a millisecond; limited to the first six >50 ms per scene. FPS statistics include all frames.

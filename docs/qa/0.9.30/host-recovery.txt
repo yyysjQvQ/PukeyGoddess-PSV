@@ -1,0 +1,24 @@
+PGST Vita 0.9.30, check
+Host GL NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2
+Short effects: 88 cached, 1099808 bytes in 4.95 ms including transitions
+Transition audio: 22 compressed starts, 1515784 bytes
+Mouth and glass preload: 40 cels, 337933 bytes
+Interface preload: 26 cels, 652508 bytes
+Content ready, 1442 text entries, 891 sounds, 85 clips
+Recovery PASS tell the player progress is protected at the title
+Recovery PASS no new run over unreadable files
+Recovery PASS closing settings never repairs a broken pair with default data
+Recovery PASS explicit reset after two corrupt files
+Recovery PASS initial campaign persisted
+Recovery PASS recovery notice with a working Continue
+Recovery PASS all copies obey explicit erase
+Recovery PASS a failed erase keeps the working copy and never reports success
+Recovery PASS I/O blocked launch cannot overwrite a valid campaign
+Art high 5.3 MiB, misses art=0 text=0 audio=0
+Prepared 0 illustrations, unavailable glyphs 0
+Video frames: 0 prefetched, 0 immediate, 0 from prepared starts
+Short effects: 8 memory starts
+Transition audio: 0 memory starts
+Vertex reuse: text=0 masks=0 stores=0 saved=0 films=0
+Audio prefetch 2 pages, 0 gaps
+Exit 0

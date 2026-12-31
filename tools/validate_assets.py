@@ -38,8 +38,8 @@ def validate():
   if pad&0x80000000:assert w+(pad>>16&32767)<=800 and h+(pad&65535)<=450
  for group in ('art','materials'):scan(group,tex)
  assert prints<=keys['art'] and len(prints)==48
- normal={k^((s*0x3c6ef365)&0xffffffff) for k in keys['art'] for s in (*range(10),12)}
- assert len(normal)==len(keys['art'])*11
+ normal={k^((s*0x3c6ef365)&0xffffffff) for k in keys['art'] for s in (*range(10),12,14)}
+ assert len(normal)==len(keys['art'])*12
  dimmed={k^((s*0x3c6ef365)&0xffffffff) for k in prints for s in (10,11)}
  assert len(dimmed)==96 and not normal.intersection(dimmed)
  print('Cards        48 original prints, 96 distinct light variants')
@@ -54,9 +54,11 @@ def validate():
   assert k in keys['sound'] and len(b) and max(b)<=2
  scan('speech',speech)
  counters=[0,0,0]
+ canvases={(768,432):0,(960,540):0}
  def movie(k,b):
   w,h,rate,n,keyed=struct.unpack_from('<HHIII',b)
-  assert w<=768 and h<=432 and 0<rate<=24000 and 0<n<=4096
+  assert ((w,h)==(768,432) or (keyed==1 and (w,h)==(960,540))) and 0<rate<=24000 and 0<n<=4096
+  canvases[(w,h)]+=1
   frames={};base=16+20*n;counters[0]+=n
   for j in range(n):
    record=struct.unpack_from('<III4H',b,16+20*j)
@@ -64,7 +66,7 @@ def validate():
    if offset in frames:
     assert frames[offset]==record;continue
    frames[offset]=record
-   assert 0<tw<=w-x and 0<th<=h-y and js>0 and base+offset+js+ms<=len(b)
+   assert 0<tw<=min(w-x,608 if w==960 else 768) and 0<th<=min(h-y,540) and js>0 and base+offset+js+ms<=len(b)
    assert bool(ms)==bool(keyed)
    if ms:
     mask=lz.decompress(b[base+offset+js:base+offset+js+ms],tw*th)
@@ -78,6 +80,8 @@ def validate():
     assert green<.1,('unmasked green',hex(k),j,green)
    counters[1]+=1
  scan('movie',movie)
+ assert canvases=={(768,432):49,(960,540):36},canvases
+ print('Canvas      ',canvases)
  print('Video        %5d frames, %d distinct JPEG images, %d alpha masks'%tuple(counters))
  world=(ROOT/'assets/world.bin').read_bytes()
  calls,length=struct.unpack_from('<II',world);at=8;cc=0;nv=nt=0;bounds=[];meshes=[];indices=[]

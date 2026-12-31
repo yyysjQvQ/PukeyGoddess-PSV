@@ -1,0 +1,62 @@
+PGST Vita 0.9.31, check
+Host GL NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2
+Short effects: 88 cached, 1099808 bytes in 7.57 ms including transitions
+Transition audio: 22 compressed starts, 1515784 bytes
+Mouth and glass preload: 40 cels, 337933 bytes
+Interface preload: 26 cels, 652508 bytes
+Content ready, 1442 text entries, 891 sounds, 85 clips
+Scene 62.5 MiB materials, 878 batches, counter 1, 205 ms
+336 story cues inspected
+Reward audit: 54 soul rows, 52 rejected payments, 24 card results, 28 stat results, 2 hand reveals, 22 icon selectors
+Reaction matrix 14 turns including 1/1, doubles, player 5, threshold 4 and mixed glasses
+Toast timing A 23 Hz sip=2.3478 voice=3.8696 judge=6.6087 first=6.6087 second=7.3913
+Toast timing B 23 Hz sip=2.6522 voice=4.9565 judge=6.2174 first=6.2174 second=7.0000
+Toast timing A 30 Hz sip=2.3333 voice=3.8667 judge=6.5667 first=6.5667 second=7.3333
+Toast timing B 30 Hz sip=2.6333 voice=4.9667 judge=6.2000 first=6.2000 second=6.9667
+Toast timing A 40 Hz sip=2.3500 voice=3.8750 judge=6.6000 first=6.6000 second=7.3750
+Toast timing B 40 Hz sip=2.6250 voice=4.9250 judge=6.2000 first=6.2000 second=6.9750
+Toast timing A 60 Hz sip=2.3333 voice=3.8500 judge=6.5667 first=6.5667 second=7.3333
+Toast timing B 60 Hz sip=2.6333 voice=4.9500 judge=6.2000 first=6.2000 second=6.9667
+Coverage 33276 checks, 0 failed
+Art high 54.0 MiB, misses art=0 text=0 audio=0
+Prepared 0 illustrations, unavailable glyphs 0
+Video frames: 0 prefetched, 179 immediate, 0 from prepared starts
+Short effects: 4869 memory starts
+Transition audio: 306 memory starts
+Image lookups: 13718 hits from 16832 requests
+Vertex reuse: text=4605 masks=471 stores=1848 saved=3082080 films=110
+Audio prefetch 2225 pages, 0 gaps
+Exit 0
+
+PGST Vita 0.9.31, check
+Host GL NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2
+Short effects: 88 cached, 1099808 bytes in 5.10 ms including transitions
+Transition audio: 22 compressed starts, 1515784 bytes
+Mouth and glass preload: 40 cels, 337933 bytes
+Interface preload: 26 cels, 652508 bytes
+Content ready, 1442 text entries, 891 sounds, 85 clips
+Scene 62.5 MiB materials, 878 batches, counter 1, 190 ms
+Reference result clock 0.667 channel=actor clip=ae19aa1b frame=4
+Reference result clock 0.700 channel=actor clip=ae19aa1b frame=4
+Reference result clock 1.067 channel=actor clip=ae19aa1b frame=0
+Reference result clock 1.200 channel=actor clip=ae19aa1b frame=3
+Reference result clock 1.233 channel=actor clip=ae19aa1b frame=4
+Reference result clock 1.633 channel=actor clip=ae19aa1b frame=0
+Reference result clock 2.700 channel=actor clip=ae19aa1b frame=11
+Reference result clock 2.400 channel=actor clip=ae19aa1b frame=4
+Reference chin pose pair:judgeB totals=44/9 multi=1
+Reference chin pose pair:judgeB totals=45/10 multi=2
+Native score readback 10 projected poses
+Reference match: 5 adjudications, 2 deck rewards, side order and half-turn board covered
+First table fade 0.800 left at 0.767
+Launch: notice, intro movie, title, overwrite, both difficulties, 252 XP, door, skip and first board
+Journey finished, 215 rendered, 10960 ms, 0 assertions failed
+Art high 54.0 MiB, misses art=0 text=0 audio=0
+Prepared 0 illustrations, unavailable glyphs 0
+Video frames: 0 prefetched, 69 immediate, 0 from prepared starts
+Short effects: 100 memory starts
+Transition audio: 20 memory starts
+Image lookups: 7989 hits from 8948 requests
+Vertex reuse: text=1499 masks=64 stores=868 saved=1338840 films=54
+Audio prefetch 64 pages, 0 gaps
+Exit 0

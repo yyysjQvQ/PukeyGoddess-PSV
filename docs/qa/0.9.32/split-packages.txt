@@ -1,0 +1,26 @@
+fb5dd15d701abf3613448b5804b7b3f03ebd056026e355ac54d0325e0af4e127  PukeyGoddess-PSV-0.9.32.vpk
+ea4f5f51ccd2da1b9d1e564f6fc63459e1e1f93b568c39df8b5060de7bb08d96  PukeyGoddess-PSV-0.9.32-VPK+Data.zip
+d1c32959c07b1a28cf3cb06a74ffcc6d802946cafeeea8520008127538d98bc7  PukeyGoddess-PSV-0.9.32-VPK+Data/PukeyGoddess-PSV-0.9.32-Data.vpk
+9ce2a5cd68afecf4f58f51af260a97df13cace8fbd8edc654f36f5b476d19b45  PukeyGoddess-PSV-0.9.32-VPK+Data/安装说明.txt
+dbcc8bd8945cab8334b47591a4b487b2641530307f69ab93d3c326259a91b29e  PukeyGoddess-PSV-0.9.32-VPK+Data/SHA256SUMS.txt
+05c862f3d24f85b34f6290cdc384d4712467bb1444d80b873c085acacc39dc53  PukeyGoddess-PSV-0.9.32-VPK+Data/data/PukeyGoddess/art.bin
+890e950ca86e63679bd8d5c6e9bf3b9af82036c05b4a7e2cb7fa596f43dc9cb0  PukeyGoddess-PSV-0.9.32-VPK+Data/data/PukeyGoddess/credits.bin
+6bace6ffe0fb78a9b85f607c85f94d493caebbdf293fa1f5933f50796318a8f3  PukeyGoddess-PSV-0.9.32-VPK+Data/data/PukeyGoddess/credits2.bin
+6c1a60ba1c87199c1a94773478365c0fd54c2a9e0caaecb45d7077b80653024e  PukeyGoddess-PSV-0.9.32-VPK+Data/data/PukeyGoddess/fonts.bin
+5cd3a3b53a51c82b42457ad47e2f832b22f15a1affd814a4a43d151c276dbe5d  PukeyGoddess-PSV-0.9.32-VPK+Data/data/PukeyGoddess/materials.bin
+f48da3edca3d87ec1e23305992069d2ac7ccad7142bef1c6f0f2d75a202dbafb  PukeyGoddess-PSV-0.9.32-VPK+Data/data/PukeyGoddess/movie.bin
+7890c08a55f3d2dfbdd1aff664c9309c3453fa7dd0a801f0582a803e3e42e131  PukeyGoddess-PSV-0.9.32-VPK+Data/data/PukeyGoddess/nav.bin
+1efbba3b800862ada8f936d9e5753c15c8d6419eb3708211f1bfab346d726ca4  PukeyGoddess-PSV-0.9.32-VPK+Data/data/PukeyGoddess/sound.bin
+b56d978ec97cca27c5ae036cb0c7e7d7b003cb66fb790836ad28c97bc275f09b  PukeyGoddess-PSV-0.9.32-VPK+Data/data/PukeyGoddess/speech.bin
+6f7c04f6b6ee1d9efa9a0dd8d9fa0cc7ab85d4a9ed498f948be2c672f56d13f9  PukeyGoddess-PSV-0.9.32-VPK+Data/data/PukeyGoddess/strings.bin
+070f6434638b06adbfaa6eaafae809be98dc2bb220b0198845937d35b4673e08  PukeyGoddess-PSV-0.9.32-VPK+Data/data/PukeyGoddess/world.bin
+
+Independent build SHA-256 confirmed PukeyGoddess-PSV-0.9.32.vpk fb5dd15d701abf3613448b5804b7b3f03ebd056026e355ac54d0325e0af4e127
+Independent build SHA-256 confirmed PukeyGoddess-PSV-0.9.32-VPK+Data.zip ea4f5f51ccd2da1b9d1e564f6fc63459e1e1f93b568c39df8b5060de7bb08d96
+Independent build SHA-256 confirmed PukeyGoddess-PSV-0.9.32-VPK+Data/PukeyGoddess-PSV-0.9.32-Data.vpk d1c32959c07b1a28cf3cb06a74ffcc6d802946cafeeea8520008127538d98bc7
+All 270 inputs and 16 outputs matched. Release vs split asset path isolation passed.
+Data verified 11 banks 638816989 bytes
+PASS game identity, notices, LiveArea and all 11 small VPK entries.
+PASS full VPK, split ZIP and loose data match the source manifest.
+PASS published SHA-256 files
+PASS 11 banks, 44 invalid cases, 11 notice layouts, guarded pixel boundaries.

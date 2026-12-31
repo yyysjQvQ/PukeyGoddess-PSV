@@ -36,21 +36,39 @@ def mip(tex,n):
 # set of bands even when the general sprite cutoff is not reached.
 screen_masks=('focusEdge','stageEdge0','stageEdge1','stageEdge2','stageEdge3','vignette')
 glow_masks=('soft','shadow')
+panel_masks=('lookEdge','pcDrunkShade','tableEdge')
+# Normalised 32x32 boundaries land exactly on panel pixels (30x17).
+# Test the whole filtering footprint of a cell before dropping it.
+def panel_bands(alpha):
+ h,w=alpha.shape
+ grid=32
+ cells=np.zeros((grid,grid),bool)
+ for y in range(grid):
+  top=max(0,y*h//grid-2);bottom=((y+1)*h+grid-1)//grid+2
+  for x in range(grid):
+   left=max(0,x*w//grid-2);right=((x+1)*w+grid-1)//grid+2
+   cells[y,x]=alpha[top:bottom,left:right].any()
+ return fit_bands(cells,True,1)
+
 def mask_bands(alpha,hole):
  h,w=alpha.shape
  a=np.pad(alpha>0,2)
  live=np.logical_or.reduce([a[dy:dy+h,dx:dx+w] for dy in range(5) for dx in range(5)])
- # Each four-row group has a single visible interval or a single
+ return fit_bands(live,hole,4)
+
+def fit_bands(live,hole,step):
+ h,w=live.shape
+ # Each row group has a single visible interval or a single
  # transparent interval through the centre. Preserve the two-pixel guard.
- assert w%4==h%4==0
- rows=live.reshape(h//4,4,w).any(axis=1)
+ assert w%step==h%step==0
+ rows=live.reshape(h//step,step,w).any(axis=1)
  count=len(rows)
  bands={}
  for start in range(count):
   span=np.zeros(w,bool)
   for end in range(start+1,count+1):
    span|=rows[end-1]
-   y=start*4;bottom=end*4
+   y=start*step;bottom=end*step
    if hole:
     left=np.flatnonzero(span[:w//2]);right=np.flatnonzero(span[w//2:])
     lo=int(left[-1]+1)if len(left)else 0
@@ -72,7 +90,7 @@ def mask_bands(alpha,hole):
     if n<=limit and (n not in best[last] or cost+prior<best[last][n][0]):
      best[last][n]=cost+prior,boxes+region
  score,boxes=min(best[-1].values(),key=lambda p:p[0]+len(p[1])*w*h*.002)
- covered=np.zeros_like(alpha,dtype=np.uint8)
+ covered=np.zeros_like(live,dtype=np.uint8)
  for x,y,r,b in boxes:covered[y:b,x:r]+=1
  assert covered.max()==1 and covered[live].min()==1 and score==covered.sum()
  return boxes if score<w*h*.90 else []
@@ -199,21 +217,35 @@ def main():
  labels.write_text('\n'.join(sorted(items))+'\n',encoding='utf8')
  emit_sprites(items,ROOT/'src/coverage.inc')
 def emit_sprites(items,destination):
+ # Art::prepareEdge bakes two ramps over stageEdge0 at load time.
+ # Keep every sample either ramp could touch, regardless of opacity.
+ # This synthetic entry belongs only to the coverage data.
+ items=dict(items)
+ edge=decode(items['stageEdge0']).copy()
+ assert edge.shape==(272,480,4)
+ key=2166136261
+ for b in edge.tobytes():key=((key^b)*16777619)&0xffffffff
+ edge[:102,:,3]=255
+ edge[201:,:,3]=255
+ items['tableEdge']=encode(edge)
  sprites=[];parts=[]
  for name in sorted(items,key=tag):
-  if name not in screen_masks+glow_masks+('cutin','rack','vignette','lookScreen','drunkEdge','pcDrunkShade','bottleAura','Player_WaitCheer0') and not name.startswith(('T_TRICKEFFECT_','smoke','T_EVENT_','Player_Cheer')):continue
+  if name not in screen_masks+glow_masks+panel_masks+('cutin','rack','vignette','lookScreen','drunkEdge','bottleAura','Player_WaitCheer0') and not name.startswith(('T_TRICKEFFECT_','smoke','T_EVENT_','Player_Cheer')):continue
   b=items[name];w,h,trim=struct.unpack_from('<HHI',b)
   if trim or w*h<50000:continue
   sprite=decode(b)
-  strips=mask_bands(sprite[:,:,3],name in screen_masks) if name in screen_masks+glow_masks else coverage(sprite)
+  grid=32 if name in panel_masks else 0
+  if grid:strips=panel_bands(sprite[:,:,3])
+  else:strips=mask_bands(sprite[:,:,3],name in screen_masks) if name in screen_masks+glow_masks else coverage(sprite)
   if not strips:continue
-  ratio=sum((r-x)*(e-y) for x,y,r,e in strips)/(w*h)
+  ratio=sum((r-x)*(e-y) for x,y,r,e in strips)/(grid*grid or w*h)
   if not name.startswith('T_'):print(name,w,h,len(strips),'ratio',round(ratio,3))
-  sprites.append(' {0x%08xu,%d,%d,%d,%d}, // %s'%(tag(name),w,h,len(parts),len(strips),name))
+  sprites.append(' {0x%08xu,%d,%d,%d,%d%s}, // %s'%(tag(name),w,h,len(parts),len(strips),','+str(grid) if grid else '',name))
   parts.extend(strips)
  out=['// Generated from sprite coverage by tools/fill.py.',
+ 'static constexpr u32 edgeSource=0x%08xu;'%key,
  'struct DrawSpan {u16 x,y,end,bottom;};',
- 'struct DrawCoverage {u32 key;u16 w,h,begin,n;};',
+ 'struct DrawCoverage {u32 key;u16 w,h,begin,n,grid=0;};',
  'static constexpr DrawCoverage sparseImages[]={',*sprites,'};',
  'static constexpr DrawSpan sparseSpans[]={',*[' {%d,%d,%d,%d},'%tuple(p) for p in parts],'};']
  print('Filled',len(sprites),'images with',len(parts),'regions')

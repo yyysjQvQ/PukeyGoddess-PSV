@@ -14,7 +14,7 @@ def poses():
   yield face,level,left,w,h,rows[5:53],rows[53:] or [0]*48
 def decode(blob):
  w,h,rate,n,t=struct.unpack_from('<HHIII',blob)
- assert (w,h,rate,n)==(768,432,24000,48)
+ assert (w,h)==(960,540) and (rate,n,t)==(24000,48,1)
  decoded={}
  for i in range(n):
   off,jpg,mask,x,y,tw,th=struct.unpack_from('<III4H',blob,16+20*i)
@@ -22,10 +22,10 @@ def decode(blob):
    start=16+20*n+off
    im=np.asarray(Image.open(io.BytesIO(blob[start:start+jpg])).convert("RGB"))
    assert im.shape==(th,tw,3)
-   decoded[off]=(x,y,im)
+   decoded[off]=(x,y,im,w,h)
   yield decoded[off]
 def rgb(s):return ','.join(map(str,s))
-def main():
+def main(check=False):
  labels=[n for n in (ROOT/'packaging/art-names.txt').read_text('utf8').splitlines() if n.startswith('T_FamMouth_')]
  actors={tag(f'T_FAM_STANDBY_A_TYPEA_{face:02d}'):face for face,*_ in poses()}
  clips={actors[i]:list(decode(v)) for i,v in entries('movie') if i in actors}
@@ -35,13 +35,18 @@ def main():
   w,h,pivot=struct.unpack_from('<HHI',v)
   art[k]=np.frombuffer(lz.decompress(v[8:],4*w*h),np.uint8).reshape((h,w,4))
  for face,level,x,w,h,ys,vs in poses():
-  for j,(a,b,base) in enumerate(clips[face]):
+  for j,(a,b,base,canvas_w,canvas_h) in enumerate(clips[face]):
    key=f'T_FamMouth_STANDBY_A_TYPEA_{face:02d}_A{level}'+(f'_V{vs[j]}' if vs[j] else '')
    tex=art[tag(key)];skin=tex[(tex[:,:,3]>150)&(tex[:,:,0]>150)]
    if len(skin)==0:
     assert tex[:,:,:3].max()==0,key
     continue
-   tile=base[round(ys[j]/5)-b:round((ys[j]+h)/5)-b,round(x/5)-a:round((x+w)/5)-a]
+   # DA_FamMouthTable is authored at 3840x2160. Use the actual
+   # film canvas before subtracting each frame's transparent crop.
+   x0,x1=(round(v*canvas_w/3840)-a for v in (x,x+w))
+   y0,y1=(round(v*canvas_h/2160)-b for v in (ys[j],ys[j]+h))
+   assert 0<=x0<x1<=base.shape[1] and 0<=y0<y1<=base.shape[0],(key,j,x0,x1,y0,y1)
+   tile=base[y0:y1,x0:x1]
    inkless=tile[(tile[:,:,0]>150)&(tile[:,:,1]>100)&(tile[:,:,0]>tile[:,:,1]+10)]
    assert len(inkless),key
    target.setdefault(key,[]).append(np.rint(np.median(inkless,axis=0)).astype(int))
@@ -59,9 +64,20 @@ def main():
   meta.append([key,len(tones),rgb(src),rgb(dst),old.max(),new.max()])
  rows.append('};')
  assert len(art)==len(labels)==24 and len(meta)==14 and len(delta0)==480
- (ROOT/'src/mouth_light.inc').write_text('\n'.join(rows)+'\n','utf8')
- with (WORK/'mouth-light.csv').open('w',encoding='utf-8-sig',newline='') as f:
-  wr=csv.writer(f);wr.writerow(['Original layer','Matched frames','Layer median RGB','Lit movie median RGB','Max error before','Max error after']);wr.writerows(meta)
+ output=ROOT/'src/mouth_light.inc'
+ source='\n'.join(rows)+'\n'
+ if check:
+  if output.read_text('utf8')!=source:
+   raise SystemExit('Mouth light table differs from the movie and art banks.')
+  print('Mouth light table matches all current material references.')
+ else:
+  output.write_text(source,'utf8')
+  with (WORK/'mouth-light.csv').open('w',encoding='utf-8-sig',newline='') as f:
+   wr=csv.writer(f);wr.writerow(['Original layer','Matched frames','Layer median RGB','Lit movie median RGB','Max error before','Max error after']);wr.writerows(meta)
  print('24 original layers. 14 with underpainting matched over 480 pose/level/frame combinations. 10 ink-only layers bypassed.')
  print('Median skin RGB vs corresponding actor tile. Worst channel error',np.max(delta0),'->',np.max(delta1),'mean %.3f -> %.3f'%(np.mean(delta0),np.mean(delta1)))
-if __name__=='__main__':main()
+if __name__=='__main__':
+ import argparse
+ parser=argparse.ArgumentParser(description=__doc__)
+ parser.add_argument('--check',action='store_true',help='Verify the table without changing it or writing the report.')
+ main(parser.parse_args().check)

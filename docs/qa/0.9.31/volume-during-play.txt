@@ -1,0 +1,7 @@
+0.9.31 ARM campaign after the first 11 endings. Windows host, actual disposable Vita3K profile, drive mounting this specific test directory.
+Read the free and total byte counts using shutil.disk_usage on the campaign subdirectory and the three write timestamps and lengths using os.scandir.
+No game save files opened by this observer. No partition changes, preallocation or space filling. No intentional file lock. The old primary, new primary, and sidecar can all change more than once per second.
+270 samples over 269504 ms. Relative timestamps in milliseconds. Free bytes ranged from 1724784640 through 2574307328, total volume size 593492963328. All observed lengths 832 bytes at 270 sample points.
+67 samples with before/after free counts both below 2,000,000,000 bytes. 37 qualifying pairs of consecutive sample points: both endpoints have both free counts below that threshold, three lengths 832 at both endpoints, all three timestamps advanced and the three final modification times fall within the interval.
+The all_updated_below_2GB column flags the later row of such a pair. This is not a write count or a guarantee of available bytes between observations. It is not a measurement of a physical Vita card.
+No journal failure, failed recovery copy, or unreadable slot reported. Campaign ARM test read the completed sequence 11383.

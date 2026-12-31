@@ -21,16 +21,19 @@ def validate():
  # this verifier has created and compared successfully, never the originals.
  tmp=Path(tempfile.mkdtemp(prefix='movie-audit-',dir=movie.WORK))
  old=movie.OUT
- movie.OUT=tmp
+ movie.OUT=tmp/'baseline'
+ movie.OUT.mkdir()
  def verify(src):
-  movie.video(src)
-  dst=tmp/(src.stem+'.pv')
+  dst=movie.video(src)
+  assert dst.resolve().is_relative_to(tmp.resolve()) and dst.stem==src.stem
   rebuilt=dst.read_bytes()
   assert packed[tag(src.stem)]==rebuilt,src
   w,h,fps,n,mask=struct.unpack_from('<HHIII',rebuilt)
   distinct={struct.unpack_from('<III4H',rebuilt,16+20*i) for i in range(n)}
   assert n>0 and all(bool(m)==bool(mask) for off,l,m,*xy in distinct)
   result=[src.stem,w,h,fps,n,len(distinct),mask,sha(src.read_bytes()),sha(rebuilt),'MATCH']
+  baseline=movie.OUT/dst.name
+  if baseline!=dst and baseline.exists():baseline.unlink()
   dst.unlink()
   return result
  try:
@@ -38,6 +41,8 @@ def validate():
    rows=list(pool.map(verify,files))
  finally:
   movie.OUT=old
+ for path in tmp.iterdir():
+  if path.is_dir() and not any(path.iterdir()):path.rmdir()
  if not any(tmp.iterdir()):tmp.rmdir()
  with (movie.WORK/'movie-audit.csv').open('w',newline='',encoding='utf8') as fp:
   w=csv.writer(fp)

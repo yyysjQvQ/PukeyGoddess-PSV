@@ -1,0 +1,6 @@
+rackIdle0 start=7 compact_at=31 recovered=232 sync=225 compact=111
+fanIdle0 start=7 compact_at=31 recovered=232 sync=225 compact=111
+rackIdle1 start=7 compact_at=31 recovered=232 sync=225 compact=111
+fanIdle1 start=7 compact_at=31 recovered=232 sync=225 compact=111
+rackIdle2 start=7 compact_at=31 recovered=232 sync=225 compact=111
+fanIdle2 start=7 compact_at=31 recovered=232 sync=225 compact=111

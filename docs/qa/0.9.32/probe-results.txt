@@ -1,0 +1,18 @@
+Release VPK on Vita3K. Stopped at the first results page.
+Running=True result= ready=True
+242 PGST90002 save check 0.9.32 test-E2B5D6D5
+426 Probe pass=1 result=PASS summary=ok held=not-tested reopened=ok
+PGST90002 v0.9.32 session=test-E2B5D6D5 pass=1 trigger=boot result=PASS steps=12 seq=12 slowest_batch_ms=51 slot=- stage=done code=0x00000000 attempts=0 held=not-tested reopened=ok free=3841945600 total=236759355392
+PASS PGST90002, six files verified after install, no game or FPS directory created
+
+QA-only automatic repeat. On pass 3, only the old read-only marker handle is deliberately invalidated. Not a real suspend.
+Running=False result=0 ready=True
+180 PGST90002 save check 0.9.32 test-DAE95B62
+381 Probe pass=1 result=PASS summary=ok held=not-tested reopened=ok
+542 Probe pass=2 result=PASS summary=ok held=ok reopened=ok
+691 Probe pass=3 result=PASS summary=ok held=0x80010009 reopened=ok
+728 QA preview complete
+PGST90002 v0.9.32 session=test-DAE95B62 pass=1 trigger=boot result=PASS steps=12 seq=12 slowest_batch_ms=50 slot=- stage=done code=0x00000000 attempts=0 held=not-tested reopened=ok free=3075678208 total=236759355392
+PGST90002 v0.9.32 session=test-DAE95B62 pass=2 trigger=button result=PASS steps=12 seq=24 slowest_batch_ms=6 slot=- stage=done code=0x00000000 attempts=0 held=ok reopened=ok free=3067846656 total=236759355392
+PGST90002 v0.9.32 session=test-DAE95B62 pass=3 trigger=button result=PASS steps=12 seq=36 slowest_batch_ms=5 slot=- stage=done code=0x00000000 attempts=0 held=0x80010009 reopened=ok free=3059982336 total=236759355392
+PASS PGST90002, six files verified after install, no game or FPS directory created

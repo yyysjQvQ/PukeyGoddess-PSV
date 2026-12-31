@@ -1,0 +1,74 @@
+0.9.28 score, cache and blink revision (current)
+Reference: preceding 0.9.28 package, same asset banks and render resolution.
+Of 793 outputs, 696 match exactly, including samples/audio.pcm. 97 differences listed in pose-deltas.csv.
+No rescaling or colour normalization of the captured output. Compare the RGB triplet of each 960x544 pixel.
+Prior retake: 96/97 reproduced their earlier hash. bottles.ppm selected a different live mouth shape.
+For the delta on bottles.ppm use the independently captured reference for pose 2, matching the prior hash exactly.
+Two live mouth changes: bottles.ppm live mouth 2 to 1, held-cup.ppm live mouth 0 to 2.
+The earlier control hashes and runs are archived below.
+In the latest program, change only blinkFirst from 42 to 0: all seven large motion deltas in samples/ match the earlier version exactly.
+In the latest program, change only poseWidth from 704 to 768 for 'recorded'. Other files have no single-control hash.
+15 recorded + 44 samples = 59 single-control hashes. A blink change may alter slot usage even after the visible blink ends.
+Combined control: both programs with private pose width 768 and original blink start 0.
+664/664 outputs match, 661/661 excluding three known speech captures. In this 768-wide control, compare the three live speech frames to the closest of the three exact controlled mouth renders at the production texture widths. Subpixel rounding applies to the wider backing texture.
+equalOld held-cup.ppm closest controlled shape 0, 395 pixels, max channel difference 2/255
+equalOld bottles.ppm closest controlled shape 1, 98 pixels, max channel difference 1/255
+equalOld glass.ppm closest controlled shape 1, 0 pixels, max channel difference 0/255
+equalNew held-cup.ppm closest controlled shape 0, 395 pixels, max channel difference 2/255
+equalNew bottles.ppm closest controlled shape 1, 98 pixels, max channel difference 1/255
+equalNew glass.ppm closest controlled shape 1, 0 pixels, max channel difference 0/255
+The combined control runs check, then recorded, then samples, preserving the original write order for repeated filenames. It does not regenerate the language suite.
+Final program retains 704-wide private slots, borrows 768-wide streaming slots and uses the original blink at frame 42.
+The backing store changes normalized UV values and subpixel rounding. It does not rescale the 960x544 output.
+Sampling-only differences: 88 captures. 75 max channel 1, 13 max channel 2. At most 1294 pixels differ. Mean deviation at most 0.001264 on a 0..255 scale.
+
+Previous single-mouth controls before the score/blink revision
+793 ARM outputs checked against the candidate before prefetch changes.
+792 files matched. Only held-cup.ppm differed, with live voice output enabled.
+Previous 58cd0a794a54d24f17d0714b71e022c5469fcb82f9f2fa36e34a8c6e4b7566e5
+Post audio prefetch 8a1e0265b5df7746b3268ae3a89561e7b9b2d5d4b5ab10f6d85444ea18a2c9af
+Live test: 29319 Cup check live pose=0 time=1.5333
+Controlled ARM test, same input and held-cup draw, change only battleMouth() result.
+Pose 0 8a1e0265b5df7746b3268ae3a89561e7b9b2d5d4b5ab10f6d85444ea18a2c9af 0 pixels different after audio prefetch, bounds []
+Pose 1 58cd0a794a54d24f17d0714b71e022c5469fcb82f9f2fa36e34a8c6e4b7566e5 221 pixels different after audio prefetch, bounds [466, 197, 493, 207]
+Pose 2 7f0676561635e4c41be9aab0a0597c5df950361c4b47e1b1cb11978a22450048 379 pixels different after audio prefetch, bounds [465, 194, 494, 213]
+Only the 0/1/2 mouth state changed between the two matching hashes.
+Old shape 1, final shape 0. All differences confined to 221 pixels inside the mouth.
+The 101-second offline stereo output hash was unchanged.
+
+After menu prefetch: 8a1e0265b5df7746b3268ae3a89561e7b9b2d5d4b5ab10f6d85444ea18a2c9af (shape 0)
+793/793 capture hashes match the previous candidate. All non-mouth samples match across all three runs.
+
+792 of 793 fixed captures match the preceding candidate byte for byte after the new movie buffer.
+One mismatch, glass.ppm, has live audio enabled. Controlled ARM run holds the render position while overriding only battleMouth().
+41422 Glass check live pose=1 time=0.4000
+Glass pose 0 768577eff4c06f365555a967ced1e804870a7a67d34efd7ff8b941008f480b8a
+Glass pose 1 e6ac2e25bfc81cdeb957c0a8e43020f1e1bd8f04279fcfd2d8e45664a120cb01
+Glass pose 2 6a40202700c0b75f9ecb7f2fdbd89d3f190c67039b67cef0af46cf1bab709df6
+Before e6ac2e25bfc81cdeb957c0a8e43020f1e1bd8f04279fcfd2d8e45664a120cb01
+Current 768577eff4c06f365555a967ced1e804870a7a67d34efd7ff8b941008f480b8a
+Matched pose 1 before and pose 0 now. Only 244 pixels differ, inside (465,113)-(495,124) inclusive.
+Held-cup matches pose 0 exactly. All non-mouth outputs and the entire stereo recording match across all four candidates.
+
+ARM captures by development stage. Each live voice shape must match a controlled whole-image hash.
+Pass 1: held-cup shape 1, glass shape 1, remaining 791 captures identical to final.
+Pass 2: held-cup shape 0, glass shape 1, remaining 791 captures identical to final.
+Pass 3: held-cup shape 0, glass shape 1, remaining 791 captures identical to final.
+Pass 4: held-cup shape 0, glass shape 0, remaining 791 captures identical to final.
+Pass 5: held-cup shape 0, glass shape 1, remaining 791 captures identical to final.
+Final versus previous: 792 of 793 identical. Different: glass.ppm
+
+Controlled bottle-frame probe
+Bottle pose 0 0bf2bf106a3340a34e2234470305802b866e9cf4b9822c4b9900b4941abc2e02
+Bottle pose 1 dc17720e5c89c3d37453b8ffcc184a1626c010933529c0ac364b84a67e52ee4f
+Bottle pose 2 e7195158769d8134703146f9123fec50733c6cbee0ed2ca01021a828d527578b
+Changed pixels 19, x=[468,492], y=[226,234], max channel delta 2. Before 1, after 2.
+
+ARM captures by development stage. Each live voice shape must match a controlled whole-image hash.
+Pass 1: held-cup shape 1, glass shape 1, bottle shape 1, remaining 790 captures identical to final.
+Pass 2: held-cup shape 0, glass shape 1, bottle shape 1, remaining 790 captures identical to final.
+Pass 3: held-cup shape 0, glass shape 1, bottle shape 1, remaining 790 captures identical to final.
+Pass 4: held-cup shape 0, glass shape 0, bottle shape 1, remaining 790 captures identical to final.
+Pass 5: held-cup shape 0, glass shape 1, bottle shape 1, remaining 790 captures identical to final.
+Pass 6: held-cup shape 0, glass shape 1, bottle shape 2, remaining 790 captures identical to final.
+Final versus previous: 792 of 793 identical. Different: bottles.ppm

@@ -1,4 +1,5 @@
 #pragma once
+#include "game.hpp"
 // The frame timer attributes a long start-to-start interval to the work
 // performed before it. Test it without a device clock or writing a log.
 namespace timingTest {
@@ -15,7 +16,7 @@ static string last;
 static int reports;
 static int scePowerGetGpuClockFrequency(){return 166;}
 static void log(const char* format,...){
- char s[840];va_list a;va_start(a,format);vsnprintf(s,sizeof(s),format,a);va_end(a);
+ char s[1024];va_list a;va_start(a,format);vsnprintf(s,sizeof(s),format,a);va_end(a);
  if(!strncmp(s,"Perf ",5)){last=s;reports++;}
 }
 #include "../src/frame_log.inc"
@@ -50,6 +51,47 @@ static void run(){
  assert(reports==5&&has("quality=3 sceneW=960 sceneH=544 reused=150")&&has("frames=300"));
  for(int i=0;i<301;++i)sample(i%3==2?33334:33333,30);
  assert(reports==6&&has("quality=0 sceneW=576 sceneH=320 reused=150")&&has("frames=300"));
+ // The last sample belongs to the preceding phase. Interleave a
+ // pause with both selectors and cross the logging interval twice.
+ FrameLog selected{};
+ auto choose=[&](Phase p,Layer layer,u32 gap,bool sync=false){
+  state.screen=u32(Screen::Battle);state.layer=u32(layer);state.phase=u32(p);
+  gpu::cost={4000,3000,70,0};
+  selected.add(clock,clock+10000,60,state,DevicePrefs::directPreset,0,sync);
+  clock+=gap;
+ };
+ for(int i=0;i<100;++i)choose(Phase::Bottle,Layer::None,20000,i>=40);
+ for(int i=0;i<100;++i)choose(Phase::Hand,Layer::None,30000,i<50);
+ for(int i=0;i<125;++i)choose(Phase::Hand,Layer::Pause,40000,true);
+ choose(Phase::Glass,Layer::None,20000);
+ if(!(reports==7&&has("bottle_n=100 bottle_fps=50.00 bottle_late=0")&&
+      has("hand_n=100 hand_fps=33.33 hand_late=100")&&
+      has("hand_main_ms=3.00 hand_gfx_ms=4.00 bottle_sync=60 hand_sync=50"))){
+  fprintf(stderr,"FAIL selection timing %s\n",last.c_str());std::exit(46);
+ }
+ for(int i=0;i<500;++i)choose(Phase::Glass,Layer::None,20000);
+ assert(reports==8&&!has("bottle_n=")&&!has("hand_n="));
+ FrameLog action{};
+ auto record=[&](Phase p,Layer view,unsigned intensity){
+  state.screen=u32(Screen::Battle);state.layer=u32(view);state.phase=u32(p);
+  gpu::cost={4000,3000,70,0};
+  action.add(clock,clock+10000,60,state,DevicePrefs::directPreset,0,intensity);
+  clock+=20000;
+ };
+ for(int i=0;i<20;i++)record(Phase::Bottle,Layer::None,2);
+ for(int i=0;i<20;i++)record(Phase::Hand,Layer::None,1);
+ for(auto phase:{Phase::Skill,Phase::SkillEffect,Phase::Target,Phase::FlipCoin,Phase::CoinResult}){
+  for(int i=0;i<70;i++)record(phase,Layer::None,i<35?1u:2u);
+ }
+ for(int i=0;i<110;i++)record(Phase::Skill,Layer::Pause,2);
+ record(Phase::Glass,Layer::None,0);
+ if(!(reports==9&&has("bottle_n=20")&&has("hand_n=20")&&
+      has("skill_n=350 skill_fps=50.00 skill_late=0 skill_main_ms=3.00 skill_gfx_ms=4.00 skill_sync=350")&&
+      has("bottle_compact=20 hand_compact=0 skill_compact=175"))){
+  fprintf(stderr,"FAIL action and load timing %s\n",last.c_str());std::exit(47);
+ }
+ printf("Timing: action frames, pressure levels and pause exclusions passed\n");
+ printf("Timing: 200 selection intervals, 125 paused excluded, window reset passed\n");
  printf("Timing: 30/60, window boundary, quality, reuse, slow frame context and waits passed\n");
 }
 }

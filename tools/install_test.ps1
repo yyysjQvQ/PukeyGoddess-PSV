@@ -1,7 +1,7 @@
-param([string]$Vpk="dist\PukeyGoddess-PSV-0.9.27.vpk",[switch]$Meter)
+param([string]$Vpk="dist\PukeyGoddess-PSV-0.9.38.vpk",[switch]$Meter)
 $appid=if($Meter){'PGST90001'}else{'PGST00001'}
 $buildMode=if($Meter){'meter'}else{'release'}
-if($Meter -and -not $PSBoundParameters.ContainsKey('Vpk')){$Vpk="diagnostic\PGST-FPS-Test-0.9.27.vpk"}
+if($Meter -and -not $PSBoundParameters.ContainsKey('Vpk')){$Vpk="diagnostic\PGST-FPS-Test-0.9.38.vpk"}
 $ErrorActionPreference='Stop'
 Set-Location -LiteralPath (Split-Path -Parent $PSScriptRoot)
 $base=(Resolve-Path work/emulator).Path
@@ -21,12 +21,18 @@ foreach($entry in Get-ChildItem -LiteralPath $base){
  if($entry.Name -eq 'portable' -or $entry.Extension -eq '.txt'){continue}
  if(-not(Test-Path -LiteralPath (Join-Path $scratch $entry.Name))){Copy-Item -LiteralPath $entry.FullName -Destination $scratch -Recurse}
 }
-Get-Content -LiteralPath "$base\portable\config.yml" | ForEach-Object {
+# Use the handheld pixel grid in this new sandbox only. Upscaled
+# Vulkan surfaces can be resampled even on a 960x544 readback.
+$settings=Get-Content -LiteralPath "$base\portable\config.yml" | ForEach-Object {
  if($_ -match '^pref-path:'){"pref-path: $fs"}
  elseif($_ -match '^discord-rich-presence:'){'discord-rich-presence: false'}
  elseif($_ -match '^disable-surface-sync:'){'disable-surface-sync: true'}
+ elseif($_ -match '^resolution-multiplier:'){'resolution-multiplier: 1'}
  else{$_}
-} | Set-Content -LiteralPath "$port\config.yml" -Encoding utf8
+}
+if($settings -notcontains 'resolution-multiplier: 1'){$settings+=@('resolution-multiplier: 1')}
+$settings | Set-Content -LiteralPath "$port\config.yml" -Encoding utf8
+Write-Host 'Vita3K internal resolution multiplier 1'
 $env:SDL_AUDIO_DRIVER='dummy'
 $env:SDL_AUDIODRIVER='dummy'
 $exe=Join-Path $scratch 'Vita3K.exe'

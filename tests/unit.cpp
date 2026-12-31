@@ -4,8 +4,13 @@
 #include <filesystem>
 using namespace pg;
 #include "frame_log_test.hpp"
+#include "battle_load_test.hpp"
 #include "device_test.hpp"
+#include "journal_test.hpp"
 #include "window_test.hpp"
+#include "movie_buffer_test.hpp"
+#include "movie_runs_test.hpp"
+#include "film_transfer_test.hpp"
 static void testInput(){
  Repeat rep;FrontTouch gesture;Input in;
  PadMap pad;
@@ -135,13 +140,15 @@ static void testSaveWorker(){
 
  // An unwritable slot must not turn a future request into an overwrite
  // of the previous good save. Use a directory as the second file.
- db.directory="build/testsave/reject-";
- std::filesystem::create_directories(db.filename(0));
+ db.directory=fmt("build/testsave/reject-%llu-",(unsigned long long)micros());
  slot.writes=0;slot.current.profile.coins=701;
  assert(db.request(slot)&&db.read(disk)&&disk.writes==1);
+ // Fail the slot after startup to exercise worker rather than boot protection.
+ assert(std::filesystem::create_directory(db.filename(0)));
  slot.current.profile.coins=702;assert(db.request(slot));
  assert(!db.read(disk)&&!db.poll(slot)&&slot.writes==1);
  assert(db.read(disk)&&disk.writes==1&&disk.current.profile.coins==701);
+ std::filesystem::remove(db.filename(0));std::filesystem::remove(db.filename(1));std::filesystem::remove(db.recoveryPath());
  printf("Worker journal: 320 queued writes, alternating readback, shutdown, rollover and failed second file preserved\n");
 }
 static void testJournal(){
@@ -412,6 +419,76 @@ static bool testReaderPauses(){
  }
  return ok;
 }
+// Keep the index, but close just the test instance's foreground bank.
+// Bar entry and results must still start on time. The page reader can
+// continue past each compressed prefix on its independent handle.
+static bool transitionAudio(){
+ static Sound buffered,reference;
+ reference.streaming=false;
+ if(!buffered.init(false)||!reference.init(false)||!buffered.pages.open("sound"))return false;
+ buffered.readerReady=true;
+ buffered.bank.file.close();
+ int starts=0,expected=0,matched=0,buffers=0;
+ int16_t left[Sound::Frames*2],right[Sound::Frames*2];
+ auto run=[&](const string& key,int channel){
+  ++expected;
+  float a=buffered.play(key,channel,channel==0);
+  float b=reference.play(key,channel,channel==0);
+  if(a<=0||a!=b)return;
+  ++starts;
+  bool same=buffered.curve==reference.curve;
+  for(int n=0;n<340;n++){
+   buffered.pump();buffered.mix(left);reference.mix(right);
+   same&=memcmp(left,right,sizeof(left))==0;
+   ++buffers;
+  }
+  if(same)++matched;
+ };
+ run("SitDown",2);run("bgm070",0);run("EVE_000_030",1);
+ for(int i=0;i<11;++i)run(fmt("END_%03d_VOICE",10*i),1);
+ for(auto key:{"bgm160","bgm200","bgm210"})run(key,0);
+ bool ok=matched==expected&&starts==expected&&!buffered.gaps()&&!buffered.misses;
+ ok&=buffered.transitionHeads.size()==22&&buffered.transitionBytes==1515784&&buffered.transitionHits==17;
+ ok&=reference.transitionHeads.empty()&&!reference.transitionBytes;
+ printf("Transition audio: %d / %d starts without foreground I/O, %d matching, %d mixed buffers, %d gaps\n",
+        starts,expected,matched,buffers,buffered.gaps());
+ // A fast confirm can start a skill before there was a frame to
+ // predict it. No access to the primary sound file is allowed here.
+ const int nSkill=expected,mSkill=matched,bSkill=buffers;
+ const u32 previousEffects=buffered.effectHits;
+ for(const char* key:skillEffects)if(*key)run(key,3);
+ printf("Skill audio: %d / %d starts without foreground I/O, %d matching, %d mixed buffers, %d gaps\n",
+        starts-nSkill,expected-nSkill,matched-mSkill,buffers-bSkill,buffered.gaps());
+ ok&=starts==27&&matched==27&&expected==27&&buffers-bSkill==3400&&
+     buffered.effectHits==previousEffects+5&&buffered.transitionHits==22&&!buffered.misses&&!buffered.gaps();
+ // A missed optional preload must still use the ordinary channel reader.
+ // Evict the starts in the test instance and restore the foreground bank.
+ const int beforeFallback=matched;
+ buffered.transitionHeads.clear();
+ if(!buffered.bank.open("sound"))return false;
+ run("END_050_VOICE",1);run("bgm070",0);
+ ok&=starts==29&&matched==29&&!buffered.gaps()&&!buffered.misses&&buffered.transitionHits==22;
+ printf("Transition fallback: %d / %d matching, %d gaps\n",matched-beforeFallback,expected-27,buffered.gaps());
+ const int skillFallback=matched;
+ run("Trick_Doping",3);run("T_PLAYER_PUKEYKISS_A_SE",3);
+ ok&=starts==31&&matched==31&&!buffered.gaps()&&!buffered.misses&&buffered.transitionHits==22;
+ printf("Skill fallback: %d / %d matching, %d gaps\n",matched-skillFallback,expected-29,buffered.gaps());
+ // Drive the same bounded queue used during the door and choice scenes.
+ // Compare decoded samples and lip curves, with no foreground file.
+ buffered.bank.file.close();
+ const int n0=expected,m0=matched,b0=buffers;
+ const u32 h0=buffered.hits;
+ for(auto key:{"bgm010","DoorBell","SYS_NEWGAME_000","EVE_000_000","EVE_000_120","EVE_000_130"})
+  buffered.prepare(key);
+ for(int i=0;i<64;i++)buffered.pump();
+ run("bgm010",0);run("DoorBell",2);run("SYS_NEWGAME_000",1);
+ run("EVE_000_000",1);run("EVE_000_120",1);run("EVE_000_130",1);
+ ok&=starts==expected&&matched==expected&&buffered.hits==h0+6&&!buffered.gaps()&&!buffered.misses;
+ printf("Opening audio: %d / %d matching, %u ready, %d mixed buffers, %d gaps\n",
+        matched-m0,expected-n0,buffered.hits-h0,buffers-b0,buffered.gaps());
+ buffered.close();reference.close();
+ return ok;
+}
 static void testStreaming(){
  static Sound streamed,reference;reference.streaming=false;
  assert(streamed.init(false)&&reference.init(false));
@@ -440,8 +517,10 @@ static void testStreaming(){
   assert(!memcmp(a,b,4*n));frames+=n;
   assert(streamed.track[streamed.bg].data.size()<=12+Sound::PageBytes*Sound::Slots);
  }
- // Six requests use the stream cache. FocusButton is pinned at startup.
- assert(streamed.prepared==6&&streamed.hits>=7&&streamed.effectHits==29);
+ // Four requests use the predictive cache. The two transition songs
+ // are pinned, but synchronous bgm070 seeks must bypass the prefix.
+ assert(streamed.prepared==4&&streamed.hits>=6&&streamed.effectHits==29);
+ assert(streamed.transitionHits==1&&streamed.hits+streamed.transitionHits>=7);
  assert(streamed.hits+streamed.effectHits>30);
  assert(streamed.reads*Sound::PageBytes>400*16384&&!streamed.gaps()&&!streamed.misses);
  printf("music paging matched every sample for %.2f sec, %d reads, %d gaps\n",frames/48000.,streamed.reads.load(),streamed.gaps());
@@ -517,8 +596,8 @@ static void testDuel(){
   if(i==Flip){
    assert(d.coinGlass==1&&!d.choose(0,gen));
    bool devil=(l&1)!=0;
-   assert(d.settleCoin(devil)&&d.cups[1].kind==(devil?4:3)&&d.cups[1].power==(devil?9:-3));
-   assert(!d.settleCoin(!devil));
+   assert(d.settleCoin(p,devil)&&d.cups[1].kind==(devil?4:3)&&d.cups[1].power==(devil?9:-3));
+   assert(!d.settleCoin(p,!devil));
   }
   if(i==Cool)assert(d.cap==100-max(1,4-l));
   if(i==Check||i==Flip)assert(d.cups[1].known);
@@ -532,16 +611,16 @@ static void testDuel(){
   if(i==Bell&&l==4)assert(d.drinkF==2);
  }
  for(int id=1;id<=19;id++)if(id!=10){
-  d.start(p,r,gen);d.choices[0]=id;d.acceptRules(r,gen);d.roll(p,r,gen);d.shuffle(p,gen);assert(d.has(id));
+  d.start(p,r,gen);d.choices[0]=id;d.acceptRules(p,gen);d.roll(p,r,gen);d.shuffle(p,gen);assert(d.has(id));
   if(id==EndTimes)for(auto&c:d.cups)assert(c.kind==3||c.kind==4);
   if(id==Sudden)for(auto&c:d.cups)assert(c.power>=5);
  }
  {
-  Run trial;Profile test;Random rng{0x817503ad};
+  Profile test;Random rng{0x817503ad};
   Duel hand;hand.add(Check);hand.add(DoubleDrink);hand.add(Cool);
   hand.choices[0]=Headache;
   Random expect=rng;int slot=expect.pick(3);int severity=1+expect.pick(4);
-  hand.acceptRules(trial,rng);
+  hand.acceptRules(test,rng);assert(test.trophy(25));
   assert(hand.cards[slot].id==Hangover&&hand.cards[slot].lv==severity&&rng.value==expect.value);
  }
  r=Run{};p=Profile{};d.start(p,r,gen);d.player=14;d.femme=5;
@@ -549,7 +628,7 @@ static void testDuel(){
  assert(d.result==Draw&&d.player==15&&d.femme==6);
  d.start(p,r,gen);d.count=0;d.player=2;d.cap=3;d.add(Cool);
  assert(d.useCard(p,r,gen,0,0)&&d.result==IceDeath);
- d.start(p,r,gen);d.choices[0]=LastCup;d.acceptRules(r,gen);d.cups[1]={2,12,1,2,1};d.judge(p,r,gen);assert(d.result==Continue&&d.femme==0);
+ d.start(p,r,gen);d.choices[0]=LastCup;d.acceptRules(p,gen);d.cups[1]={2,12,1,2,1};d.judge(p,r,gen);assert(d.result==Continue&&d.femme==0);
  d.cups[1].power=16;d.judge(p,r,gen);assert(d.over&&d.result==Victory);
  // Three consecutive boards in the self-harm ending and the level 7
  // threshold in the long recording. No scripted correction between duels.
@@ -585,12 +664,12 @@ static void simulate(){
   r.soul[Dareka]=gen.pick(4);
   d.start(p,r,gen);
   do{
-   if(d.ruleDue()){d.rollRules(r,gen);d.acceptRules(r,gen);}
+   if(d.ruleDue()){d.rollRules(r,gen);d.acceptRules(p,gen);}
    d.roll(p,r,gen);d.shuffle(p,gen);
    assert(d.count>=0&&d.count<=d.handMax);
    for(int i=d.count-1;i>=0;i--)if(d.status(p,r,i)==Usable&&gen.chance(67)){
     d.useCard(p,r,gen,i,gen.pick(3));
-    if(d.coinGlass>=0)assert(d.settleCoin(gen.pick(2)));
+    if(d.coinGlass>=0)assert(d.settleCoin(p,gen.pick(2)));
    }
    if(!d.chosen){int j=gen.pick(3);assert(d.choose(j,gen));if(d.needed==2)assert(d.choose((j+1)%3,gen));}
    d.judge(p,r,gen);turns++;
@@ -604,8 +683,10 @@ static void simulate(){
  printf("simulation %d turns, win %d loss %d draw %d\n",turns,win,lose,tie);
 }
 int main(){
- windowTest::run();testMovieMasks();
- testMixerBalance();timingTest::run();deviceTest::run();testCoverage();testInput();testFramePreference();testJournal();testSaveWorker();testShortEffects();testAudio();testSoundBank();if(!testReaderPauses())return 2;testStreaming();testDuel();simulate();Texts t;assert(t.load());
+ if(!transitionAudio())return 8;
+ if(journalTest::cases())return 7;
+ windowTest::run();testMovieBuffer();testMovieRuns();testMovieMasks();testFilmTransfer();
+ testMixerBalance();timingTest::run();loadTest::run();deviceTest::run();testCoverage();testInput();testFramePreference();testJournal();testSaveWorker();testShortEffects();testAudio();testSoundBank();if(!testReaderPauses())return 2;testStreaming();testDuel();simulate();Texts t;assert(t.load());
  auto ids=t.keys;
  for(int k=0;k<int(Language::Count);k++){
   assert(t.load(Language(k))&&t.keys==ids&&ids.size()==1442);

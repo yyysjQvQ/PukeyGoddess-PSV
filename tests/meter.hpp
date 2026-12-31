@@ -66,14 +66,15 @@ struct DeviceReport {
   written=put(dir+"summary.txt");
   return perPreset&&written;
  }
- void intro(Paint& p)const{
+ void intro(Paint& p,bool selection=false,bool actions=false)const{
   p.begin();
   p.rect(0,0,W,H,rgb(17,10,22));p.rect(76,88,808,3,mint);
   p.text(fmt("PS VITA    /    PGST90001    /    %s",appVersion),76,53,18,muted);
   p.text("酒鬼女神   性能检查",76,124,39,paper);
   p.text("60 FPS     /     性能优先     960 x 544",78,188,23,mint,0,800);
-  p.text("全自动运行约 2 分钟。",78,270,24,paper);
-  p.text("使用独立存档，不会改动游戏存档。",78,311,22,muted);
+  p.text(actions?"用牌    /    9 张    /    10644 帧":selection?"选酒与选牌    /    4590 帧":"全部场景    /    7104 帧",78,246,26,paper);
+  p.text("L   全部场景       R   选酒与选牌       △   用牌",78,295,21,blush);
+  p.text("使用独立存档，不会改动游戏存档。",78,340,22,muted);
   p.rect(76,418,808,1,rgb(82,48,74));
   p.text("即将开始",76,449,21,blush);
   p.text("START   退出",884,449,21,paper,2);

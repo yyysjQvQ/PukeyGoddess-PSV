@@ -1,0 +1,75 @@
+Desktop synthetic fixtures, no real player data.
+Child processes=256 busy_at_exit=256
+Abrupt exit: cases=256 queued_tail_not_committed=255 short_files=0 unreadable_primaries=0 recovery_notice=0
+Complete dual campaign snapshots=256 post_restart_updates=256 preserved_siblings=256
+
+Journal reuse seed=20 full-length cuts=3332 continued=56
+Journal PASS: mixed old/new bytes in a reused primary or mirror never load a partial checkpoint
+Journal reuse seed=4294967293 full-length cuts=3332 continued=56
+Journal PASS: mixed old/new bytes in a reused primary or mirror never load a partial checkpoint
+
+Previous writer v091
+Read, migrated, saved, verified exact mirror then recovered the prior slot without a mirror. v4 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Previous writer v092
+Read, migrated, saved, verified exact mirror then recovered the prior slot without a mirror. v4 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Previous writer v093
+Read, migrated, saved, verified exact mirror then recovered the prior slot without a mirror. v4 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Previous writer v094
+Read, migrated, saved, verified exact mirror then recovered the prior slot without a mirror. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Previous writer v095
+Read, migrated, saved, verified exact mirror then recovered the prior slot without a mirror. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Previous writer v096
+Read, migrated, saved, verified exact mirror then recovered the prior slot without a mirror. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Previous writer v097
+Read, migrated, saved, verified exact mirror then recovered the prior slot without a mirror. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Previous writer v098
+Read, migrated, saved, verified exact mirror then recovered the prior slot without a mirror. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Previous writer v099
+Read, migrated, saved, verified exact mirror then recovered the prior slot without a mirror. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Previous writer v0910
+Read, migrated, saved, verified exact mirror then recovered the prior slot without a mirror. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Previous writer v0911
+Read, migrated, saved, verified exact mirror then recovered the prior slot without a mirror. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Previous writer v0912
+Read, migrated, saved, verified exact mirror then recovered the prior slot without a mirror. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Previous writer v0913
+Read, migrated, saved, verified exact mirror then recovered the prior slot without a mirror. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Previous writer v0914
+Read, migrated, saved, verified exact mirror then recovered the prior slot without a mirror. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Previous writer v0915
+Read, migrated, saved, verified exact mirror then recovered the prior slot without a mirror. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Previous writer v0916
+Read, migrated, saved, verified exact mirror then recovered the prior slot without a mirror. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Previous writer v0917
+Read, migrated, saved, verified exact mirror then recovered the prior slot without a mirror. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Previous writer v0918
+Read, migrated, saved, verified exact mirror then recovered the prior slot without a mirror. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Previous writer v0919
+Read, migrated, saved, verified exact mirror then recovered the prior slot without a mirror. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Previous writer v0920
+Read, migrated, saved, verified exact mirror then recovered the prior slot without a mirror. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Previous writer v0921
+Read, migrated, saved, verified exact mirror then recovered the prior slot without a mirror. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Previous writer v0922
+Read, migrated, saved, verified exact mirror then recovered the prior slot without a mirror. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Previous writer v0923
+Read, migrated, saved, verified exact mirror then recovered the prior slot without a mirror. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Previous writer v0924
+Read, migrated, saved, verified exact mirror then recovered the prior slot without a mirror. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Previous writer v0925
+Read, migrated, saved, verified exact mirror then recovered the prior slot without a mirror. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Previous writer v0926
+Read, migrated, saved, verified exact mirror then recovered the prior slot without a mirror. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Previous writer original
+Read, migrated, saved, verified exact mirror then recovered the prior slot without a mirror. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Previous writer v0928
+Read, migrated, saved, verified exact mirror then recovered the prior slot without a mirror. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Previous writer v0929
+Read, migrated, saved, verified exact mirror then recovered the prior slot without a mirror. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Previous writer orig30
+Read, migrated, saved, verified exact mirror then recovered the prior slot without a mirror. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Previous writer baseline
+Read, migrated, saved, verified exact mirror then recovered the prior slot without a mirror. v5 snapshots 14, synthetic v3 prefix snapshots 12, checkpoint pairs 13.
+Verified 31 previous writers. No player saves used.
+
+PASS offline journal viewer v3/v4/v5, sequence wrap, 832 cuts, 6528 payload bits, 16 invalid states, 403 previous-writer snapshots.

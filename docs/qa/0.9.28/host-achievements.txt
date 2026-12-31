@@ -1,0 +1,65 @@
+PGST Vita 0.9.28, check
+Host GL NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2
+Short effects: 88 cached, 1099808 bytes in 5.90 ms including transitions
+Transition audio: 22 compressed starts, 1515784 bytes
+Mouth and glass preload: 40 cels, 337933 bytes
+Interface preload: 26 cels, 652508 bytes
+Content ready, 1442 text entries, 891 sounds, 85 clips
+Achievements PASS direct entry on title screen
+Achievements PASS previous medal wraps
+Achievements PASS next row wraps
+Achievements PASS both axes reversible
+Achievements PASS touch selects centre medal
+Achievements PASS shoulder to ending gallery
+Achievements PASS touch entry on title screen
+Achievements PASS initial save
+Achievements PASS two awards reach both campaigns before the next checkpoint
+Achievements PASS one asynchronous write, no wallet, RNG or round change on resume
+Achievements PASS ordered notification queue
+Achievements PASS no hidden consumption on a menu
+Achievements PASS back-to-back notification reaches the next award
+Achievements PASS feed drains without blocking gameplay
+Achievements PASS duplicate events do not rewrite flash
+Achievements PASS reset clears local awards
+Achievements PASS reset also clears pending presentation
+Achievements PASS Envy cup selection does not grant early
+Achievements PASS Leviathan Aquavit unlocks through real roll, shuffle, selection and judgement
+Achievements PASS a player loss and a double drink grant neither victory nor challenge entry
+Achievements PASS a victory earns the opponent reaction
+Achievements PASS a rule with no card to change does not count
+Achievements PASS a converted card counts before drinking
+Achievements PASS a glass short of the limit does not count
+Achievements PASS a glass reaching 99 counts before picking it
+Achievements PASS a coin conversion can also reach 99
+Achievements PASS the shuffled glass can already be at 99
+Achievements PASS entering the challenge grants 24 in both journals on the first checkpoint
+Achievements PASS finishing 99 rounds is distinct from a 99-strength glass
+Achievements PASS the fourth ending has its own medal
+Achievements PASS a lost round does not grant the washroom medal in advance
+Achievements PASS washroom entry after a loss grants 33 before its checkpoint
+Achievements PASS migrate proven events without re-awarding or clearing medals
+Achievements PASS load old records silently, preserve previous awards and ignore invalid IDs
+Achievements PASS migration across campaigns
+Achievements PASS migration across campaigns
+Achievements PASS migration across campaigns
+Achievements PASS migration across campaigns
+Achievements PASS migration across campaigns
+Achievements PASS migration across campaigns
+Achievements PASS migration across campaigns
+Achievements PASS migration across campaigns
+Achievements PASS migration across campaigns
+Achievements PASS first toast not granted at scene start
+Achievements PASS original first toast event
+Achievements PASS all awards fit the bounded queue
+Achievements PASS all 35 real names and descriptions
+Achievements PASS each award only once per profile
+Achievements PASS switching modes does not repeat the feed
+Art high 11.4 MiB, misses art=0 text=0 audio=0
+Prepared 0 illustrations, unavailable glyphs 0
+Video frames: 0 prefetched, 3 immediate, 0 from prepared starts
+Short effects: 14 memory starts
+Transition audio: 8 memory starts
+Image lookups: 2189 hits from 2208 requests
+Vertex reuse: text=2021 masks=0 stores=159 saved=967560 films=0
+Audio prefetch 21 pages, 0 gaps
+Exit 0

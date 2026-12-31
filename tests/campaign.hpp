@@ -13,7 +13,7 @@ struct Campaign {
 #if defined(PGST_ENDURANCE) || !defined(__vita__)
  Endurance* endurance=nullptr;
 #endif
- int mode=0,steps=0,turns=0,wins=0,losses=0,draws=0,continues=0,battles=0;
+ int mode=0,steps=0,playing=0,turns=0,wins=0,losses=0,draws=0,continues=0,battles=0;
  int lastKeys=0,goal=-1,smallest=100;
  bool failed=false;
  void trace(const char*line){
@@ -29,6 +29,13 @@ struct Campaign {
  }
  void step(u32 key=0,float delay=.1f){
   if(failed)return;
+  // Count every real step and keep rendering at the same cadence.
+  // Time spent advancing a committed drink cannot consume the bot's
+  // decision budget. A stalled or restarted clock gets no exemption.
+  const auto phase=g.phase;
+  const float clock=g.pt;
+  const bool committed=g.screen==S::Battle&&g.layer==Layer::None&&g.phaseLen>0&&
+   (phase==P::Reveal||phase==P::Cheers||phase==P::Drink||phase==P::KissAction||phase==P::Judge);
   Input in;in.held=in.pressed=key;steps++;
 #if defined(PGST_ENDURANCE) || !defined(__vita__)
   if(endurance)endurance->frame(g,in);
@@ -42,7 +49,8 @@ struct Campaign {
 #endif
   if(!g.running||!g.saved.valid())return fail("save invalid or exit");
   if(g.sound.misses||g.words.misses||g.p.art.missing)return fail("unknown content");
-  if(steps>1500000||battles>1050||g.d.turn>300)return fail("limit");
+  if(committed&&g.screen==S::Battle&&g.phase==phase&&g.pt>clock&&g.pt<g.phaseLen)++playing;
+  if(steps-playing>1500000||steps>6000000||battles>1050||g.d.turn>300)return fail("limit");
   if(g.screen==S::Battle&&g.phase==P::Start&&g.d.turn==1&&g.pt==0&&g.layer==Layer::None){
    ++battles;
    if(g.battleRound<6||battles%12==0||g.battleRound==99||(lastKeys!=g.run.keys)){
@@ -354,7 +362,7 @@ struct Campaign {
     fail("unexpected layer");break;
    }
    switch(g.screen){
-    case S::Notice:case S::Logo:case S::Opening:step(Ok);break;
+    case S::Disclaimer:case S::Notice:case S::Logo:case S::Opening:step(Ok);break;
     case S::Difficulty:go(g.sel,mode==2);break;
     case S::Title:
      if(mode==1)step(R);
@@ -375,6 +383,7 @@ struct Campaign {
      if(g.ending==target){
       if(!(g.saved.current.profile.endings&(1<<target)))fail("ending not saved");
       trace("completed");
+      log("Campaign input budget: %d decisions, %d timed drink steps, %d total",steps-playing,playing,steps);
       log("SUCCESS ending=%d W/L/D=%d/%d/%d retries=%d turns=%d actions=%d",target,wins,losses,draws,continues,turns,steps);
       return failed?6:0;
      }

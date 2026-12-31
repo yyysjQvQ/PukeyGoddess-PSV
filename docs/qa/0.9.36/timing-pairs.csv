@@ -1,0 +1,7 @@
+route,run,frames,sequence_diff,actor_diff,overlay_cel_diff,visible_clip_diff,inactive_clip_diff
+finalUse,a,10644,0,0,0,0,0
+finalUse,b,10644,0,0,0,0,0
+extraHigh,a,7096,0,0,0,0,0
+extraHigh,b,7096,0,0,0,0,2
+cpuCtrl,a,10644,0,0,0,0,12
+cpuCtrl,b,10644,0,0,0,0,12

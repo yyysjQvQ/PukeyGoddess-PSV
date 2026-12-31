@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>存档自检 · 酒鬼女神的酒诡 PSV</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--text:#312435;--muted:#6d606b;--line:#ded5d9;--wine:#982246;--mint:#146453;--amber:#914302}
+body{margin:0;color:var(--text);background:#f8f5f2;font:16px/1.65 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif}
+header{background:#2b1b2c;color:#fff4ea}
+main,header>div{max-width:950px;margin:auto;padding:0 32px}
+header>div{height:63px;font-size:14px;display:flex;align-items:center;gap:14px}
+header b{font-size:15px;letter-spacing:1px}
+header span{font-size:12px;color:#edc896;margin-left:auto;letter-spacing:.08em}
+.stamp{display:inline-grid;place-items:center;width:29px;height:29px;border:1.6px solid #efcd95;border-radius:7px;transform:rotate(45deg);margin-right:4px}
+.stamp:after{content:'';width:10px;height:10px;border:2px solid #efcd95;border-radius:3px;background:#b7355a}
+main{padding-top:36px;padding-bottom:50px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(28px,5vw,39px);line-height:1.3;letter-spacing:.01em}
+h2{font-size:19px;line-height:1.45}
+.title{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.note{font-size:14px;color:var(--mint);font-weight:bold;flex-shrink:0}
+.intro{color:var(--muted);max-width:770px;margin:12px 0 23px}
+code,.mono{font:500 14px/1.6 Consolas,monospace;overflow-wrap:anywhere}
+code{color:#7b2747;font-size:15px}
+.drop{background:#fffafa;border:1.5px dashed #ba8c9d;border-radius:15px;padding:24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.drop.over{outline:3px solid #a93c6b;background:#ffeff5}
+.drop p{font-size:14px;color:var(--muted);margin-top:5px}
+button{color:white;background:var(--wine);line-height:1.5;font-family:inherit;font-size:15px;font-weight:600;min-height:44px;border:0;border-radius:9px;padding:11px 22px;cursor:pointer;white-space:nowrap;box-shadow:0 2px 3px #40172820}
+button:hover{background:#781635}
+button:focus-visible,textarea:focus-visible{outline:3px solid #356dc6;outline-offset:3px}
+button.soft{background:white;border:1px solid var(--line);color:var(--wine);font-size:14px;padding:5px 14px;min-height:36px;box-shadow:none}
+button.soft:hover{border-color:var(--wine)}
+#message{font-size:14px;color:var(--amber);margin:10px 0 0}
+#message:empty{display:none}
+#summary{padding:18px 22px;background:#efe9ec;border-radius:12px;margin:22px 0 0;border-left:4px solid #947689}
+#summary p{margin-top:6px;color:#594c58}
+#summary.good{background:#e8f4ed;border-color:var(--mint)}
+#summary.warn{background:#fff0df;border-color:#a75812}
+#summary.warn h2{color:#884109}
+#summary.good h2{color:var(--mint)}
+#summary .small{font-size:13px;color:var(--muted)}
+.subhead{display:flex;align-items:center;justify-content:space-between;margin:28px 0 11px}
+.subhead>span{font-size:13px;color:var(--muted)}
+#list{border:1px solid var(--line);border-radius:14px;background:white;overflow:hidden}
+.row{display:grid;grid-template-columns:37px minmax(195px,1fr) 1.37fr auto;align-items:center;gap:14px;padding:17px 20px}
+.row+.row{border-top:1px solid #eae3e4}
+.row b{font-size:15px;display:block}
+.row small,.fine{color:var(--muted);font-size:13px}
+.row .meta{font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+.icon{display:grid;place-items:center;border:1px solid #e4d6dc;background:#f8f0f3;color:#763253;border-radius:10px;height:36px;font:bold 17px/1 Georgia,serif}
+.state{display:inline-block;background:#f3f0f2;color:#716571;font-size:13px;font-weight:bold;border-radius:6px;padding:4px 10px;justify-self:end}
+.ok{background:#e1f3eb;color:#12604d}
+.bad,.io,.future{background:#fff0db;color:#914302}
+details{margin-top:24px;padding-top:16px;border-top:1px solid var(--line)}
+summary{cursor:pointer;font-weight:bold}
+textarea{width:100%;margin-top:10px;border-radius:9px;border:1px solid var(--line);padding:12px 14px;font:14px/1.55 Consolas,monospace;background:#fff;color:var(--text);resize:vertical}
+details p,.fine{margin-top:10px}
+[hidden]{display:none!important}
+@media(max-width:680px){
+ main,header>div{padding-left:17px;padding-right:17px}
+ header>div{gap:9px}
+ header b{font-size:13px;letter-spacing:0}
+ header span{letter-spacing:0}
+ main{padding-top:28px}
+ .drop{padding:18px;display:block}.drop button{width:100%;margin-top:14px}
+ .row{grid-template-columns:30px minmax(0,1fr) auto;gap:6px 11px;padding:15px 13px}
+ .icon{height:31px}.row .meta{grid-column:2/4;font-size:13px}
+ .row small{font-size:12px}.row .state{grid-column:3;grid-row:1;padding:3px 7px;font-size:12px}
+ .note{font-size:12px}.intro{font-size:15px}.subhead h2{font-size:17px}
+}
+</style>
+</head>
+<body>
+<header><div><i class="stamp" aria-hidden="true"></i><b>酒鬼女神的酒诡 · PSV</b><span>PGST00001　0.9.31</span></div></header>
+<main>
+<div class="title"><h1>存档自检</h1><span class="note">本机读取 · 不上传</span></div>
+<p class="intro">完全退出游戏，把 <code>ux0:/data/PGST00001/</code> 整个文件夹复制到电脑。请检查副本，保留主机上的原件。这个页面只读取所选文件，不会改写存档。</p>
+<div id="drop" class="drop"><div><h2>一起选中同一次备份的文件</h2><p>可以直接拖到这里。旧版通常只有主档 A 和 B，首次保存可能只有一个主档。</p></div>
+<input type="file" id="pick" multiple accept=".dat" hidden>
+<button type="button" id="open">选择存档文件</button></div>
+<p id="message" role="alert"></p>
+<noscript><p>请使用支持 JavaScript 的浏览器在本地打开本页。</p></noscript>
+<section id="summary" aria-live="polite" hidden>
+<h2 id="status"></h2><p id="advice"></p><p id="detail"></p><p id="scope" class="small"></p>
+</section>
+<div class="subhead"><h2>文件检查</h2><span id="counter">等待选择文件</span></div>
+<div id="list"></div>
+<p class="fine">每次选择都会替换上一次的检查结果。未选择的文件不会被当成损坏。检查范围包括文件格式、长度、正文校验和主要进度字段，无法判断存储卡的实际健康状况。</p>
+<details id="report" hidden><summary>生成反馈用的检查摘要</summary>
+<p>可以复制下面的文字反馈问题。摘要省略等级、剧情内容和电脑路径，请另外注明游戏版本和出问题前的操作。</p>
+<textarea id="reportText" rows="6" aria-label="检查摘要" readonly></textarea>
+<button type="button" class="soft" id="selectAll">选中摘要</button>
+</details>
+<details><summary>遇到异常该怎么办</summary>
+<p>保存失败时，还可用 <a href="真机帧率查看.html">日志查看器</a> 打开同一次运行的 run.log。0.9.31 起会区分文件占用、进度校验、空间不足和其他读写问题。若已重新打开游戏一次，请选 run-prev.log。</p>
+<p>先保留完整备份。主档与恢复副本都异常时，请勿开始新游戏、清空存档、修改文件名或卸载游戏。换一次连接重新复制，再核对两个副本的结果。</p>
+<p>0.9.31 会校验两份主档，仅在没有可用主档，或损坏主档的完整文件头与较新的恢复副本吻合时，才会使用恢复副本。遇到无法读取或更高版本的存档时会暂停写入。</p>
+</details>
+</main>
+<script>
+'use strict';
+// Same little-endian v3/v4/v5 layout and value checks as src/store.cpp.
+// Reads at most the first 832 bytes, including an intact header on a
+// truncated file. Unselected files are unknown, not failed reads.
+const names=['progress-a.dat','progress-b.dat','progress-rescue.dat'];
+function inspect(bytes,length=bytes.length){
+ const value={state:'bad',length}, reject=reason=>({...value,reason});
+ if(length<16||bytes.length<16)return reject('文件头不完整');
+ const v=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
+ if(v.getUint32(0,true)!==0x53554750)return reject('文件标识不符');
+ const version=v.getUint32(4,true),size=v.getUint32(8,true);
+ value.version=version;
+ if(version>5)return {...value,state:'future',reason:'版本较新，请保留原件'};
+ value.header=Array.from(bytes.subarray(0,16)).join('.');
+ if(version<3||size!==[388,440,816][version-3])return reject('格式或记录大小不符');
+ if(length!==size+16||bytes.length!==size+16)return reject('应为 '+(size+16)+' 字节');
+ let h=2166136261;
+ for(const b of bytes.subarray(16))h=Math.imul(h^b,16777619)>>>0;
+ if(h!==v.getUint32(12,true))return reject('正文校验未通过');
+ const I=off=>v.getInt32(16+off,true), F=off=>v.getFloat32(16+off,true);
+ const between=(n,min,max)=>n>=min&&n<=max;
+ if(![0,4,8,12].every(k=>between(I(k),0,100))||!between(I(28),0,2)||
+    ![24,40,44,48,56].every(k=>between(I(k),0,1))||
+    !between(I(36),1,10)||!between(I(32),62,92)||!between(I(16),0,3)||
+    !between(I(20),1,10)||![30,60].includes(I(52)))return reject('设置数据异常');
+ function read(base,last){
+  const level=I(base),xp=I(base+4),cp=I(base+320);
+  const r=base+72,p=r+172,hard=I(r),challenge=I(r+4);
+  const round=I(r+8),tier=I(r+12);
+  if(!between(cp,0,6)||!between(level,1,20)||!between(I(base+8),0,9999999)||
+     !between(xp,0,level===20&&!hard&&!challenge?562:200))return null;
+  if(cp===6&&(version===3||!between(I(last),1,3)||!between(I(last+4),1,100000)||
+    !between(I(last+8),0,3)||I(last+12)<1||I(last+24)<0||I(last+28)<=0||
+    !between(I(last+44),1,20)))return null;
+  if(!between(I(r+148),0,512)||bytes[16+r+161]>3||bytes[16+r+162]>19||bytes[16+r+163]>19||
+     !between(round,1,100000)||!between(tier,1,4)||!between(I(r+20),0,3)||
+     !between(I(r+28),0,3)||!between(I(r+36),0,3)||!between(I(p),0,2)||
+     !between(I(r+24),0,7)||!between(hard,0,1)||!between(challenge,0,1))return null;
+  if(![3000,3000,3600,90].every((limit,j)=>Math.abs(F(p+56+4*j))<=limit))return null;
+  for(let n=0;n<22;n++)if(!between(I(r+48+4*n),0,4))return null;
+  for(let n=0;n<6;n++)if(!between(I(p+8+4*n),-1,21))return null;
+  if(![-1,20,21].includes(I(p+36)))return null;
+  return {level,cp,tier,round,challenge};
+ }
+ const current=read(60,388),other=version===5?read(440,764):{cp:0};
+ if(!current||!other||(current.cp&&other.cp&&current.challenge===other.challenge))return reject('进度字段异常');
+ value.seq=v.getUint32(400,true);
+ value.story=value.challenge=null;
+ for(const record of [current,other])if(record.cp)value[record.challenge?'challenge':'story']=record;
+ value.state='ok';return value;
+}
+function choose(a,b,c){
+ const ok=f=>!!f&&f.state==='ok',later=(x,y)=>((x.seq-y.seq)|0)>0;
+ const protect=[a,b,c].some(f=>f&&(f.state==='io'||f.state==='future'));
+ let index=ok(a)&&(!ok(b)||later(a,b))?0:ok(b)?1:-1;
+ if(ok(c)){
+  if(index<0)index=2;
+  else{
+   const sibling=index===1?a:b;
+   if(sibling&&sibling.state==='bad'&&sibling.header===c.header&&later(c,index===1?b:a))index=2;
+  }
+ }
+ return {protect,index};
+}
+// DOM
+const $=id=>document.getElementById(id);
+const labels=['主档 A','主档 B','恢复副本'];
+const badges={none:'未选择',ok:'校验通过',bad:'数据异常',future:'版本较新',io:'读取失败'};
+const put=(parent,tag,klass,content)=>{
+ const element=document.createElement(tag);element.className=klass;
+ element.textContent=content;parent.appendChild(element);return element;
+};
+function describe(f){
+ if(!f)return '未选择';
+ if(f.state==='ok')return f.length+' 字节 · v'+f.version+' · 保存序号 '+f.seq;
+ return (f.length===undefined?'':f.length+' 字节 · ')+f.reason;
+}
+function render(files){
+ const list=$('list');list.replaceChildren();
+ let report=['PGST00001 / 离线存档自检 0.9.31'];
+ for(let i=0;i<3;i++){
+  const f=files[i],state=f?f.state:'none',row=put(list,'div','row','');
+  put(row,'span','icon',['A','B','R'][i]);
+  const name=put(row,'div','','');put(name,'b','',labels[i]);put(name,'small','mono',names[i]);
+  put(row,'div','meta',f?describe(f):'—');put(row,'span','state '+state,badges[state]);
+  report.push(names[i]+'  '+(f?badges[state]+'  ':'')+describe(f));
+ }
+ const read=files.filter(Boolean).length,good=files.filter(x=>x&&x.state==='ok').length;
+ $('counter').textContent=read?'已选择 '+read+' 份 · 通过 '+good+' 份':'等待选择文件';
+ $('summary').hidden=$('report').hidden=!read;
+ $('report').open=false;$('reportText').value='';
+ if(!read)return;
+ const {index,protect}=choose(...files),choice=files[index];
+ let status,advice,detail='',kind='warn';
+ if(protect){
+  status='请先保留原件，暂停覆盖';
+  advice=files.some(x=>x&&x.state==='future')?'检测到更高版本。请使用保存这些文件的游戏版本或兼容的新版本。':'有文件无法读取。先检查连接和存储卡，再复制一份到电脑重试。';
+ }else if(!choice){
+  status='所选文件中没有通过校验的进度';
+  advice='请检查同一目录里的其他主档和恢复副本。不要清空存档，也不要把异常文件覆盖到其他备份上。';
+ }else{
+  status=good===read?'所选文件均通过校验':'仍有可用记录';
+  if(index===2){
+   advice='按照 0.9.31 的读取规则，所选文件中可使用恢复副本。请保留所有原件，先备份整个目录再启动游戏。';
+  }else if(good!==read){
+   advice='按照 0.9.31 的读取规则，所选文件中可使用'+labels[index]+'。部分记录异常，进度可能回退。请先完整备份。';
+  }else{
+   kind='good';advice='按照 0.9.31 的读取规则，所选文件中会优先使用'+labels[index]+'。';
+  }
+  const lines=[];
+  if(choice.story)lines.push('剧情　第 '+choice.story.tier+' 关 · Lv.'+choice.story.level);
+  if(choice.challenge)lines.push('挑战　第 '+choice.challenge.round+' 场 · Lv.'+choice.challenge.level);
+  detail=lines.length?lines.join('　　 '):'记录完整，尚无可继续的对局。设置或收藏也会产生存档。';
+ }
+ $('summary').className=kind;$('status').textContent=status;$('advice').textContent=advice;
+ $('detail').textContent=detail;$('detail').hidden=!detail;
+ $('scope').textContent=read<3?'本次只检查已选择的文件。未选择的记录可能改变游戏的实际读取结果。':'结果仅针对这份备份。';
+ report.push('结果　'+status);
+ if(!protect&&choice)report.push('所选文件中的优先记录　'+names[index]);
+ $('reportText').value=report.join('\n');
+}
+let generation=0;
+async function check(selected){
+ const turn=++generation,slots=[null,null,null];
+ let duplicate=false;
+ for(const file of selected){
+  const n=names.indexOf(file.name.toLowerCase());
+  if(n<0)continue;
+  if(slots[n])duplicate=true;
+  slots[n]=file;
+ }
+ $('message').textContent='';render([null,null,null]);
+ if(duplicate||!slots.some(Boolean)){
+  $('message').textContent=duplicate?'发现同名文件。请每次只检查一个备份目录。':'未识别到存档，请选择下方列出的 .dat 文件。';return;
+ }
+ $('counter').textContent='正在读取副本…';
+ const result=await Promise.all(slots.map(async f=>{
+  if(!f)return null;
+  try{
+   const bytes=new Uint8Array(await f.slice(0,832).arrayBuffer());
+   if(bytes.length!==Math.min(832,f.size))throw new Error();
+   return inspect(bytes,f.size);
+  }catch{return {state:'io',reason:'请检查文件是否可读'};}
+ }));
+ if(turn===generation)render(result);
+}
+$('open').onclick=()=>$('pick').click();
+$('pick').onchange=event=>{
+ const selected=Array.from(event.target.files);event.target.value='';
+ if(selected.length)check(selected);
+};
+$('selectAll').onclick=()=>{$('reportText').focus();$('reportText').select();};
+for(const ev of ['dragenter','dragover','dragleave','drop']){
+ document.addEventListener(ev,event=>{
+  event.preventDefault();
+  $('drop').classList.toggle('over',ev==='dragenter'||ev==='dragover');
+  if(ev==='drop')check(Array.from(event.dataTransfer.files));
+ });
+}
+render([null,null,null]);
+</script>
+</body>
+</html>

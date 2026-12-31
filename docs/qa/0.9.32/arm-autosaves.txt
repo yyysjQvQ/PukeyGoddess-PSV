@@ -1,0 +1,45 @@
+Vita3K, ARM QA build. Seven simulated transient returns. Primary writes count only writes to the affected slot.
+The following directory-as-file and invalid state failures are expected. No real device suspend was involved.
+
+239 PGST Vita 0.9.32, check
+2009 Autosave seq=3 challenge=0 checkpoint=1 round=1 first=0x8001000d
+2014 Journal retry succeeded slot=b seq=3 attempts=5
+2021 Journal worker writes=2 peak_queue=2 worst_io=382.76 ms error=0
+2027 Autosave ARM PASS stage=open injected=0x8001000d faults=4 primary_writes=1 checkpoints=2
+2838 Autosave seq=3 challenge=0 checkpoint=1 round=1 first=0x80010010
+2842 Journal retry succeeded slot=b seq=3 attempts=6
+2846 Journal worker writes=2 peak_queue=2 worst_io=785.51 ms error=0
+2848 Autosave ARM PASS stage=open injected=0x80010010 faults=5 primary_writes=1 checkpoints=2
+4437 Autosave seq=3 challenge=0 checkpoint=1 round=1 first=0x80010013
+4440 Journal retry succeeded slot=b seq=3 attempts=7
+4444 Journal worker writes=2 peak_queue=2 worst_io=1577.84 ms error=0
+4445 Autosave ARM PASS stage=open injected=0x80010013 faults=6 primary_writes=1 checkpoints=2
+4826 Autosave seq=3 challenge=0 checkpoint=1 round=1 first=0x80010018
+4829 Journal retry succeeded slot=b seq=3 attempts=5
+4831 Journal worker writes=2 peak_queue=2 worst_io=370.74 ms error=0
+4832 Autosave ARM PASS stage=open injected=0x80010018 faults=4 primary_writes=1 checkpoints=2
+5619 Autosave seq=3 challenge=0 checkpoint=1 round=1 first=0x80010009
+5624 Journal retry succeeded slot=b seq=3 attempts=6
+5629 Journal worker writes=2 peak_queue=2 worst_io=779.41 ms error=0
+5630 Autosave ARM PASS stage=write injected=0x80010009 faults=5 primary_writes=1 checkpoints=2
+6024 Autosave seq=3 challenge=0 checkpoint=1 round=1 first=0x80010005
+6027 Journal retry succeeded slot=b seq=3 attempts=5
+6031 Journal worker writes=2 peak_queue=2 worst_io=374.87 ms error=0
+6035 Autosave ARM PASS stage=verify injected=0x80010005 faults=4 primary_writes=1 checkpoints=2
+7706 Autosave seq=3 challenge=0 checkpoint=1 round=1 first=0x80010002
+7710 Journal retry succeeded slot=b seq=3 attempts=7
+7714 Journal worker writes=2 peak_queue=2 worst_io=1647.33 ms error=0
+7715 Autosave ARM PASS stage=verify injected=0x80010002 faults=6 primary_writes=1 checkpoints=2
+7725 Journal failure slot=a kind=access stage=open code=0x80010015 bytes=0 seq=2 attempts=1 free=3580137472 total=593492963328
+7761 Journal worker writes=1 peak_queue=1 worst_io=14.79 ms error=0
+7763 Journal failure slot=none kind=state stage=position code=0x00000000 bytes=0 seq=3 attempts=0 free=? total=?
+7767 Journal fault injection: expected directory error, retry, state rejection and preserved checkpoint passed
+7768 Concurrent archives and journal begin, 512 pairs
+8536 Journal worker writes=512 peak_queue=8 worst_io=11.03 ms error=0
+8555 Journal mirror: 2 short headers, 3 matched truncations, corrupt body, broken mirror, damaged pair, rescue and future format passed
+8562 Journal recovery: 5 truncations, checksum, EOF, v3 and v4 migration, v5 rewrite passed
+8562 Concurrent archives and journal passed, 512 pairs, 512 pending, both slots read back
+184291 Art high 51.3 MiB, misses art=0 text=0 audio=0
+184978 GXM finished frames=3820 passes=4249 poolMax=120968 skips=0
+185045 Audio prefetch 557 pages, 0 gaps
+185046 Exit 0

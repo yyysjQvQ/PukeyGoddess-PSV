@@ -1,0 +1,9 @@
+Cold stages rebuilt from distributed 0.9.28 archive and clean 0.9.30 build inputs.
+Both standard test executables match the respective staged test programs byte for byte.
+Main stress fixture shared between 0.9.28 and 0.9.30: 49ca37f1d2f3132acae5501368a23913ea7783a59506903298c52296b94c13ae
+Score probe has a shared auxiliary fixture: 01dc4e75e63fdf961287019c48927037032ccf575f18100c1ecd69e79a2b45c4
+Each auxiliary copy uses the matching src/ files.
+0.9.28 82 source files, standard 4745c90b2136e05873f61de8f74dedecfe21f7e462c83bbc19867ab71781f6a8 / score 7c16b7d60f9ada5a9dfd1d29cfba509ee9699b96cb6b2bcfeafc2dcd4cac728d
+0.9.30 85 source files, standard a34821e57f4ae98f2a4d348e43babbe9c3c5a6c5af7b74c60b9f0b15e01d0daf / score 485f7f5cd092823edc41826f38cf329c76ef41523efee5915d58d4bf7ed6e148
+0.9.30 rounds test d8c7d16daaed09099cd4e08b5508c52dcc8b713193a0698a4519e95c15ddb3d3 changed game files: none
+0.9.30 entry test 6ebeb01cd44b180a648c0c57675f1b6671c9ab66c5ee4f1177576b2fd912263b changed game files: timers only in src/story.cpp

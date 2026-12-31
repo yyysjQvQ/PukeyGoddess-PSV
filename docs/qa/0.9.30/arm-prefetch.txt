@@ -1,0 +1,121 @@
+252 PGST Vita 0.9.30, check
+329 GXM constant storage: 1, projection=64 tint=16
+331 Solid material program available
+331 GXM fenced, pool=1048576, GPU=222 MHz, xbar=166 MHz
+572 Battle lens 960x544, GXM render target, dedicated=1 opaque=1
+644 Actor loop surfaces: 6 private, 2 shared, 10.31 MiB extra
+662 Short effects: 88 cached, 1099808 bytes in 14.16 ms including transitions
+663 Transition audio: 22 compressed starts, 1515784 bytes
+721 Mouth and glass preload: 40 cels, 337933 bytes
+723 Interface preload: 26 cels, 652508 bytes
+822 Content ready, 1442 text entries, 891 sounds, 85 clips
+864 Mouth and glass preload: 40 cels, 337933 bytes
+866 Interface preload: 26 cels, 652508 bytes
+942 Entrance data: 28 exact, 379995 bytes, 1 failed reads kept unavailable
+1042 Interface art: 26 available, 26 identical with file detached, 652508 bytes
+1176 Effect art: 31 cold, 31 ready without file, 31 identical, 551075 bytes
+1198 Mouth and glass preload: 40 cels, 337933 bytes
+1199 Interface preload: 26 cels, 652508 bytes
+1342 Glass labels: 10 / 10 distinct from score digits with file detached
+1343 Small art: 150 / 150 mouth and shuffle images ready with file detached
+1863 Movie preload: 79 surfaces, 41.85 MiB, extra=24, compressed=8 MiB
+2274 Scene 62.5 MiB materials, 878 batches, counter 1, 866 ms
+2275 Prefetch test ready
+2287 Opening audio title ready=1/1
+3075 Opening audio door ready=2/2
+8473 Opening audio comic ready=1/1
+8473 Opening audio transition frame=324 story=0 cue=0
+9054 Opening audio accept ready=1/1
+9638 Opening audio refuse ready=1/1
+11454 Greeting hz=60 expected=43 actual=43 prefetched=1 immediate=0
+12983 Greeting hz=30 expected=5 actual=5 prefetched=1 immediate=0
+12983 Cache warmup 60
+13333 Cache baseline 60, 174 images
+14338 Cache first counter hz=60 seen=15/15 synchronous=0 total=0 prepared=5
+14339 Cache replay entry-light frames=30
+14854 Cache replay wave frames=150
+17353 Cache wave hz=60 seen=28/28 synchronous=0 total=0 prepared=34
+17354 Entrance from memory direct hz=60 ready=28/28
+17357 Cache replay pair:event0 frames=60
+18354 Cache replay pair:event1 frames=60
+19353 Cache replay pair:event2 frames=90
+20855 Cache story hz=60 seen=16/16 synchronous=0 total=2 prepared=50
+20860 Cache replay soul-drink frames=60
+21853 Cache replay soul-rank frames=30
+22353 Cache card hz=60 seen=4/4 synchronous=0 total=1 prepared=54
+24354 Cache spirit hz=60 seen=8/8 synchronous=0 total=4 prepared=62
+25352 Cache deal hz=60 seen=2/2 synchronous=0 total=2 prepared=64
+28353 Cache toast hz=60 seen=7/7 synchronous=0 total=0 prepared=71
+29355 Victory audio hz=60 ready=2/2 same line and random state=1
+29355 Cache replay level frames=60
+30370 Cache bar return hz=60 seen=1/1 synchronous=0 total=4 prepared=88
+30386 Cache bar return hz=60 seen=1/1 synchronous=0 total=0 prepared=88
+30402 Cache bar return hz=60 seen=1/1 synchronous=0 total=0 prepared=88
+33902 Cache first toast hz=60 seen=7/7 synchronous=0 total=0 prepared=88
+34403 Toast light hz=60 turn=1 cheers=4 drink=4 expected=4
+37903 Cache return toast hz=60 seen=7/7 synchronous=0 total=0 prepared=95
+38403 Toast light hz=60 turn=2 cheers=6 drink=6 expected=6
+40469 Score loop hz=60 requests=6 resident=0 immediate=0 grade=6 actor=1 guest=0
+41037 Score exit hz=60 held=4 shown=4 prepared=1 immediate=0 grade=4
+41286 Eye movement hz=60 poses=7 ready=3 immediate=0
+41923 Cache replay T_EVENT_000_040 frames=108
+43703 Cache replay T_EVENT_000_050 frames=30
+44203 Entrance before spotlight hz=60 ready=16/16 drawn=0
+44203 Cache replay entry-light frames=30
+44702 Cache replay wave frames=150
+47203 Cache wave from door hz=60 seen=28/28 synchronous=0 total=0 prepared=126
+47203 Entrance from memory door hz=60 ready=28/28
+48456 Coin reaction hz=60 ready=1/1 same line and random state=1
+48885 Cache coin hz=60 seen=14/14 synchronous=0 total=2 prepared=140
+48886 Cache cold reset after first run
+49103 Cache warmup 30
+49492 Cache baseline 30, 166 images
+50505 Cache first counter hz=30 seen=15/15 synchronous=0 total=0 prepared=140
+50505 Cache replay entry-light frames=15
+51010 Cache replay wave frames=75
+53547 Cache wave hz=30 seen=28/28 synchronous=0 total=0 prepared=169
+53548 Entrance from memory direct hz=30 ready=28/28
+53548 Cache replay pair:event0 frames=30
+54553 Cache replay pair:event1 frames=30
+55562 Cache replay pair:event2 frames=45
+57086 Cache story hz=30 seen=16/16 synchronous=0 total=2 prepared=185
+57086 Cache replay soul-drink frames=30
+58102 Cache replay soul-rank frames=15
+58615 Cache card hz=30 seen=4/4 synchronous=0 total=1 prepared=189
+60645 Cache spirit hz=30 seen=8/8 synchronous=0 total=4 prepared=197
+61667 Cache deal hz=30 seen=2/2 synchronous=0 total=2 prepared=199
+64719 Cache toast hz=30 seen=7/7 synchronous=0 total=0 prepared=206
+65741 Victory audio hz=30 ready=2/2 same line and random state=1
+65741 Cache replay level frames=30
+66792 Cache bar return hz=30 seen=1/1 synchronous=0 total=3 prepared=223
+66826 Cache bar return hz=30 seen=1/1 synchronous=0 total=0 prepared=223
+66860 Cache bar return hz=30 seen=1/1 synchronous=0 total=0 prepared=223
+70414 Cache first toast hz=30 seen=7/7 synchronous=0 total=0 prepared=223
+70923 Toast light hz=30 turn=1 cheers=4 drink=4 expected=4
+74475 Cache return toast hz=30 seen=7/7 synchronous=0 total=0 prepared=230
+74985 Toast light hz=30 turn=2 cheers=6 drink=6 expected=6
+77037 Score loop hz=30 requests=5 resident=1 immediate=0 grade=6 actor=1 guest=0
+77612 Score exit hz=30 held=4 shown=4 prepared=1 immediate=0 grade=4
+77882 Eye movement hz=30 poses=7 ready=3 immediate=0
+78388 Cache replay T_EVENT_000_040 frames=54
+80229 Cache replay T_EVENT_000_050 frames=15
+80738 Entrance before spotlight hz=30 ready=16/16 drawn=0
+80738 Cache replay entry-light frames=15
+81249 Cache replay wave frames=75
+83789 Cache wave from door hz=30 seen=28/28 synchronous=0 total=0 prepared=261
+83789 Entrance from memory door hz=30 ready=28/28
+85042 Coin reaction hz=30 ready=1/1 same line and random state=1
+85924 Cache coin hz=30 seen=14/14 synchronous=0 total=2 prepared=275
+86059 Entrance fallback with foreground file detached: 28/28
+86059 PREFETCH errors=0
+86060 Art high 51.8 MiB, misses art=0 text=0 audio=0
+86060 Prepared 275 illustrations, unavailable glyphs 0
+86060 Video frames: 165 prefetched, 2 immediate, 13 from prepared starts
+86060 Movie lighting: 36 prepared, 19 immediate
+86077 Prepared sound starts 31, used 29
+86078 Short effects: 35 memory starts
+86078 Transition audio: 17 memory starts
+86258 Resident graphics memory peak=25165824 left=0
+86259 GXM finished frames=3747 passes=4280 poolMax=59968 skips=0
+86289 Audio prefetch 354 pages, 0 gaps
+86289 Exit 0

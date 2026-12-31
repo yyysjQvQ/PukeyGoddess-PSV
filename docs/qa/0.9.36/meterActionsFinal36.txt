@@ -1,0 +1,4 @@
+8960 Content ready, 1442 text entries, 891 sounds, 85 clips
+301407 ACTION REPORT frames=8889 action=38.659 film=35.412 errors=0 gaps=0 saved=1
+362784 GXM finished frames=11902 passes=15060 poolMax=20688 skips=0
+362827 Exit 0

@@ -1,8 +1,9 @@
 """Assemble the offline, printable first-round guide from verified game frames."""
-import base64, html, struct
+import base64, html, struct, re
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'dist' / 'PSV快速上手.html'
+VERSION = re.search(r'appVersion\[\]="([0-9.]+)"', (ROOT / 'src/base.hpp').read_text('utf8'))[1]
 SECTIONS = [
   ('title','开局','选择「新游戏」和「纯饮」','标题菜单中的新游戏、继续游戏与设置',[
     (371,321,'第一次进入','看完片头和开场对白，就能从入口自由走动。按 [○] 可推进对白，按住 [L] 可暂时隐藏文字。'),
@@ -75,7 +76,7 @@ SECTIONS = [
     (466,230,'确认弃牌','数量够时按 [□] 或点右手。若所选牌已打勾，「弃牌」旁还会显示 [○]，也可按该键确认。')
   ]),
   ('ref-judge','结算','两边的酒瓶告诉你这回合喝了什么','左下角是梵喝的酒，右下角是玩家喝的酒，右侧是双方目前的醉酒度',[
-    (119,472,'左边是梵','揭晓酒杯后，画面左下角会列出梵喝掉的酒。这里她喝了一杯，度数是 1。'),
+    (119,472,'左边是梵','揭晓酒杯后，画面左下角会列出梵喝掉的酒。这里她喝了一杯，度数是 1。选完最后一杯后会连续播放到双方计分结束，按住 [R] 或点屏幕也不会提前结算。'),
     (835,468,'右边是你','看看右下角。图中你喝到的是 5 度的酒。如果这一回合连喝两杯，这里就会出现两个酒瓶。'),
     (653,181,'看双方离上限还有多远','大数显示当前醉酒度，小数显示上限。图中梵是 1 / 9，你是 5 / 20。每次结算会点亮一只眼睛。')
   ]),
@@ -104,6 +105,11 @@ SECTIONS = [
     (428,167,'查看解锁条件','刚解锁或升级的卡有「NEW」标记。详情页列出各级效果和醉酒度要求。按 [×] 收起详情。'),
     (610,479,'确认后继续探索','按 [○] 或点「OK」关闭结算。遇到钥匙和碎片时需要手动确认，即使开启自动对话也会等你。')
   ]),
+  ('ref-trick-detail','卡片说明','领取酒诡后，按方块查看效果','天堂地狱的四级说明和醉酒度要求',[
+    (580,95,'先读绿色说明','第一行写着卡名和等级。绿色字说明效果，例如「天堂地狱」会根据硬币的正反面改变选中杯里的酒。'),
+    (145,136,'看使用条件','分隔线下面列出醉酒度要求。上下对照四个等级，问号表示还没解锁。'),
+    (874,386,'退回领卡画面','按 [×] 或点「返回」收起详情，再按 [○] 确认。更改过按键时，以屏幕上的图标为准。')
+  ]),
   ('walk-keys','道具','回到吧台查看拿到的物品','白银钥匙、黄金钥匙和女神碎片摆在吧台两侧',[
     (110,407,'白银钥匙','拿到钥匙后可以在吧台左侧重新查看。走近并把中央的白点对准它，按 [○]。'),
     (212,302,'黄金钥匙','钥匙会跟随视角移动。看完说明按 [×] 关闭，继续在原地探索。'),
@@ -128,6 +134,11 @@ SECTIONS = [
     (104,379,'按获得顺序查看','进入暂停菜单后，左下角会列出这次喝下的灵魂，按 [←] [→] 切换。'),
     (281,407,'查看说明','也可以点按图标查看已喝下的灵魂。按 [×] 回到暂停菜单。'),
     (440,270,'看属性变化','左侧显示当前属性和加成。冷静消耗的醉酒度上限会带进后续对局。')
+  ]),
+  ('lang-00-awards','成就','查看 35 项本地成就','成就页示例，金色酒杯标出已取得的成就，右上角显示总进度',[
+    (676,114,'打开成就页','标题页按 [SELECT] 或触摸「成就」。金杯表示已解锁，锁形图案表示尚未解锁。'),
+    (262,228,'查看名称和说明','按方向键或轻触图标。下方会显示原版名称及说明。按 [L] / [R] 可切换到相邻的收藏页。'),
+    (784,421,'跨模式保留','剧情和挑战共用成就。解锁时右上角短暂提示。即使中途退出需要重新对局，已保存的成就也会保留。')
   ]),
   ('colour-settings','原画','查看原图和调整画面特效','设置第一页的画面特效选项',[
     (355,389,'保留人物颜色','在「画面特效」一行按 [←] [→]。选择「角色原色」看原图配色，或选「舞台滤镜」看分阶段调色。两档都会保留第四阶段的梵的人物颜色。'),
@@ -186,13 +197,13 @@ def page():
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>酒鬼女神的酒诡 · PS Vita 快速上手</title><style>''',STYLE,'''</style></head>
-<body><main id="top"><header><div><small>PS VITA  /  0.9.27</small><h1>酒鬼女神的酒诡<span>快速上手</span></h1></div><nav aria-label="章节">''']
+<body><main id="top"><header><div><small>PS VITA  /  ''', VERSION, '''</small><h1>酒鬼女神的酒诡<span>快速上手</span></h1></div><nav aria-label="章节">''']
  for i,(name,nav,*_) in enumerate(SECTIONS,1):
   parts.append(f'<a href="#{name}">{i:02d} {nav}</a>')
  parts.append('</nav></header><div class="strip">')
- for text in ['[○] 确定','[×] 返回','[START] 对局暂停','[△] 对白历史','[R] 按住加速','设置里可自定义 12 键']:
+ for text in ['[○] 确定','[×] 返回','[START] 对局暂停','[△] 对白历史','[R] 加速可快进的对白与动作','设置里可自定义 12 键']:
   parts.append('<span>'+inline(text)+'</span>')
- parts.append('</div>')
+ parts.append('</div><p>启动声明会自动结束。显示半秒后按确认键（默认 <kbd>○</kbd>）、<kbd>START</kbd> 或轻触屏幕即可跳过。</p>')
  for i,(name,nav,title,alt,points) in enumerate(SECTIONS,1):
   raw=(ROOT/'docs/screens'/(name+'.png')).read_bytes()
   assert raw[:8]==b'\x89PNG\r\n\x1a\n' and struct.unpack('>II',raw[16:24])==(960,544)
@@ -206,8 +217,8 @@ def page():
   parts.append('</ul></div></section>')
  parts.append('''<footer><a href="#top">回到顶部</a>
 <p>标题画面按 <kbd>△</kbd> 打开收藏。在已解锁的结局上按 <kbd>□</kbd> 查看原图，按左右键翻阅该结局关联的剧情图。部分结局原图就是黑白的。</p>
-<p>备份存档时，请退出游戏后复制整个 <code>ux0:/data/PGST00001/</code> 目录。</p>
-<p>画面来自 0.9.27 电脑版测试程序的 960 × 544 输出，绿色编号为说明标记。原作素材归各自权利人所有。</p></footer></main></body></html>''')
+<p>备份存档时，请退出游戏后复制整个 <code>ux0:/data/PGST00001/</code> 目录，包括两份主存档和可能存在的恢复副本。遇到读档提示请先备份，勿确认删除存档。</p>
+<p>画面来自 0.9.31 电脑版测试程序的 960 × 544 输出，绿色编号为说明标记。原作素材归各自权利人所有。</p></footer></main></body></html>''')
  return '\n'.join(parts)
 if __name__=='__main__':
  OUT.parent.mkdir(exist_ok=True)

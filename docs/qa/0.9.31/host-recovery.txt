@@ -1,0 +1,40 @@
+PGST Vita 0.9.31, check
+Host GL NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2
+Short effects: 88 cached, 1099808 bytes in 10.88 ms including transitions
+Transition audio: 22 compressed starts, 1515784 bytes
+Mouth and glass preload: 40 cels, 337933 bytes
+Interface preload: 26 cels, 652508 bytes
+Content ready, 1442 text entries, 891 sounds, 85 clips
+Recovery PASS tell the player progress is protected at the title
+Recovery PASS no new run over unreadable files
+Recovery PASS closing settings never repairs a broken pair with default data
+Recovery PASS explicit reset after two corrupt files
+Recovery PASS initial campaign persisted
+Recovery PASS recovery notice with a working Continue
+Recovery PASS all copies obey explicit erase
+Journal failure slot=a kind=access stage=open code=0xfffffff3 bytes=0 seq=2 attempts=1 free=? total=?
+Recovery PASS a failed erase keeps the working copy and never reports success
+Journal read unavailable slot=a code=0xfffffff3 attempts=4
+Recovery PASS I/O blocked launch cannot overwrite a valid campaign
+Journal failure slot=a kind=access stage=open code=0xfffffff3 bytes=0 seq=2 attempts=4 free=? total=?
+Recovery PASS unwritable alternate slot reached the worker
+Recovery PASS access error is not a space warning or a successful save
+Recovery PASS new input can save a current checkpoint after the fault clears
+Journal failure slot=none kind=state stage=position code=0x00000000 bytes=0 seq=3 attempts=0 free=? total=?
+Recovery PASS invalid data is reported across a screen change without opening a file
+Recovery PASS failed validation kept the latest committed slot
+Recovery PASS a simultaneous gameplay notice cannot mask an error
+Journal failure slot=b kind=access stage=open code=0xfffffff3 bytes=0 seq=3 attempts=4 free=? total=?
+Recovery PASS failed final write defaults to staying in game and leaves a visible reason
+Recovery PASS confirming the default does not quit without saving
+Recovery PASS successful retry dismisses the error and quits only after verified save
+Journal failure slot=none kind=state stage=position code=0x00000000 bytes=0 seq=4 attempts=0 free=? total=?
+Recovery PASS explicit exit remains possible on a persistent error without replacing the good checkpoint
+Art high 5.3 MiB, misses art=0 text=0 audio=0
+Prepared 0 illustrations, unavailable glyphs 0
+Video frames: 0 prefetched, 0 immediate, 0 from prepared starts
+Short effects: 16 memory starts
+Transition audio: 0 memory starts
+Vertex reuse: text=0 masks=0 stores=0 saved=0 films=0
+Audio prefetch 6 pages, 0 gaps
+Exit 0

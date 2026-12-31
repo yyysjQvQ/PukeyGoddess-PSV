@@ -1,0 +1,10 @@
+run,lines,complete_unique,missing,duplicated,malformed
+logger-before,1062,528,496,66,465
+logger-before-2,1040,481,543,55,501
+logger-before-3,1029,479,545,54,493
+logger-after,1027,1024,0,0,0
+logger-after-2,1027,1024,0,0,0
+logger-after-3,1027,1024,0,0,0
+logger-after-4,1027,1024,0,0,0
+logger-after-5,1027,1024,0,0,0
+gold-logcheck,1027,1024,0,0,0

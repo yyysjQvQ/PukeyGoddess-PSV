@@ -171,11 +171,17 @@ struct MotionAudit{
   // Stay at the first selection through a full blink. A short playthrough
   // can confirm its first cup before the 5.75-second cycle is reached.
   g.d.femme=0;g.actorFace=1;g.pt=5.8f;
-  for(float sec:{5.74f,5.75f,5.81f,5.97f,6.01f}){
-   g.stageTime=sec;render();
+  for(int animation:{0,1})for(float sec:{5.74f,5.75f,5.81f,5.84f,5.90f,5.97f,6.01f}){
+   g.opts.animation=animation;g.phaseLen=1.5f;g.stageTime=sec;
+   render(animation?sec==5.81f?"blink-open":sec==5.90f?"blink-closed":sec==5.97f?"blink-back":"":"");
    bool blink=sec>=5.75f&&sec<5.99f;
    const char* movie=blink?"T_FAM_STANDBY_A_TYPEA_MABATAKI":"T_FAM_STANDBY_A_TYPEA_01";
    check(g.p.actor.clip==tag(movie),"idle before, during and after a blink");
+   if(blink){
+    int expected=42+int((sec-5.75f)*24);
+    log("Eye frame animation=%d stage=%.2f index=%d expected=%d",animation,sec,g.p.actor.index,expected);
+    check(g.p.actor.index==expected,"idle must reach the closing and reopening frames");
+   }
   }
   setup();
   g.run.tier=4;g.run.finale=1;g.run.wins=2;g.d.femme=g.d.fcap-1;
@@ -466,7 +472,8 @@ struct MotionAudit{
    g.opts.effects=fx;g.run.look=room;
    for(int base:{0,1,2,4,5,6}){
     const bool change=fx&&room==0&&base==4;
-    check(g.scoreLighting(base,"pair:judgeB")== (change?Art::sleeveLight:base),"sleeve light isolation");
+    const bool second=fx==2&&room==1&&base==1;
+    check(g.scoreLighting(base,"pair:judgeB")== (second?Art::secondSleeveLight:change?Art::sleeveLight:base),"sleeve light isolation");
     check(g.scoreLighting(base,"T_FAM_RESULT_A_TYPEA_02")== (change?6:base),"score film light isolation");
     for(auto* clip:{"pair:idle","pair:judgeA","pair:judgeC","T_FAM_CHEERS_A_TYPEA"})
      check(g.scoreLighting(base,clip)==base,"unrelated lights unchanged");

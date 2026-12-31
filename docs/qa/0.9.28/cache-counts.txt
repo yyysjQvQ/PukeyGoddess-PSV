@@ -1,0 +1,40 @@
+Round 1 A
+Vita3K internal resolution multiplier 1
+LAB Job CPU rate 60/10000, mask 4
+Processor seconds 29.515625
+195681 Video frames: 497 prefetched, 0 immediate, 28 from prepared starts
+195681 Film transfers: uploads=531 reused=119 saved=171383168 shared=109019968
+195682 Movie lighting: 82 prepared, 28 immediate
+197655 GXM finished frames=7104 passes=8691 poolMax=65552 skips=0
+197695 Audio prefetch 338 pages, 0 gaps
+197695 Exit 0
+Round 2 B
+Vita3K internal resolution multiplier 1
+LAB Job CPU rate 60/10000, mask 4
+Processor seconds 28.015625
+188662 Video frames: 480 prefetched, 0 immediate, 28 from prepared starts
+188662 Film transfers: uploads=513 reused=143 saved=205713600 shared=104691264
+188663 Movie lighting: 63 prepared, 29 immediate
+190132 GXM finished frames=7104 passes=8690 poolMax=65552 skips=0
+190575 Audio prefetch 337 pages, 0 gaps
+190575 Exit 0
+Round 3 B
+Vita3K internal resolution multiplier 1
+LAB Job CPU rate 60/10000, mask 4
+Processor seconds 28.59375
+189657 Video frames: 480 prefetched, 0 immediate, 28 from prepared starts
+189657 Film transfers: uploads=513 reused=143 saved=205713600 shared=104691264
+189658 Movie lighting: 63 prepared, 29 immediate
+191278 GXM finished frames=7104 passes=8693 poolMax=65552 skips=0
+191813 Audio prefetch 340 pages, 0 gaps
+191813 Exit 0
+Round 4 A
+Vita3K internal resolution multiplier 1
+LAB Job CPU rate 60/10000, mask 4
+Processor seconds 30.25
+210453 Video frames: 497 prefetched, 0 immediate, 28 from prepared starts
+210453 Film transfers: uploads=531 reused=119 saved=171383168 shared=109019968
+210454 Movie lighting: 82 prepared, 28 immediate
+211976 GXM finished frames=7104 passes=8689 poolMax=65552 skips=0
+212012 Audio prefetch 340 pages, 0 gaps
+212012 Exit 0

@@ -1,6 +1,9 @@
 #include "game.hpp"
 #ifdef __vita__
 #include <vitasdk.h>
+#ifdef PGST_EXTERNAL_DATA
+#include "split_data.hpp"
+#endif
 extern "C"{ unsigned int _newlib_heap_size_user=96*1024*1024; }
 namespace pg {
 #include "frame_log.inc"
@@ -52,6 +55,9 @@ static int runApp(int argc,char**argv){
  // Let the system manage GPU and crossbar clocks.
 #endif
  log("PGST Vita %s, %s",appVersion,check?"check":"play");
+#ifdef PGST_EXTERNAL_DATA
+ if(!split::ready())return 3;
+#endif
  if(!gpu::init(!check)){log("GPU initialization failed");return 2;}
  if(!game.init(!offline,check)){log("Data initialization failed");game.close();gpu::shutdown();return 3;}
  int code=0;
@@ -93,7 +99,8 @@ static int runApp(int argc,char**argv){
 #endif
    game.render();gpu::present();
 #ifdef __vita__
-   performance.add(begin,micros(),game.opts.fpsLimit,record,game.device.preset(),priorReused);
+   performance.add(begin,micros(),game.opts.fpsLimit,record,game.device.preset(),priorReused,
+                   game.syncAtmosphere()?1u+unsigned(game.battleLoad.compact):0u);
 #endif
    samples++;probe+=dt;
    if(probe>=.55f){avg=samples/probe;game.fps=avg;samples=0;probe=0;}
@@ -114,7 +121,7 @@ static int runApp(int argc,char**argv){
  {
   const auto& a=game.p.actor;const auto& b=game.p.overlay;
   log("Film transfers: uploads=%u reused=%u saved=%u shared=%u",a.writes+b.writes,a.reuses+b.reuses,a.avoided+b.avoided,a.linked+b.linked);
-  log("Hand transfers: masked=%u saved=%llu",a.trimUploads+b.trimUploads,(unsigned long long)(a.trimSaved+b.trimSaved));
+  log("Film transfers: masked=%u saved=%llu",a.trimUploads+b.trimUploads,(unsigned long long)(a.trimSaved+b.trimSaved));
  }
 #endif
  log("Movie lighting: %d prepared, %d immediate",game.p.actor.gradedAhead+game.p.overlay.gradedAhead,game.p.actor.gradedHere+game.p.overlay.gradedHere);

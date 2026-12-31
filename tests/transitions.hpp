@@ -25,6 +25,8 @@ struct Transitions {
    const auto& original=g.p.world;
    World split;
    for(const auto& m:original.mats)split.mats.emplace(m.first,Tex{});
+   // Match the packed material bindings without sharing texture handles.
+   for(int i=0;i<Cabinet::count;++i)split.cabinet.loaded[i]=original.cabinet.loaded[i];
    if(!split.readGeometry(1437)||split.geometryRead!=1437||split.bindGeometry(1)||split.data)++missing;
    if(!split.readGeometry(0xffffffffu)||!split.bindGeometry(prefix)||split.data||
       !split.bindGeometry(3000)||!split.outlinesReady||
@@ -44,7 +46,8 @@ struct Transitions {
    for(size_t i=0;i<split.items.size();i++){
     const auto& a=original.items[i];const auto& b=split.items[i];
     if(b.batch)++packed;
-    if(a.metal!=b.metal)++missing;
+    if(a.metal!=b.metal||a.panel!=b.panel)++missing;
+    if(b.panel>=0&&b.t!=&split.cabinet.image)++missing;
     if(bool(a.batch)!=bool(b.batch)||(a.batch&&b.batch&&
        a.batch-original.batches.data()!=b.batch-split.batches.data()))++missing;
     for(int q=0;q<2;q++){
@@ -101,13 +104,16 @@ struct Transitions {
   // Three different layer pairs, a threshold crossing, the final
   // idle pose and a strong-drink movie, reached via the real judgement.
   int scores=0,scorePeak=0,scoreLate=0,scoreSlow=0;
-  struct Take{int tier,points,power,effects;const char* clip;};
+  struct Take{int tier,points,power,effects;const char* clip;int rule=NoRule;};
   for(auto k:{Take{1,0,1,1,"pair:judgeB"},Take{2,0,1,2,"pair:judgeA"},Take{2,26,1,2,"pair:judgeB"},
-              Take{3,40,1,2,"pair:judgeC"},Take{4,5,1,2,"pair:idle"},Take{1,0,5,1,"T_FAM_RESULT_A_TYPEA_02"}}){
+              Take{3,40,1,2,"pair:judgeC"},Take{4,5,1,2,"pair:idle"},Take{1,0,5,1,"T_FAM_RESULT_A_TYPEA_02"},
+              Take{2,43,1,2,"pair:judgeB"},Take{2,43,1,2,"pair:judgeB",Twice},
+              Take{2,25,1,2,"pair:judgeB",Twice},Take{2,43,5,2,"T_FAM_RESULT_A_TYPEB_02",Twice}}){
    g.layer=Layer::None;g.run=Run{};g.run.firstWin=1;g.run.tier=k.tier;g.run.look=k.tier-1;
    g.opts.effects=k.effects;g.opts.animation=1;g.beginDuel();
    auto& d=g.d;d.player=0;d.femme=k.points;d.cap=d.fcap=99;g.late=false;
-   d.cups[0]={k.power==5?2:1,k.power,0,1,1};d.cups[1]={1,1,0,0,1};d.cups[2]={1,1,0,2,1};d.chosen=1;
+   d.rules[0]=k.rule;d.rules[1]=NoRule;int m=d.multi();d.count=0;
+   d.cups[0]={k.power==5?2:1,k.power*m,0,1,1};d.cups[1]={1,m,0,0,1};d.cups[2]={1,m,0,2,1};d.chosen=1;
    g.setPhase(Phase::Drink,4.53f);g.pt=2.43f;g.reacted=true;g.transition=g.tipTime=g.saveInd=0;
    int peak=0;u32 before=g.p.art.resultLoads;
    for(int f=0;f<112;f++){
@@ -122,7 +128,7 @@ struct Transitions {
 #endif
    }
    auto actual=g.famMotion(g.resultStrong()?FamMotion::ResultStrong:FamMotion::ResultWeak).clip;
-   if(g.phase!=Phase::Judge||d.femme!=k.points+1||strcmp(k.clip,actual)||(g.p.art.worker&&strcmp(k.clip,g.nextResult)))++missing;
+   if(g.phase!=Phase::Judge||d.femme!=k.points+m||d.player!=k.power*m||strcmp(k.clip,actual)||(g.p.art.worker&&strcmp(k.clip,g.nextResult)))++missing;
    if(k.tier==1){
     int expected=k.power==5?6:Art::sleeveLight;
     if(g.scoreLighting(4,actual)!=expected||g.p.actor.grade!=4||g.p.art.grade!=4)++missing;
@@ -130,10 +136,8 @@ struct Transitions {
      const auto& movie=g.p.overlay.clip==tag(k.clip)?g.p.overlay:g.p.actor;
      if(movie.clip!=tag(k.clip)||movie.loadedGrade!=expected)++missing;
     }else{
-     for(const auto* sheet:{&flips::FAM_RESULT_A_TYPEB_01_BACK,&flips::FAM_RESULT_A_TYPEB_01_FRONT}){
-      u32 id=tag(sheet->at(g.scoreClock(),true));
+     for(u32 id:{tag("scorePoseB01"),tag("scorePoseB10"),tag("scorePoseB13")})
       if(!g.p.art.images.count(id^(u32(expected)*0x3c6ef365u)))++missing;
-     }
     }
     log("Score exposure %s active=%d restored=%d foreground=%u",actual,expected,g.p.art.grade,g.p.art.resultLoads-before);
    }

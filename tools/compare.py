@@ -32,6 +32,13 @@ details[open] summary{margin-bottom:13px}summary{cursor:pointer;color:var(--jade
 .scroller{overflow-x:auto}table{border-collapse:collapse;min-width:510px;width:100%;font-size:15px;color:var(--dim);font-variant-numeric:tabular-nums}
 th,td{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid var(--edge)}th{color:var(--text)}td:last-child{padding-right:0}
 code{font:normal .93em/1.6 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.detail{max-width:962px;margin:18px 0 30px}
+.detail input{width:18px;height:18px;margin:0 10px 0 0;vertical-align:middle;accent-color:var(--jade);cursor:pointer}
+.detail label{display:inline-block;padding:8px 0;cursor:pointer;font-weight:700;color:var(--jade)}
+.detail input:focus-visible+label{outline:2px solid var(--jade);outline-offset:3px}
+.detail .twin{display:block;margin:8px 0}.detail figure{border-radius:0 0 8px 8px}
+@media screen{.detail input:not(:checked)~.twin figure:first-child,.detail input:checked~.twin figure:last-child{display:none}}
+@media print{.detail input,.detail label{display:none}}
 footer{padding:30px 0 44px}footer p{font-size:14px}
 @media(max-width:780px){.twin,.stats{grid-template-columns:1fr;gap:12px}main{width:91%}body{font-size:15px}header{padding-top:27px}section{padding:25px 0}details{padding:11px 12px}nav{gap:9px 18px}.stats div{padding:12px}.stats strong{display:inline;padding-right:10px;font-size:21px}}
 @media print{body{--text:#1e1319;--dim:#251c24;--edge:#aaa;--pink:#9a194b;--jade:#0a6149;--card:white;--bg:white;font-size:11pt}nav{display:none}figure,.twin,.stats,details{break-inside:avoid}header,section,footer{padding:12px 0}kbd{background:white}h2,h3{break-after:avoid}}
@@ -39,13 +46,16 @@ footer{padding:30px 0 44px}footer p{font-size:14px}
 def read(name):
  with (QA/(name+'.csv')).open(encoding='utf-8-sig',newline='') as f:return list(csv.DictReader(f))
 
-def pic(name,title,line,label='0.9.27'):
+def pic(name,title,line,label='0.9.31'):
  raw=(CAP/(name+'.png')).read_bytes()
  assert raw[:8]==b'\x89PNG\r\n\x1a\n' and struct.unpack('>II',raw[16:24])==(960,544)
  uri=base64.b64encode(raw).decode('ascii')
- style='old' if label!='0.9.27' else 'now'
+ style='old' if label!='0.9.31' else 'now'
  return f'<figure><img alt="{html.escape(title)}" width="960" height="544" loading="lazy" src="data:image/png;base64,{uri}"><figcaption><b><i class="{style}">{label}</i>{title}</b>{line}</figcaption></figure>'
 def pair(*cases):return '<div class="twin">'+''.join(pic(*c) for c in cases)+'</div>'
+def compare(name,control,title,before,after):
+ return (f'<div class="detail"><input type="checkbox" id="{control}"><label for="{control}">对照 0.9.28 · {title}</label>'+
+         pair(('v0928/'+name,title,before,'0.9.28'),(name,title,after))+'</div>')
 def tab(headers,rows):
  return '<div class="scroller"><table><thead><tr>'+''.join(f'<th scope="col">{html.escape(str(x))}</th>'for x in headers)+'</tr></thead><tbody>'+''.join('<tr>'+''.join(f'<td>{html.escape(str(x))}</td>' for x in row)+'</tr>' for row in rows)+'</tbody></table></div>'
 def page(draws=None):
@@ -54,8 +64,10 @@ def page(draws=None):
  src=read('texture-source')
  count=collections.Counter(row['bank'] for row in draws if row['tests with draw calls'])
  totals=collections.Counter(row['bank'] for row in draws)
- assert dict(totals)=={'art':888,'materials':152,'movie':85} and len(draws)==1125
- assert dict(count)=={'art':860,'materials':152,'movie':83},count
+ assert dict(totals)=={'art':900,'materials':152,'movie':85} and len(draws)==1137
+ assert dict(count)=={'art':852,'materials':152,'movie':83},count
+ drawn={row['entry'] for row in draws if row['tests with draw calls']}
+ assert 'stand1' in drawn and not drawn.intersection({'standHalf','standFar'})
  assert len(src)==1037 and sum(r['relation']=='mapped' for r in src)==1008
  assert len(plates)==51
  ends=[r for r in plates if r['entry'].startswith('T_ENDING_')]
@@ -68,12 +80,39 @@ def page(draws=None):
  p=['''<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>酒鬼女神的酒诡 · 画面与素材核对</title><style>''',STYLE,'''</style></head>
-<body><main id="top"><header><b>PUKEY GODDESS SHOT TRICK　/　PS VITA　0.9.27</b>
+<body><main id="top"><header><b>PUKEY GODDESS SHOT TRICK　/　PS VITA　0.9.31</b>
 <h1>画面与素材核对</h1>
-<p>绿色标签为掌机移植工程 0.9.27 桌面测试程序的 960 × 544 输出，粉色标签为旧版或修正前的画面。部分截图使用按录屏设置的对局状态，以便核对动作和数字。下方附 Steam 版原图的颜色和转换记录。</p>
-<nav aria-label="页面导航"><a href="#walk">移动探索</a><a href="#battle">选酒和手牌</a><a href="#colour">人物与原画颜色</a><a href="#assets">素材去向</a></nav></header>
-<section id="walk"><span class="step">01　/　探索</span><h2>从入口走到吧台</h2>
-<p>看完开场对白后就能自己走。要跳过开场，在推门时或开场对白时按 <kbd>START</kbd>，再在确认框按 <kbd>□</kbd>。如果选了“是”，会跳到首场对局，赢了之后仍可走动。</p>''']
+<p>绿色标签为掌机移植工程 0.9.31 桌面测试程序的 960 × 544 输出，粉色标签为旧版或修正前的画面。部分截图使用按录屏设置的对局状态，以便核对动作和数字。下方附 Steam 版原图的颜色和转换记录。</p>
+<nav aria-label="页面导航"><a href="#colour">人物与原画颜色</a><a href="#walk">移动探索</a><a href="#battle">选酒和手牌</a><a href="#assets">素材去向</a></nav></header>
+''']
+ p.append('''<section id="colour"><span class="step">01　/　人物与颜色</span>
+<h2>梵的近景细节</h2>
+<p>勾选下方选项，在同一个位置切换两种采样精度。两张图使用同一帧、光照和纯色测试背景。留意眼睫毛、刘海边线、领结上的十字和发梢轮廓。页面够宽时按 960 × 544 原尺寸显示。</p>
+<div class="detail"><input type="checkbox" id="old-detail"><label for="old-detail">对照 0.9.27 的动画素材</label>''')
+ p.append(pair(('v0927/detail-smile','微笑 · 旧采样','同一渲染测试读取旧版素材，取样画面为 768 × 432。','0.9.27'),('detail-smile','微笑 · 新采样','对白和结算近景优先提高采样精度。这段动画使用 1152 × 648，掌机显示分辨率保持不变。')))
+ p.append('''</div>
+<h2>嘴部颜色和后期场景</h2>
+<p>这两张图在相同的脸部动作上叠加同一个口型，放大显示。以前嘴唇周围那块肤色偏暗。现在嘴部和脸使用相同的光照，保留原始透明度与嘴部线条。原素材仍在包里。</p>''')
+ p.append(pair(('lip-02-2-0-0','直接叠加原始口型','注意嘴部周围与脸颊接缝处的颜色。','修正前'),('lip-02-2-0-1','按同一光照叠加','口型使用当前面部动画的实际帧号。说话中途停住动作时，嘴和脸仍能对齐。')))
+ p.append('''<p>本版在 Vita3K 原生 1 倍下比较了 24 组口型，其中 14 组带有肤色底，另 10 组只有深色线条。14 组的肤色与相邻脸部之间，最大的通道差从 25 降至 3（满值 255）。测试中的 8,605 个纯黑像素没有改变。</p><p>在设置第一页，可把“画面特效”设为“关闭”“角色原色”或“舞台滤镜”。新建设置默认使用“舞台滤镜”。升级保留已有设置。第四阶段的梵在两种特效下都保留颜色。五种对局光照下的 70 个口型样本也单独做了核对，肤色中位值的最大单通道差为 5 / 255。</p>''')
+ p.append(pair(('ref-final-portrait','第四阶段 · 选杯','开启舞台滤镜时，场景受紫色灯光影响，人物保留发色与肤色。'),('ref-final-table','第四阶段 · 手牌','从出牌视角核对桌面、酒杯和卡片。')))
+ p.append('''<h3>为什么有些结局图还是黑白的</h3>
+<p>11 张结局底图中有 8 张在本机原文件里就接近黑白。逐像素检查后，这 8 张图里每一个可见像素最亮和最暗的颜色通道相差都不超过 <em>2 / 255</em>。其余 3 张结局底图保留彩色。37 张剧情素材（含 1 张挥手动作序列图）和 3 张特别插画都有颜色。</p>
+<p>将 PC 版原图按相同规则缩放之后，51 张图和安装包里的红、绿、蓝、透明度数据逐字节相同。标题按 <kbd>△</kbd>，在解锁的结局上按 <kbd>□</kbd> 看图，再按左右键翻阅关联剧情图。</p>
+<details><summary>查看 11 张结局图的颜色数值</summary><p>差值取整张图所有可见像素中，红绿蓝最大值减最小值的最大差。0 表示完全等值，255 为理论最大值。缩小图片时细节会被相邻像素平均。</p>''')
+ p.append(tab(('原图编号','PC 尺寸','原图最大差值','掌机最大差值','原图'),grades))
+ p.append('''</details><details><summary>查看后期剧情画面（含剧透）</summary>''')
+ p.append(pair(('ref-meet-movie','序章 · 干杯之后','对照实况将预渲染片段改回 660 × 300 的画框。'),('ref-meet-illust','序章 · 进入插画','片段结束后切回剧情插画的构图。')))
+ p.append(pair(('ref-first-win','首次胜利 · 说话','梵的前后两层动作重新对齐。头发和衣料按实况分别检查了颜色。'),('ref-first-lean','首次胜利 · 俯身','留意手臂和上身在柜台前的位置。')))
+ p.append(pair(('ref-first-dust','首次胜利 · 光点','梵淡出时出现光点。掌机上的光点数量和轨迹经过简化。'),('ref-first-return','首次胜利 · 回到对白','梵重新出现。最后一句结束后稍作停留，再切换到经验结算。')))
+ p.append(pair(('prologue-decline','拒绝对局时的第一句','注意梵的头顶和右侧的酒架。'),('prologue-rest','插画停稳后','按原版的十秒移动过程调整插画。对白单独留在上方。')))
+ p.append(pair(('room-bed','进入后门','原版的黑色留白保留在插画四周。'),('room-chain','门后的锁链','此处按剧情指令放大插画，并将中心向右下移动。')))
+ p.append(pair(('soul-arrival','灵魂提示','按 ○、× 或轻触 OK 继续。快进和自动不会关闭这个窗口。'),('door-letter','展开纸团后','按剧情里指定的位置显示纸条，文字移到插画下方。')))
+ p.append(pair(('ice-corridor','走廊里的灵魂','恢复走廊画面上的灵魂动画和对白。'),('postcredits','片尾之后的彩色插画','恢复对应路线片尾之后的对白和全屏插画。')))
+ p.append('</details></section>')
+
+ p.append('''<section id="walk"><span class="step">02　/　探索</span><h2>从入口走到吧台</h2>
+<p>看完开场对白后就能自己走。要跳过开场，在推门时或开场对白时按 <kbd>START</kbd>，再在确认框按 <kbd>□</kbd>。如果选了“是”，会跳到首场对局，赢了之后仍可走动。</p>''')
  p.append(pair(('ref-launch-050','饮酒提示','原作的梵在右侧转动。提示结束后播放原本的片头。'),('ref-launch-146','主菜单','门厅与标题分开播放，左上显示掌机版号。')))
  p.append(pair(('ref-launch-200','纯饮 · 等级 7','当前 16 / 54，醉酒度上限 21。'),('ref-launch-264','加浓 · 等级 6','同样的 252 经验，改为 30 / 64，醉酒度上限 20。选择前后都是 216 枚硬币。')))
  p.append(pair(('ref-launch-315','推门时的字幕','按 ○ 可跳过完整播放，进门对白时可以按 START。'),('ref-launch-470','序章选择','选择“是”直达首战，按 □ 则略过对白，从酒吧入口起步。')))
@@ -84,8 +123,11 @@ def page(draws=None):
  p.append(pair(('walk-fam','找到梵','再次来吧台时，右摇杆转头，白点对准梵，出现名字后按 ○。'),('walk-soul','胜利之后','看看吧台上的灵魂和墙上的镜子。黑兔子有 8 个可能的位置。')))
  p.append(pair(('walk-bath','回到洗手间','还有蜡烛时，普通落败会回到这里。可以调查镜子，也能走到门前按 ○。'),('walk-stairs','自己上楼','沿蓝色台阶走到顶，对准门按 ○。在洗手间按 × 也能播放原版的上楼过场。')))
  p.append(pair(('ref-book-pile','找到书堆','把白点对准书脊，轮廓亮起后按 ○。沿吧台右侧绕进去也能走到这里。'),('ref-notes','翻看笔记','从书堆进入笔记页。读到的新内容用粉色 NEW 标出。用 L 和 R 切换收藏分类。')))
- p.append(pair(('ref-notes-extra','笔记 · 剧情补页','解锁额外记录后，点下方箭头翻页。也可以从第一页的最后一项按 →。'),('ref-trick-book','酒诡 · 查看等级','两排酒诡卡按原版卡册的间距排放。在奖励页按 □ 查看效果和使用要求。')))
- p.append(pair(('ref-bar','和梵说话','第三项会解释喝酒的效果。按 × 可回到自由探索。'),('ref-soul','喝下灵魂','先检查右手上的价格。左手离开，右手喝下。图中这颗灵魂需要 50 枚硬币。')))
+ p.append(pair(('ref-notes-extra','笔记 · 剧情补页','解锁额外记录后，点下方箭头翻页。也可以从第一页的最后一项按 →。'),('ref-bar','和梵说话','第三项会解释喝酒的效果。按 × 可回到自由探索。')))
+ p.append('<h3>探索时看清新卡的效果</h3><p>下方三组可以原位切换。对比绿色正文、白色的醉酒度要求和左下角的方块键提示。战斗时的字号保持原样。</p>')
+ p.append(compare('ref-soul','old-soul','喝下灵魂','原版移植画面上，两行绿色字的实际字高约为 11 至 12 像素。','先看绿色说明，再看右手价格。左手离开，右手喝下。图中这颗灵魂需要 50 枚硬币。'))
+ p.append(compare('ref-trick-book','old-grid','领卡提示','卡片沿用原版的两排间距。','左下角的提示字放大。按 □ 查看各级效果和醉酒度要求。'))
+ p.append(compare('ref-trick-detail','old-trick','领卡后的说明','旧版正文的可见字高约为 14 像素。','详情面板加宽，简中示例的正文实际字高为 19 像素。四个等级仍可在一屏内查看。'))
  p.append(pair(('soul-result','查看属性变化','喝下灵魂后，四行数值显示喝之前和喝之后的状态。方向键或触屏可选择下方图标。'),('soul-upgrade','解锁酒诡','新解锁的卡片在格子中标红。按 □ 查看等级、效果和使用要求。')))
  p.append('''<details><summary>查看获得钥匙和碎片的过程（含剧透）</summary>''')
  p.append(pair(('key-in-hand','手掌上的白银之钥','原版镜头向下转，完整播放手掌动画后会等你确认。'),('gold-in-hand','手掌上的黄金之钥','钥匙所在的位置按原来的屏幕坐标换算，按 ○ 后查看物品说明。')))
@@ -93,7 +135,7 @@ def page(draws=None):
  p.append(pair(('walk-keys','原位查看道具','走近吧台两端，再次核对已经获得的钥匙和碎片。'),('walk-fragment','查看碎片','对准物品会出现操作提示。关闭说明后留在原地。')))
  p.append('</details>')
  p.append('''<p>以上画面来自不同的游戏进度。用模拟摇杆检查了入口、胜利后、洗手间楼梯和吧台后方的步行，共移动 35.41 米。另一组测试从多个起点走到 30 个目标，合计约 119.50 米。两组均未使用地点列表代替步行。</p></section>
-<section id="battle"><span class="step">02　/　对局</span><h2>选酒、看牌和喝酒</h2>''')
+<section id="battle"><span class="step">03　/　对局</span><h2>选酒、看牌和喝酒</h2>''')
  p.append(pair(('v091/bottles','旧版选酒','两侧的手较小，木牌以数字显示双方状态。','0.9.1'),('bottles','新版选酒','重新安排手的位置、瓶身大小和吧台视角。两边的液体和数字会跟随醉酒度变化。')))
  p.append(pair(('v091/hand','旧版手牌','卡片靠下，说明在左边。','0.9.1'),('hand','新版手牌','卡面按扇形排开，说明放在下方。醉酒度不足时，要求数字为红色，牌面也会变暗。按 ↓ 选对决，再按 ○。按 □ 也能直接选杯。')))
  p.append(pair(('bottle-info','按 ↓ 看瓶子','翻转木牌后可以左右切换，也可以点瓶子。再按 ○ 或 × 回到选酒。'),('inspect','按 ↑ 查看手牌','在选酒或选择梵诡时查看，不会消耗卡片。盲牌规则生效时会保留卡背。')))
@@ -113,7 +155,10 @@ def page(draws=None):
  p.append(pair(('ref-board-start','查看第三瓶酒','转动时能看到木框的厚度。板上的字会随着木牌变窄。'),('ref-board-edge','羊头一起转动','原版木牌和羊角共用 830 个顶点与 1,038 个三角面。')))
  p.append(pair(('ref-board-name','瓶子和酒名转向玩家','翻到背面后，原来的正面文字被木牌挡住。'),('ref-board-return','松开后再转半圈','木牌沿原先的方向继续转动，回到双方的分数。')))
  p.append(pair(('ref-count1','第一回合 · 先算梵的分数','左边的 1 表示梵喝了 1 点，右边还是 0。下排 9 和 20 是两边的上限。'),('ref-count3','第一回合 · 再算你的分数','你喝下的酒有 5 点。此时数字刚跳到 3，最终会停在 5。')))
- p.append(pair(('ref-eye2','第二回合 · 左眼亮起','第一回合点亮右眼。第二回合轮到左眼，刚亮起时会短暂放大。'),('ref-judge3','第三回合 · 中间的眼睛也亮起','梵为 3 / 9，你为 11 / 20。这回合她改成了托腮的动作。')))
+ p.append(pair(('ref-eye2','第二回合 · 左眼亮起','第一回合点亮右眼。第二回合轮到左眼，刚亮起时会短暂放大。'),('ref-eye3','第三回合 · 中间的眼睛也亮起','留意木牌上方的第三只眼睛。')))
+ p.append('<h3>双方喝的酒怎样影响表情</h3><p>选完最后一杯后，干杯、饮酒和双方计分会连续播完。前两回合玩家喝到 5 点，梵闭眼笑。第三回合双方各喝 1 点，她托着脸。下面保留两套画面供直接切换。</p>')
+ p.append(compare('ref-judge3','old-sleeve','托腮近景','梵为 3 / 9，你为 11 / 20。原图先缩小再放大。','沿用同一对前后层和原动作节奏。眼睛、刘海与手指的轮廓现在按屏幕大小保留。'))
+ p.append(pair(('ref-bored','第二阶段 · 各喝 1 点','按新录屏核对的回合。梵从 43 增至 44，你从 8 增至 9。'),('ref-bored-double','同一局面 · 双倍规则测试','保留同样的初始分数，加上双倍规则。双方各加 2 点，梵仍托着脸。')))
  p.append('''<h3>听选酒声和落杯声</h3><p>按下“接受”后，先是手势声。有硬币入账时，约 0.8 秒后响一次，接着托盘就位。两只杯子几乎同时落下，第三只晚约 0.4 秒。简化动作时只响一次落杯声。弃牌操作的点火声跟随火焰出现，快进也不会重响。</p>''')
  p.append('''<h3>看操作文字旁的按键</h3><p>按键图形跟在各自的操作旁边。左手高亮时，右手的 → 表示先向右选中。只有右手高亮后，才会看到接受所用的确认键。按 □ 会直接更改，可能扣除左手下方显示的硬币。</p>''')
  p.append(pair(('lang-00-main','性能和帧率','固定为性能优先 960 × 544。第一屏能切换 30 和 60 FPS 上限，并开关帧率显示。'),('lang-00-pad','自定义按键','选择操作，松开确定键，再按想用的新键。已占用的键会自动对调。')))
@@ -135,37 +180,20 @@ def page(draws=None):
  p.append(pair(('ref-smash-arm','碎杯破局 · 举锤','先指定目标酒杯。右下角仍可返回或跳过。'),('ref-smash-hit','碎杯破局 · 敲碎','在目标位置播放破碎动作，只扣一次费用。接下来由梵选择酒杯。')))
  p.append(pair(('ref-flip-water','天堂地狱 · 停下硬币','出手动作之后按 ○ 停下硬币。白骷髅对应水，红恶魔对应地狱生命之水。'),('ref-flip-smoke','天堂地狱 · 换酒','烟雾只在选中的左杯出现。原来的酒换成水，度数变为 −3。')))
  p.append(pair(('ref-thunder','恶魔的祝福 · 落雷','闪电命中所选酒杯，度数随后改变。'),('ref-thunder-cleared','恶魔的祝福 · 特效消散','这一杯原来的度数为 9，变成 18。')))
- p.append('''</section><section id="colour"><span class="step">03　/　颜色</span>
-<h2>嘴部颜色和后期场景</h2>
-<p>这两张图在相同的脸部动作上叠加同一个口型，放大显示。以前嘴唇周围那块肤色偏暗。现在嘴部和脸使用相同的光照，保留原始透明度与嘴部线条。原素材仍在包里。</p>''')
- p.append(pair(('lip-02-2-0-0','直接叠加原始口型','注意嘴部周围与脸颊接缝处的颜色。','修正前'),('lip-02-2-0-1','按同一光照叠加','口型使用当前面部动画的实际帧号。说话中途停住动作时，嘴和脸仍能对齐。')))
- p.append('''<p>在此前 Vita3K 的 24 组口型对照中，14 组带有肤色底，另 10 组只有深色线条。14 组的肤色与相邻脸部之间，最大的通道差从 25 降至 3（满值 255）。测试中的 8,605 个纯黑像素没有改变。</p><p>在设置第一页，可把“画面特效”设为“关闭”“角色原色”或“舞台滤镜”。新建设置默认使用“舞台滤镜”。升级保留已有设置。第四阶段的梵在两种特效下都保留颜色。五种对局光照下的 70 个口型样本也单独做了核对，肤色中位值的最大单通道差为 4 / 255。</p>''')
- p.append(pair(('ref-final-portrait','第四阶段 · 选杯','开启舞台滤镜时，场景受紫色灯光影响，人物保留发色与肤色。'),('ref-final-table','第四阶段 · 手牌','从出牌视角核对桌面、酒杯和卡片。')))
- p.append('''<h3>为什么有些结局图还是黑白的</h3>
-<p>11 张结局底图中有 8 张在本机原文件里就接近黑白。逐像素检查后，这 8 张图里每一个可见像素最亮和最暗的颜色通道相差都不超过 <em>2 / 255</em>。其余 3 张结局底图保留彩色。37 张剧情素材（含 1 张挥手动作序列图）和 3 张特别插画都有颜色。</p>
-<p>将 PC 版原图按相同规则缩放之后，51 张图和安装包里的红、绿、蓝、透明度数据逐字节相同。标题按 <kbd>△</kbd>，在解锁的结局上按 <kbd>□</kbd> 看图，再按左右键翻阅关联剧情图。</p>
-<details><summary>查看 11 张结局图的颜色数值</summary><p>差值取整张图所有可见像素中，红绿蓝最大值减最小值的最大差。0 表示完全等值，255 为理论最大值。缩小图片时细节会被相邻像素平均。</p>''')
- p.append(tab(('原图编号','PC 尺寸','原图最大差值','掌机最大差值','原图'),grades))
- p.append('''</details><details><summary>查看后期剧情画面（含剧透）</summary>''')
- p.append(pair(('ref-meet-movie','序章 · 干杯之后','对照实况将预渲染片段改回 660 × 300 的画框。'),('ref-meet-illust','序章 · 进入插画','片段结束后切回剧情插画的构图。')))
- p.append(pair(('ref-first-win','首次胜利 · 说话','梵的前后两层动作重新对齐。头发和衣料按实况分别检查了颜色。'),('ref-first-lean','首次胜利 · 俯身','留意手臂和上身在柜台前的位置。')))
- p.append(pair(('ref-first-dust','首次胜利 · 光点','梵淡出时出现光点。掌机上的光点数量和轨迹经过简化。'),('ref-first-return','首次胜利 · 回到对白','梵重新出现。最后一句结束后稍作停留，再切换到经验结算。')))
- p.append(pair(('prologue-decline','拒绝对局时的第一句','注意梵的头顶和右侧的酒架。'),('prologue-rest','插画停稳后','按原版的十秒移动过程调整插画。对白单独留在上方。')))
- p.append(pair(('room-bed','进入后门','原版的黑色留白保留在插画四周。'),('room-chain','门后的锁链','此处按剧情指令放大插画，并将中心向右下移动。')))
- p.append(pair(('soul-arrival','灵魂提示','按 ○、× 或轻触 OK 继续。快进和自动不会关闭这个窗口。'),('door-letter','展开纸团后','按剧情里指定的位置显示纸条，文字移到插画下方。')))
- p.append(pair(('ice-corridor','走廊里的灵魂','恢复走廊画面上的灵魂动画和对白。'),('postcredits','片尾之后的彩色插画','恢复对应路线片尾之后的对白和全屏插画。')))
- p.append('</details></section>')
+ p.append('</section>')
 
  p.append('''<section id="assets"><span class="step">04　/　素材</span><h2>哪些带进了游戏，哪些没有单独显示</h2>
-<p>与 0.9.16 安装包逐项核对，<strong>原有的 881 项图像、148 项材质、83 段动画、891 条音轨和 709 个口型文件全部保留，内容逐字节相同。</strong>三维场景保留原始模型，运行时使用性能优先的简化数据。0.9.22 调整了留声机、镜框、背光酒柜和门板的简化方式，保留了原有门把手的形状，并按录屏校对了酒柜木板上的反光。0.9.27 的 11 个资源文件与 0.9.22 逐字节相同。新版在结算时让数字和文字跟随板面回弹，按查验结果显示剩余酒杯的度数或问号，并校正了结算镜头里的肤色、嘴部和衣服亮度。普通房间的结算窗格重新校正了反光范围。标题背景保留原先的循环解码方式，九段用卡手部动画都按原素材完整尺寸解码。</p>
-<div class="stats"><div><strong>881 → 888</strong>从 0.9.16 到本版的图像条目</div><div><strong>85</strong>段预渲染片段，共 8,500 帧</div><div><strong>891</strong>项音乐、音效与语音</div></div>
-<p>新增 2 项远景图像、5 项合成暗角、4 项地面材质和 2 个原版片头。洗杯的酒液和反光都从原杯身贴图渲染，素材库没有被重新着色。651 个图像条目直接核对了缩放、裁切或分帧后的像素，余下 237 个检查了分层、光照、动画位置等转换结果。</p>
+<p>与 0.9.27 相比，<strong>85 段动画的时长和停帧位置全部保留。36 段女神动画提高了取样分辨率。人物和手部共 66 段动画清理了深色轮廓上的绿幕残色，其余 19 段内容逐字节不变。</strong>对白、常用表情和结算近景优先增加细节，场景继续使用性能优先 960 × 544，使用卡片时不降低输出分辨率。游戏保留全部 891 条音轨和 709 个口型文件。对照原始输入逐项重转音视频，结果与打包的动画和音轨逐字节相符。三维场景仍使用按掌机性能简化的模型。</p>
+<div class="stats"><div><strong>900</strong>项图像资源</div><div><strong>85</strong>段预渲染片段，共 8,500 帧</div><div><strong>891</strong>项音乐、音效与语音</div></div>
+<p>素材包还保留了 2 项远景图像、7 项合成暗角、4 项地面材质和 2 个原版片头。洗杯的酒液和反光都从原杯身贴图渲染，素材库没有被重新着色。651 个图像条目直接核对了缩放、裁切或分帧后的像素，余下 249 个检查了分层、光照、动画位置等转换结果。</p>
 <h3>实际绘制记录</h3>
 <p>在电脑测试版中记录了 15 组测试的绘制调用。预加载和只打开文件都不计入。测试包含指定进度和指定动作，因此这些数字仅说明测试碰到的内容。部分已绘制的图层也可能被前景挡住。</p>''')
  kinds={'art':'图像','movie':'预渲染片段','materials':'场景材质'}
  p.append(tab(('种类','安装包内','记录到绘制','没有记录到单独绘制'),[(kinds[k],totals[k],count[k],totals[k]-count[k]) for k in kinds]))
  p.append(f'''<details><summary>查看这 {len(missing)} 个条目的名字和用途</summary>
-<ul><li>挥手序列图拆成 28 帧播放。桌垫、木牌与挂架的部分贴图已用于场景和投影。烧牌噪声图供程序计算消失效果。</li>
+<ul><li>结算托腮的 20 张原版前后层都还在。固定镜头使用 10 张按屏幕位置合成的底图和局部图，移动镜头仍会取用前后层。此次有 18 张原图没有单独绘制，10 张合成图与 2 张对应暗角都有实际绘制记录。</li>
+<li>探索时，远近三个位置都使用同一张清晰的站姿图 stand1。旧版的两张低分辨率远景图 standHalf 和 standFar 仍保留在素材包里。</li>
+<li>挥手序列图拆成 28 帧播放。桌垫、木牌与挂架的部分贴图已用于场景和投影。烧牌噪声图供程序计算消失效果。</li>
 <li>悬挂的酒瓶和洗杯时的数字用原版数组贴图，看清度数后的酒杯和结算瓶使用原版控件的独立数字。计分板使用原版 Amarante 字体。测试中未出现的几种数字、备用按钮、手势横条、钥匙草图和旧对话框仍在包内。</li>
 <li>测试里没有看到单独的闭眼片段。普通眨眼和闭眼是不同的文件。洗杯阶段的原版蓝图调用待机动作，因此保留洗杯专用文件，但这一阶段不使用它。</li>
 <li>酒瓶、规则、卡牌和组合使用原有的彩色分层帧。“炼狱七宗罪”没有标注这三类中的任何一类，暂按本机演出脚本播放原有的黑白分镜。这一分支还没有对应的实况可供核实。</li></ul>''')
@@ -184,12 +212,14 @@ class Check(HTMLParser):
   d=dict(attrs)
   assert k not in ('script','iframe','object','link')
   if 'id' in d:assert d['id'] not in self.ids;self.ids.add(d['id'])
+  if k=='label':
+   assert d['for'] in ('old-detail','old-sleeve','old-trick','old-grid','old-soul');self.links.add(d['for'])
   if 'href' in d:
    assert d['href'][0]=='#';self.links.add(d['href'][1:])
   if 'src' in d:
    assert k=='img' and d['alt'] and d['src'].startswith('data:image/png;base64,')
    self.pictures.append(hashlib.sha256(base64.b64decode(d['src'].split(',',1)[1],validate=True)).digest())
-  if k not in ('img','meta'):self.stack.append(k)
+  if k not in ('img','meta','input'):self.stack.append(k)
  def handle_endtag(self,k):
   assert k==self.stack.pop(),k
 def main():
@@ -197,7 +227,7 @@ def main():
  missing_count=sum(not r['tests with draw calls'] for r in draws)
  data=page(draws)
  check=Check();check.feed(data);check.close()
- assert not check.stack and check.ids==check.links and len(check.ids)==5
+ assert not check.stack and check.ids==check.links and len(check.ids)==10 and {'old-detail','old-sleeve','old-trick','old-grid','old-soul'}<=check.ids
  assert len(set(check.pictures))==len(check.pictures)==2*data.count('class="twin"') and len(check.pictures)>=44
  known={hashlib.sha256(p.read_bytes()).digest()for p in CAP.rglob('*.png')}
  for value in check.pictures:

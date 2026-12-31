@@ -1,0 +1,19 @@
+PGST Vita 0.9.31, check
+Host GL NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2
+Short effects: 88 cached, 1099808 bytes in 5.49 ms including transitions
+Transition audio: 22 compressed starts, 1515784 bytes
+Mouth and glass preload: 40 cels, 337933 bytes
+Interface preload: 26 cels, 652508 bytes
+Content ready, 1442 text entries, 891 sounds, 85 clips
+Scene 62.5 MiB materials, 878 batches, counter 1, 158 ms
+Portrait coverage 435 comparisons, 426 trimmed, estimated fragments 77.20%, max RGB delta 2 mean 0.007553
+Held portrait mesh: 16200 bytes reused in 18 draws
+Portrait fidelity 93 sampled poses, 0 failures
+Art high 5.3 MiB, misses art=0 text=0 audio=0
+Prepared 0 illustrations, unavailable glyphs 0
+Video frames: 0 prefetched, 150 immediate, 0 from prepared starts
+Short effects: 0 memory starts
+Transition audio: 0 memory starts
+Vertex reuse: text=0 masks=0 stores=432 saved=17760 films=16
+Audio prefetch 0 pages, 0 gaps
+Exit 0

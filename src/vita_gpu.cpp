@@ -203,7 +203,7 @@ void* arena(size_t n){
 void releaseArena(void*p){
  if(p&&meshBlock>=0){sceneBase=0;sceneBytes=0;sceGxmUnmapMemory(p);sceKernelFreeMemBlock(meshBlock);meshBlock=-1;}
 }
-enum class Channels {RGBA,WhiteAlpha,BlackAlpha};
+enum class Channels {RGBA,WhiteAlpha,BlackAlpha,Luma,LumaAlpha};
 static bool createTexture(Tex&t,int w,int h,bool repeat,bool resident,Channels channels,bool mask=false){
  if(w<=0||h<=0||w>4096||h>4096)return false;
  // Let the six repeatedly sampled single-channel overlays share the
@@ -211,8 +211,10 @@ static bool createTexture(Tex&t,int w,int h,bool repeat,bool resident,Channels c
  // Dynamic movies and the general eviction cache stay in main RAM.
  // The choice is made by the render thread, never the decode workers.
  const u32 unit=256u<<10;
- const u32 bytes=(channels==Channels::RGBA?4u:1u)*((w+7)&~7u)*h;
+ const u32 bytes=(channels==Channels::RGBA?4u:channels==Channels::LumaAlpha?2u:1u)*((w+7)&~7u)*h;
  const auto format=channels==Channels::RGBA?SCE_GXM_TEXTURE_FORMAT_A8B8G8R8:
+    channels==Channels::LumaAlpha?SCE_GXM_TEXTURE_FORMAT_U8U8_GRRR:
+    channels==Channels::Luma?SCE_GXM_TEXTURE_FORMAT_U8_1RRR:
     channels==Channels::WhiteAlpha?SCE_GXM_TEXTURE_FORMAT_U8_R111:SCE_GXM_TEXTURE_FORMAT_U8_R000;
  const u32 storage=(bytes+unit-1)&~(unit-1);
  vita2d_texture* img=nullptr;
@@ -254,10 +256,11 @@ bool create(Tex&t,int w,int h,bool repeat,bool resident){
 // Update only the regions a masked film can sample, on the same retired
 // slot used by the ordinary upload. Validate every extent before writing.
 bool uploadRects(Tex& t,const u8* pixels,int w,int h,const FilmRect* rects,int count){
- if(!pixels||!rects||count<=0||count>20||!t.handle||!t.generation||
-    w!=t.w||h!=t.h||w!=768||h!=432)return false;
+ if(!pixels||!rects||count<=0||count>filmCopyLimit||!t.handle||!t.generation||
+    w<=0||h<=0||w>t.w||h>t.h||t.w!=filmSurfaceW||t.h!=filmSurfaceH)return false;
  auto* dst=static_cast<u8*>(vita2d_texture_get_datap(tex(t)));
- if(!dst||vita2d_texture_get_stride(tex(t))!=unsigned(4*w))return false;
+ const int stride=vita2d_texture_get_stride(tex(t));
+ if(!dst||stride!=4*t.w)return false;
  for(int i=0;i<count;++i){
   const auto& a=rects[i];
   if(a.x0<0||a.y0<0||a.x1>w||a.y1>h||a.x1<=a.x0||a.y1<=a.y0)return false;
@@ -265,11 +268,21 @@ bool uploadRects(Tex& t,const u8* pixels,int w,int h,const FilmRect* rects,int c
  t.modified();
  for(int i=0;i<count;++i){
   const auto& a=rects[i];
-  int bytes=4*(a.x1-a.x0),p=4*(a.y0*w+a.x0);
-  if(bytes==4*w)memcpy(dst+p,pixels+p,bytes*(a.y1-a.y0));
-  else for(int y=a.y0;y<a.y1;++y,p+=4*w)memcpy(dst+p,pixels+p,bytes);
+  const int bytes=4*(a.x1-a.x0),pitch=4*w;
+  const u8* from=pixels+a.y0*pitch+4*a.x0;
+  u8* to=dst+a.y0*stride+4*a.x0;
+  if(bytes==pitch&&bytes==stride)memcpy(to,from,bytes*(a.y1-a.y0));
+  else for(int y=0;y<a.y1-a.y0;++y)memcpy(to+y*stride,from+y*pitch,bytes);
  }
  return true;
+}
+bool uploadRegion(Tex& t,const u8* pixels,int x,int y,int w,int h){
+ if(!t.handle||!pixels||x<0||y<0||w<=0||h<=0||w>t.w||h>t.h||x>t.w-w||y>t.h-h)return false;
+ auto* dst=static_cast<u8*>(vita2d_texture_get_datap(tex(t)));
+ const int stride=vita2d_texture_get_stride(tex(t));
+ if(!dst||stride!=4*t.w)return false;
+ for(int row=0;row<h;++row)memcpy(dst+(row+y)*stride+4*x,pixels+4*w*row,4*w);
+ t.modified();return true;
 }
 void upload(Tex&t,const u8* b,int w,int h){
  if(!b||!t.handle||w<=0||h<=0||w>t.w||h>t.h){skip("upload extent");return;}
@@ -290,6 +303,28 @@ bool createMask(Tex&t,const u8* rgba,int w,int h,bool blackMask){
  for(int y=0;y<h;++y,rgba+=4*w,dst+=stride){
   for(int x=0;x<w;++x)row[x]=rgba[4*x+3];
   memcpy(dst,row,w);
+ }
+ return true;
+}
+// Only drop duplicate channels. Key names alone do not prove that a
+// bank has the expected colour model. A different atlas or unsupported
+// stride returns to the RGBA upload with the source left untouched.
+bool createLuma(Tex&t,const u8* rgba,int w,int h,bool withAlpha){
+ if(!rgba||w<=0||w>512||h<=0||h>512)return false;
+ for(int i=0;i<w*h;++i){
+  auto* p=rgba+i*4;
+  if(p[0]!=p[1]||p[0]!=p[2]||(!withAlpha&&p[3]!=255))return false;
+ }
+ if(!createTexture(t,w,h,false,false,withAlpha?Channels::LumaAlpha:Channels::Luma))return false;
+ auto* dst=static_cast<u8*>(vita2d_texture_get_datap(tex(t)));
+ const int stride=vita2d_texture_get_stride(tex(t));
+ u8 row[512*2];
+ t.modified();
+ for(int y=0;y<h;++y,rgba+=4*w,dst+=stride){
+  if(withAlpha){
+   for(int x=0;x<w;++x){row[2*x]=rgba[4*x];row[2*x+1]=rgba[4*x+3];}
+  }else for(int x=0;x<w;++x)row[x]=rgba[4*x];
+  memcpy(dst,row,withAlpha?2*w:w);
  }
  return true;
 }
@@ -391,7 +426,19 @@ void present(){
  queued=true;
  stage(Stage::Pace);noteSwap();++streams.frame;
 }
+void handWindow(bool enable,u8 border){
+ // Both rectangles are exact multiples of 32 px. Keep the viewport and
+ // depth range untouched. Restore the complete inclusive panel before
+ // compositing the border, or ending a cached scene.
+ const unsigned b=enable?Tex::scissor(border):0;
+ sceGxmSetRegionClip(ctx,SCE_GXM_REGION_CLIP_OUTSIDE,b,b,W-1-b,H-1-b);
+ inset=u8(b);
+}
 static bool outside(float x,float y,float w,float h){
+ if(inset){
+  const int b=inset;
+  return (x<b-1&&x+w<b-1)||(x>W-b+1&&x+w>W-b+1)||(y<b-1&&y+h<b-1)||(y>H-b+1&&y+h>H-b+1);
+ }
  return (x<=0&&x+w<=0)||(x>=W&&x+w>=W)||(y<=0&&y+h<=0)||(y>=H&&y+h>=H);
 }
 // Work in the same submission order and vertex format as libvita2d.
@@ -504,6 +551,7 @@ void glyphs(Tex&t,const Vtx*v,int n,u32 c){
  if(streams.owns(v,unsigned(n))){
   spriteDraw(t,v,unsigned(n),c,SCE_GXM_PRIMITIVE_TRIANGLES);return;
  }
+ if(inset==Tex::border&&aboveWindow(v,n))return;
  if(!space(n*sizeof(Vtx)+512))return;
  auto* tmp=static_cast<Vtx*>(vita2d_pool_memalign(n*sizeof(Vtx),4));
  if(!tmp){skip("glyph allocation");return;}

@@ -1,0 +1,122 @@
+Score loop and transition between judge and deal.
+Two seconds in the same room. Repeated grade changes and seeks also compared on the GPU.
+
+Before loop reuse
+40609 Score loop hz=60 requests=18 immediate=0 grade=6 actor=0 guest=1
+76143 Score loop hz=30 requests=17 immediate=0 grade=6 actor=0 guest=1
+
+After reuse but before prefetch on the held cel
+40904 Score exit hz=60 held=4 shown=4 prepared=0 immediate=1 grade=4
+77141 Score exit hz=30 held=4 shown=4 prepared=0 immediate=1 grade=4
+
+Final
+43760 Score loop hz=60 requests=6 resident=0 immediate=0 grade=6 actor=1 guest=0
+44326 Score exit hz=60 held=4 shown=4 prepared=1 immediate=0 grade=4
+44593 Eye movement hz=60 poses=7 ready=3 immediate=0
+80556 Score loop hz=30 requests=5 resident=1 immediate=0 grade=6 actor=1 guest=0
+81134 Score exit hz=30 held=4 shown=4 prepared=1 immediate=0 grade=4
+81404 Eye movement hz=30 poses=7 ready=3 immediate=0
+90014 PREFETCH errors=0
+90217 GXM finished frames=3747 passes=4279 poolMax=59968 skips=0
+
+GPU byte comparisons
+5746 Pixel kernels: 22 lengths x four alignments, mask, alpha, in-place and separate light.
+179963 Score handoff: three loops, 195 RGBA checks, relights and simultaneous actions
+179963 VIDEO clips=85 frames=8500 distinct=5992 seeks=1333 matched RGBA with direct decode
+
+Blink before
+Eye frame animation=0 stage=5.75 index=0 expected=42
+Eye frame animation=0 stage=5.81 index=2 expected=43
+Eye frame animation=0 stage=5.84 index=3 expected=44
+Eye frame animation=0 stage=5.90 index=5 expected=45
+Eye frame animation=0 stage=5.97 index=8 expected=47
+Eye frame animation=1 stage=5.75 index=0 expected=42
+Eye frame animation=1 stage=5.81 index=1 expected=43
+Eye frame animation=1 stage=5.84 index=2 expected=44
+Eye frame animation=1 stage=5.90 index=3 expected=45
+Eye frame animation=1 stage=5.97 index=5 expected=47
+Motion audit: 5331 rendered frames, 10 failures
+
+Blink after
+Eye frame animation=0 stage=5.75 index=42 expected=42
+Eye frame animation=0 stage=5.81 index=43 expected=43
+Eye frame animation=0 stage=5.84 index=44 expected=44
+Eye frame animation=0 stage=5.90 index=45 expected=45
+Eye frame animation=0 stage=5.97 index=47 expected=47
+Eye frame animation=1 stage=5.75 index=42 expected=42
+Eye frame animation=1 stage=5.81 index=43 expected=43
+Eye frame animation=1 stage=5.84 index=44 expected=44
+Eye frame animation=1 stage=5.90 index=45 expected=45
+Eye frame animation=1 stage=5.97 index=47 expected=47
+Motion audit: 5331 rendered frames, 0 failures
+
+Stress, before score cache
+121284 Video frames: 497 prefetched, 0 immediate, 28 from prepared starts
+121284 Film transfers: uploads=531 reused=119 saved=171383168 shared=109019968
+
+Stress, initial cache experiment
+42532 Movie ae19aa1b frame 3 opened 0.00 decode 83.60 ms
+42535 Frame duel #1095 phase=13 step 1.2 draw 89.0 present 0.0
+120877 Video frames: 479 prefetched, 1 immediate, 28 from prepared starts
+120877 Film transfers: uploads=513 reused=143 saved=205713600 shared=104691264
+
+Stress, after prefetch
+120925 Video frames: 480 prefetched, 0 immediate, 28 from prepared starts
+120925 Film transfers: uploads=513 reused=143 saved=205713600 shared=104691264
+
+service-stress score movie only: requested 35, decoded 29, used 26, unique decoded 5.
+39756 TASK ae19aa1b 232897092 362368 99736 1 6 1
+39774 TASK ae19aa1b 233011495 359424 97617 0 6 1
+39868 TASK ae19aa1b 233123610 262656 89699 0 6 1
+39951 TASK ae19aa1b 233227314 391680 99597 0 6 1
+40085 TASK ae19aa1b 233343341 385632 98123 0 6 1
+40168 TASK ae19aa1b 233456987 383136 100131 0 6 1
+40252 TASK ae19aa1b 232897092 362368 99736 1 6 1
+40351 TASK ae19aa1b 233011495 359424 97617 0 6 1
+40435 TASK ae19aa1b 233123610 262656 89699 0 6 1
+40518 TASK ae19aa1b 233227314 391680 99597 0 6 1
+40651 TASK ae19aa1b 233343341 385632 98123 0 6 1
+40734 TASK ae19aa1b 233456987 383136 100131 0 6 1
+40834 TASK ae19aa1b 232897092 362368 99736 1 6 1
+40918 TASK ae19aa1b 233011495 359424 97617 0 6 1
+41001 TASK ae19aa1b 233123610 262656 89699 0 6 1
+41100 TASK ae19aa1b 233227314 391680 99597 0 6 1
+41218 TASK ae19aa1b 233343341 385632 98123 0 6 1
+41318 TASK ae19aa1b 233456987 383136 100131 0 6 1
+41401 TASK ae19aa1b 232897092 362368 99736 1 6 1
+41484 TASK ae19aa1b 233011495 359424 97617 0 6 1
+41585 TASK ae19aa1b 233123610 262656 89699 0 6 1
+41667 TASK ae19aa1b 233227314 391680 99597 0 6 1
+41802 TASK ae19aa1b 233343341 385632 98123 0 6 1
+41885 TASK ae19aa1b 233456987 383136 100131 0 6 1
+41968 TASK ae19aa1b 232897092 362368 99736 1 6 1
+42068 TASK ae19aa1b 233011495 359424 97617 0 6 1
+42152 TASK ae19aa1b 233123610 262656 89699 0 6 1
+42234 TASK ae19aa1b 233227314 391680 99597 0 6 1
+42367 TASK ae19aa1b 233343341 385632 98123 0 6 1
+42451 TASK ae19aa1b 233456987 383136 100131 0 6 1
+42551 TASK ae19aa1b 232897092 362368 99736 1 6 1
+42634 TASK ae19aa1b 233011495 359424 97617 0 6 1
+50101 TASK ae19aa1b 233123610 262656 89699 0 6 0
+50102 TASK ae19aa1b 233227314 391680 99597 0 6 0
+50102 TASK ae19aa1b 233343341 385632 98123 0 6 0
+
+service-b-stress score movie only: requested 9, decoded 8, used 5, unique decoded 5.
+39434 TASK ae19aa1b 232897092 362368 99736 1 6 1
+39446 TASK ae19aa1b 233011495 359424 97617 0 6 1
+39546 TASK ae19aa1b 233123610 262656 89699 0 6 1
+39629 TASK ae19aa1b 233227314 391680 99597 0 6 1
+39762 TASK ae19aa1b 233343341 385632 98123 0 6 1
+39845 TASK ae19aa1b 233456987 383136 100131 0 6 1
+42579 TASK ae19aa1b 233123610 262656 89699 0 4 0
+42579 TASK ae19aa1b 233227314 391680 99597 0 4 0
+42579 TASK ae19aa1b 233343341 385632 98123 0 4 0
+
+service-c-stress score movie only: requested 7, decoded 6, used 6, unique decoded 5.
+39599 TASK ae19aa1b 232897092 362368 99736 1 6 1
+39611 TASK ae19aa1b 233011495 359424 97617 0 6 1
+39710 TASK ae19aa1b 233123610 262656 89699 0 6 1
+39794 TASK ae19aa1b 233227314 391680 99597 0 6 1
+39928 TASK ae19aa1b 233343341 385632 98123 0 6 1
+40011 TASK ae19aa1b 233456987 383136 100131 0 6 1
+42613 TASK ae19aa1b 233011495 359424 97617 0 4 1

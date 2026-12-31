@@ -1,0 +1,21 @@
+Separate portable Vita3K profile. Synthetic data only. PGST00001 installed using the distributed packages.
+The game was closed at the menu. All three journal files were hashed before and after each boot.
+The 0.9.29 writer generated this v5 fixture with both normal and challenge data.
+No new fault is assumed or attributed to a previously reported player device.
+
+Synthetic v5 case, expected health=0, slot=0, seq=2
+progress-a.dat 832 AD04DFFB07346DCC016421F0340E4D3600268C1CAAC0EE4E3D04A9A0E42C5AA8
+progress-b.dat 832 BF5FB748549453655918591B97F80BD01F020915EE3C5051DB5EB12DE51E70FB
+progress-rescue.dat 832 AD04DFFB07346DCC016421F0340E4D3600268C1CAAC0EE4E3D04A9A0E42C5AA8
+old, SHA-256 677781ebefab7cfe079b5e2da347ce3e56ab98026618b89e3006cd2ed968ad18, game and 22 members verified, save bytes unchanged
+270 PGST Vita 0.9.29, play
+1201 Journal: health=0 slot=0 seq=2
+1202 Settings: saved=1 cap=30 swap=1 prompts=1 icons=1 confirm=○ quality=3 language=en
+new, SHA-256 d4dea52df0fd78d4ca5de236604cc06898534cf794fdf20c7609a66b39804604, game and 22 members verified, save bytes unchanged
+299 PGST Vita 0.9.30, play
+1190 Journal: health=0 slot=0 seq=2
+1191 Settings: saved=1 cap=30 swap=1 prompts=1 icons=1 confirm=○ quality=3 language=en
+restart, SHA-256 d4dea52df0fd78d4ca5de236604cc06898534cf794fdf20c7609a66b39804604, game and 22 members verified, save bytes unchanged
+321 PGST Vita 0.9.30, play
+1107 Journal: health=0 slot=0 seq=2
+1108 Settings: saved=1 cap=30 swap=1 prompts=1 icons=1 confirm=○ quality=3 language=en

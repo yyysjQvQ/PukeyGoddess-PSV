@@ -1,0 +1,198 @@
+Synthetic tests only. The first six lock cases were run again separately for lock-comparison.csv.
+The two timeout cases save on the NEXT ordinary request after access returns.
+
+Capacity log PASS 10 exact uint64 counts, 3 unavailable results.
+Virtual media PASS cases=40 writes tested across 2 GB, 2 and 4 GiB boundaries, up to 128 GiB. ENOSPC, access, memory, handles, short writes, seek, flush and close.
+Autosave seq=3 challenge=0 checkpoint=1 round=1 first=0xfffffff3
+Journal retry succeeded slot=b seq=3 attempts=3
+AUTOSAVE blocked_ms=30 requested=1 accepted=1 poll_errors=0 drained_ms=88 wanted_coins=73 read_coins=73 seq=3 latest=YES
+Autosave seq=3 challenge=0 checkpoint=1 round=1 first=0xfffffff3
+Journal retry succeeded slot=b seq=3 attempts=5
+AUTOSAVE blocked_ms=300 requested=1 accepted=1 poll_errors=0 drained_ms=414 wanted_coins=73 read_coins=73 seq=3 latest=YES
+Autosave seq=3 challenge=0 checkpoint=1 round=1 first=0xfffffff3
+Journal retry succeeded slot=b seq=3 attempts=5
+AUTOSAVE blocked_ms=300 requested=2 accepted=2 poll_errors=0 drained_ms=413 wanted_coins=91 read_coins=91 seq=4 latest=YES
+Autosave seq=3 challenge=0 checkpoint=1 round=1 first=0xfffffff3
+Journal retry succeeded slot=b seq=3 attempts=7
+AUTOSAVE blocked_ms=900 requested=1 accepted=1 poll_errors=0 drained_ms=1622 wanted_coins=73 read_coins=73 seq=3 latest=YES
+Autosave seq=3 challenge=0 checkpoint=1 round=1 first=0xfffffff3
+Journal retry succeeded slot=b seq=3 attempts=7
+AUTOSAVE blocked_ms=900 requested=2 accepted=2 poll_errors=0 drained_ms=1626 wanted_coins=91 read_coins=91 seq=4 latest=YES
+Autosave seq=3 challenge=0 checkpoint=1 round=1 first=0xfffffff3
+Journal retry succeeded slot=b seq=3 attempts=7
+AUTOSAVE blocked_ms=1250 requested=1 accepted=1 poll_errors=0 drained_ms=1612 wanted_coins=73 read_coins=73 seq=3 latest=YES
+Autosave seq=3 challenge=0 checkpoint=1 round=1 first=0xfffffff3
+Journal failure slot=b kind=access stage=recheck code=0xfffffff3 bytes=0 seq=3 attempts=7 free=? total=?
+Autosave seq=3 challenge=0 checkpoint=1 round=1 first=0xfffffff3
+Journal failure slot=b kind=access stage=recheck code=0xfffffff3 bytes=0 seq=3 attempts=7 free=? total=?
+AUTOSAVE timeout PASS blocked_ms=2100 requested=1 prior_seq=2 next_seq=3 latest=73
+AUTOSAVE timeout PASS blocked_ms=2100 requested=2 prior_seq=2 next_seq=3 latest=91
+AUTOSAVE result total=8 missing_latest=0
+Autosave seq=3 challenge=0 checkpoint=1 round=1 first=0x8001001c
+Journal failure slot=b kind=full stage=write code=0x8001001c bytes=0 seq=3 attempts=1 free=? total=?
+Autosave seq=3 challenge=0 checkpoint=1 round=1 first=0x8001000d
+Journal failure slot=b kind=access stage=open code=0x8001000d bytes=0 seq=3 attempts=7 free=? total=?
+Autosave seq=3 challenge=0 checkpoint=1 round=1 first=0x8001001e
+Journal failure slot=b kind=access stage=open code=0x8001001e bytes=0 seq=3 attempts=4 free=? total=?
+Autosave seq=3 challenge=0 checkpoint=1 round=1 first=0x80010018
+Journal failure slot=b kind=write stage=open code=0x80010018 bytes=0 seq=3 attempts=7 free=? total=?
+Autosave seq=3 challenge=0 checkpoint=1 round=1 first=0x80010005
+Journal failure slot=b kind=write stage=write code=0x80010005 bytes=249 seq=3 attempts=4 free=? total=?
+Autosave seq=3 challenge=0 checkpoint=1 round=1 first=0x00000000
+Journal failure slot=b kind=verify stage=verify code=0x00000000 bytes=832 seq=3 attempts=4 free=? total=?
+Autosave seq=3 challenge=0 checkpoint=1 round=1 first=0xfffffff3
+Journal retry succeeded slot=b seq=3 attempts=7
+Journal failure slot=rescue kind=full stage=open code=0x8001001c bytes=0 seq=4 attempts=1 free=? total=?
+Journal recovery copy failed, primary verified seq=4
+Autosave seq=6 challenge=0 checkpoint=1 round=1 first=0x80010013
+Journal failure slot=a kind=access stage=changed code=0x80010013 bytes=0 seq=6 attempts=2 free=? total=?
+Autosave seq=6 challenge=0 checkpoint=1 round=1 first=0x80010013
+Journal failure slot=a kind=access stage=changed code=0x80010013 bytes=0 seq=6 attempts=2 free=? total=?
+Autosave seq=6 challenge=0 checkpoint=1 round=1 first=0x80010013
+Journal failure slot=a kind=access stage=changed code=0xfffffffe bytes=0 seq=6 attempts=7 free=? total=?
+Autosave seq=6 challenge=0 checkpoint=1 round=1 first=0x00000000
+Journal failure slot=a kind=access stage=changed code=0x00000000 bytes=832 seq=6 attempts=1 free=? total=?
+Autosave seq=1 challenge=0 checkpoint=0 round=1 first=0x80010013
+Journal failure slot=b kind=access stage=changed code=0x80010013 bytes=0 seq=1 attempts=2 free=? total=?
+Autosave seq=6 challenge=0 checkpoint=1 round=1 first=0x80010013
+Journal retry succeeded slot=a seq=6 attempts=5
+Autosave seq=7 challenge=0 checkpoint=1 round=1 first=0x80010013
+Journal retry succeeded slot=b seq=7 attempts=2
+Journal recovery copy skipped, unavailable during retry, primary verified seq=7
+Autosave seq=8 challenge=0 checkpoint=1 round=1 first=0x80010009
+Journal retry succeeded slot=a seq=8 attempts=6
+Autosave seq=9 challenge=0 checkpoint=1 round=1 first=0x80010009
+Journal retry succeeded slot=b seq=9 attempts=6
+Autosave seq=10 challenge=0 checkpoint=1 round=1 first=0xfffffffe
+Journal retry succeeded slot=a seq=10 attempts=6
+Autosave seq=1 challenge=0 checkpoint=1 round=1 first=0x80010009
+Journal retry succeeded slot=b seq=1 attempts=6
+Journal fault PASS PSV_SAVE_FULL attempts=1 old=2 copies=0
+Journal fault PASS PSV_SAVE_ACCESS attempts=7 old=2 copies=0
+Journal fault PASS PSV_SAVE_ACCESS attempts=4 old=2 copies=0
+Journal fault PASS PSV_SAVE_ERROR attempts=7 old=2 copies=0
+Journal fault PASS PSV_SAVE_ERROR attempts=4 old=2 copies=0
+Journal fault PASS PSV_SAVE_VERIFY attempts=1 old=2 copies=0
+Journal fault PASS temporary readback lock, no duplicate primary write
+Journal fault PASS mirror full, primary remains verified
+Journal fault PASS resume, both campaigns, awards and mirror
+Journal guard PASS same sequence but different player data
+Journal guard PASS newer format on inactive slot
+Journal guard PASS active slot missing throughout retry
+Journal guard PASS replacement while verifying
+Journal guard PASS unexpected profile on first save
+Journal guard PASS original reappeared intact
+Journal guard PASS optional mirror unavailable during primary recovery
+Journal wake PASS badfd-length primary_calls=6 seq=8
+Journal wake PASS badfd-write primary_calls=6 seq=9
+Journal wake PASS missing-readback primary_calls=1 seq=10
+Journal wake PASS descriptor lost after first creation, empty target recovered
+Autosave seq=3 challenge=0 checkpoint=2 round=1 first=0xfffffff3
+Journal retry succeeded slot=b seq=3 attempts=3
+Autosave seq=4 challenge=0 checkpoint=2 round=1 first=0xfffffff3
+Journal failure slot=a kind=access stage=open code=0xfffffff3 bytes=0 seq=4 attempts=7 free=? total=?
+Journal failure slot=rescue kind=access stage=open code=0xfffffff3 bytes=0 seq=5 attempts=4 free=? total=?
+Journal recovery copy failed, primary verified seq=5
+Journal failure slot=none kind=state stage=position code=0x00000000 bytes=0 seq=7 attempts=0 free=? total=?
+Journal read retry succeeded slot=b attempts=3
+Journal read unavailable slot=b code=0xfffffff3 attempts=4
+Storage host_free_bytes=2918866944 journal_bytes=832
+Storage PASS first synchronous save
+Storage PASS worker online
+Storage PASS two files and mirror
+Storage lock=30ms worker=1 wait=75ms durable=1
+Storage PASS briefly busy alternate slot eventually committed the queued checkpoint
+Storage PASS read-only slot failure preserved both inputs and the verified recovery copy
+Storage PASS PSV_SAVE_ACCESS
+Storage PASS resume after access restored
+Storage PASS an unavailable mirror does not invalidate a verified main save
+Storage PASS mirror recovers on next commit
+Storage PASS invalid game state cannot touch the journal
+Storage PASS PSV_SAVE_STATE
+Storage PASS rewrite a rejected longer target without a stale tail
+Storage PASS all committed data survived restart
+Storage PASS a short read lock at startup does not hide the latest checkpoint
+Storage PASS a permanent read lock at startup keeps every file protected
+Storage test failures=0
+Autosave seq=3 challenge=0 checkpoint=2 round=1 first=0xfffffff3
+Journal retry succeeded slot=b seq=3 attempts=3
+Autosave seq=4 challenge=0 checkpoint=2 round=1 first=0xfffffff3
+Journal failure slot=a kind=access stage=open code=0xfffffff3 bytes=0 seq=4 attempts=7 free=? total=?
+Journal failure slot=rescue kind=access stage=open code=0xfffffff3 bytes=0 seq=5 attempts=4 free=? total=?
+Journal recovery copy failed, primary verified seq=5
+Journal failure slot=none kind=state stage=position code=0x00000000 bytes=0 seq=7 attempts=0 free=? total=?
+Journal read retry succeeded slot=b attempts=3
+Journal read unavailable slot=b code=0xfffffff3 attempts=4
+Storage host_free_bytes=2918866944 journal_bytes=832
+Storage PASS first synchronous save
+Storage PASS worker online
+Storage PASS two files and mirror
+Storage lock=30ms worker=1 wait=76ms durable=1
+Storage PASS briefly busy alternate slot eventually committed the queued checkpoint
+Storage PASS read-only slot failure preserved both inputs and the verified recovery copy
+Storage PASS PSV_SAVE_ACCESS
+Storage PASS resume after access restored
+Storage PASS an unavailable mirror does not invalidate a verified main save
+Storage PASS mirror recovers on next commit
+Storage PASS invalid game state cannot touch the journal
+Storage PASS PSV_SAVE_STATE
+Storage PASS rewrite a rejected longer target without a stale tail
+Storage PASS all committed data survived restart
+Storage PASS a short read lock at startup does not hide the latest checkpoint
+Storage PASS a permanent read lock at startup keeps every file protected
+Storage test failures=0
+Autosave seq=3 challenge=0 checkpoint=2 round=1 first=0xfffffff3
+Journal retry succeeded slot=b seq=3 attempts=3
+Autosave seq=4 challenge=0 checkpoint=2 round=1 first=0xfffffff3
+Journal failure slot=a kind=access stage=open code=0xfffffff3 bytes=0 seq=4 attempts=7 free=? total=?
+Journal failure slot=rescue kind=access stage=open code=0xfffffff3 bytes=0 seq=5 attempts=4 free=? total=?
+Journal recovery copy failed, primary verified seq=5
+Journal failure slot=none kind=state stage=position code=0x00000000 bytes=0 seq=7 attempts=0 free=? total=?
+Journal read retry succeeded slot=b attempts=3
+Journal read unavailable slot=b code=0xfffffff3 attempts=4
+Storage host_free_bytes=2918858752 journal_bytes=832
+Storage PASS first synchronous save
+Storage PASS worker online
+Storage PASS two files and mirror
+Storage lock=30ms worker=1 wait=75ms durable=1
+Storage PASS briefly busy alternate slot eventually committed the queued checkpoint
+Storage PASS read-only slot failure preserved both inputs and the verified recovery copy
+Storage PASS PSV_SAVE_ACCESS
+Storage PASS resume after access restored
+Storage PASS an unavailable mirror does not invalidate a verified main save
+Storage PASS mirror recovers on next commit
+Storage PASS invalid game state cannot touch the journal
+Storage PASS PSV_SAVE_STATE
+Storage PASS rewrite a rejected longer target without a stale tail
+Storage PASS all committed data survived restart
+Storage PASS a short read lock at startup does not hide the latest checkpoint
+Storage PASS a permanent read lock at startup keeps every file protected
+Storage test failures=0
+Autosave seq=3 challenge=0 checkpoint=2 round=1 first=0xfffffff3
+Journal retry succeeded slot=b seq=3 attempts=3
+Autosave seq=4 challenge=0 checkpoint=2 round=1 first=0xfffffff3
+Journal failure slot=a kind=access stage=open code=0xfffffff3 bytes=0 seq=4 attempts=7 free=? total=?
+Journal failure slot=rescue kind=access stage=open code=0xfffffff3 bytes=0 seq=5 attempts=4 free=? total=?
+Journal recovery copy failed, primary verified seq=5
+Journal failure slot=none kind=state stage=position code=0x00000000 bytes=0 seq=7 attempts=0 free=? total=?
+Journal read retry succeeded slot=b attempts=3
+Journal read unavailable slot=b code=0xfffffff3 attempts=4
+Storage host_free_bytes=2918846464 journal_bytes=832
+Storage PASS first synchronous save
+Storage PASS worker online
+Storage PASS two files and mirror
+Storage lock=30ms worker=1 wait=76ms durable=1
+Storage PASS briefly busy alternate slot eventually committed the queued checkpoint
+Storage PASS read-only slot failure preserved both inputs and the verified recovery copy
+Storage PASS PSV_SAVE_ACCESS
+Storage PASS resume after access restored
+Storage PASS an unavailable mirror does not invalidate a verified main save
+Storage PASS mirror recovers on next commit
+Storage PASS invalid game state cannot touch the journal
+Storage PASS PSV_SAVE_STATE
+Storage PASS rewrite a rejected longer target without a stale tail
+Storage PASS all committed data survived restart
+Storage PASS a short read lock at startup does not hide the latest checkpoint
+Storage PASS a permanent read lock at startup keeps every file protected
+Storage test failures=0
+Verified virtual storage, injected journal failures and 4 real file access passes. No player saves used.

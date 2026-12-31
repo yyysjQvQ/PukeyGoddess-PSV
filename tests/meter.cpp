@@ -1,9 +1,12 @@
 // Separate homebrew title for measuring a real Vita. No real player journals.
 #include "perf.hpp"
+#include "selection.hpp"
+#include "action_route.hpp"
 extern "C"{ unsigned int _newlib_heap_size_user=96*1024*1024; }
 using namespace pg;
 static Game game;
 static DeviceReport device;
+static ChoiceReport choices;
 static unsigned buttons(){
  SceCtrlData pad{};
  return sceCtrlPeekBufferPositive(0,&pad,1)>0?pad.buttons:0;
@@ -23,10 +26,15 @@ static int benchmark(){
   log("Data initialization failed");game.close();gpu::shutdown();return 3;
  }
  // Front button input is ignored by the staged gameplay. START cancels.
+ bool selection=true;
  u64 opened=micros();
  while(elapsed(opened)<3.f){
-  if(buttons()&SCE_CTRL_START){device.cancelled=true;break;}
-  device.intro(game.p);gpu::present();sleepUs(28000);
+  unsigned held=buttons();
+  if(held&SCE_CTRL_START){device.cancelled=true;break;}
+  if(held&SCE_CTRL_TRIANGLE){selection=true;choices.actions=true;}
+  else if(held&SCE_CTRL_LTRIGGER){selection=false;choices.actions=false;}
+  else if(held&SCE_CTRL_RTRIGGER){selection=true;choices.actions=false;}
+  device.intro(game.p,selection,choices.actions);gpu::present();sleepUs(28000);
  }
  auto target=gpu::targetSize();
  if(!game.device.directScene()||target.w!=W||target.h!=H){
@@ -35,7 +43,9 @@ static int benchmark(){
  volatile gpu::FrameTrace record{};
  gpu::attachTrace(&record);
  Perf perf{device,game};
- int code=device.cancelled?0:perf.run();
+ int code=device.cancelled?0:choices.actions?ActionRoute{game,choices}.run():
+          selection?Selections{game,choices}.run():perf.run();
+ device.cancelled|=choices.cancelled;
  gpu::attachTrace(nullptr);
  game.sound.close();
  if(device.cancelled){
@@ -44,6 +54,18 @@ static int benchmark(){
  }
  device.gaps=game.sound.gaps();
  device.missing=game.p.art.missing+game.words.misses+game.sound.misses+game.p.body.missing+game.p.title.missing+game.p.score.missing+game.p.price.missing;
+ if(choices.actions){
+  bool saved=choices.finish("ux0:data/PGST90001/actions.txt",device.armMHz,device.gpuMHz,device.missing+int(code!=0),device.gaps);
+  log("ACTION REPORT frames=%u action=%.3f film=%.3f errors=%d gaps=%d saved=%d",
+      choices.row[0].frames,choices.row[0].fps(),choices.row[1].fps(),choices.errors,choices.gaps,int(saved));
+  if(!saved&&!code)code=6;
+ }else if(selection){
+  bool saved=choices.finish("ux0:data/PGST90001/choices.txt",device.armMHz,device.gpuMHz,device.missing+int(code!=0),device.gaps);
+  log("CHOICE REPORT frames=%u bottle=%.3f hand=%.3f errors=%d gaps=%d saved=%d",
+      choices.row[0].frames+choices.row[1].frames+choices.row[4].frames+choices.row[5].frames,
+      choices.row[0].fps(),choices.row[1].fps(),choices.errors,choices.gaps,int(saved));
+  if(!saved&&!code)code=6;
+ }else{
  device.errors+=perf.fails;
  if(device.n!=9||device.frames!=7104)device.errors++;
  device.reused=game.p.reuseCount;
@@ -52,10 +74,12 @@ static int benchmark(){
  log("REPORT scenes=%d frames=%d fps=%.3f >50ms=%d load=%.3f min_memory=%.1f audio_gaps=%d missing=%d errors=%d saved=%d",
   device.n,device.frames,device.rate(),device.stalls,device.loading,device.minFree,device.gaps,device.missing,device.errors,int(device.written));
  if((!saved||device.errors||device.missing)&&!code)code=6;
+ }
  // The report remains on disk after automatic exit.
  auto stamp=micros();
  while(elapsed(stamp)<60.f){
-  device.results(game.p);gpu::present();
+  if(selection)choices.results(game.p);else device.results(game.p);
+  gpu::present();
   if(elapsed(stamp)>.45f&&(buttons()&(SCE_CTRL_CROSS|SCE_CTRL_CIRCLE|SCE_CTRL_START)))break;
   sleepUs(44000);
  }

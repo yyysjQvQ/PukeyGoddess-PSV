@@ -1,0 +1,17 @@
+gxm Art high 50.9 MiB, misses art=0 text=0 audio=0
+gxm GXM finished frames=7104 passes=8594 poolMax=65616 skips=0
+gxm GPU order: frames=7104 passes=8594 offscreen=1490 completed=8594 swaps=7104 retired=7104
+gxm GPU risks: pool=0 scene=0 early_swap=0 queued=0 free=0 invalid=0
+gxm GPU memory: maps=453 unmaps=453 live=0 peak=412 draws=519122 texture=500856 color=12862 clear=5404 indices=90152200
+gxm GPU bounds and lifetime: PASS
+gxm Audio prefetch 347 pages, 0 gaps
+gxm Exit 0
+probe Mask textures: 6 exact, 522304 pixels, 522304 bytes instead of 2089216
+probe Atmosphere: 2 exact, 195136 pixels, 324736 bytes instead of 780544
+probe GXM finished frames=140 passes=245 poolMax=704 skips=0
+probe GPU risks: pool=0 scene=0 early_swap=0 queued=0 free=0 invalid=0
+probe Probe complete, result=PASS
+video Film bounds: 6467 guarded windows, 26 whole-frame restores, 230987008 saved
+video Toast uploads: 258 checks, 43 masked, 537 windows, 43 restored, 59146496 -> 51752448 bytes
+video Focus polling: 12 busy queues kept intact, 12 switches and first pictures matched
+video VIDEO clips=85 frames=8500 distinct=5992 seeks=1333 matched RGBA with direct decode

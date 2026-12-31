@@ -1,0 +1,10 @@
+case,version,external,data_warning,saved_files_unchanged,built_in_assets,installed_files_checked,result
+standalone,0.9.36,False,False,3,True,22,pass
+previous,0.9.35,True,False,3,False,11,pass
+update,0.9.36,True,False,3,False,11,pass
+missing,0.9.36,True,True,3,False,11,pass
+short,0.9.36,True,True,3,False,,pass
+first,0.9.36,True,False,3,False,,pass
+full,0.9.36,False,False,3,True,22,pass
+reverse,0.9.36,True,False,3,False,11,pass
+played,0.9.36,True,False,3,False,,pass

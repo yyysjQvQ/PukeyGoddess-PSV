@@ -1,0 +1,380 @@
+[arm gauge]
+ref-judge 426 403 417 RGB 210 153 179 max delta 6.0
+ref-judge 683 385 421 RGB 151 207 195 max delta 6.0
+ref-judge2 426 380 415 RGB 210 155 179 max delta 7.0
+ref-judge2 683 303 310 RGB 51 186 149 max delta 21.0
+ref-judge2 683 319 333 RGB 112 198 177 max delta 8.5
+ref-judge2 683 385 419 RGB 151 207 195 max delta 8.0
+ref-judge3 426 344 358 RGB 208 142 170 max delta 6.5
+ref-judge3 683 290 300 RGB 27 180 138 max delta 22.0
+ref-judge3 683 308 324 RGB 74 191 160 max delta 9.0
+ref-judge3 683 350 380 RGB 151 207 195 max delta 19.0
+ref-judge3 683 395 415 RGB 151 207 195 max delta 3.0
+ref-first-win 680 180 236 RGB 219 58 135 max delta 10.0
+ref-first-win 680 301 318 RGB 240 167 209 max delta 15.0
+ref-first-win 849 227 243 RGB 5 150 110 max delta 9.0
+ref-first-win 849 301 320 RGB 126 177 166 max delta 8.0
+ref-slump 680 177 242 RGB 220 58 135 max delta 11.0
+ref-slump 849 236 245 RGB 8 151 112 max delta 13.0
+ref-slump 849 306 321 RGB 126 177 166 max delta 3.0
+ref-recover-lean 680 184 224 RGB 255 47 163 max delta 3.0
+ref-recover-lean 680 304 322 RGB 255 180 221 max delta 2.0
+ref-recover-lean 849 237 257 RGB 38 162 125 max delta 7.5
+ref-recover-lean 849 296 316 RGB 163 198 189 max delta 3.0
+ref-judge lit sockets 1
+ref-judge2 lit sockets 2
+ref-judge3 lit sockets 3
+ref-first-win lit sockets 2
+ref-slump lit sockets 1
+ref-recover-rest lit sockets 3
+Average absolute channel deviation 5.75, peak 22.0
+22 tube colour samples and 6 board states verified.
+ref-hand description left,top,width,height 254 477 196 12
+ref-hand cost left,top,width,height 449 512 62 9
+ref-hand type left,top,width,height 472 426 16 8
+ref-hand ribbon left,top,width,height 339 440 283 19
+ref-inspect description left,top,width,height 254 477 196 12
+ref-inspect cost left,top,width,height 449 512 62 9
+ref-inspect type left,top,width,height 472 426 16 8
+ref-inspect ribbon left,top,width,height 339 440 283 19
+ref-mark description left,top,width,height 254 477 196 12
+ref-mark cost left,top,width,height 448 512 63 9
+ref-mark type left,top,width,height 472 426 16 8
+ref-mark ribbon left,top,width,height 339 440 283 19
+ref-hand-double body 254 469 148 27
+ref-hand-tax body 254 469 276 27
+ref-hand-tax tax 182 ink pixels
+ref-hand-passive body 254 469 152 27
+ref-hand-enabled green 237.0
+ref-hand green 176.0
+ref-mark green 176.0
+ref-hand-passive green 119.0
+Card type, name ribbon, description, cost and help fit the reference panels.
+Result collapse wallet 0 bonus 0
+Result slump wallet 0 bonus 0
+Result win-count wallet 746 bonus 317
+Result win-dust wallet 746 bonus 7
+Result first-win wallet 746 bonus 239
+Collapse and position of the win award verified.
+
+[arm story]
+ref-first-win body correlation 0.96238
+  RGB [249 152 174] from 14352 opaque samples
+  RGB [67 62 66] from 2036 opaque samples
+ref-first-lean body correlation 0.96476
+ref-first-dust body correlation 0.94026
+collapse visible body correlation 0.97773, 56963 samples
+slump visible body correlation 0.96967, 31601 samples
+recover-lean visible body correlation 0.97341, 71124 samples
+  level 2 RGB [247 166 194] from 11933 opaque samples
+  level 2 RGB [248 194 206] from 4583 opaque samples
+  level 2 RGB [248 247 247] from 7184 opaque samples
+  level 2 RGB [63 45 53] from 1790 opaque samples
+recover-rest visible body correlation 0.95400, 43172 samples
+ref-mark check mark at 560.73 312.16, 596 pixels
+ref-discard-ready check mark at 560.73 337.16, 596 pixels
+ref-discard-snap check mark at 560.73 337.16, 596 pixels
+Discard hot pixels (left, centre, right): [[8, 42, 43], [8, 42, 343], [8, 42, 381], [97, 157, 589], [270, 289, 156], [359, 309, 126], [758, 345, 0], [111, 422, 0], [2, 305, 0], [2, 0, 0]]
+Two unmet and two met card requirements use the reference colours.
+card1_1 centre 162 164.75, score 1.0000
+cardback centre 798 335.25, score 1.0000
+ref-flip-bounce centre 480 287.5, score 0.9017
+ref-flip-water centre 480 272.5, score 0.8954
+ref-rule-hold colour crop correlation 0.99999
+ref-rule-art colour crop correlation 1.00000
+Offer sudden           BOTTLE         0.99999
+Offer endtimes         BOTTLE         0.99999
+Offer chaos            CARD           0.99999
+Offer fog              CARD           0.99999
+Offer limit            CARD           0.99999
+Offer tax              RULE           0.99999
+Offer double           RULE           0.99999
+Offer bottle-card      BOTTLE-CARD    1.00000
+Offer rule-rule        RULE-RULE      1.00000
+Offer bottle-rule      BOTTLE-RULE    1.00000
+Offer rule-bottle      BOTTLE-RULE    1.00000
+Offer rule-card        RULE-CARD      1.00000
+Offer bottle-bottle    BOTTLE-BOTTLE  1.00000
+Offer card-card        CARD-CARD      1.00000
+14 rule offers, nine animation sheets, single and double canvases verified.
+Proposal first subtitle 367 29 550 44
+Proposal first subtitle 368 51 586 64
+Proposal writing subtitle 367 29 479 44
+Proposal wraps, prefix position and glyph advance verified.
+Victory, discard stages, trick list, coin bounce and cut-in verified.
+
+[arm pad]
+input-side-on input-side-off active pixels [362, 322] outside controls 0
+ref-bottles pad-bottle-off active pixels [393, 460, 629, 524] outside controls 0
+pad-rule-on pad-rule-off active pixels [393, 629, 548] outside controls 0
+pad-rule-on pad-rule-swap active pixels [233] outside controls 0
+ref-inspect pad-inspect-off active pixels [392] outside controls 0
+ref-glass pad-glass-off active pixels [448, 1166, 381, 370] outside controls 0
+ref-glass pad-glass-swap active pixels [212] outside controls 0
+ref-skill pad-skill-swap active pixels [157, 157] outside controls 0
+Inline pad icons verified in seven pairs. Confirm colour follows the button swap.
+
+[arm mouth]
+24 rendered mouth pairs: 10 ink-only frames unchanged, 14 skin-backed variants improved.
+Median skin vs local film, maximum RGB distance 25.0 -> 3.0 out of 255.
+8605 black pixels unchanged. No changed pixels outside the active mouth rectangle.
+Light 1: 14 rendered variants. Max median channel difference 2.0 in lip-05-2-0
+Light 2: 14 rendered variants. Max median channel difference 2.0 in lip-04-2-0
+Light 4: 14 rendered variants. Max median channel difference 3.0 in lip-04-2-0
+Light 5: 14 rendered variants. Max median channel difference 5.0 in lip-04-2-0
+Light 6: 14 rendered variants. Max median channel difference 3.0 in lip-04-2-0
+
+[arm edges]
+12 held/drinking frames compared to a full-canvas upload with the uniform background keyed out. Both background colours verified in each image. Max channel error 0 mean 0.00000000
+
+[arm shelf]
+ref-bottles white 0.229%, dark 16.10%, red minus green 58.4, minimum channel SD 49.4
+ref-back white 0.232%, dark 14.88%, red minus green 60.6, minimum channel SD 49.0
+ref-board-start white 0.232%, dark 14.88%, red minus green 60.6, minimum channel SD 49.0
+ref-board-edge white 0.232%, dark 14.88%, red minus green 60.6, minimum channel SD 49.0
+ref-board-name white 0.232%, dark 14.88%, red minus green 60.6, minimum channel SD 49.0
+ref-board-return white 0.232%, dark 14.98%, red minus green 57.1, minimum channel SD 49.9
+ref-board-number white 0.232%, dark 14.98%, red minus green 57.1, minimum channel SD 49.9
+Drink shelf, 7 rendered frames. Largest fraction of near-white pixels 0.232%.
+
+[arm comics]
+Toast 660x300 movie 0.99739, hold 1.00000, transition 0.99567
+room-reach caption shading median error 0.6
+lost-last caption shading median error 0.4
+23 transformed illustrations, lowest central RGB correlation 0.99706
+Comic art, transparency, clean view, two spirits and death title verified.
+
+[samples turns]
+Shuffle 949 | black R [11, 11, 11, 11] | tint [142.   68.5  88.5] | yellow [1374, 1278, 1116, 864, 930, 1084, 1116] | panel 5690
+Shuffle 2027 | black R [11, 11, 11, 11] | tint [142.   68.5  88.5] | yellow [1322, 1195, 1131, 885, 950, 1122, 1145] | panel 5882
+Shuffle 3016 | black R [11, 11, 11, 11] | tint [142.  59.  80.] | yellow [1349, 1263, 1117, 874, 940, 1100, 1137] | panel 5996
+idle reflection RGB [149 107 120] target [146, 104, 119] max diff 3
+toast reflection RGB [151 100 125] target [153, 103, 127] max diff 3
+glass face RGB [161 103 114] target [170, 108, 118] max diff 9
+judge upper window RGB [174 117 149] target [174, 117, 151] max diff 2
+judge lower window RGB [180 141 168] target [181, 144, 167] max diff 3
+judge reflection RGB [240 196 226] target [236, 196, 222] max diff 4
+judge right pane RGB [218 174 204] target [232, 181, 216] max diff 14
+judge dark post RGB [63 34 46] target [63, 37, 45] max diff 3
+judge sill RGB [101  70  89] target [97, 71, 86] max diff 4
+sleeve upper window RGB [175 118 151] target [176, 116, 150] max diff 2
+sleeve lower window RGB [123  79  96] target [127, 82, 96] max diff 4
+sleeve dark post RGB [61 32 44] target [53, 34, 39] max diff 8
+board RGB [23 17 22] target [24, 18, 23] max diff 1
+scoreboard edge RGB [40 31 35] target [36, 26, 30] max diff 5
+Bottle 423 centre 422.5 bottom 322 size 153 score 0.717
+Bottle 480 centre 480.0 bottom 323 size 155 score 0.717
+Bottle 537.5 centre 537.5 bottom 324 size 115 score 0.904
+97 turn checks, 0 failures
+
+[samples cups]
+Glass number 2175 at 480,360 blue 247 -> 252
+Glass number 2215 at 480,169 blue 242 -> 252
+Glass number 2247 at 480,360 blue 252 -> 252
+Glass number 2385 at 579,360 blue 252 -> 251
+Glass number 2391 at 480,360 blue 251 -> 252
+Glass number 2391 at 579,360 blue 252 -> 251
+Glass number 2430 at 480,259 blue 253 -> 252
+Glass number 2430 at 626,259 blue 245 -> 251
+Glass number 2490 at 606,359 blue 252 -> 250
+Glass number 2520 at 606,359 blue 244 -> 250
+Glass number 2565 at 606,359 blue 251 -> 251
+Glass number 2670 at 606,359 blue 251 -> 250
+first-fire mean of weakest channel 90.4 -> 89.3, bright 18.4% -> 17.7%
+first-ribbon mean of weakest channel 93.6 -> 90.4, bright 20.4% -> 18.2%
+last-card mean of weakest channel 93.6 -> 91.8, bright 21.1% -> 16.8%
+last-target mean of weakest channel 67.2 -> 69.6, bright 12.3% -> 10.5%
+fire mean of weakest channel 64.6 -> 56.2, bright 11.2% -> 8.1%
+ribbon mean of weakest channel 94.2 -> 85.3, bright 21.2% -> 17.0%
+check-show mean of weakest channel 94.4 -> 86.1, bright 21.1% -> 17.7%
+pick-two-centre mean of weakest channel 49.1 -> 58.1, bright 8.3% -> 5.6%
+pick-two-right mean of weakest channel 60.9 -> 60.4, bright 12.0% -> 8.3%
+take-two mean of weakest channel 71.2 -> 69.2, bright 15.9% -> 11.7%
+middle-away mean of weakest channel 81.8 -> 89.0, bright 18.5% -> 19.1%
+toast-two mean of weakest channel 90.5 -> 94.7, bright 21.8% -> 21.6%
+reaction-two mean of weakest channel 89.1 -> 88.8, bright 20.3% -> 17.5%
+coin-help ribbon rows 185..208, height 24, reference 185..208
+bonus-help ribbon rows 185..208, height 24, reference 185..208
+13 ring measurements, mean absolute deviation 4.41 on a 0-255 scale, bright area 2.59 percentage points.
+Failures: 0
+
+[samples cabinet]
+15 cabinet samples, max 10.47, mean 4.05, 0 out of tolerance
+
+[host gauge]
+ref-judge 426 403 417 RGB 210 153 179 max delta 6.0
+ref-judge 683 385 421 RGB 151 207 195 max delta 6.0
+ref-judge2 426 380 415 RGB 210 155 179 max delta 7.0
+ref-judge2 683 303 310 RGB 51 186 149 max delta 21.0
+ref-judge2 683 319 333 RGB 112 198 177 max delta 8.5
+ref-judge2 683 385 419 RGB 151 207 195 max delta 8.0
+ref-judge3 426 344 358 RGB 208 142 170 max delta 6.5
+ref-judge3 683 290 300 RGB 27 180 138 max delta 22.0
+ref-judge3 683 308 324 RGB 74 191 160 max delta 9.0
+ref-judge3 683 350 380 RGB 151 207 195 max delta 19.0
+ref-judge3 683 395 415 RGB 151 207 195 max delta 3.0
+ref-first-win 680 180 236 RGB 219 58 135 max delta 10.0
+ref-first-win 680 301 318 RGB 240 167 209 max delta 15.0
+ref-first-win 849 227 243 RGB 5 150 110 max delta 9.0
+ref-first-win 849 301 320 RGB 126 177 166 max delta 8.0
+ref-slump 680 177 242 RGB 220 58 135 max delta 11.0
+ref-slump 849 236 245 RGB 8 151 112 max delta 13.0
+ref-slump 849 306 321 RGB 126 177 166 max delta 3.0
+ref-recover-lean 680 184 224 RGB 255 47 163 max delta 3.0
+ref-recover-lean 680 304 322 RGB 255 180 221 max delta 2.0
+ref-recover-lean 849 237 257 RGB 38 162 125 max delta 7.5
+ref-recover-lean 849 296 316 RGB 163 198 189 max delta 3.0
+ref-judge lit sockets 1
+ref-judge2 lit sockets 2
+ref-judge3 lit sockets 3
+ref-first-win lit sockets 2
+ref-slump lit sockets 1
+ref-recover-rest lit sockets 3
+Average absolute channel deviation 5.75, peak 22.0
+22 tube colour samples and 6 board states verified.
+ref-hand description left,top,width,height 254 477 196 12
+ref-hand cost left,top,width,height 449 512 62 9
+ref-hand type left,top,width,height 472 426 16 8
+ref-hand ribbon left,top,width,height 339 440 283 19
+ref-inspect description left,top,width,height 254 477 196 12
+ref-inspect cost left,top,width,height 449 512 62 9
+ref-inspect type left,top,width,height 472 426 16 8
+ref-inspect ribbon left,top,width,height 339 440 283 19
+ref-mark description left,top,width,height 254 477 196 12
+ref-mark cost left,top,width,height 448 512 63 9
+ref-mark type left,top,width,height 472 426 16 8
+ref-mark ribbon left,top,width,height 339 440 283 19
+ref-hand-double body 254 469 148 27
+ref-hand-tax body 254 469 276 27
+ref-hand-tax tax 182 ink pixels
+ref-hand-passive body 254 469 152 27
+ref-hand-enabled green 237.0
+ref-hand green 176.0
+ref-mark green 176.0
+ref-hand-passive green 119.0
+Card type, name ribbon, description, cost and help fit the reference panels.
+Result collapse wallet 0 bonus 0
+Result slump wallet 0 bonus 0
+Result win-count wallet 746 bonus 317
+Result win-dust wallet 746 bonus 7
+Result first-win wallet 746 bonus 239
+Collapse and position of the win award verified.
+
+[host story]
+ref-first-win body correlation 0.96237
+  RGB [249 152 174] from 14352 opaque samples
+  RGB [67 62 66] from 2036 opaque samples
+ref-first-lean body correlation 0.96476
+ref-first-dust body correlation 0.94026
+collapse visible body correlation 0.97773, 56963 samples
+slump visible body correlation 0.96967, 31601 samples
+recover-lean visible body correlation 0.97342, 71124 samples
+  level 2 RGB [247 166 194] from 11933 opaque samples
+  level 2 RGB [248 194 206] from 4583 opaque samples
+  level 2 RGB [248 247 247] from 7184 opaque samples
+  level 2 RGB [63 45 53] from 1790 opaque samples
+recover-rest visible body correlation 0.95400, 43172 samples
+ref-mark check mark at 560.65 312.25, 593 pixels
+ref-discard-ready check mark at 560.65 337.25, 593 pixels
+ref-discard-snap check mark at 560.65 337.25, 593 pixels
+Discard hot pixels (left, centre, right): [[8, 42, 43], [8, 42, 343], [8, 42, 381], [97, 157, 589], [270, 289, 156], [359, 309, 126], [758, 345, 0], [111, 422, 0], [2, 305, 0], [2, 0, 0]]
+Two unmet and two met card requirements use the reference colours.
+card1_1 centre 162 164.75, score 1.0000
+cardback centre 798 335.25, score 1.0000
+ref-flip-bounce centre 480 287.5, score 0.9011
+ref-flip-water centre 480 272.5, score 0.8949
+ref-rule-hold colour crop correlation 0.99999
+ref-rule-art colour crop correlation 1.00000
+Offer sudden           BOTTLE         0.99999
+Offer endtimes         BOTTLE         0.99999
+Offer chaos            CARD           0.99999
+Offer fog              CARD           0.99999
+Offer limit            CARD           0.99999
+Offer tax              RULE           0.99999
+Offer double           RULE           0.99999
+Offer bottle-card      BOTTLE-CARD    1.00000
+Offer rule-rule        RULE-RULE      1.00000
+Offer bottle-rule      BOTTLE-RULE    1.00000
+Offer rule-bottle      BOTTLE-RULE    1.00000
+Offer rule-card        RULE-CARD      1.00000
+Offer bottle-bottle    BOTTLE-BOTTLE  1.00000
+Offer card-card        CARD-CARD      1.00000
+14 rule offers, nine animation sheets, single and double canvases verified.
+Proposal first subtitle 367 29 550 44
+Proposal first subtitle 368 51 586 64
+Proposal writing subtitle 367 29 479 44
+Proposal wraps, prefix position and glyph advance verified.
+Victory, discard stages, trick list, coin bounce and cut-in verified.
+
+[host pad]
+input-side-on input-side-off active pixels [362, 322] outside controls 0
+ref-bottles pad-bottle-off active pixels [393, 461, 629, 524] outside controls 0
+pad-rule-on pad-rule-off active pixels [393, 629, 548] outside controls 0
+pad-rule-on pad-rule-swap active pixels [233] outside controls 0
+ref-inspect pad-inspect-off active pixels [392] outside controls 0
+ref-glass pad-glass-off active pixels [448, 1166, 381, 370] outside controls 0
+ref-glass pad-glass-swap active pixels [212] outside controls 0
+ref-skill pad-skill-swap active pixels [157, 157] outside controls 0
+Inline pad icons verified in seven pairs. Confirm colour follows the button swap.
+
+[host mouth]
+24 rendered mouth pairs: 10 ink-only frames unchanged, 14 skin-backed variants improved.
+Median skin vs local film, maximum RGB distance 26.0 -> 2.0 out of 255.
+8605 black pixels unchanged. No changed pixels outside the active mouth rectangle.
+Light 1: 14 rendered variants. Max median channel difference 1.0 in lip-04-2-0
+Light 2: 14 rendered variants. Max median channel difference 1.0 in lip-04-2-0
+Light 4: 14 rendered variants. Max median channel difference 2.0 in lip-04-2-0
+Light 5: 14 rendered variants. Max median channel difference 3.0 in lip-04-2-0
+Light 6: 14 rendered variants. Max median channel difference 2.0 in lip-04-2-0
+
+[host edges]
+12 held/drinking frames compared to a full-canvas upload with the uniform background keyed out. Both background colours verified in each image. Max channel error 0 mean 0.00000000
+
+[host shelf]
+ref-bottles white 0.248%, dark 16.17%, red minus green 58.6, minimum channel SD 49.8
+ref-back white 0.251%, dark 14.82%, red minus green 61.2, minimum channel SD 49.2
+ref-board-start white 0.251%, dark 14.82%, red minus green 61.2, minimum channel SD 49.2
+ref-board-edge white 0.251%, dark 14.82%, red minus green 61.2, minimum channel SD 49.2
+ref-board-name white 0.251%, dark 14.82%, red minus green 61.2, minimum channel SD 49.2
+ref-board-return white 0.251%, dark 14.99%, red minus green 57.4, minimum channel SD 50.3
+ref-board-number white 0.251%, dark 14.99%, red minus green 57.4, minimum channel SD 50.3
+Drink shelf, 7 rendered frames. Largest fraction of near-white pixels 0.251%.
+
+[host comics]
+Toast 660x300 movie 0.99756, hold 1.00000, transition 0.99582
+room-reach caption shading median error 0.6
+lost-last caption shading median error 0.4
+23 transformed illustrations, lowest central RGB correlation 0.99706
+Comic art, transparency, clean view, two spirits and death title verified.
+
+[host lighting]
+pick 15 painting pairs, affected pixels 2510 to 2847
+cup 15 painting pairs, affected pixels 1262 to 1747
+counter 15 painting pairs, affected pixels 3899 to 3987
+90 frames. All cup scenes keep character colour, including the fourth stage with the optional filter.
+
+[host character_key]
+PASS dark outline spill, true interior green, skin, blue shadow, matte, corners and opaque crops
+
+[host turns]
+Shuffle 949 | black R [11, 11, 11, 11] | tint [142.   68.5  88.5] | yellow [1329, 1209, 1051, 798, 866, 1031, 1053] | panel 5690
+Shuffle 2027 | black R [11, 11, 11, 11] | tint [142.   68.5  88.5] | yellow [1280, 1153, 1075, 830, 897, 1070, 1089] | panel 5882
+Shuffle 3016 | black R [11, 11, 11, 11] | tint [142.  59.  80.] | yellow [1297, 1206, 1055, 812, 879, 1050, 1074] | panel 5996
+idle reflection RGB [149 107 121] target [146, 104, 119] max diff 3
+toast reflection RGB [151 100 125] target [153, 103, 127] max diff 3
+glass face RGB [161 103 115] target [170, 108, 118] max diff 9
+judge upper window RGB [174 117 149] target [174, 117, 151] max diff 2
+judge lower window RGB [180 141 168] target [181, 144, 167] max diff 3
+judge reflection RGB [240 196 226] target [236, 196, 222] max diff 4
+judge right pane RGB [218 174 204] target [232, 181, 216] max diff 14
+judge dark post RGB [63 34 46] target [63, 37, 45] max diff 3
+judge sill RGB [101  70  89] target [97, 71, 86] max diff 4
+sleeve upper window RGB [175 118 151] target [176, 116, 150] max diff 2
+sleeve lower window RGB [123  79  96] target [127, 82, 96] max diff 4
+sleeve dark post RGB [61 32 44] target [53, 34, 39] max diff 8
+board RGB [23 17 22] target [24, 18, 23] max diff 1
+scoreboard edge RGB [40 31 35] target [36, 26, 30] max diff 5
+Bottle 423 centre 422.5 bottom 322 size 153 score 0.717
+Bottle 480 centre 480.0 bottom 323 size 155 score 0.717
+Bottle 537.5 centre 537.5 bottom 324 size 115 score 0.904
+97 turn checks, 0 failures

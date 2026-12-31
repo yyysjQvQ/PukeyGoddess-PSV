@@ -1,0 +1,37 @@
+1787 PGST Vita 0.9.36, check
+137898 Minute 1 fps=28.31 max_ms=1153.79 free=55.0 art=48.4 wins=0 losses=0 saves=1 round=1 turn=0 scene=5
+201296 Minute 2 fps=56.78 max_ms=360.10 free=56.0 art=47.8 wins=0 losses=0 saves=2 round=1 turn=0 scene=5
+263626 Minute 3 fps=57.76 max_ms=148.63 free=57.0 art=47.3 wins=0 losses=0 saves=3 round=1 turn=1 scene=10
+332641 Minute 4 fps=52.16 max_ms=522.98 free=55.0 art=48.8 wins=1 losses=0 saves=5 round=2 turn=3 scene=5
+403371 Minute 5 fps=50.90 max_ms=447.78 free=55.0 art=48.7 wins=1 losses=0 saves=11 round=2 turn=3 scene=5
+473485 Minute 6 fps=51.34 max_ms=438.66 free=55.0 art=49.0 wins=1 losses=0 saves=13 round=2 turn=3 scene=10
+545381 Minute 7 fps=50.07 max_ms=477.61 free=55.0 art=48.7 wins=2 losses=0 saves=18 round=3 turn=4 scene=5
+619329 Minute 8 fps=48.68 max_ms=489.21 free=55.0 art=49.0 wins=2 losses=0 saves=21 round=3 turn=2 scene=10
+695892 Minute 9 fps=47.02 max_ms=652.69 free=55.0 art=49.0 wins=2 losses=0 saves=21 round=3 turn=4 scene=10
+769306 Minute 10 fps=49.04 max_ms=438.55 free=55.0 art=48.8 wins=3 losses=0 saves=26 round=4 turn=5 scene=5
+831904 Minute 11 fps=57.51 max_ms=460.65 free=55.0 art=48.8 wins=3 losses=0 saves=26 round=4 turn=5 scene=5
+905134 Minute 12 fps=49.16 max_ms=441.21 free=55.0 art=48.9 wins=3 losses=0 saves=30 round=4 turn=5 scene=7
+980014 Minute 13 fps=48.08 max_ms=638.40 free=55.0 art=49.0 wins=3 losses=0 saves=31 round=4 turn=3 scene=10
+1047795 Minute 14 fps=53.11 max_ms=463.63 free=55.0 art=48.9 wins=3 losses=0 saves=31 round=4 turn=6 scene=10
+1130726 Minute 15 fps=43.41 max_ms=530.00 free=55.0 art=48.8 wins=3 losses=0 saves=32 round=4 turn=8 scene=10
+1207772 Minute 16 fps=46.73 max_ms=446.88 free=55.0 art=48.8 wins=4 losses=0 saves=39 round=5 turn=8 scene=5
+1282619 Minute 17 fps=48.10 max_ms=1014.33 free=55.0 art=48.9 wins=4 losses=0 saves=40 round=5 turn=3 scene=10
+1353643 Minute 18 fps=50.69 max_ms=216.52 free=56.0 art=48.2 wins=4 losses=0 saves=40 round=5 turn=6 scene=10
+1424813 Minute 19 fps=50.58 max_ms=405.82 free=56.0 art=48.0 wins=4 losses=0 saves=40 round=5 turn=9 scene=10
+1500293 Minute 20 fps=47.69 max_ms=462.21 free=55.0 art=48.8 wins=4 losses=0 saves=40 round=5 turn=11 scene=10
+1573841 Minute 21 fps=48.95 max_ms=423.89 free=55.0 art=48.7 wins=5 losses=0 saves=45 round=6 turn=12 scene=8
+1649155 Minute 22 fps=47.80 max_ms=457.92 free=55.0 art=48.9 wins=5 losses=0 saves=48 round=6 turn=2 scene=10
+1721884 Minute 23 fps=49.50 max_ms=812.12 free=55.0 art=49.0 wins=5 losses=0 saves=48 round=6 turn=5 scene=10
+1792232 Minute 24 fps=51.17 max_ms=487.07 free=55.0 art=49.0 wins=5 losses=0 saves=50 round=6 turn=8 scene=10
+1810764 ENDURANCE frames=87429 seconds=1800.01 actions=561 W/L/D=5/0/0 f_battle=53490 f_walk=1665 f_script=26590 f_speech=44081
+1810765 ENDURANCE fps=48.571 >33ms=2778 >50ms=2001 max_ms=1153.79
+1810765 Frames over 25 ms: 4277
+1810765 Processing + swap ceil ms p50=17 p95=25 p99=141 (>500 grouped in 501)
+1810765 Score foreground loads: 0
+1810765 Main frame IO: 212 bank reads max_frame_ms=16.173, 1825 log lines max_frame_ms=152.037
+1810770 Final endurance journal read back, 51 updates
+1810770 Art high 52.9 MiB, misses art=0 text=0 audio=0
+1810771 Journal worker writes=51 peak_queue=1 worst_io=14.84 ms error=0
+1812184 GXM finished frames=87429 passes=106054 poolMax=61008 skips=0
+1812722 Audio prefetch 1576 pages, 0 gaps
+1812722 Exit 0

@@ -1,6 +1,7 @@
 // Generated from sprite coverage by tools/fill.py.
+static constexpr u32 edgeSource=0xf69cea6cu;
 struct DrawSpan {u16 x,y,end,bottom;};
-struct DrawCoverage {u32 key;u16 w,h,begin,n;};
+struct DrawCoverage {u32 key;u16 w,h,begin,n,grid=0;};
 static constexpr DrawCoverage sparseImages[]={
  {0x04703fd0u,960,540,0,4}, // cutin
  {0x2df2d1d0u,380,285,4,3}, // T_TRICKEFFECT_FIRE_A_0004
@@ -37,31 +38,34 @@ static constexpr DrawCoverage sparseImages[]={
  {0x754490f4u,380,285,300,13}, // T_TRICKEFFECT_HAMMER_A_0002
  {0x76449287u,380,285,313,2}, // T_TRICKEFFECT_HAMMER_A_0003
  {0x784495adu,380,285,315,4}, // T_TRICKEFFECT_HAMMER_A_0001
- {0x8cbbbf72u,331,870,319,3}, // rack
- {0xb7e920f0u,380,285,322,5}, // T_TRICKEFFECT_THUNDER_A_0008
- {0xc0e92f1bu,380,285,327,3}, // T_TRICKEFFECT_THUNDER_A_0001
- {0xc1e930aeu,380,285,330,4}, // T_TRICKEFFECT_THUNDER_A_0002
- {0xc2e93241u,380,285,334,5}, // T_TRICKEFFECT_THUNDER_A_0003
- {0xc2eb70d8u,380,285,339,17}, // T_TRICKEFFECT_THUNDER_A_0013
- {0xc4eb73feu,380,285,356,16}, // T_TRICKEFFECT_THUNDER_A_0011
- {0xc5e936fau,380,285,372,7}, // T_TRICKEFFECT_THUNDER_A_0006
- {0xc5eb7591u,380,285,379,10}, // T_TRICKEFFECT_THUNDER_A_0010
- {0xc6eb7724u,380,285,389,7}, // T_TRICKEFFECT_THUNDER_A_0017
- {0xc8eb7a4au,380,285,396,16}, // T_TRICKEFFECT_THUNDER_A_0015
- {0xd99e163cu,480,272,412,12}, // stageEdge0
- {0xda9e17cfu,480,272,424,12}, // stageEdge1
- {0xdb9e1962u,480,272,436,12}, // stageEdge2
- {0xdc9e1af5u,480,272,448,12}, // stageEdge3
- {0xdd18f710u,380,285,460,14}, // T_TRICKEFFECT_SMOKE_A_0007
- {0xdf18fa36u,380,285,474,6}, // T_TRICKEFFECT_SMOKE_A_0005
- {0xe018fbc9u,380,285,480,6}, // T_TRICKEFFECT_SMOKE_A_0004
- {0xe06f4848u,960,540,486,13}, // T_EVENT_020_002
- {0xe118fd5cu,380,285,499,7}, // T_TRICKEFFECT_SMOKE_A_0003
- {0xe3190082u,380,285,506,3}, // T_TRICKEFFECT_SMOKE_A_0001
- {0xe36f4d01u,960,540,509,10}, // T_EVENT_020_001
- {0xec190eadu,380,285,519,10}, // T_TRICKEFFECT_SMOKE_A_0008
- {0xedd0a35au,480,270,529,16}, // lookScreen
- {0xf449c4b5u,256,256,545,9}, // soft
+ {0x842efc33u,480,270,319,12,32}, // pcDrunkShade
+ {0x8cbbbf72u,331,870,331,3}, // rack
+ {0xb020d7bau,480,272,334,6,32}, // tableEdge
+ {0xb7e920f0u,380,285,340,5}, // T_TRICKEFFECT_THUNDER_A_0008
+ {0xc0e92f1bu,380,285,345,3}, // T_TRICKEFFECT_THUNDER_A_0001
+ {0xc1e930aeu,380,285,348,4}, // T_TRICKEFFECT_THUNDER_A_0002
+ {0xc2e93241u,380,285,352,5}, // T_TRICKEFFECT_THUNDER_A_0003
+ {0xc2eb70d8u,380,285,357,17}, // T_TRICKEFFECT_THUNDER_A_0013
+ {0xc4eb73feu,380,285,374,16}, // T_TRICKEFFECT_THUNDER_A_0011
+ {0xc5e936fau,380,285,390,7}, // T_TRICKEFFECT_THUNDER_A_0006
+ {0xc5eb7591u,380,285,397,10}, // T_TRICKEFFECT_THUNDER_A_0010
+ {0xc6eb7724u,380,285,407,7}, // T_TRICKEFFECT_THUNDER_A_0017
+ {0xc8eb7a4au,380,285,414,16}, // T_TRICKEFFECT_THUNDER_A_0015
+ {0xcc09006fu,480,270,430,12,32}, // lookEdge
+ {0xd99e163cu,480,272,442,12}, // stageEdge0
+ {0xda9e17cfu,480,272,454,12}, // stageEdge1
+ {0xdb9e1962u,480,272,466,12}, // stageEdge2
+ {0xdc9e1af5u,480,272,478,12}, // stageEdge3
+ {0xdd18f710u,380,285,490,14}, // T_TRICKEFFECT_SMOKE_A_0007
+ {0xdf18fa36u,380,285,504,6}, // T_TRICKEFFECT_SMOKE_A_0005
+ {0xe018fbc9u,380,285,510,6}, // T_TRICKEFFECT_SMOKE_A_0004
+ {0xe06f4848u,960,540,516,13}, // T_EVENT_020_002
+ {0xe118fd5cu,380,285,529,7}, // T_TRICKEFFECT_SMOKE_A_0003
+ {0xe3190082u,380,285,536,3}, // T_TRICKEFFECT_SMOKE_A_0001
+ {0xe36f4d01u,960,540,539,10}, // T_EVENT_020_001
+ {0xec190eadu,380,285,549,10}, // T_TRICKEFFECT_SMOKE_A_0008
+ {0xedd0a35au,480,270,559,16}, // lookScreen
+ {0xf449c4b5u,256,256,575,9}, // soft
 };
 static constexpr DrawSpan sparseSpans[]={
  {0,0,960,90},
@@ -383,9 +387,27 @@ static constexpr DrawSpan sparseSpans[]={
  {184,71,195,89},
  {0,89,380,142},
  {184,142,198,160},
+ {0,0,32,10},
+ {0,10,12,12},
+ {20,10,32,12},
+ {0,12,10,14},
+ {22,12,32,14},
+ {0,14,8,22},
+ {24,14,32,22},
+ {0,22,10,25},
+ {22,22,32,25},
+ {0,25,11,26},
+ {20,25,32,26},
+ {0,26,32,32},
  {3,0,28,833},
  {304,0,328,833},
  {0,833,331,870},
+ {0,0,32,13},
+ {0,13,9,20},
+ {23,13,32,20},
+ {0,20,12,23},
+ {20,20,32,23},
+ {0,23,32,32},
  {187,71,198,106},
  {186,106,198,142},
  {177,142,201,178},
@@ -476,6 +498,18 @@ static constexpr DrawSpan sparseSpans[]={
  {160,166,273,178},
  {120,178,380,201},
  {175,201,235,213},
+ {0,0,32,4},
+ {0,4,16,6},
+ {28,4,32,6},
+ {0,6,3,11},
+ {27,6,32,11},
+ {0,11,3,17},
+ {28,11,32,17},
+ {0,17,4,18},
+ {28,17,32,18},
+ {0,18,4,25},
+ {29,18,32,25},
+ {0,25,32,32},
  {0,0,480,72},
  {0,72,186,88},
  {294,72,480,88},

@@ -1,0 +1,51 @@
+Vita3K installed game VPKs, independent synthetic directories.
+
+0.9.31 -> 0.9.32 -> 0.9.32 restart, isolated dual-mode checkpoints, no user input.
+progress-a.dat 832 AD04DFFB07346DCC016421F0340E4D3600268C1CAAC0EE4E3D04A9A0E42C5AA8
+progress-b.dat 832 BF5FB748549453655918591B97F80BD01F020915EE3C5051DB5EB12DE51E70FB
+progress-rescue.dat 832 AD04DFFB07346DCC016421F0340E4D3600268C1CAAC0EE4E3D04A9A0E42C5AA8
+old c9935996ef8c17ddcda08ec850a3f8dab09926277e049e2702ce86f9f5755d8b
+Verified all 22 installed VPK members.
+230 PGST Vita 0.9.31, play
+855 Journal: health=0 slot=0 seq=2
+855 Settings: saved=1 cap=30 swap=1 prompts=1 icons=1 confirm=○ quality=3 language=en
+856 Content ready, 1442 text entries, 891 sounds, 85 clips
+Unchanged SHA-256 for all 3 original files.
+new fb5dd15d701abf3613448b5804b7b3f03ebd056026e355ac54d0325e0af4e127
+Verified all 22 installed VPK members.
+243 PGST Vita 0.9.32, play
+910 Journal: health=0 slot=0 seq=2
+912 Settings: saved=1 cap=30 swap=1 prompts=1 icons=1 confirm=○ quality=3 language=en
+912 Content ready, 1442 text entries, 891 sounds, 85 clips
+Unchanged SHA-256 for all 3 original files.
+restart fb5dd15d701abf3613448b5804b7b3f03ebd056026e355ac54d0325e0af4e127
+Verified all 22 installed VPK members.
+217 PGST Vita 0.9.32, play
+629 Journal: health=0 slot=0 seq=2
+630 Settings: saved=1 cap=30 swap=1 prompts=1 icons=1 confirm=○ quality=3 language=en
+630 Content ready, 1442 text entries, 891 sounds, 85 clips
+Unchanged SHA-256 for all 3 original files.
+
+0.9.27 -> 0.9.32 -> 0.9.32 restart, isolated dual-mode checkpoints, no user input.
+progress-a.dat 832 AD04DFFB07346DCC016421F0340E4D3600268C1CAAC0EE4E3D04A9A0E42C5AA8
+progress-b.dat 832 BF5FB748549453655918591B97F80BD01F020915EE3C5051DB5EB12DE51E70FB
+old e6c2b1cb9891c148634b1c79f0430ce83b08b33d140d97d5e43cebe98e7d5b8d
+Verified all 22 installed VPK members.
+168 PGST Vita 0.9.27, play
+738 Settings: saved=1 cap=30 swap=1 prompts=1 icons=1 confirm=○ quality=3 language=en
+739 Content ready, 1442 text entries, 891 sounds, 85 clips
+Unchanged SHA-256 for all 2 original files.
+new fb5dd15d701abf3613448b5804b7b3f03ebd056026e355ac54d0325e0af4e127
+Verified all 22 installed VPK members.
+208 PGST Vita 0.9.32, play
+806 Journal: health=0 slot=0 seq=2
+806 Settings: saved=1 cap=30 swap=1 prompts=1 icons=1 confirm=○ quality=3 language=en
+807 Content ready, 1442 text entries, 891 sounds, 85 clips
+Unchanged SHA-256 for all 2 original files.
+restart fb5dd15d701abf3613448b5804b7b3f03ebd056026e355ac54d0325e0af4e127
+Verified all 22 installed VPK members.
+264 PGST Vita 0.9.32, play
+785 Journal: health=0 slot=0 seq=2
+786 Settings: saved=1 cap=30 swap=1 prompts=1 icons=1 confirm=○ quality=3 language=en
+787 Content ready, 1442 text entries, 891 sounds, 85 clips
+Unchanged SHA-256 for all 2 original files.

@@ -1,0 +1,4 @@
+ref-soul visible rows [17, 20], ink width 402
+ref-trick-detail visible rows [19], ink width 482
+ref-trick-book visible rows [16], ink width 60
+PASS soul description, received trick detail and detail hint

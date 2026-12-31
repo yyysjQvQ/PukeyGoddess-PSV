@@ -1,0 +1,26 @@
+Early candidate, installed diagnostic at 1x
+15790 Frame intro #324 phase=0 step 198.0 draw 7.9 present 0.0
+17367 BENCH intro frames=420 wall=7177 fps=58.5 ms50=16.60 ms95=17.80 max=205.89 >33ms=1 >50ms=1
+
+Independent branch test before the change
+18250 Sound EVE_000_120 start 63.00 ms
+18251 FRAME n=410 story=2 cue=0 age=0 step 63.7 draw 1.1 present 0.0 total 64.8
+
+Preparation before each cue, before
+3449 Opening audio title ready=0/1
+4259 Opening audio door ready=0/2
+9660 Opening audio comic ready=0/1
+9660 Opening audio transition frame=324 story=0 cue=0
+10318 Opening audio accept ready=0/1
+10934 Opening audio refuse ready=0/1
+10935 Opening audio errors=5
+11241 Exit 124
+
+Preparation before each cue, after
+4226 Opening audio title ready=1/1
+5099 Opening audio door ready=2/2
+10717 Opening audio comic ready=1/1
+10717 Opening audio transition frame=324 story=0 cue=0
+11295 Opening audio accept ready=1/1
+11878 Opening audio refuse ready=1/1
+90259 Exit 0

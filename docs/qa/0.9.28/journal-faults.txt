@@ -1,0 +1,12 @@
+Journal PASS: leaving settings after two bad reads cannot replace either progress file
+Journal PASS: a later format survives an older app opening it
+Journal PASS: an I/O failure cannot let an old snapshot overwrite the inaccessible newest slot
+Journal PASS: reject trailing bytes and load the healthy slot
+Journal PASS: a file restored under the other name is never the next write target
+Journal PASS: verified recovery copy keeps both campaigns and achievements when both slots fail
+Journal PASS: a stale or unrelated recovery file never overrides a manual restore
+Journal mirrored payload bits recovered: 6528 / 6528
+Journal PASS: an exact recovery copy avoids losing the most recent checkpoint
+Journal PASS: repair the damaged physical slot first
+Journal PASS: an older build cannot replace a newer-format recovery copy
+Journal PASS: all 832 interrupted writes fall back without touching the old slot

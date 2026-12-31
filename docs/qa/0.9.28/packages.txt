@@ -1,0 +1,12 @@
+PGST00001 01.18
+Verified 22 members / 639126549 unpacked bytes
+Package PukeyGoddess-PSV-0.9.28.vpk 581673874 bytes
+SHA256 889af3b9d9445ea560f662f0ff8d32a5adbe9813dc8b7333d1ff486273ccd238
+Clean install, launch, all 22 files verified.
+
+PGST90001 01.18
+Verified 22 members / 639112695 unpacked bytes
+Package PGST-FPS-Test-0.9.28.vpk 581652392 bytes
+SHA256 3e96cd32cfad2173fa6d009720734597394cbf2439ecc28473828f1286457f5c
+Clean install, launch, all 22 files verified.
+No player save directory created.

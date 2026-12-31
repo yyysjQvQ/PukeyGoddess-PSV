@@ -146,10 +146,21 @@ inline void Rig::recorded(){
   return player.index;
  };
  update(.08f,"ref-board-arrival");update(.20f,"ref-eye1");
+ // The head lowers on the frame just before 52 s and returns to
+ // its first drawing one loop later. These transitions were present
+ // on both matching five-point turns of the reference take.
+ update(20.f/30,nullptr);check(resultFrame()==4,"first tilt on time");
  update(.70f,"ref-count1");check(g.visualF==1&&g.visualP==0,"left changes first");
  check(resultFrame()==4,"frame 4 at 52 seconds");
+ update(32.f/30,nullptr);check(resultFrame()==0,"return from first tilt");
  update(1.2f,"ref-count3");check(g.visualF==1&&g.visualP==3,"right third point");
- check(resultFrame()==2,"frame 2 at 52.5 seconds");
+ {
+  const auto& film=g.p.overlay.clip==tag("T_FAM_RESULT_A_TYPEA_02")?g.p.overlay:g.p.actor;
+  check(resultFrame()==3&&film.entries.size()>3&&film.entries[2].offset==film.entries[3].offset,
+        "same held drawing at 52.5 seconds");
+ }
+ update(37.f/30,nullptr);check(resultFrame()==4,"second tilt on time");
+ update(49.f/30,nullptr);check(resultFrame()==0,"return from second tilt");
  update(2.7f,"ref-judge");check(g.visualF==1&&g.visualP==5&&d.drinks==1,"right first eye");
  check(resultFrame()==11,"frame 11 at 54 seconds");
  d.changes=0;d.turn=2;offer(2,2,1);
@@ -426,7 +437,63 @@ inline void Rig::recorded(){
  g.run.tier=2;g.run.wins=1;g.run.round=g.battleRound=5;g.glass=g.target=2;g.used=Multiply;g.beforeMultiply=9;
  d.cups[2]={4,18,1,0,2};g.knownBefore=4;g.setPhase(P::SkillEffect,g.trickEffectDuration());
  g.pt=.645f;render("ref-thunder");g.pt=1.115f;render("ref-thunder-cleared");
+ // The later 1.2 take (27-30 s) shows 43/63, 8/21 becoming 44/63,
+ // 9/21. Also exercise the same turn under the double rule.
+ for(int mult:{1,2}){
+  g.live=Record{};g.profile.seenHelp=7;g.profile.hasIntro=1;g.run.firstWin=1;
+  g.run.tier=2;g.run.wins=1;g.run.hard=1;g.run.look=1;g.run.round=5;
+  g.opts.animation=1;g.opts.effects=2;g.layer=Layer::None;g.beginDuel();
+  g.transition=g.tipTime=g.saveInd=g.menuVoiceTime=0;g.t=g.stageTime=21;
+  g.awards={};g.profile.award(1);g.run.soul[Pride]=1;
+  d.turn=4;d.femme=43;d.player=8;d.cap=21;d.drinks=2;d.count=0;d.chosen=1;
+  d.rules[0]=mult==1?NoRule:Twice;d.rules[1]=NoRule;
+  d.cups[0]={1,mult,0,1,1};d.cups[1]={5,mult,0,2,1};d.cups[2]={2,5*mult,0,0,1};
+  g.glass=0;g.camTilt=0;g.visualF=43;g.visualP=8;g.setPhase(P::Reveal,2.75f);
+  g.nextPhase();
+  check(g.phase==P::Cheers&&fabsf(g.phaseLen-2.32f)<.015f,"second table holds the B toast");
+  g.nextPhase();
+  check(g.phase==P::Drink&&fabsf(g.phaseLen-3.86f)<.015f,"second table hands off after the short drink");
+  g.pt=3.5f;g.reacted=true;
+  render();g.nextPhase();line("BATTLE_D-LOW_PHASE000_020");
+  check(g.phase==P::Judge&&d.fcap==63&&!g.resultStrong()&&!g.late,"weak result on second table");
+  const auto* pose=g.famMotion(FamMotion::ResultWeak).clip;
+  check(!strcmp(pose,"pair:judgeB")&&(!g.p.art.worker||!strcmp(pose,g.nextResult)),"resting chin on hand, both layers");
+  update(1.63f,mult==1?"ref-bored":"ref-bored-double");
+  check(g.visualF==43+mult&&g.visualP==8+mult&&d.drinks==2+mult,"regular and doubled score");
+  log("Reference chin pose %s totals=%d/%d multi=%d",pose,d.femme,d.player,mult);
+ }
  g.title();g.transition=g.tipTime=g.saveInd=g.menuVoiceTime=0;
  for(int j=0;j<4;j++){g.overlay(Layer::Link,j);render(fmt("ref-link%d",j).c_str());g.layer=Layer::None;}
- log("Reference match: 3 adjudications, 2 deck rewards, side order and half-turn board covered");
+ // Compare the actual unlit screen reconstruction against the projected
+ // source frames, including the edges of every moving tile.
+ {
+  int before=g.p.art.grade,shots=0;g.p.art.grade=0;
+  for(char type:{'A','B','C'}){
+   auto* native=scorePose::lookup(fmt("pair:judge%c",type),g.p.art);
+   check(native!=nullptr,"native score art present");if(!native)continue;
+   int drawn=0;
+   for(int f=0;f<native->back.size;f++){
+    float now=(f+.1f)/native->back.rate;
+    auto* sample=native->at(now);
+    check(sample!=nullptr,"original paired clock");if(!sample)continue;
+    int index=int(sample-native->poses);
+    if(drawn&(1<<index))continue;
+    drawn|=1<<index;
+    string file=fmt("score-native-%c-%d.ppm",type,index);
+    gpu::begin();gpu::rect(0,0,W,H,rgb(42,27,51));
+    check(native->draw(g.p.art,now,white),"native tile render");gpu::finish();
+#ifdef __vita__
+    gpu::present();gpu::capture((string("ux0:data/PGST00001/")+file).c_str());
+#else
+    gpu::capture(("build/screens/"+file).c_str());gpu::present();
+#endif
+    ++shots;++count;
+   }
+   check(drawn==(1<<native->count)-1,"all native score poses drawn");
+  }
+  g.p.art.grade=before;
+  check(shots==10,"native sheet coverage");
+  log("Native score readback %d projected poses",shots);
+ }
+ log("Reference match: 5 adjudications, 2 deck rewards, side order and half-turn board covered");
 }

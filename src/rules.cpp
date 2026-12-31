@@ -225,7 +225,7 @@ void Duel::rollRules(const Run&r,Random&rng){
      (choices[0]!=rules[0]||choices[1]!=rules[1]))break;
  }
 }
-void Duel::acceptRules(const Run&r,Random&rng){
+void Duel::acceptRules(Profile&p,Random&rng){
  drinks=0;limit=0;
  rules[0]=choices[0];rules[1]=choices[1];
  choices[0]=choices[1]=0;
@@ -236,7 +236,7 @@ void Duel::acceptRules(const Run&r,Random&rng){
   // Choose the affected slot first, then severity, in a fixed order on ARM and PC.
   int slot=rng.pick(count);
   int level=1+rng.pick(4);
-  cards[slot]={Hangover,level,2,0};
+  cards[slot]={Hangover,level,2,0};p.award(25);
  }
  if(has(Limit)){
   limit=Check;
@@ -297,6 +297,7 @@ void Duel::shuffle(Profile&p,Random&rng){
  for(int i=0;i<3;i++){
   int id=bottles[order[i]];
   cups[i]={id,(id==12?budget:strength[id])*multi(),0,0,1};
+  if(cups[i].power>=99)p.award(28);
  }
  p.earn(bonus);coins+=bonus;
 }
@@ -332,7 +333,9 @@ bool Duel::useCard(Profile&p,const Run&r,Random&rng,int at,int target){
   break;
  }
  case Multiply:{
-  auto&c=cups[target];c.power=clamp(c.power*(lv+1),-99,99);c.factor=min(99,c.factor*(lv+1));break;
+  auto&c=cups[target];c.power=clamp(c.power*(lv+1),-99,99);c.factor=min(99,c.factor*(lv+1));
+  if(c.power>=99)p.award(28);
+  break;
  }
  case Bell:stunned=rng.chance(min(100,30+20*lv))?1:-1;break;
  case Smash:
@@ -351,11 +354,12 @@ bool Duel::useCard(Profile&p,const Run&r,Random&rng,int at,int target){
  }
  return true;
 }
-bool Duel::settleCoin(bool devil){
+bool Duel::settleCoin(Profile&p,bool devil){
  if(coinGlass<0||coinGlass>=3)return false;
  auto& c=cups[coinGlass];coinGlass=-1;
  c.kind=devil?4:3;
  c.power=clamp(strength[c.kind]*multi()*c.factor,-99,99);
+ if(c.power>=99)p.award(28);
  c.known=1;
  return true;
 }
@@ -379,9 +383,9 @@ void Duel::judge(Profile&p,const Run&r,Random& rng){
   c.known=1;
   if(c.side==1){
    drinkP++;deltaP+=clamp(c.power+mod,-99,99);
-   p.award(trophyDrink[c.kind]);if(c.power>=99)p.award(28);
+   p.award(trophyDrink[c.kind]);
   }else if(c.side==2){
-   drinkF++;deltaF+=c.power;if(c.power>=99)p.award(28);
+   drinkF++;deltaF+=c.power;
   }
  }
  if(canDouble&&deltaP>0)deltaP=(deltaP+1)/2;
@@ -392,13 +396,11 @@ void Duel::judge(Profile&p,const Run&r,Random& rng){
  if(has(Blessing)&&deltaP<=deltaF)cap=max(0,cap-10);
  drinks+=drinkF*multi();p.drinkCount+=drinkP;
  if(drinkP)p.award(1);
- if(needed==2)p.award(24);
- if(mod>0)p.award(25);
  bool you=player>=cap,her=femme>=fcap;
  if(has(LastCup)&&her&&femme<fcap+10){her=false;femme=max(0,fcap-6);}
  result=you?(her?Draw:Defeat):her?Victory:Continue;
  over=result==Victory&&femme>=fcap+10;
- if(you)p.award(2);
+ if(result==Victory)p.award(2);
  if(result!=Continue){
   reward=(her?(femme+player)*(result==Draw?1:2):0)*perk*multi();
   if(over)reward*=2;

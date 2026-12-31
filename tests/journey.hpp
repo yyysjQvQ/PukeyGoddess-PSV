@@ -1,6 +1,10 @@
 #pragma once
 #include "game.hpp"
+#include "score_pose.hpp"
 #include "perf.hpp"
+#if defined(PGST_CHOICES) || !defined(__vita__)
+#include "selection.hpp"
+#endif
 #ifdef PGST_PREFETCH_TEST
 #include "prefetch.hpp"
 #endif
@@ -10,6 +14,9 @@
 #include "walk.hpp"
 #ifndef __vita__
 #include "coverage.hpp"
+#include "recovery.hpp"
+#include "achievements.hpp"
+#include "portraits.hpp"
 #include "roam.hpp"
 #include "motion.hpp"
 #endif
@@ -262,6 +269,9 @@ inline void Rig::walkTest(){
  log("Testing menu / combat / bar");
  g.opts.speed=3;
  auto tap=[&](u32 button=0){input(button,1.f/30,true);};
+ check(g.screen==Screen::Disclaimer,"port disclaimer at launch");
+ for(int i=0;i<18;i++)tap();
+ tap(Ok);check(g.screen==Screen::Notice,"original game warning");
  for(int i=0;i<8;i++)tap();
  tap(Ok);tap(Ok);check(g.screen==Screen::Title,"Title");
  for(int i=0;i<40;i++)tap();
@@ -291,14 +301,21 @@ inline void Rig::walkTest(){
  for(int i=0;i<15;i++)tap();
  render("glass");check(g.phase==Phase::Glass&&g.layer==Layer::None&&g.d.count==0,"start with empty hand");
  tap(Ok);
- for(int i=0;i<33;i++)tap();
+ // Exercise all three advance commands on the actual ARM build.
+ // Their timing must be the same as the no-input capture.
+ for(int i=0;i<33;i++)tap(i==22?u32(Ok):0u);
  check(g.phase==Phase::Reveal,"selected drink");render("held-cup");
  for(int i=0;i<70&&g.phase==Phase::Reveal;i++)tap();
  check(g.phase==Phase::Cheers,"cheers follows held cup");
- for(int i=0;i<33;i++)tap();
- render("toast");
- for(int i=0;i<325&&g.phase!=Phase::Judge;i++)tap();
- for(int i=0;i<38;i++)tap();
+ for(int i=0;i<33;i++)tap(i==15?u32(Back):0u);
+ check(g.phase==Phase::Cheers,"back cannot skip toast");render("toast");
+ for(int i=0;i<325&&g.phase!=Phase::Judge;i++){
+  if(g.phase==Phase::Drink&&g.pt>.48f&&g.pt<.53f){
+   Input touch;touch.tx=810;touch.ty=441;g.step(touch,1.f/30);render();
+   check(g.phase==Phase::Drink,"touch cannot skip drink");
+  }else tap();
+ }
+ for(int i=0;i<38;i++)tap(i>=12?u32(R):0u);
  check(g.phase==Phase::Judge,"drink result");render("drink-result");
  log("Phase after a round %d, alcohol %d/%d and %d/%d",(int)g.phase,g.d.player,g.d.cap,g.d.femme,g.d.fcap);
  for(int i=0;i<190&&g.phase!=Phase::Bottle&&g.screen==Screen::Battle;i++)tap();
@@ -488,6 +505,8 @@ int verifyVideo(Paint& paint);
 #include "locales.hpp"
 #ifndef __vita__
 #include "workload.hpp"
+#include "pickup.hpp"
+#include "cabinet.hpp"
 #endif
 #endif
 namespace pg {
@@ -495,6 +514,15 @@ static int journey(Game&g,int argc,char**argv){
 #if defined(PGST_LOCALES)
  return verifyDevice(g);
 #elif !defined(__vita__)
+ if(argc>1&&strcmp(argv[1],"--pickup")==0)return pickupChecks(g);
+ if(argc>1&&strcmp(argv[1],"--cabinet")==0)return cabinetChecks(g);
+ if(argc>1&&strcmp(argv[1],"--portraits")==0)return portraits(g);
+ if(argc>1&&strcmp(argv[1],"--recovery")==0)return recoveryTest(g);
+ if(argc>1&&strcmp(argv[1],"--achievements")==0)return achievementTest(g);
+ if(argc>1&&strcmp(argv[1],"--port-notice")==0){
+  Rig r{g};checkPortNotice(r);
+  return r.failures?63:0;
+ }
  if(argc>1&&strcmp(argv[1],"--locales")==0)return verifyDevice(g);
  if(argc>1&&strcmp(argv[1],"--reuse")==0)return checkReuse(g);
  if(argc>1&&strcmp(argv[1],"--portals")==0)return portalSweep(g);
@@ -536,6 +564,30 @@ static int journey(Game&g,int argc,char**argv){
  {
  sceIoMkdir("ux0:data/PGST00001/campaign",0777);
  g.disk.directory="ux0:data/PGST00001/campaign/";
+ {
+  Storage journal;
+  journal.directory=g.disk.directory+fmt("probe-%llu-",(unsigned long long)micros());
+  Save test,reloaded;
+  if(journal.read(test)||journal.blocked()){
+   int error=sceIoOpen(journal.filename(0).c_str(),SCE_O_RDONLY,0);
+   if(error>=0)sceIoClose(error);
+   log("Journal expected empty, status=%d open=%08x",int(journal.status),unsigned(error));return 71;
+  }
+  test.current.checkpoint=InBar;test.current.profile.coins=801;
+  test.other.run.challenge=1;test.other.run.round=89;test.other.checkpoint=BeforeDuel;
+  test.current.profile.award(26);test.shareUnlocks();
+  if(!journal.request(test))return 72;
+  test.current.profile.coins=803;
+  if(!journal.request(test)||!journal.close()||!journal.read(reloaded)||reloaded.current.profile.coins!=803)return 73;
+  if(!writeFileExact(journal.filename(0),"partial",7)||!journal.read(reloaded)||reloaded.current.profile.coins!=801)return 74;
+  if(!writeFileExact(journal.filename(1),"X",1)||!journal.read(reloaded)||reloaded.current.profile.coins!=803||
+     reloaded.other.run.round!=89||!reloaded.other.profile.trophy(26))return 75;
+  if(!writeFileExact(journal.recoveryPath(),"torn",4)||journal.read(reloaded)||journal.request(reloaded))return 76;
+  if(!journal.eraseProgress(reloaded)||!journal.read(test)||test.hasRun(true)||test.hasRun(false)||test.current.profile.trophy(26))return 77;
+  const string files[]={journal.filename(0),journal.filename(1),journal.recoveryPath()};
+  for(const auto&path:files)sceIoRemove(path.c_str());
+  log("Journal Vita PASS first launch, queue, one cut, two cuts, rescue, blocked write, explicit clear");
+ }
 #else
  if(argc>1&&strcmp(argv[1],"--journals")==0){
   g.disk.directory="build/save/campaign-";
@@ -544,12 +596,22 @@ static int journey(Game&g,int argc,char**argv){
  // These journals are isolated from the application save. Each route starts from
  // a fresh profile via the title menu. Read back the alternating save files.
  int verified=0;
+ Profile earned;
+ auto checkAwards=[&](const Save& file,int end){
+  if(!file.current.profile.trophy(end==10?24:trophyEnd[end]))return false;
+  for(int id=1;id<=AchievementCount;++id){
+   if(file.current.profile.trophy(id)!=file.other.profile.trophy(id))return false;
+   if(file.current.profile.trophy(id))earned.award(id);
+  }
+  return true;
+ };
  for(int route:{0,1,2,3,4,5,6,7,9,10}){
   Campaign player{g};
   int code=player.run((route==10||route==5)?1:route==9?2:0,route);
   if(code)return code;
   Save file;
   if(!g.disk.read(file)||file.writes!=g.saved.writes||!(file.current.profile.endings&(1<<route)))return 13;
+  if(!checkAwards(file,route))return 78;
   verified|=1<<route;
   log("Disk verification ending=%d updates=%u",route,file.writes);
   for(int i=0;i<30&&g.screen!=Screen::Title;i++)player.step(Back);
@@ -566,6 +628,7 @@ static int journey(Game&g,int argc,char**argv){
  if(result)return result;
  Save snapshot;
  if(g.saved.writes<5||!g.disk.read(snapshot)||snapshot.writes!=g.saved.writes||!(snapshot.current.profile.endings&(1<<8)))return 10;
+ if(!checkAwards(snapshot,8))return 79;
  verified|=1<<8;
  if(verified!=2047)return 18;
  log("All 11 endings verified from fresh profiles, %u journal updates",g.saved.writes);
@@ -574,11 +637,15 @@ static int journey(Game&g,int argc,char**argv){
  Campaign challenge{g};result=challenge.run(1);
  if(result)return result;
  if(!g.disk.read(snapshot)||snapshot.writes!=g.saved.writes||(snapshot.current.profile.endings&0x500)!=0x500)return 12;
+ if(!checkAwards(snapshot,10))return 80;
+ log("Campaign awards: %d / %d from normal play, mask %08x %08x",earned.trophyCount(),AchievementCount,earned.trophies[0],earned.trophies[1]);
  log("99 wins, both endings preserved, %u journal updates",g.saved.writes);
  return 0;
  }
 #endif
-#ifdef PGST_STRESS
+#ifdef PGST_CHOICES
+ return Selections{g}.run();
+#elif defined(PGST_STRESS)
  return Perf{g}.run();
 #endif
  Rig rig{g};u64 before=micros();
@@ -595,6 +662,7 @@ static int journey(Game&g,int argc,char**argv){
   return Campaign{g}.run((target==10||target==5)?1:target==9?2:0,target);
  }
  if(argc>1&&strcmp(argv[1],"--campaign")==0)return Campaign{g}.run(argc>2?atoi(argv[2]):0);
+ if(argc>1&&strcmp(argv[1],"--choices")==0)return Selections{g}.run(argc>2&&!strcmp(argv[2],"proof"));
  if(argc>1&&strcmp(argv[1],"--stress")==0)return Perf{g}.run();
  if(argc>1&&strcmp(argv[1],"--transitions")==0)return Transitions{g}.run();
  if(argc>1&&strcmp(argv[1],"--walk")==0)return WalkAudit{g}.run();

@@ -47,10 +47,17 @@ bool init(bool visible){
 static Tex lens;
 static Lens pending=Lens::None;
 static Work costs{};
+void handWindow(bool enable,u8 border){
+ inset=enable?Tex::scissor(border):0;
+ if(!inset){glDisable(GL_SCISSOR_TEST);return;}
+ const int b=inset;
+ glScissor(b,b,W-2*b,H-2*b);glEnable(GL_SCISSOR_TEST);
+}
 Work work(){return costs;}
 static void measure(float x,float y,float w,float h){
  auto extent=[](float a,float b,float lim){return max(0.f,min(lim,max(a,b))-max(0.f,min(a,b)));};
- double px=extent(x,x+w,W)*extent(y,y+h,H);
+ const int b=inset;
+ double px=extent(x-b,x+w-b,W-2*b)*extent(y-b,y+h-b,H-2*b);
  if(px==0)return;
  if(pending!=Lens::None)px*=double(costs.width*costs.height)/(W*H);
  costs.pixels+=px;costs.draws++;
@@ -109,6 +116,13 @@ bool create(Tex& t,int w,int h,bool repeat,bool){
  glTexImage2D(GL_TEXTURE_2D,0,GL_RGBA,w,h,0,GL_RGBA,GL_UNSIGNED_BYTE,nullptr);
  return n!=0;
 }
+bool uploadRegion(Tex& t,const u8* pixels,int x,int y,int w,int h){
+ if(!t.handle||!pixels||x<0||y<0||w<=0||h<=0||w>t.w||h>t.h||x>t.w-w||y>t.h-h)return false;
+ glBindTexture(GL_TEXTURE_2D,GLuint(t.handle));
+ glTexSubImage2D(GL_TEXTURE_2D,0,x,y,w,h,GL_RGBA,GL_UNSIGNED_BYTE,pixels);
+ if(glGetError()!=GL_NO_ERROR)return false;
+ t.modified();return true;
+}
 void upload(Tex&t,const u8* bytes,int w,int h){
  glBindTexture(GL_TEXTURE_2D,GLuint(t.handle));
  t.modified();glTexSubImage2D(GL_TEXTURE_2D,0,0,0,w,h,GL_RGBA,GL_UNSIGNED_BYTE,bytes);
@@ -152,6 +166,7 @@ void submitQuad(Tex&t,float x,float y,float w,float h,u32 c,float a,float sx,flo
  if(a!=0)glPopMatrix();
 }
 void glyphs(Tex&t,const Vtx*v,int n,u32 c){
+ if(inset==Tex::border&&!streams.owns(v,unsigned(n))&&aboveWindow(v,n))return;
  // The board, table and other perspective-mapped images use this path too.
  if(n>=3&&(c>>24))drawn(t);
  if(t.handle==lens.handle&&n>0){

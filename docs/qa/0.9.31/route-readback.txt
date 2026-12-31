@@ -1,0 +1,39 @@
+Preparation PASS C9935996EF8C17DDCDA08EC850A3F8DAB09926277E049E2702CE86F9F5755D8B verified 22 members including 11 banks for read-only boot inputs
+
+desktop: Verified desktop sequence [11382, 11383, 11383] selected b mode, endings and achievements 1 0x511 27
+In memory only, cuts with and without a rescue copy: {'latest': 1, 'kept': 16, 'recovered': 816, 'old': 832}
+
+campaign: Matches desktop, both profile records at all 3 slots, full byte matches 3
+Verified campaign sequence [11382, 11383, 11383] selected b mode, endings and achievements 1 0x511 27
+In memory only, cuts with and without a rescue copy: {'latest': 1, 'kept': 16, 'recovered': 816, 'old': 832}
+
+long-campaign
+247 PGST Vita 0.9.31, play
+1027 Journal: health=0 slot=1 seq=11383
+1030 Content ready, 1442 text entries, 891 sounds, 85 clips
+11092 Perf cap=60 fps=59.16 frames=592 p95_ms=18 max_ms=114.3 late=4 main_ms=1.11 gfx_wait_ms=0.78 flip_wait_ms=14.99 drawMax=10 poolMax=30080 skips=0 screen=1 phase=0 gpuMHz=222 slow_screen=0 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=0.80 slow_gfx_ms=113.51 slow_flip_ms=0.00 quality=3 sceneW=960 sceneH=544 reused=0
+PASS long-campaign health=0 slot=1 seq=11383 preserved=3
+
+long-campaign-cut
+204 PGST Vita 0.9.31, play
+848 Journal: health=1 slot=0 seq=11383
+851 Content ready, 1442 text entries, 891 sounds, 85 clips
+10927 Perf cap=60 fps=59.50 frames=596 p95_ms=18 max_ms=63.0 late=4 main_ms=1.10 gfx_wait_ms=0.64 flip_wait_ms=15.04 drawMax=10 poolMax=30080 skips=0 screen=1 phase=0 gpuMHz=222 slow_screen=0 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=1.11 slow_gfx_ms=61.88 slow_flip_ms=0.01 quality=3 sceneW=960 sceneH=544 reused=0
+PASS long-campaign-cut health=1 slot=0 seq=11383 preserved=3
+
+endurance: Verified endurance sequence [72, 73, 73] selected b mode, endings and achievements 0 0x0 13
+In memory only, cuts with and without a rescue copy: {'latest': 1, 'kept': 16, 'recovered': 816, 'old': 832}
+
+long-endurance
+268 PGST Vita 0.9.31, play
+1026 Journal: health=0 slot=1 seq=73
+1027 Content ready, 1442 text entries, 891 sounds, 85 clips
+11076 Perf cap=60 fps=57.99 frames=580 p95_ms=18 max_ms=266.0 late=6 main_ms=1.15 gfx_wait_ms=1.08 flip_wait_ms=15.00 drawMax=10 poolMax=30080 skips=0 screen=1 phase=0 gpuMHz=222 slow_screen=0 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=0.46 slow_gfx_ms=265.56 slow_flip_ms=0.00 quality=3 sceneW=960 sceneH=544 reused=0
+PASS long-endurance health=0 slot=1 seq=73 preserved=3
+
+long-endurance-cut
+186 PGST Vita 0.9.31, play
+697 Journal: health=1 slot=0 seq=73
+699 Content ready, 1442 text entries, 891 sounds, 85 clips
+10758 Perf cap=60 fps=59.61 frames=597 p95_ms=18 max_ms=66.6 late=4 main_ms=1.01 gfx_wait_ms=0.58 flip_wait_ms=15.17 drawMax=10 poolMax=30080 skips=0 screen=1 phase=0 gpuMHz=222 slow_screen=0 slow_layer=0 slow_phase=0 slow_lens=0 slow_main_ms=0.44 slow_gfx_ms=66.16 slow_flip_ms=0.00 quality=3 sceneW=960 sceneH=544 reused=0
+PASS long-endurance-cut health=1 slot=0 seq=73 preserved=3

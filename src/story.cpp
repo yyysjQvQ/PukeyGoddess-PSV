@@ -333,6 +333,8 @@ void Game::cue(int i){
  if(i<0||i>=int(lines.size())){endScript();return;}
  current=i;sel=0;cueTime=0;textTimer=0;fully=false;
  const auto&c=lines[i];
+ // CS_EVENT_000_01 grants the first toast immediately after EVE_000_050.
+ if(story==Story::Meet&&c.view=="T_FAM_DRINK_A_TYPEA_01")profile.award(1);
  bookDetail=-1;
  if(receivedCard()){
   int id=soulId>=Pride&&soulId<=Gluttony?sinCard[soulId]:Check;
@@ -346,6 +348,11 @@ void Game::cue(int i){
  }
  else if(i>0&&c.view.empty()&&c.actor!=lines[i-1].actor)viewTime=0;
  if(startsWith(c.view,"T_EVENT_"))p.art.prepare(tag(c.view));
+ // The final question has two possible successors, both in other
+ // sequences. Queue both without predicting or changing the answer.
+ if(sound.readerReady&&story==Story::Meet&&c.answers.size()==2){
+  sound.prepare("EVE_000_120");sound.prepare("EVE_000_130");
+ }
  if(sound.readerReady&&i+1<int(lines.size())){
   auto& next=lines[i+1];
   sound.prepare(next.text);sound.prepare(next.effect);sound.prepare(next.music);
@@ -372,7 +379,10 @@ void Game::cue(int i){
  if(c.view=="wave"&&p.art.worker)p.overlay.prime(p.movies,tag("T_FAM_BOW_A"));
  if(p.art.worker&&story==Story::Meet&&c.view=="T_FAM_BOW_A"&&i+1<int(lines.size())){
   const int face=lines[i+1].actor;
-  if(face>=1&&face<=15)p.actor.prime(p.movies,tag(fmt("T_FAM_STANDBY_A_TYPEA_%02d",face)));
+  if(face>=1&&face<=15){
+   const u32 id=tag(fmt("T_FAM_STANDBY_A_TYPEA_%02d",face));
+   if(p.actor.clip==id||p.actor.open(p.movies,id))p.actor.followLoop(time);
+  }
  }
  if(p.art.worker&&i+1<int(lines.size())&&c.view.empty()&&lines[i+1].view=="first")
   p.overlay.prime(p.movies,tag("T_FAM_CHEERS_A_TYPEA_Still"));
@@ -418,6 +428,7 @@ void Game::endScript(){
  case S::FirstWin:
   checkpoint(InBar);openBar();notify(get("SYS_BAR_SEARCHSTART"),itemLayout::messageDelay+itemLayout::messageSpan,mint);speak(ev(10,70),3.1f);break;
  case S::Win:case S::Loss:case S::Break:
+  if(story==S::Loss&&visit.room==1)profile.award(33);
   checkpoint(InBar);openBar();
   if(story==S::Win)notify(get("SYS_BAR_SEARCHSTART"),itemLayout::messageDelay+itemLayout::messageSpan);
   break;
@@ -665,7 +676,7 @@ void Game::updateScript(const Input&in){
  if(in.hit(Select)){opts.autoText^=1;notify(opts.autoText?get("PSV_AUTO_ON"):get("PSV_AUTO_OFF"));}
  if(cueTime<.08f)return;
  bool skip=in.hit(Ok|Back)||in.tx>=0;
- bool quick=(in.held&R)&&cueTime>.15f;
+ bool quick=(in.held&R)&&cueTime>.15f&&!noSkipComic();
  if(!fully)fully=dialogueEnd(textTimer)==saying.size();
  if(skip&&!fully){fully=true;return;}
  bool wave=c.view=="wave";
@@ -723,9 +734,15 @@ bool Game::comicCue()const{
         v=="black"||v=="pain"||v=="T_PRERENDER_PAINFUL"||v=="lust-soul"||v=="lust-tip"||
         story==Story::End2||story==Story::End3||story==Story::ExitEpilogue||story==Story::ChallengeEpilogue;
 }
+// StartComicNoSkip is used for these two epilogues only. The ordinary
+// ExitEpilogue after ending 2 still has the standard skip command.
+bool Game::noSkipComic()const{
+ return screen==Screen::Script&&(story==Story::ChallengeEpilogue||
+        (story==Story::ExitEpilogue&&ending==9));
+}
 bool Game::comicSkip()const{
  if(screen!=Screen::Script||current>=int(lines.size())||!lines[current].answers.empty())return false;
- if(story==Story::ExitEpilogue&&ending==9)return false; // StartComicNoSkip
+ if(noSkipComic())return false;
  return comicCue()||backdrop=="T_PLAYER_PRAY_SOUL_A";
 }
 void Game::drawScript(){
@@ -784,6 +801,10 @@ void Game::drawScript(){
   if(!next&&story==Story::ExitEpilogue&&ending==9)next=tag("T_ENDING_090");
   if(!next&&story>=Story::End0)next=tag(fmt("T_ENDING_%03d",(int(story)-int(Story::End0))*10));
   if(next)p.art.prepare(next);
+  // Let the next full-screen panel take priority. While the door
+  // closes the spare worker can stage the first 16 waving cels.
+  if(story==Story::Intro&&(v=="T_EVENT_000_040"||v=="T_EVENT_000_050"))
+   anticipateWave(-1);
   // Reserve the upcoming animation in the dark interval. The same
   // worker queues one illustration per frame and retires it normally.
   for(int i=current+1;i<=current+2&&i<int(lines.size());++i){
@@ -845,6 +866,7 @@ void Game::drawScript(){
      (v=="T_PLAYER_BLOODVOMIT_A"||v=="T_PRERENDER_CRIME"||v=="T_PRERENDER_PUNISHMENT"))){
   drawRitual(v);return;
  }
+ if(story==Story::Meet&&v=="T_FAM_BOW_A"&&layer==Layer::None&&p.art.worker)p.actor.followLoop(time);
  if(seated){storyTable(v,c.actor);}
  else if(portrait){barPortrait(c.actor,v,viewTime);}
  else if(v=="black"){p.rect(0,0,W,H,black);}
@@ -1048,7 +1070,7 @@ void Game::drawScript(){
 }
 void Game::startEnding(int id){
  ending=id;challengeEpilogue=false;prevEndings=profile.endings;profile.endings|=1<<id;
- profile.award(trophyEnd[id]);if(id==3)profile.award(8);mergeProgress();
+ profile.award(trophyEnd[id]);mergeProgress();
  saved.current.profile=profile;
  if(id==10){
   // Continuing a finished challenge should replay the last match, not its ending.

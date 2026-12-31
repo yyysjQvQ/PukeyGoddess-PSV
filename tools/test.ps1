@@ -23,7 +23,7 @@ try {
  & .\tools\host.ps1 -Mode visibility -Fresh:$Fresh -Asan:$Asan
  Invoke-PgstTest 'visibility' "$bin/visibility.exe"
  & .\tools\host.ps1 -Mode game -Fresh:$Fresh -Asan:$Asan
- foreach($mode in 'suite','locales','workload','films','focus','cardlight','reuse','portals','walk','walkTest','roam','motion','flow','longcheck','transitions','lipcheck','recorded','lighting'){
+ foreach($mode in 'suite','port-notice','recovery','achievements','portraits','locales','workload','pickup','cabinet','films','focus','cardlight','reuse','portals','walk','walkTest','roam','motion','flow','longcheck','transitions','lipcheck','recorded','lighting'){
   Invoke-PgstTest $mode "$bin/game.exe" @("--$mode")
  }
  Invoke-PgstTest 'pairs' "$bin/game.exe" @('--pairs','dry')

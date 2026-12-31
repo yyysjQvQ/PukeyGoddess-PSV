@@ -1,0 +1,21 @@
+886 Content ready, 1442 text entries, 891 sounds, 85 clips
+1073 Port notice: confirm, Start, tap, idle and journal checked
+4592 Locale zh-hans: 1442 IDs, font 2048x1272 / 2048x1488, missing 0
+7036 Locale zh-hant: 1442 IDs, font 2048x1272 / 2048x1392, missing 0
+9707 Locale ja: 1442 IDs, font 2048x1048 / 2048x1072, missing 0
+12057 Locale en: 1442 IDs, font 2048x712 / 1024x360, missing 0
+14519 Locale ko: 1442 IDs, font 2048x1040 / 2048x952, missing 0
+17358 Locale fr: 1442 IDs, font 2048x712 / 1024x368, missing 0
+19517 Locale de: 1442 IDs, font 2048x712 / 1024x360, missing 0
+30982 Locale es: 1442 IDs, font 2048x712 / 1024x368, missing 0
+43706 Locale es-419: 1442 IDs, font 2048x712 / 1024x368, missing 0
+47298 Locale it: 1442 IDs, font 2048x712 / 1024x360, missing 0
+51372 Locale pl: 1442 IDs, font 2048x712 / 1024x368, missing 0
+61655 Locale ru: 1442 IDs, font 2048x752 / 1024x448, missing 0
+73782 Locale pt-br: 1442 IDs, font 2048x712 / 1024x368, missing 0
+78826 Locale tr: 1442 IDs, font 2048x712 / 1024x368, missing 0
+81548 Locale th: 1442 IDs, font 2048x864 / 1024x1000, missing 0
+81691 Art high 25.6 MiB, misses art=0 text=0 audio=0
+81864 GXM finished frames=367 passes=367 poolMax=20104 skips=0
+81900 Audio prefetch 369 pages, 0 gaps
+81900 Exit 0

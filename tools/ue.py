@@ -5,8 +5,14 @@ from pathlib import Path
 import struct,os,ctypes as ct,sys,io,collections,json,mmap,bisect
 ROOT=Path(__file__).resolve().parents[1]
 WORK=ROOT/'work'
-GAME=Path(os.environ.get('PGST_GAME',ROOT.parent/'PUKEY_GODDESS_SHOT_TRICK'))
 GAMEID='PUKEY_GODDESS_SHOT_TRICK'
+# Allow an explicit location or an adjacent copy. Keep the existing same-drive Steam default.
+def game_path():
+ if os.environ.get('PGST_GAME'):return Path(os.environ['PGST_GAME'])
+ adjacent=ROOT.parent/GAMEID
+ if adjacent.is_dir():return adjacent
+ return Path(ROOT.anchor)/'SteamLibrary/steamapps/common'/GAMEID
+GAME=game_path()
 PAKS=GAME/GAMEID/'Content/Paks'
 class Read(io.BytesIO):
  def num(self,fmt='I'):

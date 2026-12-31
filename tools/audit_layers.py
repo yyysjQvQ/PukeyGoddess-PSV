@@ -16,13 +16,13 @@ def run():
  from fill import decode,combine,mip,ROOT
  names=(ROOT/'packaging/art-names.txt').read_text('utf8').splitlines()
  by_hash={tag(k):k for k in names}
- assert len(names)==len(by_hash)==888
+ assert len(names)==len(by_hash)==900
  with (WORK/'colour-audit.csv').open(encoding='utf-8-sig',newline='') as stream:
   direct={r['Vita bank'] for r in csv.DictReader(stream)}
  assert len(direct)==651
  bank={by_hash[k]:b for k,b in entries('art')}
  remaining={k:b for k,b in bank.items() if k not in direct}
- assert len(remaining)+len(direct)==888
+ assert len(remaining)+len(direct)==900
  def verify(label,source,kind,pixels,cel=False):
   packed=remaining.pop(label)
   w,h,pivot=struct.unpack_from('<HHI',packed)
@@ -101,13 +101,21 @@ def run():
   key=f'stageEdge{i}'
   verify(key,'vignette + shade','static light composite',Image.fromarray(decode(layers2[key])))
  verify('focusEdge','vignette + shade','static focus composite',Image.fromarray(decode(layers2['focusEdge'])))
- assert not remaining,sorted(remaining)
  assert len(rows)==237
+ from score_art import tiles,edges
+ for letter,i,name,x,y,tile in tiles():
+  src='T_FAM_RESULT_A_TYPE%s_01_%%s_%04d'%(letter,i)
+  verify(name,(src%'BACK')+' + '+(src%'FRONT'),'registered score tile',Image.fromarray(tile))
+  rows[-1][3:5]=[x,y]
+ for name,edge in edges(bank):
+  verify(name,'stageEdge2 + shade + soft','registered score light',Image.fromarray(edge))
+ assert not remaining,sorted(remaining)
+ assert len(rows)==249
  with (WORK/'layers-audit.csv').open('w',encoding='utf-8-sig',newline='') as f:
   w=csv.writer(f)
   w.writerow(['Vita bank','Processing','Source','Pivot X','Pivot Y','Width','Height','Coloured pixels','Visible pixels','RGBA SHA-256'])
   w.writerows(sorted(rows))
  for kind,n in sorted(Counter(r[1] for r in rows).items()):print(kind,n)
  print(len(rows),'additional layer checks passed with original animation offsets.')
- print('Checked 888/888 total entries with colour-audit.csv.')
+ print('Checked 900/900 total entries with colour-audit.csv.')
 if __name__=='__main__':run()

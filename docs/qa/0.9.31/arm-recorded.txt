@@ -1,0 +1,37 @@
+195 PGST Vita 0.9.31, check
+281 GXM constant storage: 1, projection=64 tint=16
+282 Solid material program available
+282 GXM fenced, pool=1048576, GPU=222 MHz, xbar=166 MHz
+556 Battle lens 960x544, GXM render target, dedicated=1 opaque=1
+644 Actor loop surfaces: 6 private, 2 shared, 10.31 MiB extra
+708 Short effects: 88 cached, 1099808 bytes in 55.62 ms including transitions
+708 Transition audio: 22 compressed starts, 1515784 bytes
+775 Mouth and glass preload: 40 cels, 337933 bytes
+785 Interface preload: 26 cels, 652508 bytes
+886 Content ready, 1442 text entries, 891 sounds, 85 clips
+1781 Scene 62.5 MiB materials, 878 batches, counter 1, 871 ms
+2385 Movie preload: 79 surfaces, 41.85 MiB, extra=24, compressed=8 MiB
+12548 Reference result clock 0.667 channel=actor clip=ae19aa1b frame=4
+12840 Reference result clock 0.700 channel=actor clip=ae19aa1b frame=4
+13045 Reference result clock 1.067 channel=actor clip=ae19aa1b frame=0
+13344 Reference result clock 1.200 channel=actor clip=ae19aa1b frame=3
+13545 Reference result clock 1.233 channel=actor clip=ae19aa1b frame=4
+13748 Reference result clock 1.633 channel=actor clip=ae19aa1b frame=0
+14040 Reference result clock 2.700 channel=actor clip=ae19aa1b frame=11
+14769 Reference result clock 2.400 channel=actor clip=ae19aa1b frame=4
+41967 Reference chin pose pair:judgeB totals=44/9 multi=1
+42415 Reference chin pose pair:judgeB totals=45/10 multi=2
+44083 Native score readback 10 projected poses
+44083 Reference match: 5 adjudications, 2 deck rewards, side order and half-turn board covered
+44083 Journey finished, 227 rendered, 43173 ms, 0 assertions failed
+44083 Art high 52.6 MiB, misses art=0 text=0 audio=0
+44084 Prepared 54 illustrations, unavailable glyphs 0
+44084 Video frames: 11 prefetched, 22 immediate, 6 from prepared starts
+44084 Movie lighting: 8 prepared, 23 immediate
+44096 Prepared sound starts 39, used 14
+44097 Short effects: 88 memory starts
+44097 Transition audio: 20 memory starts
+44406 Resident graphics memory peak=25165824 left=0
+44406 GXM finished frames=227 passes=256 poolMax=48784 skips=0
+44438 Audio prefetch 196 pages, 0 gaps
+44438 Exit 0

@@ -1,0 +1,268 @@
+0.9.27 / 1 (bound-27-1)
+24352 Movie 730c1be8 frame 0 opened 0.12 decode 496.63 ms
+24948 Frame title #0 phase=0 step 6.3 draw 1094.4 present 72.0
+25472 Frame title #3 phase=0 step 0.0 draw 1.0 present 511.9
+26068 Frame title #19 phase=0 step 0.1 draw 328.9 present 0.3
+26339 Frame title #29 phase=0 step 0.1 draw 116.5 present 0.1
+26696 Frame title #35 phase=0 step 1.8 draw 213.0 present 33.3
+27253 Frame title #37 phase=0 step 0.0 draw 1.2 present 516.0
+34471 Frame intro #0 phase=0 step 42.6 draw 21.0 present 0.0
+34979 Frame intro #10 phase=0 step 0.0 draw 1.3 present 373.8
+35571 Frame intro #28 phase=0 step 0.0 draw 298.8 present 0.3
+36158 Frame intro #48 phase=0 step 0.0 draw 270.0 present 0.3
+36749 Frame intro #66 phase=0 step 0.0 draw 311.0 present 0.0
+37344 Frame intro #87 phase=0 step 0.0 draw 272.5 present 0.4
+43912 Frame counter #0 phase=0 step 1.5 draw 183.1 present 0.0
+44213 Frame counter #16 phase=0 step 0.0 draw 1.7 present 56.7
+44468 Frame counter #18 phase=0 step 0.0 draw 1.2 present 245.5
+45658 Frame counter #80 phase=1 step 4.2 draw 117.1 present 0.3
+45732 Frame counter #81 phase=1 step 1.5 draw 72.2 present 0.0
+46248 Frame counter #106 phase=1 step 0.0 draw 111.7 present 0.2
+58129 Frame duel #120 phase=2 step 1.4 draw 5.0 present 102.5
+58719 Frame duel #153 phase=2 step 0.0 draw 65.4 present 0.2
+59313 Frame duel #186 phase=3 step 0.5 draw 55.2 present 0.3
+59906 Frame duel #217 phase=3 step 0.0 draw 102.7 present 0.3
+61096 Frame duel #280 phase=4 step 1.6 draw 141.4 present 0.3
+61687 Frame duel #303 phase=4 step 0.0 draw 234.3 present 0.1
+90780 Frame walk #3 phase=9 step 1.0 draw 477.0 present 0.1
+91374 Frame walk #25 phase=9 step 0.0 draw 3.0 present 252.8
+91968 Frame walk #51 phase=9 step 0.0 draw 166.5 present 0.3
+92568 Frame walk #82 phase=9 step 0.0 draw 94.4 present 0.4
+93688 Frame walk #145 phase=9 step 0.0 draw 1.7 present 50.3
+95530 Frame walk #249 phase=9 step 0.9 draw 76.7 present 0.3
+108845 Frame talk #0 phase=9 step 8.5 draw 45.3 present 0.3
+109188 Frame talk #5 phase=9 step 0.0 draw 259.9 present 0.2
+109251 Frame talk #6 phase=9 step 0.0 draw 4.4 present 57.9
+109782 Frame talk #35 phase=9 step 0.0 draw 63.7 present 0.2
+110374 Frame talk #64 phase=9 step 0.0 draw 121.9 present 0.2
+110968 Frame talk #95 phase=9 step 0.0 draw 1.8 present 78.7
+115723 Frame skills #1 phase=7 step 0.0 draw 152.7 present 0.4
+116318 Frame skills #25 phase=7 step 0.0 draw 217.0 present 0.2
+116906 Frame skills #38 phase=7 step 0.0 draw 388.5 present 0.1
+116978 Frame skills #40 phase=7 step 0.0 draw 50.9 present 9.1
+117500 Frame skills #48 phase=7 step 0.0 draw 415.4 present 0.1
+118102 Frame skills #63 phase=7 step 0.0 draw 368.0 present 0.1
+165235 Frame endings #0 phase=7 step 77.8 draw 24.1 present 0.0
+165594 Frame endings #10 phase=7 step 0.0 draw 229.0 present 0.3
+166170 Frame endings #42 phase=7 step 70.8 draw 0.4 present 0.0
+166780 Frame endings #69 phase=7 step 0.0 draw 148.1 present 0.2
+167101 Frame endings #84 phase=7 step 80.4 draw 5.1 present 0.0
+167967 Frame endings #132 phase=7 step 0.0 draw 85.1 present 0.5
+182812 Frame return #34 phase=7 step 0.0 draw 162.1 present 0.1
+183416 Frame return #62 phase=7 step 0.0 draw 134.7 present 0.3
+186970 Frame return #270 phase=7 step 0.0 draw 88.1 present 0.2
+187563 Frame return #299 phase=7 step 0.0 draw 115.5 present 0.3
+188156 Frame return #326 phase=7 step 0.1 draw 157.9 present 0.0
+188420 Frame return #339 phase=7 step 0.0 draw 54.2 present 0.1
+189948 STRESS 7104 frames, 246 above 50 ms, 0 assertions failed
+189948 Video frames: 606 prefetched, 0 immediate, 33 from prepared starts
+189948 Film transfers: uploads=529 reused=121 saved=78166400 shared=139647232
+189949 Hand transfers: masked=242 saved=119939968
+189949 Journal worker writes=5 peak_queue=1 worst_io=14.90 ms error=0
+191210 GXM finished frames=7104 passes=8700 poolMax=65280 skips=0
+191213 Vertex reuse: text=51554 masks=2166 stores=3082 saved=48472080
+191733 Audio prefetch 331 pages, 0 gaps
+191733 Exit 0
+
+0.9.27 / 2 (bound-27-4)
+20806 Frame title #0 phase=0 step 568.8 draw 32.4 present 0.8
+21918 Frame title #2 phase=0 step 0.0 draw 595.5 present 0.0
+22504 Frame title #27 phase=0 step 0.1 draw 1.1 present 194.7
+23099 Frame title #34 phase=0 step 1.5 draw 41.5 present 463.9
+23749 Frame title #35 phase=0 step 0.0 draw 1.3 present 647.9
+24285 Frame title #40 phase=0 step 0.1 draw 477.1 present 0.5
+26076 Movie 730c1be8 frame 31 opened 0.00 decode 384.93 ms
+30829 Frame intro #0 phase=0 step 3.5 draw 260.8 present 3.0
+31409 Frame intro #13 phase=0 step 0.0 draw 368.9 present 0.1
+32011 Frame intro #38 phase=0 step 0.0 draw 203.2 present 0.6
+32598 Frame intro #57 phase=0 step 0.0 draw 290.3 present 0.2
+33191 Frame intro #76 phase=0 step 0.0 draw 300.8 present 0.1
+33786 Frame intro #100 phase=0 step 0.0 draw 191.9 present 0.4
+34027 Movie b9d2406b frame 41 opened 0.00 decode 52.49 ms
+40318 Frame counter #0 phase=0 step 1.6 draw 400.4 present 2.0
+40911 Frame counter #31 phase=0 step 0.0 draw 53.3 present 0.3
+42098 Frame counter #89 phase=1 step 0.0 draw 240.7 present 0.3
+42691 Frame counter #116 phase=1 step 0.0 draw 3.3 present 163.8
+43287 Frame counter #147 phase=1 step 0.0 draw 79.6 present 0.3
+43879 Frame counter #176 phase=1 step 0.0 draw 2.6 present 102.2
+52192 Frame duel #17 phase=0 step 0.0 draw 68.9 present 0.1
+53974 Frame duel #118 phase=1 step 0.0 draw 55.3 present 1.0
+54567 Frame duel #146 phase=2 step 0.0 draw 142.6 present 0.4
+55755 Frame duel #212 phase=3 step 0.0 draw 80.7 present 0.3
+56952 Frame duel #280 phase=4 step 1.7 draw 59.6 present 0.8
+57535 Frame duel #304 phase=4 step 0.0 draw 211.5 present 0.3
+83663 Movie 74ef5d20 frame 0 opened 0.00 decode 207.06 ms
+86036 Frame walk #6 phase=9 step 0.0 draw 446.8 present 0.1
+86630 Frame walk #31 phase=9 step 0.0 draw 190.1 present 0.8
+87224 Frame walk #59 phase=9 step 0.0 draw 150.9 present 0.0
+90786 Frame walk #268 phase=9 step 0.0 draw 64.5 present 0.2
+91378 Frame walk #297 phase=9 step 0.0 draw 123.6 present 0.3
+91973 Frame walk #326 phase=9 step 0.1 draw 134.5 present 0.1
+103848 Frame talk #10 phase=9 step 0.0 draw 286.7 present 0.4
+105036 Frame talk #76 phase=9 step 0.0 draw 97.5 present 0.4
+105628 Frame talk #103 phase=9 step 0.0 draw 139.5 present 0.3
+107411 Frame talk #202 phase=9 step 0.0 draw 1.4 present 121.3
+109196 Frame skills #0 phase=7 step 2.2 draw 155.1 present 0.1
+109801 Frame skills #25 phase=7 step 0.0 draw 212.0 present 0.3
+110379 Frame skills #38 phase=7 step 0.0 draw 391.1 present 0.3
+110973 Frame skills #52 phase=7 step 0.0 draw 385.7 present 0.4
+111566 Frame skills #66 phase=7 step 0.0 draw 378.4 present 0.2
+112167 Frame skills #81 phase=7 step 0.0 draw 379.1 present 0.5
+157289 Frame endings #0 phase=7 step 6.7 draw 177.6 present 1.0
+157878 Frame endings #30 phase=7 step 0.0 draw 87.2 present 0.3
+158474 Frame endings #62 phase=7 step 0.0 draw 87.0 present 0.8
+159661 Frame endings #129 phase=7 step 0.0 draw 1.1 present 74.5
+162034 Frame endings #266 phase=7 step 0.0 draw 81.2 present 0.2
+164410 Frame endings #391 phase=7 step 0.0 draw 1.4 present 272.1
+173910 Frame return #16 phase=7 step 0.0 draw 2.9 present 138.8
+174504 Frame return #40 phase=7 step 0.0 draw 218.8 present 0.2
+175098 Frame return #70 phase=7 step 0.0 draw 2.5 present 110.4
+178661 Frame return #279 phase=7 step 0.0 draw 75.0 present 1.0
+179255 Frame return #308 phase=7 step 0.0 draw 119.4 present 0.3
+179848 Frame return #336 phase=7 step 0.0 draw 146.1 present 0.5
+181419 STRESS 7104 frames, 207 above 50 ms, 0 assertions failed
+181419 Video frames: 606 prefetched, 0 immediate, 33 from prepared starts
+181419 Film transfers: uploads=529 reused=121 saved=78166400 shared=139647232
+181420 Hand transfers: masked=242 saved=119939968
+181420 Journal worker writes=5 peak_queue=1 worst_io=12.68 ms error=0
+182869 GXM finished frames=7104 passes=8702 poolMax=65280 skips=0
+182873 Vertex reuse: text=51554 masks=2165 stores=3082 saved=48470760
+182905 Audio prefetch 332 pages, 0 gaps
+182906 Exit 0
+
+0.9.28 / 1 (bound-28-2)
+7629 Transition audio: 17 compressed starts, 1126604 bytes
+25108 Movie 730c1be8 frame 0 opened 0.18 decode 486.69 ms
+25480 Frame title #0 phase=0 step 6.9 draw 872.9 present 2.8
+25666 Frame title #7 phase=0 step 0.1 draw 0.6 present 59.1
+25852 Frame title #11 phase=0 step 0.1 draw 1.7 present 97.4
+26029 Frame title #14 phase=0 step 0.1 draw 92.4 present 24.4
+26122 Frame title #15 phase=0 step 0.1 draw 1.4 present 91.8
+26603 Frame title #28 phase=0 step 0.1 draw 0.7 present 126.1
+39581 Frame intro #0 phase=0 step 9.8 draw 14.7 present 47.3
+40295 Frame intro #8 phase=0 step 0.0 draw 505.0 present 13.4
+40583 Frame intro #18 phase=0 step 0.0 draw 1.2 present 118.3
+40733 Frame intro #20 phase=0 step 0.0 draw 10.1 present 128.5
+41329 Frame intro #45 phase=0 step 0.0 draw 7.4 present 55.3
+41452 Frame intro #46 phase=0 step 0.0 draw 2.0 present 120.3
+49380 Frame counter #0 phase=0 step 1.5 draw 56.2 present 0.1
+49810 Frame counter #12 phase=0 step 0.0 draw 251.7 present 0.9
+50360 Frame counter #30 phase=0 step 0.0 draw 267.4 present 0.4
+51549 Frame counter #90 phase=1 step 0.0 draw 207.8 present 0.8
+52147 Frame counter #120 phase=1 step 0.0 draw 106.2 present 0.2
+52736 Frame counter #152 phase=1 step 0.0 draw 78.4 present 0.2
+56341 Movie e49bbdb7 frame 0 opened 0.06 decode 114.87 ms
+62239 Frame duel #2 phase=0 step 0.0 draw 131.6 present 0.2
+64016 Frame duel #105 phase=1 step 0.0 draw 2.3 present 74.4
+64610 Frame duel #134 phase=2 step 0.0 draw 135.3 present 0.3
+65216 Frame duel #160 phase=2 step 0.0 draw 187.9 present 0.8
+65804 Frame duel #191 phase=3 step 0.0 draw 96.8 present 0.3
+66400 Frame duel #218 phase=3 step 0.0 draw 142.0 present 0.3
+106956 Frame walk #0 phase=9 step 2.3 draw 125.1 present 10.2
+107530 Frame walk #3 phase=9 step 1.8 draw 475.7 present 41.6
+107953 Frame walk #14 phase=9 step 0.0 draw 2.7 present 262.8
+108546 Frame walk #42 phase=9 step 0.0 draw 139.9 present 0.3
+109140 Frame walk #73 phase=9 step 0.0 draw 102.0 present 0.4
+112704 Frame walk #280 phase=9 step 0.0 draw 99.3 present 0.3
+125257 Frame talk #0 phase=9 step 7.6 draw 6.9 present 104.1
+125801 Frame talk #1 phase=9 step 0.0 draw 541.9 present 1.7
+126358 Frame talk #19 phase=9 step 0.0 draw 279.1 present 0.4
+126583 Frame talk #30 phase=9 step 0.0 draw 1.1 present 62.2
+126765 Frame talk #32 phase=9 step 0.0 draw 171.2 present 0.1
+126959 Frame talk #40 phase=9 step 0.0 draw 87.9 present 0.1
+134093 Frame skills #22 phase=7 step 0.0 draw 154.9 present 0.2
+134674 Frame skills #33 phase=7 step 0.0 draw 400.8 present 0.3
+135859 Frame skills #47 phase=7 step 0.0 draw 1.8 present 970.5
+136452 Frame skills #60 phase=7 step 0.0 draw 8.8 present 374.0
+137049 Frame skills #74 phase=7 step 0.0 draw 370.7 present 1.1
+137639 Frame skills #91 phase=7 step 0.0 draw 335.2 present 0.1
+181586 Frame endings #0 phase=7 step 2.0 draw 169.8 present 0.2
+183958 Frame endings #136 phase=7 step 0.0 draw 1.0 present 71.6
+188109 Frame endings #379 phase=7 step 0.0 draw 6.0 present 68.9
+196421 Frame endings #865 phase=7 step 0.0 draw 85.5 present 0.2
+198202 Frame return #39 phase=7 step 0.0 draw 2.4 present 147.9
+198799 Frame return #70 phase=7 step 0.0 draw 96.7 present 0.3
+202360 Frame return #277 phase=7 step 0.0 draw 90.8 present 0.1
+202952 Frame return #305 phase=7 step 0.0 draw 2.3 present 148.6
+203547 Frame return #333 phase=7 step 0.0 draw 2.2 present 143.2
+204141 Frame return #362 phase=7 step 0.0 draw 123.2 present 0.2
+205201 STRESS 7104 frames, 271 above 50 ms, 0 assertions failed
+205202 Video frames: 497 prefetched, 0 immediate, 28 from prepared starts
+205202 Film transfers: uploads=531 reused=119 saved=171383168 shared=109019968
+205202 Hand transfers: masked=242 saved=119939968
+205205 Journal worker writes=5 peak_queue=1 worst_io=839.26 ms error=0
+205332 Transition audio: 56 memory starts
+206595 GXM finished frames=7104 passes=8691 poolMax=65552 skips=0
+206598 Vertex reuse: text=54050 masks=2165 stores=4073 saved=53415240 films=2518
+207122 Audio prefetch 339 pages, 0 gaps
+207122 Exit 0
+
+0.9.28 / 2 (bound-28-3)
+7111 Transition audio: 17 compressed starts, 1126604 bytes
+18995 Movie 730c1be8 frame 0 opened 0.11 decode 558.39 ms
+19024 Frame title #0 phase=0 step 4.4 draw 608.4 present 1.0
+19603 Frame title #1 phase=0 step 0.1 draw 3.4 present 573.8
+20187 Frame title #2 phase=0 step 0.0 draw 581.0 present 0.0
+20755 Frame title #19 phase=0 step 0.1 draw 300.4 present 0.4
+21353 Frame title #34 phase=0 step 1.5 draw 364.7 present 0.2
+21942 Frame title #39 phase=0 step 0.1 draw 487.7 present 0.2
+28489 Frame intro #8 phase=0 step 0.0 draw 384.7 present 0.4
+29073 Frame intro #28 phase=0 step 0.0 draw 268.5 present 0.3
+29661 Frame intro #48 phase=0 step 0.0 draw 275.0 present 0.3
+30254 Frame intro #68 phase=0 step 0.0 draw 283.6 present 0.2
+30848 Frame intro #91 phase=0 step 0.0 draw 1.0 present 227.4
+31442 Frame intro #117 phase=0 step 0.0 draw 188.4 present 0.3
+36786 Frame counter #0 phase=0 step 1.6 draw 73.4 present 0.1
+37379 Frame counter #21 phase=0 step 0.0 draw 243.4 present 0.4
+38567 Frame counter #85 phase=1 step 0.0 draw 147.6 present 0.3
+39161 Frame counter #115 phase=1 step 0.0 draw 107.2 present 0.3
+39755 Frame counter #149 phase=1 step 0.0 draw 50.8 present 0.2
+40347 Frame counter #181 phase=1 step 0.0 draw 75.8 present 0.2
+50442 Frame duel #132 phase=2 step 0.0 draw 89.3 present 0.2
+51035 Frame duel #165 phase=2 step 0.0 draw 2.1 present 63.1
+53410 Frame duel #294 phase=4 step 0.0 draw 1.8 present 206.5
+54004 Frame duel #321 phase=8 step 0.6 draw 1.6 present 166.5
+54610 Frame duel #344 phase=8 step 0.0 draw 91.5 present 0.2
+55194 Frame duel #356 phase=9 step 1.6 draw 405.7 present 0.7
+82516 Frame walk #0 phase=9 step 2.3 draw 412.5 present 0.1
+83098 Frame walk #8 phase=9 step 0.0 draw 429.7 present 0.4
+83692 Frame walk #34 phase=9 step 0.0 draw 2.5 present 170.6
+84285 Frame walk #63 phase=9 step 0.0 draw 2.0 present 130.7
+87254 Frame walk #230 phase=9 step 0.0 draw 186.4 present 0.1
+87849 Frame walk #262 phase=9 step 0.0 draw 82.0 present 0.2
+100386 Frame talk #0 phase=9 step 5.6 draw 165.6 present 13.6
+100920 Frame talk #1 phase=9 step 0.0 draw 532.5 present 1.3
+101504 Frame talk #20 phase=9 step 0.0 draw 252.7 present 0.2
+102112 Frame talk #47 phase=9 step 0.0 draw 176.8 present 0.9
+102692 Frame talk #60 phase=9 step 0.0 draw 374.3 present 0.1
+103285 Frame talk #92 phase=9 step 0.0 draw 1.8 present 83.3
+108630 Frame skills #7 phase=7 step 0.0 draw 78.1 present 0.7
+109235 Frame skills #25 phase=7 step 0.0 draw 317.2 present 1.0
+109637 Frame skills #30 phase=7 step 0.0 draw 283.9 present 0.2
+109823 Frame skills #35 phase=7 step 0.0 draw 71.9 present 0.1
+110425 Frame skills #48 phase=7 step 0.0 draw 406.3 present 1.5
+111005 Frame skills #59 phase=7 step 0.0 draw 421.2 present 0.2
+111610 Movie 42b21091 frame 18 opened 0.00 decode 404.65 ms
+130013 Movie 1863cdca frame 43 opened 0.00 decode 227.96 ms
+160883 Frame endings #0 phase=7 step 3.0 draw 4.4 present 58.3
+161459 Frame endings #26 phase=7 step 0.0 draw 0.6 present 66.4
+162614 Frame endings #84 phase=7 step 0.4 draw 35.5 present 113.0
+163247 Frame endings #111 phase=7 step 0.0 draw 177.7 present 3.1
+163754 Frame endings #137 phase=7 step 0.0 draw 54.8 present 0.6
+165832 Frame endings #252 phase=7 step 0.1 draw 32.0 present 18.2
+179118 Frame return #41 phase=7 step 0.0 draw 3.0 present 66.5
+179839 Frame return #75 phase=7 step 0.0 draw 1.9 present 51.6
+183442 Frame return #271 phase=7 step 0.0 draw 94.2 present 0.2
+184035 Frame return #299 phase=7 step 0.0 draw 154.0 present 0.3
+184629 Frame return #326 phase=7 step 0.1 draw 164.5 present 0.2
+185224 Frame return #356 phase=7 step 0.0 draw 109.5 present 0.2
+186498 STRESS 7104 frames, 232 above 50 ms, 0 assertions failed
+186498 Video frames: 497 prefetched, 0 immediate, 28 from prepared starts
+186498 Film transfers: uploads=531 reused=119 saved=171383168 shared=109019968
+186499 Hand transfers: masked=242 saved=119939968
+186499 Journal worker writes=5 peak_queue=1 worst_io=521.22 ms error=0
+186522 Transition audio: 56 memory starts
+187687 GXM finished frames=7104 passes=8696 poolMax=65552 skips=0
+187691 Vertex reuse: text=54050 masks=2165 stores=4073 saved=53413080 films=2518
+188217 Audio prefetch 345 pages, 0 gaps
+188217 Exit 0

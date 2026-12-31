@@ -1,0 +1,90 @@
+[ Initial baseline without run storage (expected miss) ]
+2153 Movie preload: 45 surfaces, 42.91 MiB, extra=11, compressed=8 MiB
+2400 Dialogue cache T_FAM_STANDBY_A_TYPEA_01: 6/6
+2400 Dialogue cache T_FAM_STANDBY_A_TYPEA_02: 0/6
+2400 Dialogue cache T_FAM_STANDBY_A_TYPEA_03: 0/6
+2411 Dialogue cache T_FAM_BOW_A: 1/9
+2411 Dialogue cache T_FAM_CHEERS_A_TYPEA_Still: 0/1
+2412 Dialogue frames resident: 7/28, bytes=44993280 limit=45088768
+2517 Exit 158
+
+[ Small pool before prioritizing hands (expected miss) ]
+2069 Movie preload: 17 surfaces, 9.99 MiB, extra=0, compressed=0 MiB
+24916 Quick action T_PLAYER_LIGHTER_A cache=55 direct_reads=1 foreground=0
+26394 Quick action T_PLAYER_TWOHAND_A cache=58 direct_reads=1 foreground=1
+27331 Quick action T_PLAYER_ICEPICK_A cache=51 direct_reads=1 foreground=0
+28730 Quick action T_PLAYER_PRAY_A cache=66 direct_reads=1 foreground=1
+29709 Quick action T_PLAYER_BELL_A cache=46 direct_reads=1 foreground=1
+30638 Quick action T_PLAYER_HAMMER_A cache=47 direct_reads=1 foreground=1
+31823 Quick action T_PLAYER_DOPING_A cache=50 direct_reads=1 foreground=1
+33245 Quick action T_PLAYER_RESETSHOT_A cache=53 direct_reads=1 foreground=1
+36961 Quick action T_PLAYER_PUKEYKISS_A cache=230 direct_reads=1 foreground=1
+36961 Quick actions: 1103 comparisons, 656 hits, 9 demand reads, worst 1
+36961 Quick action transfers: 264 reads after frame delivery
+36962 Action sources: 2 shared, 656 compressed, 9 demand out of 674
+37049 Exit 103
+
+[ Before extending the 10 action prefixes (expected miss) ]
+1945 Movie preload: 78 surfaces, 41.36 MiB, extra=23, compressed=8 MiB
+2010 Early hand references: 90/110 resident
+2116 Exit 183
+
+[ Small pool: 10 MiB without streaming reserve ]
+852 Movie preload: 21 surfaces, 9.97 MiB, extra=0, compressed=0 MiB
+21733 Quick action T_PLAYER_LIGHTER_A cache=55 direct_reads=1 foreground=0
+23260 Quick action T_PLAYER_TWOHAND_A cache=58 direct_reads=1 foreground=0
+24244 Quick action T_PLAYER_ICEPICK_A cache=51 direct_reads=1 foreground=0
+25598 Quick action T_PLAYER_PRAY_A cache=66 direct_reads=1 foreground=0
+26551 Quick action T_PLAYER_BELL_A cache=46 direct_reads=1 foreground=0
+27471 Quick action T_PLAYER_HAMMER_A cache=47 direct_reads=1 foreground=0
+28751 Quick action T_PLAYER_DOPING_A cache=50 direct_reads=1 foreground=0
+30171 Quick action T_PLAYER_RESETSHOT_A cache=53 direct_reads=1 foreground=0
+33726 Quick action T_PLAYER_PUKEYKISS_A cache=230 direct_reads=1 foreground=0
+33727 Quick actions: 1103 comparisons, 656 hits, 9 demand reads, worst 1
+33727 Quick action transfers: 264 reads after frame delivery
+33727 Action sources: 9 shared, 656 compressed, 9 demand out of 674
+178410 VIDEO clips=85 frames=8500 distinct=5992 seeks=1333 matched RGBA with direct decode
+178510 Exit 0
+
+[ Full pool without 8 MiB secondary reserve ]
+1810 Movie preload: 79 surfaces, 41.85 MiB, extra=24, compressed=0 MiB
+28957 Quick action T_PLAYER_LIGHTER_A cache=55 direct_reads=0 foreground=0
+30963 Quick action T_PLAYER_TWOHAND_A cache=54 direct_reads=0 foreground=0
+32279 Quick action T_PLAYER_ICEPICK_A cache=51 direct_reads=0 foreground=0
+34163 Quick action T_PLAYER_PRAY_A cache=66 direct_reads=0 foreground=0
+35674 Quick action T_PLAYER_BELL_A cache=46 direct_reads=0 foreground=0
+37058 Quick action T_PLAYER_HAMMER_A cache=47 direct_reads=0 foreground=0
+38903 Quick action T_PLAYER_DOPING_A cache=50 direct_reads=0 foreground=0
+41145 Quick action T_PLAYER_RESETSHOT_A cache=53 direct_reads=0 foreground=0
+46639 Quick action T_PLAYER_PUKEYKISS_A cache=230 direct_reads=0 foreground=0
+46639 Quick actions: 1103 comparisons, 652 hits, 0 demand reads, worst 0
+46640 Quick action transfers: 264 reads after frame delivery
+46640 Action sources: 22 shared, 652 compressed, 0 demand out of 674
+247381 VIDEO clips=85 frames=8500 distinct=5992 seeks=1333 matched RGBA with direct decode
+247525 Exit 0
+
+[ Current program with both optional reserves ]
+1863 Movie preload: 79 surfaces, 41.85 MiB, extra=24, compressed=8 MiB
+1927 Early hand references: 110/110 resident
+2572 Dialogue cache T_FAM_STANDBY_A_TYPEA_01: 6/6
+3217 Dialogue cache T_FAM_STANDBY_A_TYPEA_02: 6/6
+3887 Dialogue cache T_FAM_STANDBY_A_TYPEA_03: 6/6
+4538 Dialogue cache T_FAM_BOW_A: 9/9
+4627 Dialogue cache T_FAM_CHEERS_A_TYPEA_Still: 1/1
+4628 Dialogue frames resident: 28/28, bytes=43885940 limit=45088768
+5719 Verified movie starts: 79 surfaces (66 encoded) 43885940 bytes stored, 97140096 decoded
+5720 Prepared dialogue timings: frames=28 passes=5 JPEG=14471 us cached=1073 us
+27353 Quick action T_PLAYER_LIGHTER_A cache=55 direct_reads=0 foreground=0
+28975 Quick action T_PLAYER_TWOHAND_A cache=54 direct_reads=0 foreground=0
+30027 Quick action T_PLAYER_ICEPICK_A cache=51 direct_reads=0 foreground=0
+31419 Quick action T_PLAYER_PRAY_A cache=66 direct_reads=0 foreground=0
+32367 Quick action T_PLAYER_BELL_A cache=46 direct_reads=0 foreground=0
+33262 Quick action T_PLAYER_HAMMER_A cache=47 direct_reads=0 foreground=0
+34417 Quick action T_PLAYER_DOPING_A cache=50 direct_reads=0 foreground=0
+35815 Quick action T_PLAYER_RESETSHOT_A cache=53 direct_reads=0 foreground=0
+39210 Quick action T_PLAYER_PUKEYKISS_A cache=230 direct_reads=0 foreground=0
+39210 Quick actions: 1103 comparisons, 652 hits, 0 demand reads, worst 0
+39210 Quick action transfers: 232 reads after frame delivery
+39210 Action sources: 22 shared, 652 compressed, 0 demand out of 674
+179963 VIDEO clips=85 frames=8500 distinct=5992 seeks=1333 matched RGBA with direct decode
+180069 Exit 0

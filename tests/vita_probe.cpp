@@ -30,6 +30,35 @@ static bool checkMasks(Paint& p){
  log("Mask textures: %u exact, %u pixels, %u bytes instead of %u",checked,pixels,bytes,wide);
  return checked==6&&pixels>0&&bytes*4==wide;
 }
+static bool checkAtmosphere(Paint& p){
+ const u8 coloured[]={36,36,37,255},translucent[]={180,180,180,254};
+ Tex wrong{};
+ if(gpu::createLuma(wrong,coloured,1,1,true)||gpu::createLuma(wrong,translucent,1,1,false)){
+  gpu::destroy(wrong);return false;
+ }
+ unsigned checked=0,pixels=0,bytes=0;
+ for(const char* key:{"lookSmoke","lookGrain"}){
+  auto* t=p.art.get(tag(key));Bytes packed;
+  if(!t||!t->handle||!p.art.bank.bytes(tag(key),packed)||packed.size()<=8||
+     t->w!=get16(packed.data())||t->h!=get16(packed.data()+2))return false;
+  Bytes ref(t->w*t->h*4);
+  if(!decompress(packed.data()+8,packed.size()-8,ref.data(),ref.size()))return false;
+  auto* img=reinterpret_cast<vita2d_texture*>(t->handle);
+  const bool smoke=tag(key)==tag("lookSmoke");
+  const auto format=sceGxmTextureGetFormat(&img->gxm_tex);
+  const unsigned stride=vita2d_texture_get_stride(img),bpp=smoke?2:1;
+  const auto* src=static_cast<const u8*>(vita2d_texture_get_datap(img));
+  if(!src||stride!=bpp*((t->w+7u)&~7u)||
+     format!=(smoke?SCE_GXM_TEXTURE_FORMAT_U8U8_GRRR:SCE_GXM_TEXTURE_FORMAT_U8_1RRR))continue;
+  for(int y=0;y<t->h;++y)for(int x=0;x<t->w;++x){
+   const u8* a=&ref[4*(y*t->w+x)],*b=&src[y*stride+x*bpp];
+   if(a[0]!=b[0]||a[1]!=b[0]||a[2]!=b[0]||a[3]!=(smoke?b[1]:255))return false;
+  }
+  pixels+=t->w*t->h;bytes+=stride*t->h;++checked;
+ }
+ log("Atmosphere: %u exact, %u pixels, %u bytes instead of %u",checked,pixels,bytes,pixels*4);
+ return checked==2&&pixels>0&&bytes<=pixels*2;
+}
 int main(){
  sceIoMkdir("ux0:data",0777);
  sceIoMkdir("ux0:data/PGST00001",0777);
@@ -47,7 +76,7 @@ int main(){
  }
  log("Font textures: %u single channel, %u bytes",compact,fontBytes);
  p.art.warm(false);
- const bool masksOK=checkMasks(p);
+ const bool masksOK=checkMasks(p)&&checkAtmosphere(p);
  unsigned cardChecks=0;
  log("Scene ready");
  Camera c;

@@ -1,0 +1,90 @@
+Short effects: 88 cached, 1099808 bytes in 82.72 ms including transitions
+Transition audio: 22 compressed starts, 1515784 bytes
+Prepared sound starts 6, used 6
+Short effects: 5 memory starts
+Transition audio: 22 memory starts
+Short effects: 88 cached, 1099808 bytes in 5.37 ms including transitions
+Transition audio: 22 compressed starts, 1515784 bytes
+Short effects: 358 memory starts
+Transition audio: 0 memory starts
+Short effects: 88 cached, 1099808 bytes in 6.92 ms including transitions
+Transition audio: 22 compressed starts, 1515784 bytes
+Short effects: 1 memory starts
+Transition audio: 0 memory starts
+Short effects: 88 cached, 1099808 bytes in 5.53 ms including transitions
+Transition audio: 22 compressed starts, 1515784 bytes
+Prepared sound starts 0, used 0
+Short effects: 0 memory starts
+Transition audio: 0 memory starts
+Short effects: 88 cached, 1099808 bytes in 7.43 ms including transitions
+Transition audio: 22 compressed starts, 1515784 bytes
+Prepared sound starts 3, used 3
+Short effects: 0 memory starts
+Transition audio: 0 memory starts
+Short effects: 88 cached, 1099808 bytes in 7.64 ms including transitions
+Transition audio: 22 compressed starts, 1515784 bytes
+Prepared sound starts 0, used 0
+Short effects: 0 memory starts
+Transition audio: 0 memory starts
+Short effects: 88 cached, 1099808 bytes in 5.48 ms including transitions
+Transition audio: 22 compressed starts, 1515784 bytes
+Prepared sound starts 0, used 0
+Short effects: 0 memory starts
+Transition audio: 0 memory starts
+Short effects: 88 cached, 1099808 bytes in 12.39 ms including transitions
+Transition audio: 22 compressed starts, 1515784 bytes
+Prepared sound starts 0, used 0
+Short effects: 0 memory starts
+Transition audio: 0 memory starts
+Short effects: 88 cached, 1099808 bytes in 11.26 ms including transitions
+Transition audio: 22 compressed starts, 1515784 bytes
+Prepared sound starts 4, used 6
+Short effects: 29 memory starts
+Transition audio: 1 memory starts
+Transition audio: 17 / 17 starts without foreground I/O, 17 matching, 5780 mixed buffers, 0 gaps
+Skill audio: 10 / 10 starts without foreground I/O, 10 matching, 3400 mixed buffers, 0 gaps
+Transition fallback: 2 / 2 matching, 0 gaps
+Skill fallback: 2 / 2 matching, 0 gaps
+Opening audio: 6 / 6 matching, 6 ready, 2040 mixed buffers, 0 gaps
+Journal PASS: leaving settings after two bad reads cannot replace either progress file
+Journal PASS: a later format survives an older app opening it
+Journal PASS: an I/O failure cannot let an old snapshot overwrite the inaccessible newest slot
+Journal PASS: reject trailing bytes and load the healthy slot
+Journal PASS: a file restored under the other name is never the next write target
+Journal PASS: verified recovery copy keeps both campaigns and achievements when both slots fail
+Journal PASS: a stale or unrelated recovery file never overrides a manual restore
+Journal mirrored payload bits recovered: 6528 / 6528
+Journal PASS: an exact recovery copy avoids losing the most recent checkpoint
+Journal PASS: repair the damaged physical slot first
+Journal PASS: an older build cannot replace a newer-format recovery copy
+Journal PASS: all 832 interrupted writes fall back without touching the old slot
+Action cache: 260 reads checked, four wraps, interrupted transfer, replay and clip change passed
+Quick cache: bounded reads, wrap, partial read, seeks and clip change passed
+Opening ring: 478395-byte sequence, rewind, seek, failed IO, capacity, 40 concurrent retirements, 2491 racing matches
+RGBA runs: 265 mixtures, exact 4 alignments, bounded fallback and truncations passed
+Movie masks: 14 distances, 21 lengths, four alignments passed.
+Mix checks: music 10082 with voice 10082, dialogue/replay 5607, effects 11441, mute and peak polarity passed
+Timing: 30/60, window boundary, quality, reuse, slow frame context and waits passed
+Single 960x544, v1 preferences migration, invalid flag and fallback OK
+15 languages, 20 system codes, all 144 assignments x 4096 chords, preferences recovery OK
+Constant mask colours including transparent texels checked
+Opaque checks respect single partial texels and re-uploads
+front touch tap, drag, menu handoff and default confirm mapping passed
+Controls and both frame caps verified, intervals 16683 and 33367 us.
+Board eyes and both rule slots preserved in independent saves, legacy flags 0 and 1 accepted
+save journal fallback passed, 816 bytes
+Worker journal: 320 queued writes, alternating readback, shutdown, rollover and failed second file preserved
+88 effects, 358 starts without a file cursor, 1166 stereo chunks identical to direct reads
+music, SE, dialogue 8.99s and crossfade 1200.8 mean magnitude, 0 peak samples
+decoded 891 audio tracks, 239745460 source samples, 6969.7 seconds, 709 dialogue envelopes, 0 quiet tracks
+Reader 0: paused for 2.496 s, first unequal buffer -1, page misses 0
+Reader 1: paused for 4.992 s, first unequal buffer -1, page misses 0
+Reader 2: paused for 11.989 s, first unequal buffer -1, page misses 0
+Reader 3: one read per 16 buffers for 20.480 s, first unequal buffer -1, page misses 0
+Reader 4: paused for 1.195 s, first unequal buffer -1, page misses 0
+music paging matched every sample for 364.44 sec, 340 reads, 0 gaps
+PC levels, 7 offers, wallet, victory payout and 2500 weighted proposals passed
+Both difficulty tables, all 1935 experience balances preserved
+cards, levels, rules, endings and draw passed
+simulation 71483 turns, win 1323 loss 8392 draw 285
+all passed, 1442 game strings and 116 port labels per language

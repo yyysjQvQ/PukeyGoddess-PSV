@@ -1,0 +1,5 @@
+take,film,sourceFrames,fps,vitaFrames,vitaFps,reactionWait
+Cheer_A_00,T_FAM_CHEERS_A_TYPEA,24,24,24,24.0,
+Cheer_B_00,T_FAM_CHEERS_A_TYPEB,31,24,31,24.0,
+Drink_Weak_A_00,T_FAM_DRINK_A_TYPEA_01,79,24,79,24.0,1.8
+Drink_Weak_B_00,T_FAM_DRINK_B_TYPEA_01,63,24,63,24.0,2.6

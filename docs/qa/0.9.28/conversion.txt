@@ -1,0 +1,4 @@
+Frames 8500 unique 5992 re-sampled 36 outline-changed 66 unchanged since v27 19
+movie 85 348.33 MiB
+bytes 365245710 from v27 6435193 from pre-outline -2059812 verified times, offsets, crop bounds and exact compressed alpha masks.
+digest f48da3edca3d87ec1e23305992069d2ac7ccad7142bef1c6f0f2d75a202dbafb

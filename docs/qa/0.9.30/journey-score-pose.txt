@@ -1,0 +1,8 @@
+Chin-rest edge RMS [43.95, 44.67, 38.52]
+hair [240, 133, 167] mean absolute error 3.00
+glove [205, 184, 201] mean absolute error 0.67
+sleeve [6, 2, 5] mean absolute error 3.33
+chin [238, 137, 171] mean absolute error 6.00
+horn [161, 133, 164] mean absolute error 4.33
+Mean colour error 3.47, normal/2x face difference 0.00
+PASS native chin-rest pose, both amounts and original colours

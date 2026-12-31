@@ -1,0 +1,7 @@
+Verified offline guide. 124 unique exact PNG captures, 5 local anchors, 11 source plates, 32 unobserved draw records, 29 unconverted texture paths.
+Static HTML check passed. 27 self-contained 960x544 captures, 28 local anchors, 81 markers. No scripts or external loads. 1,781 layout-width checks.
+compare-new1080 365763
+compare-old1080 373020
+compare-small393 185717
+new at 39 553 exact matching score 1.0 max 0
+old at 39 553 exact matching score 1.0 max 0

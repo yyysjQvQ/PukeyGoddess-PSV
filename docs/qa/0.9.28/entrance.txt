@@ -1,0 +1,25 @@
+Before, 2.75x while the disk was busy
+10446 Cache wave hz=60 seen=28/28 synchronous=8 total=8 prepared=22
+36203 Cache wave hz=30 seen=28/28 synchronous=0 total=0 prepared=112
+57579 PREFETCH errors=1
+57900 Exit 26
+
+Before, 1x including the door-panel test
+11171 Cache wave hz=60 seen=28/28 synchronous=1 total=1 prepared=29
+35119 Entrance before spotlight hz=60 ready=0/16 drawn=0
+38119 Cache wave from door hz=60 seen=28/28 synchronous=0 total=0 prepared=121
+42709 Cache wave hz=30 seen=28/28 synchronous=0 total=0 prepared=150
+67196 Entrance before spotlight hz=30 ready=0/16 drawn=0
+70234 Cache wave from door hz=30 seen=28/28 synchronous=0 total=0 prepared=242
+70235 PREFETCH errors=3
+70584 Exit 26
+
+After, 1x including the door-panel test
+19944 Cache wave hz=60 seen=28/28 synchronous=0 total=0 prepared=34
+47542 Entrance before spotlight hz=60 ready=16/16 drawn=0
+50626 Cache wave from door hz=60 seen=28/28 synchronous=0 total=0 prepared=126
+57086 Cache wave hz=30 seen=28/28 synchronous=0 total=0 prepared=169
+84525 Entrance before spotlight hz=30 ready=16/16 drawn=0
+87570 Cache wave from door hz=30 seen=28/28 synchronous=0 total=0 prepared=261
+90014 PREFETCH errors=0
+90259 Exit 0

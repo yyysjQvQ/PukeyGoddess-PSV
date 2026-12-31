@@ -1,5 +1,6 @@
 #pragma once
 #include "rules.hpp"
+#include "save_io.hpp"
 #include "device.hpp"
 #include "search_props.inc"
 #include <unordered_map>
@@ -31,11 +32,21 @@ struct Save{
  // live. The second slot includes its own settlement for safe resumption.
  Record other;
  Settlement otherLast;
+ const char* invalidGroup()const;
  bool valid()const;
  bool hasRun(bool challenge)const;
  const Record& slot(bool challenge)const;
  void selectRun(bool challenge);
  void shareUnlocks();
+};
+enum class JournalStatus{Normal,Recovered,Damaged,Protected};
+// Published on the main thread only. Slot and stage point to fixed labels.
+// Keep a readable fault code even when ux0: cannot accept a log entry.
+struct SaveTrace {
+ const char* slot=nullptr;
+ const char* stage=nullptr;
+ int code=0;
+ unsigned attempts=0;
 };
 struct SaveWriter;
 struct Storage{
@@ -44,6 +55,12 @@ struct Storage{
  Storage& operator=(const Storage&)=delete;
  ~Storage();
  SaveWriter*writer=nullptr;
+ // Main-thread state only. The worker publishes its own result when drained.
+ SaveIssue issue=SaveIssue::None;
+ SaveTrace failure;
+ const char* errorKey()const;
+ bool confirmed()const;
+ bool finish(Save&);
  bool request(Save&);bool poll(Save&);bool pending()const;bool close();
  string directory=userdir;
  bool enabled=true;
@@ -52,8 +69,19 @@ struct Storage{
  bool saveDevice(DevicePrefs&)const;
  bool readHints()const;
  bool saveHints(bool enabled)const;
+ // Set once on load, before any worker is started. Only the worker
+ // updates the physical slot while the queue is active.
+ JournalStatus status=JournalStatus::Normal;
+ int lastGood=-1;
+ // Identity of the record we loaded or last verified. A recovered
+ // profile may come from slot 2 while lastGood names the other primary.
+ // This is runtime state only, never appended to a save.
+ struct Origin{int slot=-1;u32 seq=0,hash=0;} origin;
+ bool blocked()const{return status==JournalStatus::Protected||status==JournalStatus::Damaged;}
+ string recoveryPath()const{return directory+"progress-rescue.dat";}
  bool read(Save&);
  bool write(Save&);
+ bool eraseProgress(Save&);
  bool readOne(Save&,int slot);
  string filename(int slot)const{return directory+(slot?"progress-b.dat":"progress-a.dat");}
 };

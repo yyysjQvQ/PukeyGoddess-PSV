@@ -1,0 +1,7 @@
+fb5dd15d701abf3613448b5804b7b3f03ebd056026e355ac54d0325e0af4e127  PukeyGoddess-PSV-0.9.32.vpk
+PGST00001 APP_VER=01.22 version=0.9.32 packed_bytes=582788626 expanded_bytes=640478892 verified_members=22
+Vita3K installed all 22 members intact. Test fault wrappers absent from ELF.
+
+ddf369244845645edfe5b993874da86babb33de9253a6057f0a492aae94f48e2  PGST-Save-Test-0.9.32.vpk
+PGST90002 APP_VER=01.00 version=0.9.32 packed_bytes=210303 expanded_bytes=481978 verified_members=6
+Vita3K installed all 6 members intact. Test fault wrappers absent from ELF.

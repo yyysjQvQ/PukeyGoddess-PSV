@@ -1,0 +1,14 @@
+art            888 valid entries
+materials      152 valid entries
+Cards        48 original prints, 96 distinct light variants
+sound          891 valid entries
+speech         709 valid entries
+movie           85 valid entries
+Video         8500 frames, 5992 distinct JPEG images, 1605 alpha masks
+Batches        340 parts -> 93, max base tint delta 4/255
+Detail       54036 fast, 91871 balanced, 155810 native triangles
+Geometry       878 batches, 155810 triangles, 187445 vertices, 3 navigation zones
+fonts           32 valid entries
+strings         15 valid entries
+Text         15 locales, each 1442 strings, 116 PSV labels, both credit rolls covered
+All asset checks passed.

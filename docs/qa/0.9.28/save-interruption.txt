@@ -1,0 +1,18 @@
+MSVC x64, shipping src/store.cpp + src/base.cpp, real files in private build subfolders.
+Children explicitly exit via std::_Exit, without waiting for SaveWriter to flush or join.
+There are two verified snapshots before queueing 1 to 16 new writes per trial.
+A new process reads the files, compares the full matching dual-mode snapshot, resumes, writes and verifies both slots.
+This checks interrupted processes on Windows, not console power loss or a guarantee of persistence for queued writes.
+
+tools/check_interruptions.ps1 -Cases 96
+Child processes=96 busy_at_exit=96
+Abrupt exit: cases=96 queued_tail_not_committed=96 short_files=37 unreadable_primaries=22 recovery_notice=22
+Complete dual campaign snapshots=96 post_restart_updates=96 preserved_siblings=96
+
+tools/check_interruptions.ps1 -Cases 1024
+Child processes=1024 busy_at_exit=1024
+Abrupt exit: cases=1024 queued_tail_not_committed=1024 short_files=421 unreadable_primaries=337 recovery_notice=337
+Complete dual campaign snapshots=1024 post_restart_updates=1024 preserved_siblings=1024
+
+Cases 1120, worker busy when exit requested 1120, queued tail still missing on restart 1120.
+Short files incl. recovery copies 458, invalid primary files 359. Both modes, awards, settings, resume and older sibling verified in every case.

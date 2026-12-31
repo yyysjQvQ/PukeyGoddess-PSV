@@ -1,0 +1,10 @@
+0.9.27 source ZIP SHA-256 29994afa57a5dec393d87bd6529c99516a08e5da5442789bc83f7379675a1452
+0.9.27 stress executable and SFO identical to a fresh build from the archived sources.
+0.9.28 stress built from release sources for the harness. Neither executable is the interactive game.
+
+0.9.27 stress eboot.bin 4e43a7bb387d0687906a00cc12e29399390d8d4712b62c6a5944970b53b46744
+11 bank sizes and SHA-256 values match the source manifest.
+Archived inputs (other eight unchanged) fonts.bin, movie.bin, strings.bin
+0.9.28 stress eboot.bin b0a5db0fdda11438ce13a31f4404e78e322b8c74076b2f07ec43d1419342192c
+11 bank sizes and SHA-256 values match the source manifest.
+Current inputs art.bin, credits.bin, credits2.bin, fonts.bin, materials.bin, movie.bin, nav.bin, sound.bin, speech.bin, strings.bin, world.bin

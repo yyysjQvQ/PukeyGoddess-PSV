@@ -1,0 +1,11 @@
+ARM comparison across the last timed movement build and final decoded motion cache. 793 outputs including the stereo PCM, 792 files identical.
+Changed file: walk-return.ppm
+Fixed scene, same source and three speech poses. No update between poses.
+Pose 0 5c5a7ad38a058d15adb14e912a646018b2fdecbbe25ea5bee24024ff1b511467
+Pose 1 06d84ab40a605a1d3490caf94e08519b660c98376cfbc1c9bfdeb86021924f31
+Pose 2 5a35e78b851fd9672c8d197ffc193d7ebfaf6c0f214c6186f6a54aa917784daa
+Previous 5c5a7ad38a058d15adb14e912a646018b2fdecbbe25ea5bee24024ff1b511467 pose 0
+Current  06d84ab40a605a1d3490caf94e08519b660c98376cfbc1c9bfdeb86021924f31 pose 1
+Pixels: 1390 bounding box 757..826, 299..342.
+All 214 turn images and 101 seconds of stereo audio identical.
+96973 Return from stairs: three isolated mouth shapes, no game step.

@@ -1,0 +1,21 @@
+Additional private desktop harness, production src identical. A and B light-drink variants.
+Normal and short animations, 1 or 2 selected glasses, separate runs with Kiss enabled.
+Repeated confirm, repeated Back, held R, touch alternation, mixed inputs.
+23, 30, 40 and 60 Hz. Variable steps in seconds: 0.0166, 0.027, 0.035, 0.043, 0.025, 0.033, 0.016, 0.040, 0.098, 0.011, 0.023.
+Timing and progress checks only. These frequencies do not represent measured FPS.
+Prior skip path failed 68 timed phase assertions and 7 NoSkip assertions.
+First measurement of B under the previous timings: 8 failed audio clock comparisons, 4 failed B duration checks.
+PGST Vita 0.9.30, check
+QA real inputs 23/30/40/60 Hz and variable steps; normal turns=100, Kiss card turns=50
+Reaction matrix 14 turns including 1/1, doubles, player 5, threshold 4 and mixed glasses
+Toast timing A 23 Hz sip=2.3478 voice=3.8696 judge=6.6087 first=6.6087 second=7.3913
+Toast timing B 23 Hz sip=2.6522 voice=4.9565 judge=6.2174 first=6.2174 second=7.0000
+Toast timing A 30 Hz sip=2.3333 voice=3.8667 judge=6.5667 first=6.5667 second=7.3333
+Toast timing B 30 Hz sip=2.6333 voice=4.9667 judge=6.2000 first=6.2000 second=6.9667
+Toast timing A 40 Hz sip=2.3500 voice=3.8750 judge=6.6000 first=6.6000 second=7.3750
+Toast timing B 40 Hz sip=2.6250 voice=4.9250 judge=6.2000 first=6.2000 second=6.9750
+Toast timing A 60 Hz sip=2.3333 voice=3.8500 judge=6.5667 first=6.5667 second=7.3333
+Toast timing B 60 Hz sip=2.6333 voice=4.9500 judge=6.2000 first=6.2000 second=6.9667
+Coverage 34405 checks, 0 failed
+Audio prefetch 3327 pages, 0 gaps
+Exit 0

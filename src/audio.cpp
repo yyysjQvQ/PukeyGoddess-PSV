@@ -119,15 +119,16 @@ void Sound::loadEffects(){
   "Trick_Hammer","Trick_HeavenHell_Spirytus","Trick_HeavenHell_Water"
  };
  static_assert(sizeof(names)/sizeof(names[0])==70);
- effectBytes=effectHits=0;
- effects.clear();
+ effectBytes=effectHits=transitionBytes=transitionHits=0;
+ effects.clear();transitionHeads.clear();
  if(!streaming)return;
  const u64 started=micros();
- vector<Bank::Entry> todo;
- todo.reserve(88);
- auto add=[&](u32 id){
+ struct Request{Bank::Entry source;bool prefix;};
+ vector<Request> todo;
+ todo.reserve(110);
+ auto add=[&](u32 id,bool prefix=false){
   const auto* entry=bank.find(id);
-  if(entry&&entry->sz>=1036&&entry->sz<=12+42*1024)todo.push_back(*entry);
+  if(entry&&entry->sz>=1036&&entry->sz<=(prefix?16u*1024*1024:12u+42*1024))todo.push_back({*entry,prefix});
  };
  for(auto name:names)add(tag(name));
  // Score sounds are selected from a signed one-digit change in either column.
@@ -135,30 +136,50 @@ void Sound::loadEffects(){
   add(tag(fmt("Baccuhs_NumberUp_%d",i)));
   add(tag(fmt("Baccuhs_NumberDown_%d",i)));
  }
- std::sort(todo.begin(),todo.end(),[](auto a,auto b){return a.off<b.off;});
- effects.reserve(todo.size());
- for(const auto& entry:todo){
-  if(entry.sz+effectBytes>1088u*1024u)continue;
-  Effect fx;
-  if(!bank.bytes(entry.id,fx.bytes))continue;
-  fx.id=entry.id;effectBytes+=entry.sz;
-  effects.push_back(std::move(fx));
+ // Fast card selection can begin in the same frame as focus. Keep
+ // the starts of the longer effects too. The five short cues already
+ // present above must not be stored twice.
+ for(auto name:skillEffects)if(*name){
+  const u32 id=tag(name);
+  if(std::none_of(todo.begin(),todo.end(),[&](const Request& req){return req.source.id==id;}))add(id,true);
  }
- // Keep reads sorted by file offset, then use a binary search at playback.
- std::sort(effects.begin(),effects.end(),[](const auto& a,const auto& b){return a.id<b.id;});
- log("Short effects: %u cached, %u bytes in %.2f ms",unsigned(effects.size()),effectBytes,elapsed(started)*1000.f);
+ // On entry the voice, music and illustration can all start on the same
+ // frame. Keep their compressed audio starts outside the predictive LRU.
+ // Include the direct/skip path, which has no preceding line to warm them.
+ for(int i=0;i<11;++i)add(tag(fmt("END_%03d_VOICE",i*10)),true);
+ for(auto key:{"SitDown","EVE_000_030","bgm070","bgm160","bgm200","bgm210"})add(tag(key),true);
+ std::sort(todo.begin(),todo.end(),[](const auto& a,const auto& b){return a.source.off<b.source.off;});
+ effects.reserve(88);transitionHeads.reserve(22);
+ for(const auto& req:todo){
+  const auto& entry=req.source;
+  const u32 n=req.prefix?min<u32>(entry.sz,12+PageBytes*Prepared):entry.sz;
+  u32& used=req.prefix?transitionBytes:effectBytes;
+  if(n+used>(req.prefix?1504u:1088u)*1024u)continue;
+  Effect fx;
+  fx.bytes.resize(n);
+  if(!bank.read(entry.off,fx.bytes.data(),n))continue;
+  fx.id=entry.id;used+=n;
+  (req.prefix?transitionHeads:effects).push_back(std::move(fx));
+ }
+ // Reads are ordered by file offset. Lookups are ordered by entry id.
+ for(auto* list:{&effects,&transitionHeads})
+  std::sort(list->begin(),list->end(),[](const auto& a,const auto& b){return a.id<b.id;});
+ log("Short effects: %u cached, %u bytes in %.2f ms including transitions",unsigned(effects.size()),effectBytes,elapsed(started)*1000.f);
+ log("Transition audio: %u compressed starts, %u bytes",unsigned(transitionHeads.size()),transitionBytes);
 }
-const Bytes* Sound::effect(u32 id)const{
- auto it=std::lower_bound(effects.begin(),effects.end(),id,[](const Effect& fx,u32 value){return fx.id<value;});
- return it!=effects.end()&&it->id==id?&it->bytes:nullptr;
+static const Bytes* cachedSound(const vector<Sound::Effect>& list,u32 id){
+ auto it=std::lower_bound(list.begin(),list.end(),id,[](const Sound::Effect& fx,u32 value){return fx.id<value;});
+ return it!=list.end()&&it->id==id?&it->bytes:nullptr;
 }
+const Bytes* Sound::effect(u32 id)const{return cachedSound(effects,id);}
+const Bytes* Sound::transitionHead(u32 id)const{return cachedSound(transitionHeads,id);}
 // The page reader handles live channels before any optional requests.
 // Requests are keyed by the actual bank entry. Guesses never advance a
 // random stream and a late prediction falls back to the normal path.
 void Sound::prepare(const string& key){
  if(!readerReady||key.empty()||!streaming)return;
  u32 id=tag(key);
- if(!bank.find(id)||effect(id))return;
+ if(!bank.find(id)||effect(id)||transitionHead(id))return;
  lock();Head* target=nullptr;
  for(auto& h:starts){
   if(h.id==id){h.stamp=++clock;unlock();return;}
@@ -187,7 +208,9 @@ void Sound::prepareOne(){
  unlock();
 }
 const Bytes* Sound::peek(u32 id){
- if(!readerReady||!streaming||!id)return nullptr;
+ if(!streaming||!id)return nullptr;
+ if(const Bytes* bytes=transitionHead(id)){++transitionHits;return bytes;}
+ if(!readerReady)return nullptr;
  // Only the main thread may recycle a completed request. The reader
  // writes exclusively to mode 2, so the returned storage stays stable
  // while play() copies it outside the audio lock.
@@ -261,7 +284,7 @@ void Sound::mix(int16_t* out,int n){
 }
 void Sound::set(int m,int v,int e){lock();volumes[0]=clamp(m,0,100);volumes[1]=clamp(v,0,100);volumes[2]=clamp(e,0,100);unlock();}
 float Sound::play(const string& key,int kind,bool loop,int level,bool sync){
-#if defined(PGST_TRANSITIONS) || defined(PGST_ENDURANCE)
+#if defined(PGST_TRANSITIONS) || defined(PGST_ENDURANCE) || defined(PGST_STRESS)
  u64 before=micros();
 #endif
  u32 id=key.empty()?0:tag(key);
@@ -331,7 +354,7 @@ float Sound::play(const string& key,int kind,bool loop,int level,bool sync){
  track[idx].start(data,id,loop,volume,offset);track[idx].stream=stream;
  float duration=track[idx].frames/24000.f;
  unlock();
-#if defined(PGST_TRANSITIONS) || defined(PGST_ENDURANCE)
+#if defined(PGST_TRANSITIONS) || defined(PGST_ENDURANCE) || defined(PGST_STRESS)
  if(elapsed(before)>.02f)log("Sound %s start %.2f ms",key.c_str(),elapsed(before)*1000.f);
 #endif
  return duration;
@@ -420,7 +443,8 @@ void Sound::close(){
 #endif
  if(readerReady)log("Prepared sound starts %u, used %u",prepared,hits);
  if(effectBytes)log("Short effects: %u memory starts",effectHits);
- effects.clear();effectBytes=0;
+ if(transitionBytes)log("Transition audio: %u memory starts",transitionHits);
+ effects.clear();effectBytes=0;transitionHeads.clear();transitionBytes=0;
  readerReady=false;pages.close();bank.close();curves.close();
  for(auto& item:starts)item=Head{};
  curveBank.clear();

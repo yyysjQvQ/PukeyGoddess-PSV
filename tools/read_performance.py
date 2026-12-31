@@ -25,6 +25,37 @@ def parse(data):
         if not all(row[k].is_integer() for k in ('frames','late','skips','p95_ms','gpuMHz')):continue
         windows.append(row)
     return version,windows
+def selection_stats(records):
+    # A missing or truncated group does not invalidate the global window.
+    def complete(r,keys):
+        for key in keys:
+            try:
+                n,fps,late,main,gfx=(r[key+suffix] for suffix in ('n','fps','late','main_ms','gfx_ms'))
+            except KeyError:
+                return False
+            if not (n.is_integer() and late.is_integer() and late<=n and max(main,gfx)<1e7):return False
+            if n and not 0<fps<10000:return False
+            if not n and (fps or main or gfx):return False
+        return all(sum(r[key+suffix] for key in keys)<=r[suffix] for suffix in ('n','late'))
+    basic=('bottle_', 'hand_')
+    valid=[r for r in records if complete(r,basic)]
+    actions=[r for r in valid if complete(r,basic+('skill_',))]
+    for key,label in (('bottle_','选酒'),('hand_','选牌'),('skill_','用牌')):
+        selected=[r for r in (actions if key=='skill_' else valid) if r[key+'n']]
+        if not selected:continue
+        n=sum(r[key+'n'] for r in selected)
+        seconds=sum(r[key+'n']/r[key+'fps'] for r in selected)
+        slow=sum(r[key+'late'] for r in selected)
+        main,gfx=(sum(r[key+'n']*r[key+name] for r in selected)/n for name in ('main_ms','gfx_ms'))
+        coverage=''
+        if all(key+'sync' in r and r[key+'sync'].is_integer() and r[key+'sync']<=r[key+'n'] for r in selected):
+            sync=sum(r[key+'sync'] for r in selected)
+            coverage=f'　特效同步 {sync:.0f} 帧'
+            if all(key+'compact' in r and r[key+'compact'].is_integer() and r[key+'compact']<=r[key+'sync'] for r in selected):
+                compact=sum(r[key+'compact'] for r in selected)
+                coverage+=f'　其中二档 {compact:.0f} 帧'
+        yield f"{label}　{n:.0f} 帧　平均 {n/seconds:.2f} FPS　超时 {slow:.0f} 帧　主线程其余 {main:.2f} 毫秒　渲染等待 {gfx:.2f} 毫秒{coverage}"
+
 def summary(text):
     version,windows=parse(text)
     yield f'版本 {version}　完整统计区间 {len(windows)} 个'
@@ -37,6 +68,7 @@ def summary(text):
         late=sum(r['late'] for r in records)
         slow=max(records,key=lambda r:r['max_ms'])
         yield f"{cap} FPS 档　约 {duration:.1f} 秒　平均 {total/duration:.2f} FPS　超过 {1500/cap:.0f} 毫秒 {late:.0f} 帧　最慢 {slow['max_ms']:.1f} 毫秒"
+        yield from selection_stats(records)
         for quality,name in enumerate(('性能','均衡','原生','性能960')):
             selected=[r for r in records if r.get('quality')==quality and 0<r.get('sceneW',0)<=960 and 0<r.get('sceneH',0)<=544]
             if not selected:continue

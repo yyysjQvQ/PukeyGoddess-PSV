@@ -1,4 +1,4 @@
-﻿bank,entry,entry ID,tests with draw calls
+bank,entry,entry ID,tests with draw calls
 art,Choise_No0,aae217f0,longcheck motion pairs dry recorded
 art,Choise_No1,abe21983,longcheck motion pairs dry
 art,Choise_No2,ace21b16,motion pairs dry recorded
@@ -18,7 +18,7 @@ art,Player_Cheer0,37c19bc6,flow longcheck motion pairs dry transitions walkTest
 art,Player_Cheer1,38c19d59,flow longcheck motion pairs dry transitions walkTest
 art,Player_Cheer2,35c198a0,flow longcheck motion pairs dry screens transitions walkTest
 art,Player_Cheer3,36c19a33,flow longcheck motion pairs dry walkTest
-art,Player_Cheer4,3bc1a212,flow longcheck motion pairs dry walkTest
+art,Player_Cheer4,3bc1a212,flow motion pairs dry walkTest
 art,Player_Cheer5,3cc1a3a5,flow longcheck motion pairs dry walkTest
 art,Player_Cheer6,39c19eec,flow longcheck motion pairs dry recorded screens walkTest workload
 art,Player_Drink0,f7f57a2b,flow lipcheck longcheck pairs dry recorded suite transitions walkTest
@@ -34,7 +34,7 @@ art,Player_Drink7,fcf5820a,flow lipcheck longcheck pairs dry walkTest
 art,Player_Drink8,eff56d93,flow lipcheck longcheck motion pairs dry walkTest
 art,Player_Drink9,eef56c00,flow lipcheck longcheck pairs dry recorded walkTest
 art,Player_WaitCheer0,8c7887d7,flow longcheck motion pairs dry recorded screens suite transitions walkTest
-art,RuleIcon_01,4489e8bc,longcheck motion screens
+art,RuleIcon_01,4489e8bc,longcheck motion recorded screens transitions
 art,RuleIcon_02,4789ed75,motion
 art,RuleIcon_03,4689ebe2,longcheck motion
 art,RuleIcon_05,4089e270,longcheck motion recorded
@@ -125,7 +125,7 @@ art,T_FAM_PUKE_A_02_BACK_0017,fafb69c2,motion recorded transitions
 art,T_FAM_PUKE_A_02_BACK_0021,84f3f43b,motion transitions
 art,T_FAM_PUKE_A_02_BACK_0025,88f3fa87,motion screens transitions
 art,T_FAM_PUKE_A_02_BACK_0029,7cf3e7a3,motion transitions
-art,T_FAM_PUKE_A_02_BACK_0031,88f6391e,motion transitions
+art,T_FAM_PUKE_A_02_BACK_0031,88f6391e,longcheck motion transitions
 art,T_FAM_PUKE_A_02_BACK_0035,8cf63f6a,flow lighting longcheck motion recorded suite transitions walkTest
 art,T_FAM_PUKE_A_02_FRONT_0001,6155d1a1,longcheck motion transitions
 art,T_FAM_PUKE_A_02_FRONT_0007,6355d4c7,longcheck motion recorded screens suite transitions
@@ -135,28 +135,28 @@ art,T_FAM_PUKE_A_02_FRONT_0017,6358135e,motion recorded transitions
 art,T_FAM_PUKE_A_02_FRONT_0021,d550780f,motion transitions
 art,T_FAM_PUKE_A_02_FRONT_0025,d15071c3,motion screens transitions
 art,T_FAM_PUKE_A_02_FRONT_0029,dd5084a7,motion transitions
-art,T_FAM_PUKE_A_02_FRONT_0031,d952bcf2,motion transitions
+art,T_FAM_PUKE_A_02_FRONT_0031,d952bcf2,longcheck motion transitions
 art,T_FAM_PUKE_A_02_FRONT_0035,d552b6a6,flow lighting longcheck motion recorded suite transitions walkTest
-art,T_FAM_RESULT_A_TYPEA_01_BACK_0001,d4df00e6,longcheck motion transitions
-art,T_FAM_RESULT_A_TYPEA_01_BACK_0010,cfdcba70,motion transitions
-art,T_FAM_RESULT_A_TYPEA_01_BACK_0013,d2dcbf29,motion transitions
-art,T_FAM_RESULT_A_TYPEA_01_FRONT_0001,d0f0f454,longcheck motion transitions
-art,T_FAM_RESULT_A_TYPEA_01_FRONT_0010,cbeeadde,motion transitions
-art,T_FAM_RESULT_A_TYPEA_01_FRONT_0013,caeeac4b,motion transitions
-art,T_FAM_RESULT_A_TYPEB_01_BACK_0001,ec748f15,longcheck motion pairs dry recorded transitions
-art,T_FAM_RESULT_A_TYPEB_01_BACK_0010,f176d58b,longcheck motion pairs dry transitions
-art,T_FAM_RESULT_A_TYPEB_01_BACK_0013,f276d71e,longcheck motion pairs dry transitions
-art,T_FAM_RESULT_A_TYPEB_01_FRONT_0001,df2a4f09,longcheck motion pairs dry recorded transitions
-art,T_FAM_RESULT_A_TYPEB_01_FRONT_0010,e42c957f,longcheck motion pairs dry transitions
-art,T_FAM_RESULT_A_TYPEB_01_FRONT_0013,e52c9712,longcheck motion pairs dry transitions
-art,T_FAM_RESULT_A_TYPEC_01_BACK_0001,46cd0038,motion transitions
-art,T_FAM_RESULT_A_TYPEC_01_BACK_0002,49cd04f1,motion transitions
-art,T_FAM_RESULT_A_TYPEC_01_BACK_0003,48cd035e,motion transitions
-art,T_FAM_RESULT_A_TYPEC_01_BACK_0004,4bcd0817,motion transitions
-art,T_FAM_RESULT_A_TYPEC_01_FRONT_0001,80b3e6ae,motion transitions
-art,T_FAM_RESULT_A_TYPEC_01_FRONT_0002,7fb3e51b,motion transitions
-art,T_FAM_RESULT_A_TYPEC_01_FRONT_0003,7eb3e388,motion transitions
-art,T_FAM_RESULT_A_TYPEC_01_FRONT_0004,85b3ee8d,motion transitions
+art,T_FAM_RESULT_A_TYPEA_01_BACK_0001,d4df00e6,
+art,T_FAM_RESULT_A_TYPEA_01_BACK_0010,cfdcba70,
+art,T_FAM_RESULT_A_TYPEA_01_BACK_0013,d2dcbf29,
+art,T_FAM_RESULT_A_TYPEA_01_FRONT_0001,d0f0f454,
+art,T_FAM_RESULT_A_TYPEA_01_FRONT_0010,cbeeadde,
+art,T_FAM_RESULT_A_TYPEA_01_FRONT_0013,caeeac4b,
+art,T_FAM_RESULT_A_TYPEB_01_BACK_0001,ec748f15,pairs dry
+art,T_FAM_RESULT_A_TYPEB_01_BACK_0010,f176d58b,
+art,T_FAM_RESULT_A_TYPEB_01_BACK_0013,f276d71e,
+art,T_FAM_RESULT_A_TYPEB_01_FRONT_0001,df2a4f09,pairs dry
+art,T_FAM_RESULT_A_TYPEB_01_FRONT_0010,e42c957f,
+art,T_FAM_RESULT_A_TYPEB_01_FRONT_0013,e52c9712,
+art,T_FAM_RESULT_A_TYPEC_01_BACK_0001,46cd0038,
+art,T_FAM_RESULT_A_TYPEC_01_BACK_0002,49cd04f1,
+art,T_FAM_RESULT_A_TYPEC_01_BACK_0003,48cd035e,
+art,T_FAM_RESULT_A_TYPEC_01_BACK_0004,4bcd0817,
+art,T_FAM_RESULT_A_TYPEC_01_FRONT_0001,80b3e6ae,
+art,T_FAM_RESULT_A_TYPEC_01_FRONT_0002,7fb3e51b,
+art,T_FAM_RESULT_A_TYPEC_01_FRONT_0003,7eb3e388,
+art,T_FAM_RESULT_A_TYPEC_01_FRONT_0004,85b3ee8d,
 art,T_FAM_STANDBY_A_TYPEC_02_BACK_0001,5364f2ef,motion recorded suite transitions
 art,T_FAM_STANDBY_A_TYPEC_02_BACK_0003,5564f615,motion transitions
 art,T_FAM_STANDBY_A_TYPEC_02_BACK_0005,4f64eca3,motion transitions
@@ -195,7 +195,7 @@ art,T_FAM_TRICK_TYPE-BOTTLE_0007,6c7a7ed4,motion
 art,T_FAM_TRICK_TYPE-BOTTLE_0008,637a70a9,motion
 art,T_FAM_TRICK_TYPE-BOTTLE_0009,627a6f16,longcheck motion
 art,T_FAM_TRICK_TYPE-BOTTLE_0010,65783538,motion
-art,T_FAM_TRICK_TYPE-BOTTLE_0012,6778385e,longcheck motion recorded screens
+art,T_FAM_TRICK_TYPE-BOTTLE_0012,6778385e,motion recorded screens
 art,T_FAM_TRICK_TYPE-BOTTLE_0028,df7fb10b,motion
 art,T_FAM_TRICK_TYPE-BOTTLE_0030,717cc54a,motion recorded
 art,T_FAM_TRICK_TYPE-BOTTLE_0032,6f7cc224,motion
@@ -207,7 +207,7 @@ art,T_FAM_TRICK_TYPE-CARD-CARD11,38029e89,motion recorded screens
 art,T_FAM_TRICK_TYPE-CARD-CARD27,c9ffb2c8,motion
 art,T_FAM_TRICK_TYPE-CARD-CARD29,c7ffafa2,motion
 art,T_FAM_TRICK_TYPE-CARD-CARD31,cbfd7757,motion
-art,T_FAM_TRICK_TYPE-CARD_0009,4a3110bc,motion
+art,T_FAM_TRICK_TYPE-CARD_0009,4a3110bc,longcheck motion
 art,T_FAM_TRICK_TYPE-CARD_0010,4d2ed6de,motion
 art,T_FAM_TRICK_TYPE-CARD_0012,4b2ed3b8,longcheck motion recorded screens
 art,T_FAM_TRICK_TYPE-CARD_0028,4f2c9b6d,motion
@@ -221,7 +221,7 @@ art,T_FAM_TRICK_TYPE-RULE-CARD29,3be4f312,motion
 art,T_FAM_TRICK_TYPE-RULE-CARD31,3fe2bac7,motion
 art,T_FAM_TRICK_TYPE-RULE-RULE08,e8aac28b,motion
 art,T_FAM_TRICK_TYPE-RULE-RULE09,e7aac0f8,motion
-art,T_FAM_TRICK_TYPE-RULE-RULE11,7ba7d85d,motion recorded screens
+art,T_FAM_TRICK_TYPE-RULE-RULE11,7ba7d85d,longcheck motion recorded screens
 art,T_FAM_TRICK_TYPE-RULE-RULE27,75a59054,motion
 art,T_FAM_TRICK_TYPE-RULE-RULE29,6ba58096,motion
 art,T_FAM_TRICK_TYPE-RULE-RULE31,6fa3484b,motion
@@ -264,15 +264,15 @@ art,T_FIRE_A_TYPEA_LOOP_0023,6d459a93,flow lighting longcheck motion pairs dry r
 art,T_FIRE_A_TYPEB_LOOP_0001,c275f77a,flow motion walk walkTest
 art,T_FIRE_A_TYPEB_LOOP_0003,c075f454,motion
 art,T_FIRE_A_TYPEB_LOOP_0005,be75f12e,motion
-art,T_FIRE_A_TYPEB_LOOP_0007,bc75ee08,flow motion walk walkTest workload
-art,T_FIRE_A_TYPEB_LOOP_0009,ba75eae2,flow motion walk walkTest
+art,T_FIRE_A_TYPEB_LOOP_0007,bc75ee08,flow motion walkTest workload
+art,T_FIRE_A_TYPEB_LOOP_0009,ba75eae2,motion walk
 art,T_FIRE_A_TYPEB_LOOP_0011,be73b297,motion
 art,T_FIRE_A_TYPEB_LOOP_0013,c073b5bd,motion walk
-art,T_FIRE_A_TYPEB_LOOP_0015,ba73ac4b,flow motion walk walkTest workload
+art,T_FIRE_A_TYPEB_LOOP_0015,ba73ac4b,flow motion walkTest workload
 art,T_FIRE_A_TYPEB_LOOP_0017,bc73af71,flow motion walkTest
 art,T_FIRE_A_TYPEB_LOOP_0019,b673a5ff,motion
 art,T_FIRE_A_TYPEB_LOOP_0021,2e7b1eac,motion walk
-art,T_FIRE_A_TYPEB_LOOP_0023,307b21d2,motion walk
+art,T_FIRE_A_TYPEB_LOOP_0023,307b21d2,motion
 art,T_FIRE_A_TYPEB_OUT_0001,59490578,flow motion walk walkTest
 art,T_FIRE_A_TYPEB_OUT_0003,5b49089e,motion
 art,T_FIRE_A_TYPEB_OUT_0006,6049107d,motion
@@ -303,7 +303,7 @@ art,T_FamMouth_STANDBY_A_TYPEA_06_A1,149d20ff,lipcheck motion
 art,T_FamMouth_STANDBY_A_TYPEA_06_A2,159d2292,lipcheck longcheck motion
 art,T_FamMouth_STANDBY_A_TYPEA_08_A1,4bc4f8d1,lipcheck motion
 art,T_FamMouth_STANDBY_A_TYPEA_08_A2,48c4f418,lipcheck motion
-art,T_FamMouth_STANDBY_A_TYPEA_09_A1,96a9b8ac,flow lipcheck longcheck motion screens suite transitions walkTest
+art,T_FamMouth_STANDBY_A_TYPEA_09_A1,96a9b8ac,flow lipcheck longcheck motion screens transitions walkTest
 art,T_FamMouth_STANDBY_A_TYPEA_09_A2,99a9bd65,lipcheck longcheck motion transitions
 art,T_FamMouth_STANDBY_A_TYPEA_10_A1,966cc042,lipcheck motion
 art,T_FamMouth_STANDBY_A_TYPEA_10_A2,956cbeaf,lipcheck motion
@@ -315,7 +315,7 @@ art,T_GLASS_A_TYPEA_LOOP_0007,cdb1cb11,flow lighting longcheck motion pairs dry 
 art,T_GLASS_A_TYPEA_LOOP_0010,54b4de2d,flow longcheck motion pairs dry recorded screens suite transitions walkTest workload
 art,T_GLASS_A_TYPEA_SELECT_0001,71a9ca51,flow longcheck pairs dry recorded walkTest
 art,T_GLASS_A_TYPEA_SELECT_0002,6ea9c598,flow longcheck pairs dry walkTest
-art,T_GLASS_A_TYPEA_SELECT_0003,6fa9c72b,flow longcheck pairs dry walkTest
+art,T_GLASS_A_TYPEA_SELECT_0003,6fa9c72b,flow pairs dry walkTest
 art,T_GLASS_A_TYPEA_SELECT_0004,74a9cf0a,flow longcheck pairs dry recorded walkTest
 art,T_GLASS_A_TYPEA_SELECT_0005,75a9d09d,flow longcheck pairs dry walkTest
 art,T_GLASS_A_TYPEA_SELECT_0006,72a9cbe4,flow longcheck pairs dry walkTest
@@ -324,7 +324,7 @@ art,T_GLASS_A_TYPEA_SELECT_0008,68a9bc26,flow longcheck pairs dry screens walkTe
 art,T_GLASS_A_TYPEA_SELECT_0009,69a9bdb9,flow longcheck pairs dry walkTest
 art,T_GLASS_A_TYPEA_START_0001,e85f1e3b,flow longcheck motion pairs dry walkTest
 art,T_GLASS_A_TYPEA_START_0003,ea5f2161,flow longcheck motion pairs dry walkTest
-art,T_GLASS_A_TYPEA_START_0005,ec5f2487,flow longcheck motion pairs dry walkTest
+art,T_GLASS_A_TYPEA_START_0005,ec5f2487,flow motion pairs dry walkTest
 art,T_GLASS_A_TYPEA_START_0008,df5f1010,flow longcheck motion pairs dry walkTest
 art,T_GLASS_A_TYPEA_START_0011,ec61631e,flow longcheck motion pairs dry walkTest
 art,T_GLASS_A_TYPEA_START_0014,f1616afd,flow longcheck motion pairs dry walkTest
@@ -377,35 +377,35 @@ art,T_TRICKEFFECT_CONFUSE_A34,7ecdb2d7,motion
 art,T_TRICKEFFECT_FIRE_A_0001,32f2d9af,motion pairs dry
 art,T_TRICKEFFECT_FIRE_A_0002,33f2db42,longcheck motion pairs dry
 art,T_TRICKEFFECT_FIRE_A_0004,2df2d1d0,longcheck motion pairs dry suite
-art,T_TRICKEFFECT_FIRE_A_0007,30f2d689,motion pairs dry
+art,T_TRICKEFFECT_FIRE_A_0007,30f2d689,longcheck motion pairs dry
 art,T_TRICKEFFECT_FIRE_A_0009,3af2e647,longcheck motion pairs dry recorded
 art,T_TRICKEFFECT_FIRE_A_0012,35f51cff,longcheck motion pairs dry
-art,T_TRICKEFFECT_FIRE_A_0014,33f519d9,motion pairs dry
+art,T_TRICKEFFECT_FIRE_A_0014,33f519d9,longcheck motion pairs dry
 art,T_TRICKEFFECT_FIRE_A_0017,30f51520,longcheck motion pairs dry
 art,T_TRICKEFFECT_FIRE_A_0020,3df7682e,longcheck motion pairs dry
-art,T_TRICKEFFECT_FIRE_A_0022,3bf76508,motion pairs dry recorded
+art,T_TRICKEFFECT_FIRE_A_0022,3bf76508,longcheck motion pairs dry recorded
 art,T_TRICKEFFECT_FIRE_A_0024,41f76e7a,longcheck motion pairs dry
 art,T_TRICKEFFECT_FIRE_A_0026,3ff76b54,motion pairs dry
 art,T_TRICKEFFECT_FIRE_A_0028,35f75b96,motion pairs dry
 art,T_TRICKEFFECT_FIRE_A_0029,36f75d29,longcheck motion pairs dry
 art,T_TRICKEFFECT_FIRE_A_0030,43f9b037,motion pairs dry
 art,T_TRICKEFFECT_FIRE_A_0032,45f9b35d,longcheck motion pairs dry recorded
-art,T_TRICKEFFECT_FIRE_A_0035,3ef9a858,motion pairs dry
-art,T_TRICKEFFECT_HAMMER_A_0001,784495ad,motion
+art,T_TRICKEFFECT_FIRE_A_0035,3ef9a858,longcheck motion pairs dry
+art,T_TRICKEFFECT_HAMMER_A_0001,784495ad,longcheck motion
 art,T_TRICKEFFECT_HAMMER_A_0002,754490f4,motion
 art,T_TRICKEFFECT_HAMMER_A_0003,76449287,motion recorded suite
 art,T_TRICKEFFECT_HAMMER_A_0006,71448aa8,motion
 art,T_TRICKEFFECT_HAMMER_A_0008,6f448782,motion
 art,T_TRICKEFFECT_HAMMER_A_0010,5d46a9c3,motion
-art,T_TRICKEFFECT_HAMMER_A_0012,5f46ace9,longcheck motion recorded
-art,T_TRICKEFFECT_SMOKE_A_0001,e3190082,longcheck motion
+art,T_TRICKEFFECT_HAMMER_A_0012,5f46ace9,motion recorded
+art,T_TRICKEFFECT_SMOKE_A_0001,e3190082,motion
 art,T_TRICKEFFECT_SMOKE_A_0003,e118fd5c,motion suite
 art,T_TRICKEFFECT_SMOKE_A_0004,e018fbc9,motion recorded screens
 art,T_TRICKEFFECT_SMOKE_A_0005,df18fa36,motion
 art,T_TRICKEFFECT_SMOKE_A_0007,dd18f710,motion
 art,T_TRICKEFFECT_SMOKE_A_0008,ec190ead,motion
-art,T_TRICKEFFECT_SMOKE_A_0011,5f15f21f,motion
-art,T_TRICKEFFECT_THUNDER_A_0001,c0e92f1b,motion
+art,T_TRICKEFFECT_SMOKE_A_0011,5f15f21f,longcheck motion
+art,T_TRICKEFFECT_THUNDER_A_0001,c0e92f1b,longcheck motion
 art,T_TRICKEFFECT_THUNDER_A_0002,c1e930ae,motion
 art,T_TRICKEFFECT_THUNDER_A_0003,c2e93241,motion suite
 art,T_TRICKEFFECT_THUNDER_A_0006,c5e936fa,motion
@@ -438,7 +438,7 @@ art,bottle12,ea13cc6e,motion
 art,bottle2,58520361,flow locales longcheck motion pairs dry recorded screens suite transitions walkTest workload
 art,bottle3,575201ce,longcheck motion
 art,bottle4,5a520687,longcheck motion
-art,bottle5,595204f4,longcheck motion
+art,bottle5,595204f4,longcheck motion recorded
 art,bottle6,5c5209ad,motion
 art,bottle7,5b52081a,motion
 art,bottle8,4e51f3a3,longcheck motion
@@ -449,7 +449,7 @@ art,boxCheck,435575d2,flow longcheck recorded screens suite walkTest
 art,burnNoise,be810f6a,
 art,button,43b27471,flow lighting locales longcheck motion pairs dry recorded roam screens suite transitions walk walkTest workload
 art,card10_1,6a8487d6,motion suite
-art,card10_2,69848643,motion suite
+art,card10_2,69848643,motion suite workload
 art,card10_3,688484b0,motion suite
 art,card10_4,6f848fb5,motion suite
 art,card11_1,68e8af11,motion suite
@@ -465,39 +465,39 @@ art,card1_2,749cdda7,flow longcheck motion suite walkTest
 art,card1_3,739cdc14,longcheck motion suite
 art,card1_4,729cda81,motion suite
 art,card2_1,7c75f2cb,flow longcheck motion pairs dry recorded screens suite walkTest
-art,card2_2,7d75f45e,flow motion suite walkTest
+art,card2_2,7d75f45e,flow motion suite walkTest workload
 art,card2_3,7e75f5f1,longcheck motion recorded suite
 art,card2_4,7f75f784,motion suite
-art,card3_1,ffed9a50,longcheck motion recorded screens suite
+art,card3_1,ffed9a50,longcheck motion recorded screens suite workload
 art,card3_2,02ed9f09,flow motion suite walkTest
 art,card3_3,01ed9d76,longcheck motion suite
 art,card3_4,04eda22f,motion suite
 art,card4_1,a588e241,longcheck motion screens suite
-art,card4_2,a288dd88,motion screens suite
+art,card4_2,a288dd88,motion screens suite workload
 art,card4_3,a388df1b,motion suite
 art,card4_4,a888e6fa,motion suite
-art,card5_1,a861ef86,motion screens suite
+art,card5_1,a861ef86,motion screens suite workload
 art,card5_2,a761edf3,motion suite
 art,card5_3,a661ec60,motion suite
 art,card5_4,ad61f765,motion suite
 art,card6_1,cfd90637,longcheck motion screens suite
-art,card6_2,d0d907ca,longcheck motion suite
+art,card6_2,d0d907ca,longcheck motion suite workload
 art,card6_3,d1d9095d,longcheck motion suite
 art,card6_4,cad8fe58,motion suite
-art,card7_1,d3ef47fc,motion screens suite
+art,card7_1,d3ef47fc,motion screens suite workload
 art,card7_2,d6ef4cb5,motion suite
 art,card7_3,d5ef4b22,motion suite
 art,card7_4,d0ef4343,flow motion suite walkTest
 art,card8_1,7b67282d,flow longcheck motion recorded screens suite walkTest
-art,card8_2,78672374,longcheck motion suite
+art,card8_2,78672374,longcheck motion suite workload
 art,card8_3,79672507,motion suite
 art,card8_4,7667204e,motion suite
-art,card9_1,fe3f6bf2,motion screens suite
+art,card9_1,fe3f6bf2,motion screens suite workload
 art,card9_2,fd3f6a5f,motion suite
 art,card9_3,fc3f68cc,motion suite
 art,card9_4,fb3f6739,motion suite
 art,cardCheck,408162f1,flow longcheck recorded screens suite walkTest
-art,cardObi,5df6044d,flow longcheck motion pairs dry recorded screens suite walkTest workload
+art,cardObi,5df6044d,flow locales longcheck motion pairs dry recorded screens suite walkTest workload
 art,cardback,37965698,flow longcheck recorded screens suite walkTest
 art,chain,60b4a3d6,
 art,circleMat,39a75b39,flow longcheck motion pairs dry recorded screens suite walkTest workload
@@ -508,9 +508,9 @@ art,cutin,04703fd0,flow locales longcheck motion pairs dry recorded roam screens
 art,dialogueMain,15865f02,flow lighting longcheck motion pairs dry recorded screens walkTest workload
 art,dialogueSub,571d2397,
 art,digit-,24adffa1,longcheck motion recorded screens suite
-art,digit0,0fadde92,longcheck motion
+art,digit0,0fadde92,longcheck motion transitions
 art,digit1,10ade025,flow longcheck motion pairs dry recorded screens suite transitions walkTest workload
-art,digit2,0daddb6c,longcheck motion
+art,digit2,0daddb6c,longcheck motion recorded transitions
 art,digit3,0eaddcff,longcheck motion recorded suite
 art,digit4,0badd846,motion
 art,digit5,0cadd9d9,flow longcheck motion pairs dry recorded transitions walkTest workload
@@ -520,7 +520,7 @@ art,digit8,17adeb2a,motion recorded
 art,digit9,18adecbd,longcheck motion
 art,drinkRope,97ff89e9,
 art,drinksFog,a342160e,flow longcheck motion pairs dry recorded screens suite walkTest workload
-art,drunkEdge,2b868fc4,longcheck motion pairs dry recorded screens suite transitions
+art,drunkEdge,2b868fc4,longcheck motion pairs dry recorded screens transitions
 art,flip1,77a19cf5,motion suite
 art,flip10,1869ca1f,motion
 art,flip12,1a69cd45,motion
@@ -529,16 +529,16 @@ art,flip15,1369c240,motion screens
 art,flip16,1669c6f9,motion
 art,flip18,2069d6b7,motion
 art,flip3,75a199cf,motion
-art,flip4,72a19516,longcheck motion recorded
+art,flip4,72a19516,motion recorded
 art,flip6,70a191f0,motion
 art,flip7,71a19383,motion
 art,flip9,7fa1a98d,motion
 art,flowField,ab7e0097,flow lighting longcheck motion pairs dry recorded screens suite transitions walkTest workload
-art,focus,14204413,locales screens
-art,focusDigit0,ca5a8844,longcheck motion
+art,focus,14204413,locales screens suite
+art,focusDigit0,ca5a8844,motion
 art,focusDigit1,cb5a89d7,longcheck motion pairs dry recorded
 art,focusDigit2,cc5a8b6a,motion
-art,focusDigit3,cd5a8cfd,motion
+art,focusDigit3,cd5a8cfd,longcheck motion
 art,focusDigit4,c65a81f8,motion
 art,focusDigit5,c75a838b,longcheck motion pairs dry
 art,focusDigit6,c85a851e,motion
@@ -590,7 +590,7 @@ art,ghost1_4,9a2afc90,longcheck motion transitions
 art,ghost1_5,9b2afe23,longcheck motion transitions
 art,ghost1_6,9c2affb6,longcheck motion transitions
 art,ghost1_7,9d2b0149,longcheck motion transitions
-art,ghost2_0,9814bdf1,motion recorded
+art,ghost2_0,9814bdf1,longcheck motion recorded
 art,ghost2_1,9714bc5e,motion
 art,ghost2_2,9614bacb,longcheck motion
 art,ghost2_3,9514b938,motion
@@ -617,16 +617,16 @@ art,ghost4_7,72c4a1da,motion
 art,ghost5_0,c84cbcf0,longcheck motion
 art,ghost5_1,c94cbe83,motion
 art,ghost5_2,ca4cc016,longcheck motion
-art,ghost5_3,cb4cc1a9,motion
+art,ghost5_3,cb4cc1a9,longcheck motion
 art,ghost5_4,cc4cc33c,longcheck motion
 art,ghost5_5,cd4cc4cf,longcheck motion
 art,ghost5_6,ce4cc662,motion
-art,ghost5_7,cf4cc7f5,longcheck motion
-art,ghost6_0,c4b0e105,longcheck motion
+art,ghost5_7,cf4cc7f5,motion
+art,ghost6_0,c4b0e105,motion
 art,ghost6_1,c3b0df72,motion
 art,ghost6_2,c2b0dddf,motion
 art,ghost6_3,c1b0dc4c,motion
-art,ghost6_4,c0b0dab9,motion
+art,ghost6_4,c0b0dab9,longcheck motion
 art,ghost6_5,bfb0d926,motion
 art,ghost6_6,beb0d793,longcheck motion
 art,ghost6_7,bdb0d600,motion
@@ -655,11 +655,11 @@ art,ghost9_5,914a736b,motion
 art,ghost9_6,924a74fe,motion
 art,ghost9_7,934a7691,motion
 art,glass,f203a92b,flow locales longcheck motion recorded screens suite walkTest
-art,green,011decbc,flow screens suite walkTest
+art,green,011decbc,flow longcheck screens suite walkTest
 art,handL,fd1874a4,flow longcheck motion pairs dry recorded screens suite walkTest workload
 art,handR,03187e16,longcheck motion recorded
 art,heading,9f481715,
-art,helpIcon,a8a43d97,flow longcheck motion pairs dry recorded screens suite transitions walkTest workload
+art,helpIcon,a8a43d97,flow locales longcheck motion pairs dry recorded screens suite transitions walkTest workload
 art,iceEdge,2769c355,flow motion roam screens suite transitions walk walkTest workload
 art,ink0,eead174d,longcheck motion screens
 art,ink1,edad15ba,flow longcheck motion pairs dry recorded screens suite walkTest workload
@@ -711,16 +711,26 @@ art,oneRFocus,8b2f0fc9,flow longcheck motion pairs dry recorded screens suite wa
 art,optionHover,f31c8a86,flow locales screens walkTest
 art,optionRow,3fc78410,flow locales screens walkTest
 art,panel,ccfe4c45,flow locales longcheck pairs dry recorded roam screens suite walkTest
-art,pcDrunkShade,842efc33,longcheck motion pairs dry recorded screens suite transitions
+art,pcDrunkShade,842efc33,longcheck motion pairs dry recorded screens transitions
 art,pickDown,45ff1ee4,flow recorded walkTest
 art,pickFocus,552225f0,flow longcheck pairs dry recorded screens suite transitions walk walkTest
-art,pickNormal,3f8f3e9b,flow longcheck motion pairs dry recorded roam screens suite transitions walkTest
+art,pickNormal,3f8f3e9b,flow locales longcheck motion pairs dry recorded roam screens suite transitions walkTest
 art,pink,225e036d,flow locales longcheck motion pairs dry recorded screens suite transitions walkTest workload
 art,rabbit,cb619ce5,flow roam screens suite walk walkTest workload
 art,rack,8cbbbf72,flow longcheck motion pairs dry recorded screens suite walkTest workload
 art,roomKey,152d72b1,
-art,ruleDivider,88138758,flow longcheck motion pairs dry recorded screens suite transitions walk walkTest workload
+art,ruleDivider,88138758,flow locales longcheck motion pairs dry recorded screens suite transitions walk walkTest workload
 art,ruleicon,c8ee5232,flow lighting locales longcheck motion pairs dry recorded screens suite transitions walkTest workload
+art,scorePoseA01,2611d4b4,longcheck motion recorded transitions
+art,scorePoseA10,a10ec4be,longcheck motion recorded transitions
+art,scorePoseA13,a00ec32b,longcheck motion recorded transitions
+art,scorePoseB01,87968e45,longcheck motion pairs dry recorded transitions
+art,scorePoseB10,0c999e3b,longcheck motion pairs dry recorded transitions
+art,scorePoseB13,0d999fce,longcheck motion pairs dry recorded transitions
+art,scorePoseC01,042df14a,motion recorded transitions
+art,scorePoseC02,032defb7,motion recorded transitions
+art,scorePoseC03,022dee24,motion recorded transitions
+art,scorePoseC04,012dec91,motion recorded transitions
 art,selL,5e5b9905,flow longcheck motion pairs dry recorded screens transitions walkTest
 art,selR,705bb55b,longcheck recorded
 art,shade,ad92558a,flow lighting locales longcheck motion pairs dry recorded roam screens suite transitions walk walkTest workload
@@ -730,6 +740,8 @@ art,sketchCard1,850a988e,
 art,sketchCardBack,4ea56784,
 art,sketchKey0,efaeb0b0,
 art,sketchKey1,f0aeb243,
+art,sleeveEdge1,565bce6f,longcheck motion pairs dry recorded transitions
+art,sleeveEdge2,575bd002,longcheck recorded transitions
 art,smoke1,60bf7995,longcheck motion
 art,smoke2,5dbf74dc,motion
 art,smoke3,5ebf766f,motion
@@ -780,7 +792,7 @@ art,soulMenu1_7,0b4c9fce,longcheck suite
 art,soulMenu2_0,3e84a386,flow suite walkTest
 art,soulMenu2_1,3f84a519,suite
 art,soulMenu2_2,3c84a060,recorded suite
-art,soulMenu2_3,3d84a1f3,suite
+art,soulMenu2_3,3d84a1f3,locales suite
 art,soulMenu2_4,4284a9d2,suite
 art,soulMenu2_5,4384ab65,suite
 art,soulMenu2_6,4084a6ac,longcheck suite
@@ -793,20 +805,20 @@ art,soulMenu3_4,67fbbd5d,suite
 art,soulMenu3_5,66fbbbca,suite
 art,soulMenu3_6,65fbba37,suite
 art,soulMenu3_7,64fbb8a4,suite
-art,soulMenu4_0,12f74b10,flow suite walkTest
-art,soulMenu4_1,13f74ca3,suite
+art,soulMenu4_0,12f74b10,flow locales suite walkTest
+art,soulMenu4_1,13f74ca3,locales suite
 art,soulMenu4_2,14f74e36,suite
 art,soulMenu4_3,15f74fc9,suite
-art,soulMenu4_4,16f7515c,suite
-art,soulMenu4_5,17f752ef,suite
-art,soulMenu4_6,18f75482,suite
-art,soulMenu4_7,19f75615,suite
+art,soulMenu4_4,16f7515c,locales suite
+art,soulMenu4_5,17f752ef,locales suite
+art,soulMenu4_6,18f75482,locales suite
+art,soulMenu4_7,19f75615,locales suite
 art,soulMenu5_0,386e5e9b,flow suite walkTest
 art,soulMenu5_1,376e5d08,suite
 art,soulMenu5_2,3a6e61c1,flow suite walkTest
 art,soulMenu5_3,396e602e,suite
 art,soulMenu5_4,3c6e64e7,suite
-art,soulMenu5_5,3b6e6354,suite
+art,soulMenu5_5,3b6e6354,locales suite
 art,soulMenu5_6,3e6e680d,longcheck suite
 art,soulMenu5_7,3d6e667a,longcheck suite
 art,soulMenu6_0,0a825eba,flow suite walkTest
@@ -846,17 +858,17 @@ art,stageEdge1,da9e17cf,flow lighting transitions walkTest workload
 art,stageEdge2,db9e1962,flow longcheck motion pairs dry recorded transitions walkTest workload
 art,stageEdge3,dc9e1af5,transitions
 art,stand,75493323,locales roam screens suite
-art,stand1,b43b6556,flow longcheck motion recorded roam suite transitions walkTest workload
-art,standFar,3a346278,flow longcheck motion recorded roam screens suite transitions walk walkTest workload
-art,standHalf,0bca3b56,flow longcheck motion recorded roam screens transitions walk walkTest workload
+art,stand1,b43b6556,flow longcheck motion recorded roam screens suite transitions walk walkTest workload
+art,standFar,3a346278,
+art,standHalf,0bca3b56,
 art,staticNoise,88863a97,longcheck motion screens suite transitions
 art,statusFill,5ecfe496,flow lighting longcheck motion pairs dry recorded screens suite walkTest workload
 art,threeL,99f7cc7d,
 art,threeR,9bf7cfa3,
 art,titleDown,39d7a499,
 art,tube,6824827f,flow lighting longcheck motion pairs dry recorded screens suite transitions walkTest workload
-art,turnStrip,d294d474,flow longcheck motion recorded screens suite transitions walk walkTest
-art,vignette,4b54d4b3,flow lighting longcheck motion pairs dry recorded roam screens suite transitions walk walkTest workload
+art,turnStrip,d294d474,flow locales longcheck motion recorded screens suite transitions walk walkTest
+art,vignette,4b54d4b3,flow lighting longcheck motion recorded roam screens suite transitions walk walkTest workload
 art,wait,892e4ca0,flow longcheck motion recorded screens suite transitions walkTest
 art,wave0,68f59bec,motion transitions
 art,wave1,69f59d7f,motion transitions
@@ -900,14 +912,14 @@ movie,T_FAM_DRINK_A_TYPEA_01,1454e9fd,flow longcheck motion pairs dry recorded s
 movie,T_FAM_DRINK_A_TYPEA_02,1154e544,longcheck motion screens suite
 movie,T_FAM_DRINK_A_TYPEC_01,602a58ff,motion transitions
 movie,T_FAM_DRINK_A_TYPEC_02,612a5a92,motion
-movie,T_FAM_DRINK_B_TYPEA_01,475816e6,longcheck motion transitions
+movie,T_FAM_DRINK_B_TYPEA_01,475816e6,longcheck motion recorded transitions
 movie,T_FAM_DRINK_B_TYPEA_02,46581553,longcheck motion
 movie,T_FAM_PUKE_A_03,8a721d96,motion
 movie,T_FAM_PUKE_A_04,8d72224f,motion
 movie,T_FAM_PUKE_A_05,8c7220bc,motion suite
 movie,T_FAM_PUKE_A_06,8f722575,motion suite
 movie,T_FAM_RESULT_A_TYPEA_02,ae19aa1b,flow longcheck motion pairs dry recorded transitions walkTest workload
-movie,T_FAM_RESULT_A_TYPEB_02,dbe2f4a8,longcheck motion
+movie,T_FAM_RESULT_A_TYPEB_02,dbe2f4a8,longcheck motion transitions
 movie,T_FAM_RESULT_A_TYPEC,30817bc2,motion
 movie,T_FAM_RULE_CUTIN,dc5d6553,longcheck recorded
 movie,T_FAM_SHUFFLE_A_TYPEB,43ba08c3,
@@ -1013,7 +1025,7 @@ materials,T_Door01_C,1f9d2ac9,flow longcheck motion recorded roam screens suite 
 materials,T_Door02_C,7387738c,flow longcheck motion recorded roam screens suite transitions walk walkTest workload
 materials,T_Door03_C,100ffe67,flow motion recorded roam suite walk walkTest workload
 materials,T_Floor01_C,7e9786e7,flow longcheck motion recorded roam screens suite transitions walk walkTest workload
-materials,T_Frost,e401eebe,flow motion roam screens suite walk walkTest workload
+materials,T_Frost,e401eebe,flow motion roam screens suite walk walkTest
 materials,T_Goblet1_C,5501103e,flow longcheck motion recorded roam suite transitions walk walkTest workload
 materials,T_GothicKnight_Body_D,9b7398db,flow longcheck motion recorded roam screens suite transitions walk walkTest workload
 materials,T_GothicKnight_Glove_D,a1e7f6ae,flow longcheck motion recorded roam screens suite transitions walk walkTest workload
@@ -1040,15 +1052,15 @@ materials,T_OvalMirrorFrame_usdz_Mirror_baseColor,4738f33c,flow longcheck motion
 materials,T_OvalMirrorFrame_usdz_OvalMirrorFrame_baseColor,1bc864f3,flow longcheck motion recorded roam screens suite transitions walk walkTest workload
 materials,T_Parchment_C,10dbaef2,flow longcheck motion recorded roam screens suite transitions walk walkTest workload
 materials,T_Pear01_C,200e7161,flow longcheck motion recorded suite transitions walk walkTest workload
-materials,T_Picture01_C,7995c593,flow longcheck motion recorded roam screens suite transitions walk walkTest workload
+materials,T_Picture01_C,7995c593,flow longcheck motion recorded roam screens suite transitions walk walkTest
 materials,T_Picture02_C,6982f6da,flow longcheck motion recorded roam screens suite transitions walk walkTest workload
 materials,T_Picture03_C,c6a8edb5,flow longcheck motion recorded roam screens suite transitions walk walkTest workload
 materials,T_Picture05_C,63b8ade7,flow longcheck motion recorded roam screens suite transitions walk walkTest workload
-materials,T_Picture06_C,161e506e,flow longcheck motion recorded roam screens suite transitions walk walkTest workload
+materials,T_Picture06_C,161e506e,flow longcheck motion recorded roam screens suite transitions walk walkTest
 materials,T_Pillar01_C,f1c0468d,flow longcheck motion recorded roam screens suite transitions walk walkTest workload
 materials,T_Pillararch01_C,1e245375,flow longcheck motion recorded roam screens suite transitions walk walkTest workload
 materials,T_Plum01_C,5b6ef653,flow longcheck motion recorded roam suite transitions walk walkTest workload
-materials,T_SPECIALART_000,3102e523,flow longcheck motion recorded roam screens suite transitions walk walkTest workload
+materials,T_SPECIALART_000,3102e523,flow longcheck motion recorded roam screens suite transitions walk walkTest
 materials,T_SPECIALART_010,cb0005fa,roam suite
 materials,T_SPECIALART_020,c4fdbdf1,flow roam screens suite walkTest
 materials,T_Shelf01_C,e593dd6d,flow longcheck motion recorded roam screens suite transitions walk walkTest workload
@@ -1123,4 +1135,4 @@ materials,shelfSoftPatch1,4ab30fd6,lighting
 materials,shelfSoftPatch2,49b30e43,lighting
 materials,shelfSoftPatch3,48b30cb0,lighting
 materials,stepLight,4847c809,flow longcheck motion recorded roam screens suite transitions walk walkTest workload
-materials,stepRise,53361a1a,flow longcheck motion recorded roam screens suite transitions walk walkTest workload
+materials,stepRise,53361a1a,flow longcheck motion recorded roam screens suite transitions walk walkTest

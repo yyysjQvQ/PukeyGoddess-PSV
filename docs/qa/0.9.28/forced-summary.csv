@@ -1,0 +1,5 @@
+trial,mode,reads,bytes,events,log_max_ms,read_max_ms,worker_input_max_ms,worker_decode_max_ms,foreground_movie_wait_max_ms,movie_to_upload_max_ms,injected_delay_max_ms
+1,opening,2083,131255506,568,8.205,602.124,602.132,70.941,491.137,491.874,601.461
+2,opening,1369,139134822,566,8.249,602.226,9.855,79.672,0,0,601.726
+3,stress,1454,129801902,334,9.689,602.576,0,72.392,40.086,40.988,601.662
+4,stress,1473,120352641,301,8.28,602.085,602.091,76.803,575.323,575.699,601.792

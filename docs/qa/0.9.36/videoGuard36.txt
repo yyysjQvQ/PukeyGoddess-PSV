@@ -1,0 +1,14 @@
+775 Content ready, 1442 text entries, 891 sounds, 85 clips
+800 Hand guard: 24 single-texel changes, aperture and size passed
+20616 Action quality: 1293 RGBA matches, 0 half, 1293 native, hand upload bytes 600481664 -> 345927040
+20616 Film bounds: 7209 guarded windows, 28 whole-frame restores, 254554624 saved
+20616 Action inset: marked 427 of 437 opaque partial frames
+20616 Action inset: live 427/427, restored after relighting 10
+44736 Quick actions: 1103 comparisons, 652 hits, 0 demand reads, worst 0
+44736 Action sources: 22 shared, 652 compressed, 0 demand out of 674
+172336 Score handoff: three loops, 195 RGBA checks, relights and simultaneous actions
+172337 VIDEO clips=85 frames=8500 distinct=5992 seeks=1333 matched RGBA with direct decode
+172337 Art high 5.8 MiB, misses art=0 text=0 audio=0
+172428 GXM finished frames=0 passes=0 poolMax=0 skips=0
+172457 Audio prefetch 0 pages, 0 gaps
+172457 Exit 0

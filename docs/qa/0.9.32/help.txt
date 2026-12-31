@@ -1,0 +1,7 @@
+0a27b1b26def56e4b39f595bbda630b74b77256f1869f2f9ac928593c05eadfc  PGST-Save-Help-0.9.32.zip
+Verified all 5 members, total 235126 bytes, no game assets or player data.
+6f96f43c54da50024d6006725051c64b59b2a737937d8510ae593cf2cdc9c3b7  自动存档检测说明.txt
+ddf369244845645edfe5b993874da86babb33de9253a6057f0a492aae94f48e2  PGST-Save-Test-0.9.32.vpk
+7a8741aa1b04dd41e9a276b0910362f1da3fcb7a0d7a5d0de4e731679fab6474  PGST-Save-Test-0.9.32.sha256
+519c9ff38251a6356de39a57f38f53c92c6e2744fa139265c21ce0641984152b  真机帧率查看.html
+fe3c1a3a51b5e412b14d0ef003fdfe68d71cd387c93b3dc9024ca00cb8da3191  存档自检.html

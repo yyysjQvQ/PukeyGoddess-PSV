@@ -20,6 +20,21 @@ struct Coverage{
   press(Start);verify(g.layer==Layer::Confirm,"start skip");
   press(Left);press(Ok);verify(g.layer==Layer::None,"confirm skip");
  }
+ void readTail(){
+  const auto story=g.story;
+  const auto initial=g.current;
+  g.opts.autoText=0;wait(.34f);
+  verify(!g.comicSkip(),"NoSkip epilogue hides the skip button");
+  press(Start);
+  verify(g.layer==Layer::None&&g.current==initial,"NoSkip epilogue rejects START");
+  if(g.layer!=Layer::None)press(Back);
+  press(R,.1f);press(R,.1f);
+  verify(g.layer==Layer::None&&g.current==initial,"NoSkip epilogue rejects held R");
+  // Move through each line normally. Tapping the page can reveal
+  // or advance the current line without jumping to the next scene.
+  for(int i=0;i<16&&g.screen==Screen::Script&&g.story==story;i++)press(Ok,.1f);
+  verify(g.screen==Screen::Ending,"NoSkip epilogue can be read normally");
+ }
  void answer(int i){
   verify(g.screen==Screen::Script&&g.current<int(g.lines.size())&&!g.lines[g.current].answers.empty(),"story response state");
   for(int j=0;j<i;j++)press(Right);
@@ -28,7 +43,7 @@ struct Coverage{
  void ending(int n){
   verify(int(g.story)==int(Story::End0)+n,"ending script "+fmt("%d got %d",n,int(g.story)));
   skip();if(g.screen==Screen::Credits)press(Back);
-  if(g.screen==Screen::Script&&g.story==Story::ExitEpilogue)skip();
+  if(g.screen==Screen::Script&&g.story==Story::ExitEpilogue){if(n==9)readTail();else skip();}
   verify(g.screen==Screen::Ending&&g.ending==n&&(g.saved.current.profile.endings&(1<<n)),"ending record "+fmt("%d",n));
   verify(g.saved.valid(),"save after ending");scene();
  }
@@ -274,6 +289,65 @@ struct Coverage{
  click(415,451);verify(g.page==2,"no page switch without story notes");
  press(Down);verify(g.page==4,"notebook vertical navigation");
  g.page=11;press(Down);verify(g.page==9,"wrap notebook columns within original page");
+ // GA_MainGameState_Cheer compares each side's own glass total to 4
+ // before applying cards to the score. Both weak drinks use Result_01.
+ // Only Femme's side can switch the drinking take and voice group.
+ struct PointCase{int rule,pk,fk,factor,second;bool late,strong;};
+ int pointCases=0;
+ for(auto q:{PointCase{NoRule,1,1,1,0,false,false},{Twice,1,1,1,0,false,false},
+    {NoRule,1,1,2,0,false,false},{NoRule,1,5,2,0,false,false},{Triple,1,1,1,0,false,false},
+    {NoRule,5,1,1,0,false,false},{NoRule,2,1,1,0,false,true},{Twice,2,1,1,0,false,true},
+    {NoRule,1,2,1,0,true,true},{NoRule,1,1,4,0,true,true},{Twice,1,1,2,0,true,true},
+    {NoRule,1,1,1,1,false,false},{Twice,1,1,1,1,true,true},{NoRule,1,2,1,3,false,false}}){
+  reset();g.run.tier=2;g.run.wins=1;g.run.hard=1;g.opts.animation=1;g.beginDuel();
+  auto& d=g.d;d.player=8;d.femme=43;d.cap=21;d.count=0;d.rules[0]=q.rule;d.rules[1]=0;
+  d.chosen=1;int m=d.multi(),a=strength[q.pk]*m,b=strength[q.fk]*q.factor*m,c=strength[q.second]*m;
+  d.cups[0]={q.pk,a,0,1,1};d.cups[1]={q.fk,b,0,2,q.factor};
+  d.cups[2]=q.second?Cup{q.second,c,0,2,1}:Cup{2,5*m,0,0,1};
+  g.setPhase(Phase::Reveal,2.75f);g.nextPhase();g.nextPhase();
+  verify(g.phase==Phase::Drink&&g.late==q.late&&g.resultStrong()==q.strong,"cup totals before judging");
+  verify(!strcmp(g.drinkClip(),g.famMotion(q.late?FamMotion::DrinkStrong:FamMotion::DrinkWeak).clip),
+         "drinking take uses Femme's cups alone");
+  g.reacted=true;g.nextPhase();
+  verify(g.phase==Phase::Judge&&g.resultStrong()==q.strong&&d.femme==43+b+c&&d.player==8+a,"judge preserves the chosen reaction");
+  auto clip=g.famMotion(g.resultStrong()?FamMotion::ResultStrong:FamMotion::ResultWeak).clip;
+  verify(!strcmp(clip,q.strong?"T_FAM_RESULT_A_TYPEB_02":"pair:judgeB"),"both sides and the double rule determine chin-rest pose");
+  if(g.p.art.worker)verify(!strcmp(clip,g.nextResult),"prepared score matches final pose");
+  pointCases++;
+ }
+ log("Reaction matrix %d turns including 1/1, doubles, player 5, threshold 4 and mixed glasses",pointCases);
+ // Relative to the toast voice in the two supplied recordings. Check
+ // the sound slots as well as the visual phase. The clocks below are
+ // measured from entry into Cheers, excluding the previous selection.
+ verify(fabsf(g.length("T_FAM_CHEERS_A_TYPEB")-g.length("T_FAM_CHEERS_A_TYPEA")-7.f/24)<.001f&&
+        fabsf(g.length("T_FAM_DRINK_B_TYPEA_01")-g.length("T_FAM_DRINK_A_TYPEA_01")+16.f/24)<.001f,
+        "B toast and light drink film lengths");
+ for(int hz:{23,30,40,60})for(int start:{2,43}){
+  reset();g.run.tier=start==2?1:2;g.run.wins=1;g.run.hard=1;g.opts.animation=1;g.beginDuel();
+  auto& d=g.d;d.player=8;d.femme=start;d.fcap=63;d.cap=21;d.count=0;d.rules[0]=d.rules[1]=0;
+  d.chosen=1;d.cups[0]={1,1,0,1,1};d.cups[1]={1,1,0,2,1};d.cups[2]={2,5,0,0,1};
+  g.setPhase(Phase::Reveal,2.75f);g.nextPhase();
+  verify(g.phase==Phase::Cheers&&!g.late&&!g.resultStrong(),"light toast begins");
+  int slot=g.sound.next,sips=0,ticks=0;float sip=-1,voice=-1,first=-1,second=-1,judge=-1;
+  for(int frame=1;frame<hz*9&&ticks<2;++frame){
+   Input hold;hold.held=R;g.step(hold,1.f/hz);float now=frame/float(hz);
+   if(g.phase==Phase::Drink&&g.reacted&&voice<0)voice=now;
+   if(g.phase==Phase::Judge&&judge<0)judge=now;
+   for(;slot!=g.sound.next;slot=slot==Sound::Voices-1?5:slot+1){
+    u32 id=g.sound.track[slot].id;
+    if(id==tag("Drinking")){sip=now;++sips;}
+    if(id==tag("JudgeBottleSlotin")){(ticks?second:first)=now;++ticks;}
+   }
+  }
+  bool b=start==43;
+  log("Toast timing %s %d Hz sip=%.4f voice=%.4f judge=%.4f first=%.4f second=%.4f",b?"B":"A",hz,sip,voice,judge,first,second);
+  verify(sips==1&&ticks==2&&fabsf(first-judge)<.001f&&fabsf(second-first-.75f)<1.01f/hz,
+         "two score sounds, synchronized with the board");
+  verify(fabsf(sip-(b?2.560f:2.283f))<.11f&&fabsf(voice-(b?4.928f:3.861f))<.11f,
+         "recorded time from toast to sip and reaction");
+  verify(fabsf(first-(b?6.123f:6.528f))<.12f&&d.femme==start+1&&d.player==9&&d.drinks==1,
+         "recorded delay from toast to first point");
+ }
  // CS_FamAnim_Drink_* waits are tied to the selected take, even when
  // multiple takes point to the same movie. No voice can fire on both sides.
  struct CueSample {int tier,points;bool strong,final;float at;};
@@ -832,9 +906,12 @@ inline void Coverage::restored(){
  skip();verify(g.screen==Screen::Credits,"ending credits");press(Back);
  verify(g.story==S::ExitEpilogue&&g.lines.size()==4&&g.lines.front().text=="EPILOGUE_000_000"&&g.lines.back().view=="T_EVENT_060_040","post-credit lines then original art");
  g.cue(3);wait(1);scene();press(Ok);verify(g.screen==Screen::Ending&&g.ending==9,"post-credits continue");
+ reset();g.ending=9;g.play(S::ExitEpilogue);readTail();
+ reset();g.ending=2;g.play(S::ExitEpilogue);touchSkip("ordinary epilogue keeps skip");skip();
+ verify(g.screen==Screen::Ending&&g.ending==2,"ordinary tail still reaches its ending");
  reset();g.run.challenge=1;g.run.wins=99;g.run.round=100;g.startEnding(10);u32 writes=g.saved.writes;
  wait(.8f);press(Ok);verify(g.screen==Screen::Script&&g.story==S::ChallengeEpilogue,"post-challenge tail");
- skip();verify(g.screen==Screen::Ending&&g.started&&g.saved.writes==writes&&g.ending==10,"no duplicate save");
+ readTail();verify(g.screen==Screen::Ending&&g.started&&g.saved.writes==writes&&g.ending==10,"no duplicate save");
  press(Back);verify(g.screen==Screen::Title,"post-challenge exit");
  reset();g.opts.animation=1;g.profile.xp=28;g.beginDuel();
  g.d.xp=5;g.d.result=IceDeath;g.finishDuel();ending(5);
@@ -857,6 +934,42 @@ inline void Coverage::restored(){
  reset();
 }
 inline void Coverage::dynamics(){
+ // Once the last glass has been accepted, only the authored timers
+ // advance the toast, the optional card transfer and the moving score.
+ auto timedDrink=[&](Phase phase,int hz,int input){
+  if(g.phase!=phase||g.phaseLen<=0){verify(false,"entered timed drink phase");return;}
+  const float end=g.phaseLen;
+  float elapsed=g.pt;
+  int i=0;
+  while(g.screen==Screen::Battle&&g.phase==phase&&i<1200){
+   Input noise;
+   if(input==0)noise.held=noise.pressed=Ok;
+   if(input==1)noise.held=noise.pressed=Back;
+   if(input==2)noise.held=R;
+   if(input==3){noise.tx=(i%2)?809:479;noise.ty=(i%2)?441:317;}
+   g.step(noise,1.f/hz);elapsed+=1.f/hz;++i;
+  }
+  verify(g.layer==Layer::None&&g.phase!=phase&&elapsed+.0001f>=end&&elapsed<end+1.01f/hz,
+    fmt("natural drink phase=%d input=%d hz=%d",(int)phase,input,hz));
+ };
+ for(int enabled:{0,1})for(int hz:{30,60})for(int input=0;input<4;input++){
+  reset();g.opts.animation=enabled;g.beginDuel();
+  g.d.start(g.profile,g.run,g.rng);g.d.cap=g.d.fcap=99;g.d.count=0;
+  g.d.needed=input==1?2:1;
+  g.setPhase(Phase::Glass);g.selectGlass(0);
+  if(g.d.needed==2){
+   verify(g.phase==Phase::Glass&&g.d.chosen==1,"second pick stays interactive");g.selectGlass(1);
+  }
+  const int p=g.d.player,f=g.d.femme,power=g.d.sidePower(1),foe=g.d.sidePower(2);
+  timedDrink(Phase::Reveal,hz,input);timedDrink(Phase::Cheers,hz,input);timedDrink(Phase::Drink,hz,input);
+  verify(g.d.player==p+power&&g.d.femme==f+foe&&g.d.drinks==1,"one settlement after drink");
+  timedDrink(Phase::Judge,hz,input);
+  verify(g.phase==Phase::DrawCards&&g.d.drinks==1&&g.visualF==g.d.femme&&g.visualP==g.d.player,
+         "full score before deal");
+  wait(.23f);press(Ok);
+  verify(g.phase!=Phase::DrawCards,"separate deal remains skippable");
+ }
+ g.opts.animation=1;
  // PC 1.0.2, 06.6 to 08.8. Both displays encode 252 earned points.
  reset();g.run.hard=0;g.profile.level=7;g.profile.xp=16;g.profile.coins=216;
  g.profile.award(17);g.title();g.menu=0;press(Ok);press(Left);press(Ok);
@@ -944,9 +1057,9 @@ inline void Coverage::dynamics(){
   if(id==Kiss){
    verify(g.phase==Phase::Glass&&g.forced,"kiss goes directly to glass");
    press(Ok);
-   for(int count=0;count<3;count++){wait(.15f);press(Ok);}
+   timedDrink(Phase::Reveal,60,0);timedDrink(Phase::Cheers,60,1);timedDrink(Phase::Drink,60,2);
    verify(g.phase==Phase::KissAction,"kiss is played after cheers");
-   wait(2.f);scene();wait(3.2f);scene();press(Ok);
+   wait(2.f);scene();wait(3.2f);scene();timedDrink(Phase::KissAction,60,3);
    verify(g.phase==Phase::Judge&&g.d.deltaP==0,"kiss transfer after animation");continue;
   }
   verify(g.phase==Phase::Skill,fmt("skill%d",id));wait(.38f);scene();

@@ -1,8 +1,14 @@
 // Only replace JPEG's fully opaque alpha bytes. Consecutive groups
 // let the ARM scheduler overlap independent loads and byte stores.
-static void writeMask(u8* rgba,const u8* mask,size_t count){
+template<bool opaqueSource=false> static void writeMask(u8* rgba,const u8* mask,size_t count){
 #ifdef __vita__
  for(;count>=16;count-=16,rgba+=64,mask+=16){
+  // JPEG RGBA is already opaque. Avoid touching a full cache line
+  // if none of its sixteen alpha bytes need to change.
+  if constexpr(opaqueSource){
+   u32 words[4];memcpy(words,mask,16);
+   if((words[0]&words[1]&words[2]&words[3])==0xffffffffu)continue;
+  }
   auto v=vld4q_u8(rgba);v.val[3]=vld1q_u8(mask);vst4q_u8(rgba,v);
  }
 #endif
@@ -12,8 +18,52 @@ static void writeMask(u8* rgba,const u8* mask,size_t count){
  }
  for(size_t n=0;n<count;n++)rgba[n*4+3]=mask[n];
 }
+// An overlay can cover the table only after we have decoded and checked
+// its alpha. Keep one small, exact compressed copy per decoder. This
+// is a byte comparison, never a guess based on frame number or length.
+struct CheckedAlpha{
+ Bytes packet;
+ size_t pixels=0;
+ bool solid=false;
+ bool same(const u8* b,size_t bytes,size_t count)const{
+  return pixels==count&&bytes&&packet.size()==bytes&&!memcmp(packet.data(),b,bytes);
+ }
+ bool accept(const u8* b,size_t bytes,const Bytes& alpha){
+  if(alpha.empty()||!std::all_of(alpha.begin(),alpha.end(),[](u8 v){return v==255;}))return false;
+  if(bytes&&bytes<=2048){packet.assign(b,b+bytes);pixels=alpha.size();}
+  solid=true;return true;
+ }
+};
+// A 64 px scissor at 960 x 544 reaches less than 52 texels into a
+// full 768 x 432 film. Include the linear footprint and rounding room.
+// Check the actual decompressed mask, never an animation name or time.
+static bool framedMask(const Bytes& alpha,size_t band=54){
+ constexpr size_t width=768,height=432;
+ if(band!=54&&band!=28)return false;
+ if(alpha.size()!=width*height)return false;
+ static constexpr auto whiteRow=[]{
+  std::array<u8,768> row{};
+  for(auto& v:row)v=255;
+  return row;
+ }();
+ for(size_t y=0;y<height;++y){
+  const auto* row=alpha.data()+y*width;
+  if(y<band||y>=height-band){
+   if(memcmp(row,whiteRow.data(),width))return false;
+  }else if(memcmp(row,whiteRow.data(),band)||memcmp(row+width-band,whiteRow.data(),band))return false;
+ }
+ return true;
+}
+// While the hand frame moves into view it can already hide one
+// 32-pixel tile on every edge. Check a 28-texel guard before clipping.
+static u8 filmBorder(const Bytes& alpha){
+ if(framedMask(alpha))return Tex::border;
+ return framedMask(alpha,28)?Tex::narrowBorder:0;
+}
 // Decode into cached CPU memory. GXM texture uploads stay on the main thread.
-static bool decodePicture(const u8* b,const Movie::Frame& f,Bytes& rgba,Bytes& alpha,bool half=false){
+static bool decodePicture(const u8* b,const Movie::Frame& f,Bytes& rgba,Bytes& alpha,bool half=false,CheckedAlpha* cover=nullptr,u8* border=nullptr){
+ if(border)*border=0;
+ if(cover)cover->solid=false;
  const size_t count=size_t(f.w)*f.h;
  // The title loop is the sole compact stream. Never accept a scaled
  // request for a masked picture, even from a stale worker slot.
@@ -29,9 +79,14 @@ static bool decodePicture(const u8* b,const Movie::Frame& f,Bytes& rgba,Bytes& a
  memcpy(rgba.data(),pixels,count*4);stbi_image_free(pixels);
 #endif
  if(f.mask){
+  // The JPEG decoder supplies 255 in the alpha channel. An identical
+  // verified mask would only write those same bytes.
+  if(cover&&cover->same(b+f.jpeg,f.mask,count)){cover->solid=true;return true;}
   alpha.resize(count);
   if(!decompress(b+f.jpeg,f.mask,alpha.data(),count))return false;
-  writeMask(rgba.data(),alpha.data(),count);
+  if(cover&&cover->accept(b+f.jpeg,f.mask,alpha))return true;
+  if(border&&f.w==768&&f.h==432&&!f.x&&!f.y)*border=filmBorder(alpha);
+  writeMask<true>(rgba.data(),alpha.data(),count);
  }
  return true;
 }
@@ -45,14 +100,18 @@ struct PictureWorker {
  static constexpr int capacity=3;
  struct Slot{
   Movie::Frame frame{};
-  u32 position=0,base=0,size=0;
+  u32 position=0,base=0,size=0,film=0;
   Bytes rgba,lit;Movie::Pixels shared{};
   int light=0;
-  bool successful=false,fill=false,half=false,stream=false;
+  bool successful=false,fill=false,half=false,stream=false,once=false,checkAlpha=false,solid=false;u8 border=0;
+#ifdef PGST_VIDEO_TEST
+  bool cached=false;
+#endif
  };
  Slot queue[capacity];
  SceUID request=-1,ready=-1,thread=-1;
  Bank input;Bytes alpha,buffer;
+ CheckedAlpha coverage;
  // The render thread only submits validated offsets. This one decoder
  // owns the file and the page map. A title/idle loop keeps its compressed
  // pages after wrap without forcing a whole-clip read on entry.
@@ -67,6 +126,12 @@ struct PictureWorker {
  // card change: acknowledge the last picture before reading more data.
  static constexpr u32 actionLimit=ActionWindow::capacity;
  ActionWindow action;
+#if defined(PGST_VIDEO_TEST) || defined(PGST_ENDURANCE)
+ u32 openingHits=0;
+#endif
+#if defined(PGST_VIDEO_TEST) || defined(PGST_STRESS) || defined(PGST_ENDURANCE)
+ u32 prefixHits=0;
+#endif
  std::atomic<u32> wanted{0};
 #ifdef PGST_VIDEO_TEST
  std::atomic<u32> testComplete{0};
@@ -88,6 +153,23 @@ struct PictureWorker {
   u32 offset=s.position-s.base;
   if(!s.frame.jpeg||s.frame.jpeg>s.size-offset||s.frame.mask>s.size-offset-s.frame.jpeg)return nullptr;
   u32 n=s.frame.jpeg+s.frame.mask;
+  if(starts){
+   if(starts->ahead.copy(s.base,offset,n,buffer)){
+#if defined(PGST_VIDEO_TEST) || defined(PGST_ENDURANCE)
+    ++openingHits;
+#endif
+    return buffer.data();
+   }
+   if(const auto* raw=starts->ahead.get(s.base,offset,n)){
+#ifdef PGST_VIDEO_TEST
+    ++testHits;
+#endif
+#if defined(PGST_VIDEO_TEST) || defined(PGST_STRESS) || defined(PGST_ENDURANCE)
+    ++prefixHits;
+#endif
+    return raw;
+   }
+  }
   if(auto* bytes=action.get(s.base,offset,n,buffer)){
 #ifdef PGST_VIDEO_TEST
    ++testHits;
@@ -115,6 +197,9 @@ struct PictureWorker {
   }
   return pages.data()+offset;
  }
+#ifdef PGST_VIDEO_TEST
+ int testPrepared=0;
+#endif
  int head=0,count=0;
  bool started=false;
  std::atomic<bool> stop{false},cancel{false};
@@ -126,13 +211,22 @@ struct PictureWorker {
    std::atomic_thread_fence(std::memory_order_acquire);
    auto& slot=w.queue[index];
    index=(index+1)%capacity;
-   slot.successful=false;slot.shared={};
-   if(!w.cancel.load(std::memory_order_acquire)&&preparedPicture(slot.position,slot.frame,slot.shared,slot.half)){
+   slot.successful=slot.solid=false;slot.border=0;slot.shared={};
+#ifdef PGST_VIDEO_TEST
+   slot.cached=false;
+#endif
+   if(!w.cancel.load(std::memory_order_acquire)&&preparedPicture(slot.position,slot.frame,slot.shared,slot.rgba,slot.half)){
     slot.successful=true;
+#ifdef PGST_VIDEO_TEST
+    slot.cached=true;
+#endif
    }else if(!w.cancel.load(std::memory_order_acquire)){
     const u8* b=w.readFrame(slot);
-    if(!w.cancel.load(std::memory_order_acquire))
-     slot.successful=b&&decodePicture(b,slot.frame,slot.rgba,w.alpha,slot.half);
+    if(!w.cancel.load(std::memory_order_acquire)){
+     CheckedAlpha* check=slot.checkAlpha?&w.coverage:nullptr;
+     slot.successful=b&&decodePicture(b,slot.frame,slot.rgba,w.alpha,slot.half,check,handAction(slot.film)?&slot.border:nullptr);
+     slot.solid=slot.successful&&check&&check->solid;
+    }
    }
    // Grade only a private CPU copy. The producer may change lighting
    // before this slot is consumed. In that case the raw frame wins.
@@ -150,12 +244,16 @@ struct PictureWorker {
    std::atomic_thread_fence(std::memory_order_release);
    sceKernelSignalSema(w.ready,1);
    const u32 selected=w.wanted.load();
-   if(base&&selected==base)w.anticipate(base,sizeBytes,next);
+   const u32 start=(base||streamBase)&&starts?starts->ahead.until(base?base:streamBase):0;
+   if(base&&selected==base)w.anticipate(base,sizeBytes,max(next,start));
    // The slot has already been published. A long skill or a rapid
    // selection may still need data beyond the primed part. Transfer
    // at most one chunk here. A miss always uses the direct file path.
    else if(streamBase&&!selected&&!w.stop.load()&&!w.cancel.load()){
-    [[maybe_unused]] bool read=w.action.follow(w.input,streamBase,sizeBytes,next);
+    // Delay the next flash transfer until the resident prefix has
+    // about two chunks left, and never fetch the same prefix twice.
+    [[maybe_unused]] bool read=(next>=start||start-next<=2*ActionWindow::chunk)&&
+     w.action.follow(w.input,streamBase,sizeBytes,max(start,next));
 #ifdef PGST_VIDEO_TEST
     if(read)++w.testAhead;
 #endif
@@ -173,22 +271,35 @@ struct PictureWorker {
   started=thread>=0&&sceKernelStartThread(thread,sizeof(self),&self)>=0;
   return started;
  }
- bool submit(const Movie::Frame& f,u32 pos,const Movie& m,int light,bool fill){
+ bool submit(const Movie::Frame& f,u32 pos,const Movie& m,int light,bool fill,bool once=false){
+  if(light&&m.findPose(pos,f,light)>=0)light=0;
+  return enqueue(f,pos,m.clip,m.base,m.size,light,m.reduced(f),fill,once);
+ }
+ bool enqueue(const Movie::Frame& f,u32 pos,u32 film,u32 base,u32 size,int light,bool half,bool fill,bool once){
   if(count>=capacity)return false;
   auto& slot=queue[(head+count)%capacity];
-  slot.frame=f;slot.position=pos;slot.base=m.base;slot.size=m.size;slot.fill=fill;slot.half=m.reduced(f);
-  slot.light=light&&m.findPose(pos,f,light)>=0?0:light;
-  slot.stream=m.size>smallClip&&(handAction(m.clip)||m.clip==tag("T_PLAYER_PUKEYKISS_A"));
+  slot.frame=f;slot.position=pos;slot.film=film;slot.base=base;slot.size=size;
+  slot.fill=fill;slot.once=once;slot.half=half;
+  slot.checkAlpha=film==tag("T_PLAYER_PUKEYKISS_A");
+  slot.light=light;
+  // Prepare all three immediate pictures before reading ahead on the
+  // soul confirmation screen. Otherwise an early press can have to
+  // wait for speculative I/O just to show the second picture.
+  const bool prayer=film==tag("T_PLAYER_PRAY_SOUL_A")&&count+1==capacity;
+  slot.stream=size>smallClip&&(handAction(film)||film==tag("T_PLAYER_PUKEYKISS_A")||prayer);
   std::atomic_thread_fence(std::memory_order_release);
   if(sceKernelSignalSema(request,1)<0)return false;
   count++;return true;
  }
- bool pop(Movie* target,bool* matched=nullptr){
-  if(!count||sceKernelWaitSema(ready,1,nullptr)<0)return false;
+ bool pop(Movie* target,bool* matched=nullptr,bool poll=false){
+  if(!count||(poll?sceKernelPollSema(ready,1):sceKernelWaitSema(ready,1,nullptr))<0)return false;
   std::atomic_thread_fence(std::memory_order_acquire);
   auto& slot=queue[head];
   const bool success=slot.successful;
   if(target&&success){
+#ifdef PGST_VIDEO_TEST
+   testPrepared+=slot.cached;
+#endif
    target->shared=slot.shared;
    if(!slot.shared.p)target->rgba.swap(slot.rgba);
    if(matched&&slot.light&&slot.light==target->grade&&slot.lit.size()==target->rawPixels().size()){
@@ -198,6 +309,16 @@ struct PictureWorker {
   head=(head+1)%capacity;--count;
   return success;
  }
+ bool retirePrediction(){
+  if(!count)return true;
+  // The render thread is the sole consumer. Collect all published
+  // tickets atomically, or leave every slot intact if even one is busy.
+  if(sceKernelPollSema(ready,count)<0)return false;
+  std::atomic_thread_fence(std::memory_order_acquire);
+  head=(head+count)%capacity;count=0;
+  wanted.store(0);
+  return true;
+ }
  void clear(){
   wanted.store(0);
   if(!count)return;
@@ -206,12 +327,17 @@ struct PictureWorker {
   while(count)pop(nullptr);
   cancel.store(false,std::memory_order_release);
  }
- bool take(u32 pos,Movie& movie,bool& matched){
+ bool take(u32 pos,Movie& movie,bool& matched,bool& last,bool& solid,u8& border){
   if(wanted.load(std::memory_order_relaxed))wanted.store(0);
   for(int skip=0;skip<count;++skip)if(queue[(head+skip)%capacity].position==pos){
    // A slow frame can leave the clock two pictures ahead.
    for(int i=0;i<skip;i++)pop(nullptr);
-   return pop(&movie,&matched);
+   const int index=head;
+   const bool ok=pop(&movie,&matched);
+   solid=ok&&queue[index].solid;
+   border=ok?queue[index].border:0;
+   last=ok&&matched&&queue[index].once;
+   return ok;
   }
   clear();return false;
  }
@@ -230,7 +356,12 @@ struct PictureWorker {
    u32 pos=m.base+ahead.offset;
    if(i<count){
     if(queue[(head+i)%capacity].position!=pos)break;
-   }else if(!submit(ahead,pos,m,light,actionPrime&&i==capacity-1))break;
+   }else{
+    // Do not fill the queue with another pass over a resident loop.
+    // The consumer checks the actual position and grade on every hit.
+    if(loop&&m.findPose(pos,ahead,light)>=0)break;
+    if(!submit(ahead,pos,m,light,actionPrime&&i==capacity-1))break;
+   }
    i++;
   }
  }
@@ -239,6 +370,12 @@ struct PictureWorker {
   if(started){
    stop.store(true);sceKernelSignalSema(request,1);
    sceKernelWaitThreadEnd(thread,nullptr,nullptr);
+#if defined(PGST_VIDEO_TEST) || defined(PGST_ENDURANCE)
+   log("Opening packets from RAM: %u",openingHits);
+#endif
+#if defined(PGST_VIDEO_TEST) || defined(PGST_STRESS) || defined(PGST_ENDURANCE)
+   log("Action packets from RAM: %u",prefixHits);
+#endif
   }
   if(thread>=0)sceKernelDeleteThread(thread);
   if(request>=0)sceKernelDeleteSema(request);

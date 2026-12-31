@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
-<title>PS Vita 帧率记录 · 酒鬼女神的酒诡</title>
+<title>PS Vita 运行记录 · 酒鬼女神的酒诡</title>
 <style>
 :root{color-scheme:dark;--paper:#171418;--tile:#221e23;--line:#42383f;--fg:#fff5e8;--dim:#bfb1bc;--gold:#ffcf96;--pink:#ff8dac;--green:#73dbc2;--red:#ff967d}
 *{box-sizing:border-box}
@@ -119,6 +119,18 @@ td:first-child{color:var(--fg);max-width:220px;overflow:hidden;text-overflow:ell
  .quality button{padding:5px 8px;font-size:13px}
 }
 @media(max-width:370px){tbody tr{grid-template-columns:repeat(2,minmax(0,1fr))}td:first-child,td:nth-child(2){grid-column:auto}td:nth-child(even){text-align:right}}
+.choices h2{margin:22px 0 10px;font-size:18px}
+.choices td,.choices th{padding:10px 11px}
+@media(min-width:671px) and (max-width:860px){.choices td,.choices th{padding:9px 5px;font-size:12px}}
+@media(max-width:670px){
+ .choices tbody tr{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:11px}
+ .choices tbody td{grid-column:span 2;text-align:left;padding:0}
+ .choices tbody td:nth-child(-n+2){grid-column:span 3}
+ .choices tbody td:nth-child(2){text-align:right}
+ .choices tbody td:nth-child(3n+1){text-align:center}
+ .choices tbody td:nth-child(1){text-align:left}
+ .choices tbody td:nth-child(3n+2){text-align:right}
+}
 </style>
 </head>
 <body>
@@ -128,11 +140,11 @@ td:first-child{color:var(--fg);max-width:220px;overflow:hidden;text-overflow:ell
 <div class="safe">仅在本机读取</div>
 </header>
 <div class="flexHead">
-<div class="intro"><h1>PS Vita 帧率记录</h1><p class="sub">查看实际帧率、卡顿次数和最慢的一帧。</p></div>
+<div class="intro"><h1>PS Vita 运行记录</h1><p class="sub">查看帧率、游戏存档错误和独立检测结果。</p></div>
 <div class="drop">
 <svg width="46" height="42" viewBox="0 0 46 42" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 26v7q0 4 4 4h28q4 0 4-4v-7M23 4v22m-8-8 8 8 8-8"/></svg>
 <h2>把日志拖到这里</h2>
-<p class="muted">支持游玩日志、960×544 测帧报告和旧版记录</p>
+<p class="muted">支持游戏日志、存档检测和测帧报告</p>
 <button id="pick" class="primary" type="button">选择文件</button>
 </div>
 </div>
@@ -143,9 +155,13 @@ td:first-child{color:var(--fg);max-width:220px;overflow:hidden;text-overflow:ell
 </div>
 <div id="help" class="columns">
 <section class="detail"><h3>游戏本体</h3><span class="muted">进入游戏至少 10 秒，再从下方目录取出日志。</span>
-<code class="path">ux0:/data/PGST00001/run.log</code><p>重新打开过一次游戏，请选 <code>run-prev.log</code>。0.9.14 及以前没有分段帧率记录。</p></section>
-<section class="detail"><h3>独立性能检查</h3><span class="muted">可选工具跑完 9 个场景后，打开这份报告。</span>
-<code class="path">ux0:/data/PGST90001/summary.txt</code><p>0.9.27 固定测试 960 × 544。最新结果也写入同目录的 summary-960.txt。重测前请另存旧报告。</p></section>
+<code class="path">ux0:/data/PGST00001/run.log</code><p>重新打开过一次游戏，请选 <code>run-prev.log</code>。0.9.31 起还可查看存档失败原因和当时的可用空间。</p></section>
+<section class="detail"><h3>独立存档检测</h3><span class="muted">完成一轮或多轮后，打开这份结果。</span>
+<code class="path">ux0:/data/PGST90002/summary.txt</code><p>可对照连续保存和唤醒后的结果。请另外记下待机或按 PS 键的轮次。</p></section>
+<section class="detail"><h3>选酒与选牌</h3><span class="muted">0.9.34 起，性能检查工具默认测试战斗选择。</span>
+<code class="path">ux0:/data/PGST90001/choices.txt</code><p>查看选酒、选牌和高醉意时的帧率与慢帧。开头按 △ 测用牌，打开同目录下的 <code>actions.txt</code>。重测前请另存原报告。</p></section>
+<section class="detail"><h3>九场景性能检查</h3><span class="muted">在工具开始画面按 L，跑完 9 个场景后打开报告。</span>
+<code class="path">ux0:/data/PGST90001/summary.txt</code><p>自 0.9.27 起固定测试 960 × 544。最新结果也写入同目录的 summary-960.txt。重测前请另存旧报告。</p></section>
 </div>
 <footer><p>旧档会保留帧率上限。按住 R 启动到开场提示，切到 60 FPS。按住 L 启动，回到 30 FPS。</p>
 <p>文件留在当前浏览器中。此页不会上传或保存日志，也不需要存档和崩溃转储。</p></footer>
@@ -153,7 +169,7 @@ td:first-child{color:var(--fg);max-width:220px;overflow:hidden;text-overflow:ell
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
-const scenes='开场提示 标志 标题 难度 推门 剧情 探索 酒吧 灵魂 笔记 对局 结算 结局 制作人员'.split(' ');
+const scenes='开场提示 片头 标题 难度 推门 剧情 探索 酒吧 灵魂 笔记 对局 结算 结局 制作人员'.split(' ');
 const phases='开始 选酒 接受 洗杯 手牌 选目标 抛硬币 使用卡牌 选杯 揭示 干杯 饮用 计分 发牌 弃牌 特写 规则 选规则 亲吻 卡牌效果 硬币结果'.split(' ');
 const layers='无 暂停 设置 图鉴 帮助 确认 跳转 状态 对话记录 检查 挑战 链接 阅读物品'.split(' ');
 const lenses='无 对焦 饮用 计分 场景缩放'.split(' ');
@@ -177,13 +193,203 @@ function clock(ms){
  return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 }
 function number(v){return v.toLocaleString('en-US',{maximumFractionDigits:0})}
+// Read only the fixed fields written by the journal. Capacity stays in
+// whole bytes so a card with more than 2 GiB free never appears negative.
+function journalMessage(line){
+ const m=/^(?:\d+ )?Journal failure slot=(a|b|none|rescue|reset) kind=(access|full|write|verify|state) stage=([a-z]{1,14}) code=0x([0-9a-f]{8}) bytes=(\d{1,3}) seq=(\d{1,10}) attempts=([0-7]) free=(\?|\d{1,20}) total=(\?|\d{1,20})(?: query=0x[0-9a-f]{8})?$/.exec(line);
+ if(!m)return;
+ const [,slot,kind,stage,code,bytes,seq,attempts,free,total]=m;
+ if(+seq>4294967295||+bytes>832)return;
+ const position={a:'主档 A',b:'主档 B',rescue:'主档已通过校验，但恢复副本',reset:'清空进度时的恢复副本'};
+ if(kind==='state'){
+  if(slot!=='none'||+attempts)return;
+  const group={profile:'档位或角色',experience:'经验值',settlement:'结算',cooling:'冰锥消耗',board:'计分板',run:'回合或探索',position:'探索位置',soul:'酒魂',offers:'酒魂选项',key:'钥匙',mode:'模式',campaigns:'双模式',volume:'音量',effects:'特效',flags:'开关设置',camera:'镜头设置',controls:'按键或帧率',queue:'待保存的顺序'};
+  if(!Object.hasOwn(group,stage))return;
+  return {key:kind,text:'进度数据校验未通过（'+group[stage]+'），该次未写入。请保留现有存档并备份日志。'};
+ }
+ const action={open:'打开文件',length:'读取文件长度',seek:'定位文件',write:'写入',flush:'刷新缓冲区',close:'关闭文件',verify:'写入后回读',recheck:'重试前复核文件',changed:'确认原有进度'};
+ if(slot==='none'||!+attempts||!Object.hasOwn(action,stage))return;
+ const full=kind==='full'&&code==='8001001c';
+ let text=position[slot]+(slot==='rescue'?'写入失败':'保存失败')+'。';
+ if(stage==='changed')text+='无法确认仍是同一份进度，已暂停写入。请备份存档目录后再检查文件及游戏版本。';
+ else if(kind==='access')text+='请检查文件是否只读、被占用，或目录无法访问。';
+ else if(full)text+='系统无法分配所需空间，请检查 ux0:。';
+ else if(kind==='verify')text+='回读时未能确认写入结果，请先备份存档目录。';
+ else text+='请先备份存档和日志，再重试。';
+ text+='失败步骤为'+action[stage]+'，代码 0x'+code+'，写入计数 '+Number(bytes)+' B，共尝试 '+Number(attempts)+' 次。';
+ if(free!=='?'&&total!=='?'&&BigInt(total)>0n&&BigInt(free)<=BigInt(total)&&BigInt(total)<=18446744073709551615n){
+  const n=BigInt(free);
+  text+='当时 ux0: 有 '+number(n)+' 字节可用（约 '+(Number(n)/1073741824).toFixed(2)+' GiB）。';
+ }else text+='当时的 ux0: 容量未能读取，无法据此判断剩余空间。';
+ return {key:slot==='rescue'?slot:kind,text};
+}
+
+function parseSaveTest(txt){
+ const samples=[];
+ let invalidSamples=0;
+ const line=/^PGST90002 v(\d{1,3}\.\d{1,3}\.\d{1,3}) session=((?:test-[\dA-F]{8})?) pass=([1-9]\d{0,9}) trigger=(boot|button) result=(PASS|FAIL) steps=([0-9]|1[0-2]) seq=(\d{1,10}) slowest_batch_ms=(\d{1,10}) slot=(-|a|b|none|rescue|reset) stage=([a-z]{1,14}) code=(0x[\dA-Fa-f]{8}) attempts=([0-7]) held=(not-tested|ok|mismatch|0x[\dA-Fa-f]{8}) reopened=(not-tested|ok|mismatch|0x[\dA-Fa-f]{8}) free=(\d{1,20}|\?) total=(\d{1,20}|\?)(?: query=(0x[\dA-Fa-f]{8}))?$/;
+ for(const raw of txt.replace(/^\ufeff/,'').split(/\r?\n/)){
+  if(!raw.trim())continue;
+  const fields=line.exec(raw);
+  if(!fields){invalidSamples++;continue}
+  const [,version,session,pass,trigger,result,steps,seq,slow,slot,stage,code,attempts,old,fresh,free,total,query]=fields;
+  const valid=result==='PASS',unknown=free==='?';
+  if(+pass>2147483647||+seq>4294967295||+slow>4294967295||
+     (+pass===1)!==(trigger==='boot')||(!session&&stage!=='mkdir')||
+     valid!==(stage==='done')||(valid&&(steps!=='12'||code!=='0x00000000'||attempts!=='0'||slot!=='-'))||
+     unknown!==(total==='?')||unknown!==!!query||
+     (!unknown&&(BigInt(total)===0n||BigInt(total)>18446744073709551615n||BigInt(free)>BigInt(total)))){
+   invalidSamples++;continue;
+  }
+  const warn=!valid||fresh!=='ok'||(old!=='ok'&&old!=='not-tested');
+  samples.push({version,session,pass:+pass,trigger,valid,steps:+steps,seq:+seq,slow:+slow,slot,stage,code,attempts:+attempts,old,fresh,free,total,query,warn});
+ }
+ if(!samples.length)throw Error('没有完整的检测记录，请保留结果页照片并检查 PGST90002 的 summary.txt。');
+ return {version:samples[samples.length-1].version,samples,invalidSamples,rows:[],alerts:[],details:[],game:false};
+}
+// Keep the two original selectors if the optional action group is
+// missing or truncated. No subset may exceed the global count.
+function selectionsOf(x,frames){
+ const group=k=>({n:x[k+'_n'],fps:x[k+'_fps'],late:x[k+'_late'],main:x[k+'_main_ms'],gfx:x[k+'_gfx_ms'],sync:x[k+'_sync'],compact:x[k+'_compact']});
+ const valid=v=>[v.n,v.late].every(Number.isSafeInteger)&&v.n>=0&&v.late>=0&&v.late<=v.n&&
+  [v.fps,v.main,v.gfx].every(y=>Number.isFinite(y)&&y>=0&&y<1e7)&&
+  (v.n?v.fps>0&&v.fps<10000:!v.fps&&!v.main&&!v.gfx);
+ const a=group('bottle'),b=group('hand'),c=group('skill');
+ if(!valid(a)||!valid(b)||a.n+b.n>frames||a.late+b.late>x.late)return;
+ return valid(c)&&a.n+b.n+c.n<=frames&&a.late+b.late+c.late<=x.late?[a,b,c]:[a,b];
+}
+function selectionTotals(rows){
+ const out=[];
+ for(const [i,label] of ['选酒','选牌','用牌'].entries()){
+  let n=0,seconds=0,late=0,main=0,gfx=0,sync=0,compact=0,measured=true,graded=true;
+  for(const row of rows){
+   const v=row.selections?.[i];
+   if(!v?.n)continue;
+   n+=v.n;seconds+=v.n/v.fps;late+=v.late;
+   main+=v.n*v.main;gfx+=v.n*v.gfx;
+   if(Number.isSafeInteger(v.sync)&&v.sync>=0&&v.sync<=v.n)sync+=v.sync;
+   else measured=false;
+   if(Number.isSafeInteger(v.compact)&&v.compact>=0&&v.compact<=v.sync)compact+=v.compact;
+   else graded=false;
+  }
+  if(n){
+   const item={label,n,fps:n/seconds,late,main:main/n,gfx:gfx/n,sync:measured?sync:null};
+   if(measured&&graded)item.compact=compact;
+   out.push(item);
+  }
+ }
+ return out;
+}
+function selectionTable(rows,cap){
+ const totals=selectionTotals(rows);
+ if(!totals.length)return;
+ const area=el('section'),wrap=el('div','scroll'),table=el('table'),thead=el('thead'),titles=el('tr'),body=el('tbody');
+ const fields=['战斗阶段','平均 FPS','帧数','超时帧数','主线程其余 · 毫秒','渲染等待 · 毫秒'];
+ const sync=totals.some(v=>v.sync!=null);
+ const compact=totals.some(v=>v.compact!=null);
+ if(sync)fields.push('特效同步帧数');
+ if(compact)fields.push('其中二档');
+ for(const field of fields)titles.append(el('th','',field));
+ thead.append(titles);table.append(thead,body);wrap.append(table);
+ for(const v of totals){
+  const row=el('tr');
+  row.append(el('td','',v.label),el('td',v.fps<cap*.98?'caution':'',v.fps.toFixed(2)),el('td','',number(v.n)),
+   el('td',v.late?'caution':'',number(v.late)),el('td','',v.main.toFixed(2)),el('td','',v.gfx.toFixed(2)));
+  if(sync)row.append(el('td','',v.sync==null?'—':number(v.sync)));
+  if(compact)row.append(el('td','',v.compact==null?'—':number(v.compact)));
+  Array.from(row.cells).forEach((cell,j)=>cell.dataset.label=fields[j]);
+  body.append(row);
+ }
+ area.append(el('h2','','战斗阶段'),wrap,el('p','caption','选酒、选牌和用牌分别按总帧数和用时计算平均值，排除暂停和菜单。0.9.35 起，用牌包含指定目标、出牌效果和抛硬币。超时指一帧超过 '+(1500/cap)+' 毫秒。'));
+ if(sync)area.append(el('p','caption','0.9.36 起，特效同步包含常规的环境更新。人物、卡牌和操作保持原有节奏。请用帧率和慢帧数判断流畅度。'));
+ if(compact)area.append(el('p','caption','二档包含在特效同步帧数内。手牌停稳和复杂酒架也可以按每秒 12 次更新环境。这里仅统计进入二档的帧数。'));
+ $('report').append(area);
+}
+// ChoiceReport writes six ordered rows. Red is a subset of the regular
+// totals, while both entrance rows are completely separate from them.
+function parseChoices(txt){
+ const actions=txt.includes('Action totals exclude setup.');
+ const bad=()=>{throw Error(actions?'用牌报告不完整或数值不一致。请重新复制完整的 actions.txt。':'选酒与选牌报告不完整或数值不一致。请重新复制完整的 choices.txt。')};
+ if(txt.length>4096)bad();
+ const lines=txt.replace(/^\ufeff/,'').trimEnd().split(/\r?\n/);
+ const head=/^PGST90001 (\d{1,3}\.\d{1,3}\.\d{1,3}) 960x544 60 FPS CPU=(-?\d{1,10}) GPU=(-?\d{1,10})$/.exec(lines[0]);
+ if(!head||lines.length!==9||lines[1]!==(actions?'Action totals exclude setup. The red row is a subset of the total.':'Selection totals exclude entry. The red rows are a subset of the totals.'))bad();
+ const keys=actions?['action','film','target','coin','effect','red_action']:['bottle','hand','red_bottle','red_hand','enter_bottle','enter_hand'];
+ const names=actions?['用牌总计','出牌动画','选择目标','抛硬币','出牌效果','高醉意用牌']:['选酒','选牌','高醉意选酒','高醉意选牌','选酒入场','选牌入场'];
+ const expect=actions?[8889,6345,696,498,1350,2963]:[2400,1830,800,610,180,180];
+ const rows=keys.map((key,i)=>{
+  const match=/^([a-z_]{1,14}) frames=(\d{1,4}) time_us=(\d{1,14}) fps=(\d{1,5}\.\d{3}) p95_ms=(\d{1,7}\.\d{3}) max_ms=(\d{1,7}\.\d{3}) over25=(\d{1,4}) sync=(\d{1,4}) compact=(\d{1,4})$/.exec(lines[i+2]);
+  if(!match||match[1]!==key)bad();
+  const [n,us,reported,p95,max,late,sync,compact]=match.slice(2).map(Number);
+  const fps=n*1e6/us;
+  if(n!==expect[i]||!us||!reported||fps>10000||Math.abs(fps-reported)>.0006||
+     p95>max||max*1000>us+1||late>n||sync>n||compact>sync||
+     (late>0)!==(max>25)||(late>Math.floor(n/20))!==(p95>25))bad();
+  return {name:names[i],cap:60,n,us,fps,p95,max,late,sync,compact};
+ });
+ if(actions){
+  const phases=rows.slice(1,5);
+  for(const field of ['n','us','late','sync','compact'])
+   if(phases.reduce((v,r)=>v+r[field],0)!==rows[0][field])bad();
+  if(Math.max(...phases.map(r=>r.max))!==rows[0].max)bad();
+ }
+ for(let i=0;i<(actions?1:2);++i){
+  const all=rows[i],red=rows[actions?5:i+2];
+  if(red.us>=all.us||red.max>all.max||red.compact!==all.compact||
+    ['late','sync'].some(k=>red[k]>all[k]||all[k]-red[k]>all.n-red.n))bad();
+ }
+ const footer=actions?/^frames=8889 errors=(\d{1,10}) audio_gaps=(\d{1,10})$/:/^frames=4590 errors=(\d{1,10}) audio_gaps=(\d{1,10})$/;
+ const end=footer.exec(lines[8]);
+ if(!end)bad();
+ const alerts=[];
+ if(+end[1])alerts.push('工具报告 '+number(+end[1])+' 次检查失败。');
+ if(+end[2])alerts.push('音频断流 '+number(+end[2])+' 次。');
+ const totals=actions?rows.slice(0,1):rows.slice(0,2);
+ const sum=k=>totals.reduce((v,r)=>v+r[k],0),n=sum('n'),us=sum('us');
+ return {version:head[1],cpu:+head[2],gpu:+head[3],rows,alerts,game:false,choices:true,actions,mode:actions?'用牌':'选酒与选牌',
+  total:{n,seconds:us/1e6,fps:n*1e6/us,late:sum('late')}};
+}
+function showChoices(info){
+ const {rows,total}=info,report=$('report');
+ report.replaceChildren();$('modes').hidden=true;
+ $('meta').textContent='独立性能检查　'+info.version+'　960 × 544　60 FPS';
+ if(info.alerts.length)note('检测时有异常',info.alerts.join('　'),true);
+ const cards=el('div','stats');
+ for(const r of (info.actions?[rows[1],rows[5]]:rows.slice(0,2)))cards.append(stat(r.name+' · FPS',r.fps.toFixed(2),number(r.n)+' 帧',r.fps<59.5));
+ cards.append(stat(info.actions?'用牌平均 · FPS':'选择阶段平均 · FPS',total.fps.toFixed(2),number(total.n)+' 帧 · '+total.seconds.toFixed(1)+' 秒',total.fps<59.5),
+  stat('超过 25 毫秒',number(total.late)+' 帧','占 '+(100*total.late/total.n).toFixed(2)+'%',total.late>0));
+ const area=el('section','choices'),wrap=el('div','scroll'),table=el('table'),head=el('thead'),titles=el('tr'),body=el('tbody');
+ const fields=['阶段','平均 FPS','帧数','P95 (ms)','最慢帧 (ms)','超过 25 ms','特效同步帧','光影合并帧'];
+ for(const text of fields)titles.append(el('th','',text));
+ head.append(titles);table.append(head,body);wrap.append(table);
+ for(const r of rows){
+  const tr=el('tr'),v=el('td',r.fps<59.5?'caution':'');
+  v.append(el('span','',r.fps.toFixed(2)));
+  tr.append(el('td','',r.name),v,el('td','',number(r.n)),el('td',r.p95>25?'caution':'',r.p95.toFixed(2)),
+   el('td','',r.max.toFixed(2)),el('td',r.late?'caution':'',number(r.late)),el('td','',number(r.sync)),el('td','',number(r.compact)));
+  Array.from(tr.cells).forEach((cell,j)=>cell.dataset.label=fields[j]);
+  body.append(tr);
+ }
+ const clockValue=n=>n>0&&n<=9999?n+' MHz':'未读到';
+ area.append(el('h2','',info.mode),wrap,
+  el('p','caption',info.actions?'共跑了 10,644 帧，按 8,889 帧用牌过程计算。选牌准备和收尾不计入平均值。出牌动画、选择目标、抛硬币和出牌效果合计为用牌总计。高醉意行单列其中一个场景。':'共跑了 4,590 帧。上方统计排除 360 帧入场，高醉意片段已包含在选酒和选牌总数里。P95 表示 95% 的帧用时不超过该数值。观察是否流畅时，请同时看最慢帧和超过 25 毫秒的帧数。'),
+  el('p','caption','特效同步表示部分环境动画跟随烛火更新。光影合并表示红色酒馆进一步合并遮罩，已算在同步帧内。'),
+  el('p','caption','工具记录的频率　CPU '+clockValue(info.cpu)+'　GPU '+clockValue(info.gpu)+'。只有在掌机上运行工具生成的文件才能反映真机表现。'));
+ report.append(cards,area);
+ if(!info.alerts.length)compareTools(info);
+}
 function parse(txt){
+ if(/^\ufeff?PGST90001 \d+\.\d+\.\d+ /.test(txt))return parseChoices(txt);
+ if(/^\ufeff?PGST90002 v/.test(txt))return parseSaveTest(txt);
+ if(/^\ufeff?(?:\d+ )?PGST90002 save check/.test(txt))throw Error('这是独立存档检测工具的运行日志，请改选 ux0:/data/PGST90002/summary.txt。');
  const version=/\bPGST Vita (\d+\.\d+\.\d+)/.exec(txt)?.[1];
  const info={version,rows:[],alerts:[],details:[],game:!!version};
  const lines=txt.split(/\r?\n/);
  const diagnostic=/性能检查\s+(\d+\.\d+\.\d+)/.exec(txt.slice(0,200));
  if(diagnostic&&/PGST90001/.test(txt.slice(0,280))){
   info.game=false;info.version=diagnostic[1];
+  info.simulation=/^\ufeff?Vita3K 限额对照\s+CPU 60\/10000\s+单逻辑处理器\s+960 x 544\s+1x\r?\n/.test(txt);
+  if(info.simulation)info.details.push('Vita3K 限额测试使用电脑上的单个逻辑处理器，只供同路线对照。掌机上的实际帧率请看真机报告。');
   info.mode=/^画质\s+(\S+)/m.exec(txt)?.[1]||'';
   if(!/PGST90001[^\r\n]*\b60 FPS\b/.test(txt.slice(0,280)))throw Error('此页适用 60 FPS 独立检查报告。30 FPS 游戏日志可直接查看。');
   for(const s of lines){
@@ -202,13 +408,41 @@ function parse(txt){
  }else{
   if(!version){
    if(txt.includes('PGST90001')||txt.includes('PGST FPS TEST'))throw Error('请改选独立性能检查工具生成的测帧报告。');
-   throw Error('无法识别这份文件。请选择游戏的 run.log、run-prev.log 或独立检查工具的测帧报告。');
+   throw Error('无法识别这份文件。请选择游戏的 run.log、run-prev.log，或工具的 choices.txt、actions.txt、summary.txt。');
   }
-  let v=version;
+  let v=version,preload='',autoContext='';
+  const journal=new Set(),problems=new Map(),unread=new Map();
+  let mainFailed=false,mirrorFailed=false,retries=0,readRetries=0;
   for(const s of lines){
    if(s.length>1600)continue;
    const hit=/\bPGST Vita (\d+\.\d+\.\d+)/.exec(s);
-   if(hit){v=hit[1];info.version=v}
+   if(hit){v=hit[1];info.version=v;journal.clear();preload=autoContext='';problems.clear();unread.clear();mainFailed=mirrorFailed=false;retries=readRetries=0}
+   const health=/^(?:\d+ )?Journal: health=([123]) slot=-?[01] seq=\d+$/.exec(s);
+   if(health)journal.add([
+    '', '本次启动发现存档异常，已读到有效进度。建议先备份整个存档目录。',
+    '本次启动未找到可用的有效进度，已暂停写入。请保留原件，用存档自检检查备份。',
+    '本次启动有文件无法读取或版本较新，已暂停写入。请检查存储卡和游戏版本，勿删除存档。'
+   ][+health[1]]);
+   if(/^(?:\d+ )?Journal read retry succeeded slot=(a|b|rescue) attempts=[234]$/.test(s))readRetries++;
+   const locked=/^(?:\d+ )?Journal read unavailable slot=(a|b|rescue) code=0x([0-9a-f]{8}) attempts=4$/.exec(s);
+   if(locked)unread.set(locked[1],({a:'主档 A',b:'主档 B',rescue:'恢复副本'})[locked[1]]+' 读取失败，代码 0x'+locked[2]+'。');
+   const auto=/^(?:\d+ )?Autosave seq=(\d{1,10}) challenge=([01]) checkpoint=([0-6]) round=([1-9]\d{0,5}) first=0x([0-9a-f]{8})$/.exec(s);
+   if(auto&&+auto[1]<=4294967295&&+auto[4]<=100000){
+    const place=['空进度','对战前','酒吧','最终提问','最后选择','开场','结算'][+auto[3]];
+    autoContext='最近一次重试或报错的自动保存发生在'+(+auto[2]?'挑战':'普通')+'模式第 '+Number(auto[4])+' 轮（'+place+'）。';
+    if(auto[5]!=='00000000')autoContext+='首次返回 0x'+auto[5]+'。';
+   }
+   if(/^(?:\d+ )?Journal recovery copy skipped, unavailable during retry, primary verified seq=\d{1,10}$/.test(s))
+    journal.add('主档已通过校验，但本次重试时恢复副本无法读取，已跳过该副本。');
+   const problem=journalMessage(s);
+   if(problem)problems.set(problem.key,problem.text);
+   if(/^(?:\d+ )?Journal retry succeeded slot=(a|b|rescue) seq=\d{1,10} attempts=[2-7]$/.test(s))retries++;
+   if(/^(?:\d+ )?Journal recovery copy failed, primary verified seq=\d+$/.test(s))mirrorFailed=true;
+   if(/^(?:\d+ )?(?:Background write failed|Save failed|Final save verification failed)$/.test(s))mainFailed=true;
+   // Accept only an exact repeated header from a partially flushed older log.
+   const memory=/^((?:\d+ )?Movie preload: \d+ surfaces, \d+(?:\.\d+)? MiB, extra=\d+, compressed=)(?:\1)?(0|8) MiB$/.exec(s);
+   if(memory)preload=memory[2]==='8'?'动画预读已分配 8 MiB 内存。':'本次未分配额外的动画预读内存，按需读取画面。';
+   if(/^(?:\d+ )?Using streamed movie playback$/.test(s))preload='本次使用逐帧读取，未启用动画预读。';
    if(/\bGXM (error|skipped) /.test(s)&&info.alerts.length<4)info.alerts.push(s.slice(0,150));
    if(!s.includes('Perf cap='))continue;
    const x=Object.fromEntries(Array.from(s.matchAll(/(\w+)=(-?\d+(?:\.\d+)?)(?=\s|$)/g),m=>[m[1],Number(m[2])]));
@@ -218,9 +452,17 @@ function parse(txt){
    const n=x.frames-(v==='0.9.15'?1:0);
    if(x.late>n)continue;
    const end=parseInt(s,10);
-   info.rows.push({n,quality:x.quality,sceneW:x.sceneW,sceneH:x.sceneH,reused:x.reused,cap:x.cap,fps:x.fps,max:x.max_ms,p95:x.p95_ms,late:x.late,main:x.slow_main_ms,gfx:x.slow_gfx_ms,flip:x.slow_flip_ms,gpu:x.gpuMHz,skips:x.skips,
+   info.rows.push({n,selections:selectionsOf(x,n),quality:x.quality,sceneW:x.sceneW,sceneH:x.sceneH,reused:x.reused,cap:x.cap,fps:x.fps,max:x.max_ms,p95:x.p95_ms,late:x.late,main:x.slow_main_ms,gfx:x.slow_gfx_ms,flip:x.slow_flip_ms,gpu:x.gpuMHz,skips:x.skips,
     name:Number.isFinite(end)?clock(Math.max(0,end-n*1000/x.fps))+' – '+clock(end):'区间 '+(info.rows.length+1),spot:spot(x),lens:lenses[x.slow_lens]});
   }
+  if(preload)info.details.push(preload);
+  if(mirrorFailed&&!problems.has('rescue'))journal.add('主档已通过校验，但恢复副本写入失败。请备份整个存档目录。');
+  if(mainFailed&&![...problems.keys()].some(k=>k!=='rescue'))journal.add('出现过保存失败，日志未记录具体原因。请先备份存档目录。');
+  if(autoContext)info.details.push(autoContext);
+  if(readRetries)info.details.push('本次有 '+number(readRetries)+' 次读档操作经启动重试后成功。');
+  info.details.push(...unread.values());
+  if(retries)info.details.push('本次有 '+number(retries)+' 次存档文件操作经后台重试后成功。');
+  info.alerts.push(...journal,...problems.values());
   const skipped=info.rows.reduce((n,x)=>Math.max(n,x.skips),0);
   if(skipped)info.alerts.push('累计跳过绘制 '+number(skipped)+' 次。');
  }
@@ -271,7 +513,9 @@ function selectRows(info,cap,quality){
 function pairRows(a,b){
  if(a.game||b.game)throw Error('请选择第二份独立测帧报告。游戏日志的路线和时长会随操作变化。');
  if(a.alerts.length||b.alerts.length)throw Error('有一份报告包含校验错误，请先单独查看这份报告。');
- if(a.rows.length!==9||b.rows.length!==9||new Set(a.rows.map(x=>x.name)).size!==9)throw Error('需要两份完整的九场景报告。');
+ if(!!a.choices!==!!b.choices||!!a.actions!==!!b.actions)throw Error('请对比两份同一路线的报告。');
+ const count=a.choices?6:9;
+ if(a.rows.length!==count||b.rows.length!==count||new Set(a.rows.map(x=>x.name)).size!==count)throw Error(a.choices?'需要两份完整的同路线报告。':'需要两份完整的九场景报告。');
  return a.rows.map((v,i)=>{
   const w=b.rows[i];
   if(v.name!==w.name||v.n!==w.n||v.cap!==w.cap)throw Error('两次测试的路线、帧数或帧率上限不同，无法逐项比较。');
@@ -286,18 +530,19 @@ function compareTools(first){
  clear.hidden=true;
  const actions=el('div','flex');
  actions.append(choose,clear);head.append(el('h2','','相同路线对比'),actions);
- box.append(head,el('p','caption','打开一份测帧报告后，选择另一次测试的报告。两份报告需要包含相同的九个场景。'),file,problem,out);
+ box.append(head,el('p','caption',first.actions?'可选另一轮的 actions.txt，对比同一组出牌动作的帧率和慢帧。':first.choices?'可选另一轮的 choices.txt，比较选酒、选牌、高醉意和入场时的帧率与慢帧。':'打开一份测帧报告后，选择另一次测试的报告。两份报告需要包含相同的九个场景。'),file,problem,out);
  $('report').append(box);
  let sequence=0;
  file.onchange=async()=>{
   const f=file.files[0];file.value='';
   if(!f)return;
   const ticket=++sequence;problem.textContent='';
+  out.replaceChildren();clear.hidden=true;choose.textContent='选择对比报告';
   try{
    const second=await readReport(f);
    if(ticket!==sequence)return;
    const matches=pairRows(first,second);
-   function label(i){return i.version+(i.mode?' · '+i.mode:'')+' · '+i.total.fps.toFixed(2)+' FPS';}
+   function label(i){return (i.simulation?'Vita3K 限额 · ':'')+i.version+(i.mode?' · '+i.mode:'')+' · '+i.total.fps.toFixed(2)+' FPS';}
    const names=el('div','compare-names');
    names.append(el('div','','A　'+label(first)+'　'+first.fileName),el('div','','B　'+label(second)+'　'+f.name));
    const wrap=el('div','scroll'),table=el('table','paired'),columns=el('thead'),titles=el('tr'),body=el('tbody');
@@ -313,17 +558,62 @@ function compareTools(first){
     Array.from(tr.cells).forEach((cell,j)=>cell.dataset.label=fields[j]);
     body.append(tr);
    }
-   out.replaceChildren(names,wrap,el('p','caption','帧率变化按 B 减 A 计算。箭头左侧为 A，右侧为 B。P95 耗时和超时帧数越低越好。建议在同一台掌机上用相同设置对照。'));
+   const tip=first.simulation||second.simulation
+    ?'包含 Vita3K 的限额模拟结果。电脑限额可能导致长帧，掌机与模拟器之间的差值不能用于判断版本提升。'
+    :first.actions?'建议使用同一台掌机和相同频率。总计只统计出牌过程，不重复计算高醉意片段。':first.choices?'建议使用同一台掌机和相同频率。上方的平均帧率不重复计算高醉意片段，也不含入场。':'建议在同一台掌机上用相同设置对照。';
+   out.replaceChildren(names,wrap,el('p','caption','帧率变化按 B 减 A 计算。箭头左侧为 A，右侧为 B。P95 耗时和超时帧数越低越好。'+tip));
    choose.textContent='更换报告 B';clear.hidden=false;
   }catch(e){if(ticket===sequence)problem.textContent=e.message||'对比文件无法读取。';}
  };
 }
+function showSaveTest(info){
+ const {samples,invalidSamples}=info;
+ let index=samples.length-1;
+ const lastWarning=samples.reduce((n,r,i)=>r.warn?i:n,-1);
+ const passed=samples.filter(r=>r.valid).length;
+ const file=x=>x==='ok'?'正常':x==='not-tested'?'未测试':x==='mismatch'?'内容不符':x;
+ const panel=$('report'),bar=el('div','row pager'),counter=el('span','muted');
+ const prev=btn('上一条',()=>draw(index-1)),next=btn('下一条',()=>draw(index+1));
+ bar.append(prev,counter,next);
+ if(lastWarning>=0)bar.append(btn('最近一条异常',()=>draw(lastWarning)));
+ if(samples.length>2)bar.append(btn('最新记录',()=>draw(samples.length-1)));
+ function draw(i){
+  if(i<0||i>=samples.length)return;
+  index=i;
+  const r=samples[index],oldBad=!['not-tested','ok'].includes(r.old),freshBad=r.fresh!=='ok';
+  $('meta').textContent='独立自动存档检测　'+r.version+'　共 '+samples.length+' 轮，存档测试通过 '+passed+' 轮，其中 '+samples.filter(s=>s.valid&&s.warn).length+' 轮有读文件警告。';
+  panel.replaceChildren();
+  prev.disabled=index===0;next.disabled=index===samples.length-1;
+  counter.textContent='第 '+(index+1)+' / '+samples.length+' 条';
+  if(samples.length>1)panel.append(bar);
+  const c=el('div','stats');
+  c.append(stat('本轮测试进度',r.steps+' / 12',r.valid?'保存和回读通过':'未通过',!r.valid),
+    stat('本次启动 · 第 '+r.pass+' 轮',r.trigger==='boot'?'启动':'按键复测',r.session||'未建立测试目录'),
+    stat('最慢一批 · 毫秒',r.steps?number(r.slow):'—','记录已完成批次的耗时'),
+    stat('可用空间 · GiB',r.free==='?'?'未知':(Number(r.free)/1073741824).toFixed(2),r.free==='?'?'查询返回 '+r.query:number(BigInt(r.free))+' 字节'));
+  panel.append(c);
+  if(!r.valid){
+   const code=r.code==='0x00000000'?'没有系统错误码':r.code;
+   note('检测未通过 · '+r.stage,(r.slot==='-'?'':'文件 '+r.slot.toUpperCase()+'　')+code+(r.attempts?'　尝试 '+r.attempts+' 次':'')+'。请保留结果页照片和日志。'+(r.code.toLowerCase()==='0x8001001c'?'系统报告空间不足。':''),true);
+  }
+  let detail='沿用上轮打开的文件　'+file(r.old)+'。重新打开测试文件　'+file(r.fresh)+'。';
+  if(r.old==='not-tested')detail+='本轮没有上次打开的文件可比较。';
+  else if(oldBad&&!freshBad)detail+='上轮保留的文件访问出现异常，重新打开后读取正常。';
+  if(freshBad)detail+=r.fresh==='not-tested'?'这轮未完成对照。':'请保留此轮的结果和当时的操作。';
+  note('同一个测试文件的两种读取方式',detail,oldBad||freshBad);
+  if(invalidSamples)note('有 '+invalidSamples+' 条记录无法核对','这些记录未计入统计。请保留原始文件和结果页照片。',true);
+  panel.append(el('p','caption','只使用检测工具的临时进度。通过仅代表当轮操作成功。工具只记录启动和按键复测，请另外注明哪轮待机或按过 PS 键。'));
+ }
+ draw(index);
+}
 function showData(info,cap,quality=-1){
+ if(info.samples)return showSaveTest(info);
+ if(info.choices)return showChoices(info);
  const {game}=info;
  const rows=selectRows(info,cap,quality);
  $('report').replaceChildren();
  for(const child of $('modes').children)child.setAttribute('aria-pressed',String(child.textContent===cap+' FPS'));
- $('meta').textContent=(game?'游戏本体':'独立性能检查')+'　'+info.version+(rows.length?'　'+(game?rows.length+' 段记录':'9 个场景'):'');
+ $('meta').textContent=(game?'游戏本体':info.simulation?'Vita3K 限额模拟':'独立性能检查')+'　'+info.version+(rows.length?'　'+(game?rows.length+' 段记录':'9 个场景'):'');
  if(game){
   const available=levels.map((_,i)=>i).filter(i=>info.rows.some(r=>r.cap===cap&&r.quality===i));
   if(available.length>1){
@@ -337,6 +627,7 @@ function showData(info,cap,quality=-1){
  }
  if(info.alerts.length)note('日志中有异常记录',info.alerts.join('　'),true);
  if(!rows.length){
+  if(info.details.length)$('report').append(el('p','caption',info.details.join('　')));
   note('没有完整的帧率记录','0.9.15 起支持此功能。进入游戏后请至少运行 10 秒，再选择日志。重新启动过一次游戏，请打开 run-prev.log。');return;
  }
  const sum=fn=>rows.reduce((s,r)=>s+fn(r),0);
@@ -349,6 +640,7 @@ function showData(info,cap,quality=-1){
   stat('超过 '+(1500/cap)+' 毫秒',number(late)+' 帧','占 '+(100*late/total).toFixed(2)+'%',late>0),
   stat('最慢帧 · 毫秒',worst.max.toFixed(game?1:2),game?worst.spot:worst.name,worst.late>0));
  $('report').append(cards);
+ if(game)selectionTable(rows,cap);
  const location=game?worst.spot:worst.name;
  if([worst.main,worst.gfx,worst.flip].every(Number.isFinite)){
   const label=game?'最慢帧发生在 '+worst.name+'　'+location:'最慢帧在「'+location+'」　以下为该场景的平均耗时';

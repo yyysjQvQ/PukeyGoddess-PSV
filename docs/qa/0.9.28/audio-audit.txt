@@ -1,0 +1,11 @@
+Opening pictures [('T_PRERENDER_OP_EN', 973000), ('T_PRERENDER_OP_JP', 973000), ('T_PRERENDER_OP_SC', 973000)] distinct decoded audio 1
+sound          891 valid entries
+Verified 100 tracks
+Verified 200 tracks
+Verified 300 tracks
+Verified 400 tracks
+Verified 500 tracks
+Verified 600 tracks
+Verified 700 tracks
+Verified 800 tracks
+Bit-exact fresh conversions 891 [('BGM', 31), ('Footstep', 4), ('ME', 6), ('Opening', 1), ('SE', 140), ('Voice', 709)]

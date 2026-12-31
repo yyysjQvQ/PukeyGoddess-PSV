@@ -1,0 +1,3 @@
+old-detail-smile.png: G - max(R,B) > 26 at 130 pixels, peak excess 57.
+final-detail-smile.png: G - max(R,B) > 26 at 48 pixels, peak excess 50.
+full-detail-smile.png: G - max(R,B) > 26 at 0 pixels, peak excess 21.

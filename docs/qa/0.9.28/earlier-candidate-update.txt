@@ -1,0 +1,15 @@
+Game
+Before menu prefetch 762c1a5244f2517f0505c152b167a3b0c93f2fb703499244d129759b224dac65
+Final              c28a06e11d64586de7e31dcf288417457f0428dfd2f831c2fde2833418ba259a
+Changed member: eboot.bin only. 21 members including the 11 game banks match.
+
+Diagnostic
+Before menu prefetch 2f39f148e747c571fb4d95c60c367fcaeed23b2f59e17f76205fcc5850feb1fd
+Final              27ef32affea47133aa0a78d62fd7c4fd1089f684fcfe94ca2021a7484dc7dc0f
+Changed member: eboot.bin only. 21 members including the 11 game banks match.
+
+Reinstalled the game in place, same title ID and version 01.18. Verified all 22 files from the latest VPK.
+Latest v5 snapshot loaded, seq=2, original 30 FPS setting. No changes to either main or the rescue file.
+progress-a.dat 832 AD04DFFB07346DCC016421F0340E4D3600268C1CAAC0EE4E3D04A9A0E42C5AA8
+progress-b.dat 832 BF5FB748549453655918591B97F80BD01F020915EE3C5051DB5EB12DE51E70FB
+progress-rescue.dat 832 AD04DFFB07346DCC016421F0340E4D3600268C1CAAC0EE4E3D04A9A0E42C5AA8

@@ -12,7 +12,6 @@ static constexpr float rackCoinSound=.80f;
 // The first acceptance in the recorded duel is about 6 dB quieter.
 // Use one channel for either level, including the early-exit path.
 static int rackGain(int turn){return turn<=1?116:232;}
-static const char* skillEffects[]={"","Trick_Lighter","Trick_TwoHand","Trick_IcePick","Trick_DemonBlessing","Trick_Bell","Trick_Hammer","Trick_Doping","Cointoss","T_PLAYER_PUKEYKISS_A_SE","Trick_ResetShot"};
 static const char* skillClips[]={"","T_PLAYER_LIGHTER_A","T_PLAYER_TWOHAND_A","T_PLAYER_ICEPICK_A","T_PLAYER_PRAY_A","T_PLAYER_BELL_A","T_PLAYER_HAMMER_A","T_PLAYER_DOPING_A","T_PLAYER_COINTOSS_A_01","T_PLAYER_PUKEYKISS_A","T_PLAYER_RESETSHOT_A"};
 const char* actionMovie(int id){return skillClips[clamp(id,0,10)];}
 void Game::setPhase(P next,float seconds){
@@ -52,6 +51,10 @@ void Game::setPhase(P next,float seconds){
  }
  if(sound.readerReady){
   Random scratch=decor;
+  // The actual reaction still consumes the original random draw after
+  // the card lands. Skip/cancel and the card result stay independent.
+  if(next==P::Skill&&used>=Check&&used<=Reset&&used!=Kiss)
+   sound.prepare(words.randomLine(string("BATTLE_TRICK_")+trickNames[used]+"_",scratch));
   const char* type=next==P::Hand?"D-TRICK":next==P::Glass?"B-CHOICE":
    next==P::BottlePick?(sel?"B-CONFIRM":"B-CANCEL"):next==P::Drink?(late?"D-HIGH":"D-LOW"):
    next==P::Reveal?"CHEERS":next==P::DrawCards||next==P::Start?"BOTTLE":nullptr;
@@ -358,7 +361,7 @@ void Game::nextPhase(){
   if(used==Flip){coinTime=0;devilCoin=false;setPhase(P::FlipCoin);break;}
   startSkillEffect();break;
  case P::CoinResult:
-  if(!d.settleCoin(devilCoin)){sound.se("Error");setPhase(P::Hand);break;}
+  if(!d.settleCoin(profile,devilCoin)){sound.se("Error");setPhase(P::Hand);break;}
   startSkillEffect();break;
  case P::SkillEffect:
   if(used==Smash){
@@ -380,11 +383,19 @@ void Game::nextPhase(){
   // Femme's glass affects the drink film. Either side can change the reaction.
   late=d.sidePower(2)>=4;
   dialogueBattle("CHEERS");sound.se("CheersReaction");
-  setPhase(P::Cheers,finalToast()?length("T_FAM_CHEERS_A_TYPEC_02"):2.03f);break;
+  // The B light-drink pair has 31 rather than 24 toast frames and
+  // 63 rather than 79 drink frames. Keep the same hold after each film.
+  // The other takes and the scripted finale have independent timings.
+  float seconds=finalToast()?length("T_FAM_CHEERS_A_TYPEC_02"):2.03f;
+  if(!late&&!finalToast()&&!strcmp(famMotion(FamMotion::Cheers).clip,"T_FAM_CHEERS_A_TYPEB"))
+   seconds+=7.f/24;
+  setPhase(P::Cheers,seconds);break;
  }
  case P::Cheers:{
   reacted=false;if(!opts.animation)sound.se("Drinking");
-  setPhase(P::Drink,max(4.53f,length(drinkClip())));break;
+  const char* film=drinkClip();
+  const float seconds=!strcmp(film,"T_FAM_DRINK_B_TYPEA_01")?4.53f-16.f/24:4.53f;
+  setPhase(P::Drink,max(seconds,length(film)));break;
  }
  case P::Drink:
   if(d.kiss){
@@ -431,7 +442,7 @@ void Game::nextPhase(){
   }
   break;
  case P::Cutin:
-  d.acceptRules(run,rng);d.roll(profile,run,rng);setPhase(P::Bottle);
+  d.acceptRules(profile,rng);d.roll(profile,run,rng);setPhase(P::Bottle);
   sound.se("RackDown");dialogueBattle("BOTTLE");
   break;
  default:break;
@@ -718,6 +729,13 @@ void Game::updateBattle(const Input&in){
  if(in.hit(Tri)){overlay(Layer::Status);sound.se("OpenInfoPanel");return;}
  if(in.hit(Select)){tab=0;page=0;overlay(Layer::Book);return;}
  if(phaseLen>0){
+  // The committed glass selection through the last score tick is
+  // one uninterrupted sequence. Let sound cues, reaction and scoring
+  // run above, but never feed a tap or fast-forward into nextPhase.
+  if(phase==P::Reveal||phase==P::Cheers||phase==P::Drink||phase==P::KissAction||phase==P::Judge){
+   if(pt+.00001f>=phaseLen)nextPhase();
+   return;
+  }
   if(phase==P::Skill&&(in.hit(Back)||in.tap(750,419,121,47))){
    sound.stopCinematic();sound.se("CancelSelected");hand=usedAt;
    if(target>=0){glass=target;setPhase(P::Target);}else setPhase(P::Hand);

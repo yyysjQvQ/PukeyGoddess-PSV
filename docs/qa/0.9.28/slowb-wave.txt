@@ -1,0 +1,113 @@
+349 PGST Vita 0.9.28, check
+486 GXM constant storage: 1, projection=64 tint=16
+487 Solid material program available
+488 GXM fenced, pool=1048576, GPU=222 MHz, xbar=166 MHz
+910 Battle lens 960x544, GXM render target, dedicated=1 opaque=1
+1054 Actor loop surfaces: 6 private, 2 shared, 10.31 MiB extra
+1129 Short effects: 88 cached, 1099808 bytes in 68.85 ms including transitions
+1129 Transition audio: 22 compressed starts, 1515784 bytes
+1222 Mouth and glass preload: 40 cels, 337933 bytes
+1233 Interface preload: 26 cels, 652508 bytes
+1376 Content ready, 1442 text entries, 891 sounds, 85 clips
+1424 Timed wave pos=31458784 size=14390 elapsed=852021 us
+1448 Mouth and glass preload: 40 cels, 337933 bytes
+1451 Interface preload: 26 cels, 652508 bytes
+1566 Entrance data: 28 exact, 379995 bytes, 1 failed reads kept unavailable
+1706 Interface art: 26 available, 26 identical with file detached, 652508 bytes
+1893 Effect art: 31 cold, 31 ready without file, 31 identical, 551075 bytes
+1899 Movie preload: 45 surfaces, 42.90 MiB, extra=11, compressed=8 MiB
+2316 Timed wave pos=31458784 size=14390 elapsed=850849 us
+2346 Mouth and glass preload: 40 cels, 337933 bytes
+2347 Interface preload: 26 cels, 652508 bytes
+2506 Glass labels: 10 / 10 distinct from score digits with file detached
+2506 Small art: 150 / 150 mouth and shuffle images ready with file detached
+3210 Timed wave pos=31458784 size=14390 elapsed=850834 us
+4193 Scene 62.5 MiB materials, 878 batches, counter 1, 910 ms
+4194 Prefetch test ready
+4201 Opening audio title ready=1/1
+5009 Opening audio door ready=2/2
+10407 Opening audio comic ready=1/1
+10408 Opening audio transition frame=324 story=0 cue=0
+10989 Opening audio accept ready=1/1
+11572 Opening audio refuse ready=1/1
+13386 Greeting hz=60 expected=43 actual=43 prefetched=1 immediate=0
+14901 Greeting hz=30 expected=5 actual=5 prefetched=1 immediate=0
+14902 Cache warmup 60
+15239 Cache baseline 60, 174 images
+16238 Cache first counter hz=60 seen=15/15 synchronous=0 total=0 prepared=5
+16239 Cache replay entry-light frames=30
+16737 Cache replay wave frames=150
+19237 Cache wave hz=60 seen=28/28 synchronous=0 total=0 prepared=34
+19238 Entrance from memory direct hz=60 ready=28/28
+19240 Cache replay pair:event0 frames=60
+20237 Cache replay pair:event1 frames=60
+21237 Cache replay pair:event2 frames=90
+22739 Cache story hz=60 seen=16/16 synchronous=0 total=2 prepared=50
+22741 Cache replay soul-drink frames=60
+23737 Cache replay soul-rank frames=30
+24236 Cache card hz=60 seen=4/4 synchronous=0 total=1 prepared=54
+26237 Cache spirit hz=60 seen=8/8 synchronous=0 total=4 prepared=62
+27253 Cache deal hz=60 seen=2/2 synchronous=0 total=2 prepared=64
+30253 Cache toast hz=60 seen=7/7 synchronous=0 total=0 prepared=71
+31255 Victory audio hz=60 ready=2/2 same line and random state=1
+31256 Cache replay level frames=60
+32318 Cache bar return hz=60 seen=1/1 synchronous=0 total=4 prepared=88
+32322 Cache bar return hz=60 seen=1/1 synchronous=0 total=0 prepared=88
+32337 Cache bar return hz=60 seen=1/1 synchronous=0 total=0 prepared=88
+35837 Cache first toast hz=60 seen=7/7 synchronous=0 total=0 prepared=88
+36335 Toast light hz=60 turn=1 cheers=4 drink=4 expected=4
+39835 Cache return toast hz=60 seen=7/7 synchronous=0 total=0 prepared=95
+40336 Toast light hz=60 turn=2 cheers=6 drink=6 expected=6
+40892 Cache replay T_EVENT_000_040 frames=108
+42670 Cache replay T_EVENT_000_050 frames=30
+43170 Entrance before spotlight hz=60 ready=16/16 drawn=0
+43170 Cache replay entry-light frames=30
+43670 Cache replay wave frames=150
+46170 Cache wave from door hz=60 seen=28/28 synchronous=0 total=0 prepared=126
+46170 Entrance from memory door hz=60 ready=28/28
+46170 Cache cold reset after first run
+46442 Cache warmup 30
+47007 Cache baseline 30, 166 images
+48018 Cache first counter hz=30 seen=15/15 synchronous=0 total=0 prepared=126
+48018 Cache replay entry-light frames=15
+48527 Cache replay wave frames=75
+51062 Cache wave hz=30 seen=28/28 synchronous=0 total=0 prepared=155
+51062 Entrance from memory direct hz=30 ready=28/28
+51063 Cache replay pair:event0 frames=30
+52074 Cache replay pair:event1 frames=30
+53085 Cache replay pair:event2 frames=45
+54602 Cache story hz=30 seen=16/16 synchronous=0 total=2 prepared=171
+54602 Cache replay soul-drink frames=30
+55619 Cache replay soul-rank frames=15
+56126 Cache card hz=30 seen=4/4 synchronous=0 total=1 prepared=175
+58150 Cache spirit hz=30 seen=8/8 synchronous=0 total=4 prepared=183
+59164 Cache deal hz=30 seen=2/2 synchronous=0 total=2 prepared=185
+62203 Cache toast hz=30 seen=7/7 synchronous=0 total=0 prepared=192
+63216 Victory audio hz=30 ready=2/2 same line and random state=1
+63216 Cache replay level frames=30
+64262 Cache bar return hz=30 seen=1/1 synchronous=0 total=3 prepared=209
+64296 Cache bar return hz=30 seen=1/1 synchronous=0 total=0 prepared=209
+64330 Cache bar return hz=30 seen=1/1 synchronous=0 total=0 prepared=209
+67885 Cache first toast hz=30 seen=7/7 synchronous=0 total=0 prepared=209
+68391 Toast light hz=30 turn=1 cheers=4 drink=4 expected=4
+71940 Cache return toast hz=30 seen=7/7 synchronous=0 total=0 prepared=216
+72447 Toast light hz=30 turn=2 cheers=6 drink=6 expected=6
+72967 Cache replay T_EVENT_000_040 frames=54
+74788 Cache replay T_EVENT_000_050 frames=15
+75291 Entrance before spotlight hz=30 ready=16/16 drawn=0
+75291 Cache replay entry-light frames=15
+75799 Cache replay wave frames=75
+78336 Cache wave from door hz=30 seen=28/28 synchronous=0 total=0 prepared=247
+78336 Entrance from memory door hz=30 ready=28/28
+78337 PREFETCH errors=0
+78337 Art high 51.8 MiB, misses art=0 text=0 audio=0
+78337 Prepared 247 illustrations, unavailable glyphs 0
+78338 Video frames: 95 prefetched, 0 immediate, 7 from prepared starts
+78338 Movie lighting: 19 prepared, 9 immediate
+78360 Prepared sound starts 28, used 27
+78360 Short effects: 27 memory starts
+78360 Transition audio: 17 memory starts
+78615 Resident graphics memory peak=25165824 left=0
+78616 GXM finished frames=3327 passes=3691 poolMax=59968 skips=0
+78647 Audio prefetch 337 pages, 0 gaps
+78647 Exit 0

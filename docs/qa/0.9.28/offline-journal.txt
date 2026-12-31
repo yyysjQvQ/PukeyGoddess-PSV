@@ -1,0 +1,2 @@
+PASS offline journal viewer v3/v4/v5, sequence wrap, 832 cuts, 6528 payload bits, 16 invalid states, 221 previous-writer snapshots.
+PASS offline journal viewer v3/v4/v5, sequence wrap, 832 cuts, 6528 payload bits, 16 invalid states, 130 previous-writer snapshots.

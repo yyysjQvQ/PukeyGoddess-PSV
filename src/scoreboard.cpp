@@ -125,18 +125,21 @@ struct Readout{
  }
 };
 template<int count>
-void drawReadouts(Paint& p,const Readout (&digits)[count],bool glow,u32 tint,bool turning=false){
+void drawReadouts(Paint& p,const Readout (&digits)[count],bool glow,u32 tint,bool turning=false,bool live=false){
  // At a grazing angle the projected near-side glow can reach the far
  // digits. Preserve column order for the rotating three-dimensional prop.
  const int step=turning&&glow?1:count;
  Font::Run row[count];
  for(int first=0;first<count;first+=step){
   if(glow){
+   Paint::Stamp marks[count];
    for(int i=0;i<step;++i){
     const auto& v=digits[first+i];
-    p.center("soft",v.cx,v.cy,v.width*1.36f*v.sx,v.sz*1.5f,rgb(255,244,251,20));
+    marks[i]={v.cx,v.cy,v.width*1.36f*v.sx,v.sz*1.5f};
     row[i]=v.run(true);
    }
+   const int group=live?step:1;
+   for(int i=0;i<step;i+=group)p.stamps("soft",marks+i,group,rgb(255,244,251,20));
    p.score.drawRuns(row,step,rgb(255,248,255,36));
   }
   for(int i=0;i<step;++i)row[i]=digits[first+i].run(false);
@@ -166,7 +169,7 @@ void Game::drawScoreGlass(){
  if(known)numbers(d.cups[2].power,cx,cy,96.f,tint,false,NumberArt::Array);
  else p.pic("ink10",cx,cy,92.f,tint);
 }
-void Game::drawBoard(float cx,float cy,float scale,float preview,const Camera* mesh,float angle){
+void Game::drawBoard(float cx,float cy,float scale,float preview,const Camera* mesh,float angle,BoardPart part){
  namespace l=panelLayout;
  const bool judging=screen==Screen::Battle&&phase==P::Judge&&preview<0;
  const bool result=afterMatchScene()&&preview<0;
@@ -207,15 +210,17 @@ void Game::drawBoard(float cx,float cy,float scale,float preview,const Camera* m
  // two labels, cap, icon and tubes onto that same moving surface.
  float sx=mesh?clamp(mesh->pos.y/213.5f,.01f,1.05f):(result?1.084f:1.f);
  Board board{p,cx,cy,k,judging?.076f:.094f,rock,sx,mesh};
- if(!mesh){
+ if(part!=BoardPart::Liquid&&!mesh){
   p.center("shadow",cx,cy+31*k,422*k*sx,431*k,alpha(black,.52f));
   board.wood(red,warmResult);
  }
  // UI sits behind the carved nose. Keep its silhouette instead of
  // drawing the entire black field over the bottom of the skull.
  u32 backing=redResult?black:warmResult?rgb(8,0,2,254):rgb(8,5,10,250);
- board.panel(backing);
- board.area("barDivide",149.5f,116,154.5f,284,white);
+ if(part!=BoardPart::Liquid){
+  board.panel(backing);
+  board.area("barDivide",149.5f,116,154.5f,284,white);
+ }
  static const string text[2]={"FEMME","YOU"};
  Font::Run strokes[4],labels[2];Readout current[2],limits[2];float lineX[2];
  // The left and right tube cavities have disjoint projections. Submit
@@ -227,9 +232,11 @@ void Game::drawBoard(float cx,float cy,float scale,float preview,const Camera* m
   x+=tilt*(i?-2.5f:2.f);
   tubeX[i]=x;
  }
- board.both("tube",tubeX,9,88,368,rgb(11,5,11),true);
- board.both("tube",tubeX,7.5f,90,366,redResult?black:rgb(54,36,39),true);
- board.both("tube",tubeX,10,81,373,redResult?rgb(5,3,6,150):rgb(58,38,44,183));
+ if(part!=BoardPart::Liquid){
+  board.both("tube",tubeX,9,88,368,rgb(11,5,11),true);
+  board.both("tube",tubeX,7.5f,90,366,redResult?black:rgb(54,36,39),true);
+  board.both("tube",tubeX,10,81,373,redResult?rgb(5,3,6,150):rgb(58,38,44,183));
+ }
  for(int i=0;i<2;++i){
   float q=preview>=0?preview:i?visualP:visualF;
   int lim=preview>=0?(i?run.maxDrunk(profile):run.famLimit()):i?d.cap:d.fcap;
@@ -252,7 +259,7 @@ void Game::drawBoard(float cx,float cy,float scale,float preview,const Camera* m
   float base=result?(i?354.f:363.f):judging?356.f:357.f;
   const float span=result?(i?254.f:263.f):judging?(i?258.5f:264.f):265.f;
   float top=base-progress*span;
-  if(progress>.001f){
+  if(part!=BoardPart::Panel&&progress>.001f){
    // The second table's result camera clips the white in both tubes.
    // Preserve the original material and compensate its exposure here.
    const u32 glow=warmResult?(i?rgb(202,249,238):rgb(255,182,222)):liquidGlow[i];
@@ -272,12 +279,12 @@ void Game::drawBoard(float cx,float cy,float scale,float preview,const Camera* m
                              .1f,sat((clear-head)/(clear-deep)),.9f,0.f);
    }
    if(opts.effects){
-    float angle=time*barFlowSpeed+Pi*i,source=progress*barFlowScale*.71f;
+    float angle=atmosphereClock()*barFlowSpeed+Pi*i,source=progress*barFlowScale*.71f;
     float u=.14f+.134f*sinf(angle*.36f),v=(.50f+.48f*cosf(angle*.41f))*(1-source);
     u32 vein=red?l::redVein[i]:i?liquidGlow[i]:liquidVein[i];
     board.area("flowField",x-6.5f,top,x+6.5f,base,alpha(vein,barFlowStrength*(red?.68f:i?.90f:1.04f)),u,v,u+.72f,v+source);
     for(int b=0;b<3;b++){
-     float z=fmodf(time*.52f+b/barWaveLength+i*.21f,1.f);
+     float z=fmodf(atmosphereClock()*.52f+b/barWaveLength+i*.21f,1.f);
      auto a=board.point(x+sinf(z*6.28f*barWaveFreq+b)*3.f,base-z*(base-top));
      p.center("shadow",a.x,a.y,4*k*sx,6*k,alpha(liquidInk[i],sinf(Pi*z)*.52f));
     }
@@ -297,6 +304,7 @@ void Game::drawBoard(float cx,float cy,float scale,float preview,const Camera* m
    board.dark(x-6.5f,top,x+6.5f,min(base,top+2.6f),alpha(white,red?.18f:.14f));
    auto a=board.point(x,top);p.center("soft",a.x,a.y,k*23*sx,k*17,alpha(liquidGlow[i],red?.41f:.19f));
   }
+  if(part==BoardPart::Liquid)continue;
   float gx=(i?206.f:98.f)-(live?(i?1.1f:2.f):0)+(result?(i?.04f:1.75f):0.f);
   float z=(angle?scale/1.8f:k)*(i?1.025f:.984f);
   auto labelAt=board.point(gx+tilt*2.7f,result?128.f:129.f);
@@ -311,11 +319,16 @@ void Game::drawBoard(float cx,float cy,float scale,float preview,const Camera* m
   limits[i].layout(p,lim,cap.x,cap.y,l::limitSize*.75f*z,82*z,true,sx,angle);
   lineX[i]=gx;
  }
+ if(part==BoardPart::Liquid)return;
  // Draw each layer for both columns together. Keep the two sets of
  // numbers separated by the wooden divider and their own glow passes.
  if(opts.effects)p.title.drawRuns(strokes,4,rgb(255,255,255,150));
  p.title.drawRuns(labels,2,white);
- drawReadouts(p,current,opts.effects,white,mesh!=nullptr);
+ // At the front stop both columns are clear of the opposite glow.
+ // During rotation and the shaking score animation keep painter order.
+ const bool stop=live&&mesh&&phase==P::Bottle&&boardFlip==0.f&&bottleFocus<0;
+ const bool group=live&&!judging&&(!mesh||stop);
+ drawReadouts(p,current,opts.effects,white,mesh&&!stop,group);
  const float lineW=mesh?70.f:l::lineW;
  if(redResult){
   for(int i=0;i<2;++i){
@@ -323,11 +336,14 @@ void Game::drawBoard(float cx,float cy,float scale,float preview,const Camera* m
    board.area("barLine",gx-lineW*.5f,mesh?219:220,gx+lineW*.5f,mesh?231:220+l::lineH,i?white:rgb(255,154,168));
   }
  }else board.both("barLine",lineX,lineW*.5f,mesh?219:220,mesh?231:220+l::lineH,white);
- drawReadouts(p,limits,opts.effects,white,mesh!=nullptr);
+ drawReadouts(p,limits,opts.effects,white,mesh&&!stop,group);
  // BP_Board subscribes to OnFamRuleGaugeChanged. The three eye sockets
  // light in order right, left, centre. A new rule clears the gauge.
  bool offer=live&&(phase==P::Rules||phase==P::RulesPick||phase==P::Cutin);
  int eyes=preview>=0||offer?0:clamp(d.drinks,0,3);
+ // At rest each layer of the three eye lights has disjoint sockets.
+ const bool together=group&&eyes>1;
+ Paint::Stamp dots[4][3];
  for(int n=0;n<eyes;++n){
   // Match the timed sphere events on BP_Board. At the end of the first,
   // second and third drink the flash occurs at successively later beats.
@@ -348,10 +364,17 @@ void Game::drawBoard(float cx,float cy,float scale,float preview,const Camera* m
   auto a=board.point(x,y);
   if(mesh){float scale;mesh->project(boardMesh::eyes[n],a.x,a.y,scale);}
   float ew=k*zoom*sx*(n==1?10:12.5f),eh=k*zoom*(n==2?12.5f:17.f);
-  p.center("shadow",a.x,a.y,1.14f*ew,1.09f*eh,eyeEdge);
-  p.center("shadow",a.x,a.y,ew,eh,eyeCentre);
-  p.center("shadow",a.x,a.y+.15f*eh,ew*.82f,eh*.67f,alpha(eyeCore,.56f));
-  p.center("shadow",a.x-.135f*ew,a.y-.22f*eh,ew*.34f,eh*.315f,eyeLight);
+  int at=together?n:0;
+  dots[0][at]={a.x,a.y,1.14f*ew,1.09f*eh};
+  dots[1][at]={a.x,a.y,ew,eh};
+  dots[2][at]={a.x,a.y+.15f*eh,ew*.82f,eh*.67f};
+  dots[3][at]={a.x-.135f*ew,a.y-.22f*eh,ew*.34f,eh*.315f};
+  if(!together||n+1==eyes){
+   p.stamps("shadow",dots[0],at+1,eyeEdge);
+   p.stamps("shadow",dots[1],at+1,eyeCentre);
+   p.stamps("shadow",dots[2],at+1,alpha(eyeCore,.56f));
+   p.stamps("shadow",dots[3],at+1,eyeLight);
+  }
   if(flash>0){
    p.center("soft",a.x,a.y,83*k,88*k,alpha(eyeGlow,.94f*flash));
    p.center("soft",a.x,a.y,49*k,49*k,alpha(eyeCentre,.72f*flash));
@@ -371,7 +394,7 @@ void Game::drawBoard(float cx,float cy,float scale,float preview,const Camera* m
  }
 }
 
-void Game::drawBottleBack(){
+void Game::drawBottleBack(BoardPart part){
  // GamePlay mounts the board on a fixed pivot. Leaving a bottle starts
  // the next half-turn in the SAME direction, rather than playing the
  // previous turn backwards. Rotate the camera into the prop's frame.
@@ -386,19 +409,36 @@ void Game::drawBottleBack(){
  for(int i=0;i<16;i+=4)view.m[i+2]=.55f*view.m[i+3];
  view.m[14]-=207.f;
  auto* map=p.art.get(tag("board"));
- if(!map||!p.world.boardVertices){drawBoard(713,256,.9f);return;}
+ if(!map||!p.world.boardVertices){drawBoard(713,256,.9f,-1,nullptr,0,part);return;}
+ if(part==BoardPart::Liquid){
+  if(view.pos.y>boardMesh::front+3.f)drawBoard(713,256,.9f,-1,&view,0,part);
+  return;
+ }
  const float width=clamp(fabsf(view.pos.y)/213.5f,.01f,1.05f);
  p.center("shadow",711,277,205*width+10,235,alpha(black,.48f));
  gpu::begin3D(view);
  Vec lamp={.43f*c+.77f*s,-.43f*s+.77f*c,.57f};
- for(const auto& part:boardMesh::parts){
-  float gain=.85f+.49f*max(0.f,lamp.dot(part.normal));
+ // Visibility was proved only at these two angles and only for an
+ // opaque board. Intermediate angles retain the entire original mesh.
+ int stop=boardFlip==0.f?0:boardFlip==1.f?1:-1;
+ if(!map->solid)stop=-1;
+#ifndef __vita__
+ if(!p.world.maskTable)stop=-1;
+#endif
+ for(int group=0;group<6;++group){
+  const auto& segment=boardMesh::parts[group];
+  float gain=.85f+.49f*max(0.f,lamp.dot(segment.normal));
   u32 color=rgb(int(74*gain),int(46*gain),int(66*gain));
-  Chunk shape={tag("board"),color,sizeof(boardMesh::vertices)/sizeof(Vtx),part.count,0,{},0};
-  gpu::geometry(*map,shape,p.world.boardVertices,p.world.boardIndices+part.first);
+  Chunk shape={tag("board"),color,sizeof(boardMesh::vertices)/sizeof(Vtx),segment.count,0,{},0};
+  const auto* indices=p.world.boardIndices+segment.first;
+  if(stop>=0){
+   const auto& viewSet=p.world.swatches.board[stop][group];
+   if(viewSet.count){indices=viewSet.ptr;shape.ni=viewSet.count;}
+  }
+  gpu::geometry(*map,shape,p.world.boardVertices,indices);
  }
  gpu::end3D();
- if(view.pos.y>boardMesh::front+3.f){drawBoard(713,256,.9f,-1.f,&view);return;}
+ if(view.pos.y>boardMesh::front+3.f){drawBoard(713,256,.9f,-1.f,&view,0,part);return;}
  if(view.pos.y>boardMesh::rear-3.f)return;
  Board back{p,711,256,.5f,.094f,0,width,&view,true};
  const auto centre=back.point(152,278);

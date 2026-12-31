@@ -1,7 +1,7 @@
 {
   "art.bin": {
-    "bytes": 91267061,
-    "sha256": "ae967bb273863c349c418224d51ff00c287b1500c182adc8777f675a5923c543"
+    "bytes": 92584693,
+    "sha256": "05c862f3d24f85b34f6290cdc384d4712467bb1444d80b873c085acacc39dc53"
   },
   "credits.bin": {
     "bytes": 27768,
@@ -12,16 +12,16 @@
     "sha256": "6bace6ffe0fb78a9b85f607c85f94d493caebbdf293fa1f5933f50796318a8f3"
   },
   "fonts.bin": {
-    "bytes": 13361212,
-    "sha256": "3ec02cf9fdc16d1e27bae13236ecbdbf79546ed11f1715be96e6cc9cc6671b40"
+    "bytes": 13384044,
+    "sha256": "6c1a60ba1c87199c1a94773478365c0fd54c2a9e0caaecb45d7077b80653024e"
   },
   "materials.bin": {
     "bytes": 37664085,
     "sha256": "5cd3a3b53a51c82b42457ad47e2f832b22f15a1affd814a4a43d151c276dbe5d"
   },
   "movie.bin": {
-    "bytes": 358810517,
-    "sha256": "6fd4c458b2e3c23b66ab337d5d567cb1d7d36380ffceaa0af1f499cf08cf7b22"
+    "bytes": 361325151,
+    "sha256": "cb84129178a411e5d556d4699604c7cb6deb2bae351edef353ca0de5b2b85211"
   },
   "nav.bin": {
     "bytes": 695400,
@@ -36,8 +36,8 @@
     "sha256": "b56d978ec97cca27c5ae036cb0c7e7d7b003cb66fb790836ad28c97bc275f09b"
   },
   "strings.bin": {
-    "bytes": 1793212,
-    "sha256": "6a1e195b767c3746d67ba59da1442d1434460ea23d56b77ea0e16de78d68f2de"
+    "bytes": 1805005,
+    "sha256": "6f7c04f6b6ee1d9efa9a0dd8d9fa0cc7ab85d4a9ed498f948be2c672f56d13f9"
   },
   "world.bin": {
     "bytes": 6212080,

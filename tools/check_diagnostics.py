@@ -79,8 +79,29 @@ def performance():
     assert all(x in fresh for x in ('性能','576×320','复用 71 帧','场景缩放')),fresh
     direct=updated.replace('0.9.20','0.9.27').replace('quality=0 sceneW=576 sceneH=320','quality=3 sceneW=960 sceneH=544')
     assert parse(direct)[0]=='0.9.27'
+    for version in ('0.9.28','0.9.29','0.9.30','0.9.31','0.9.32','0.9.33','0.9.34','0.9.35','0.9.36','0.9.37','0.9.38'):
+     assert parse(direct.replace('0.9.27',version))==(version,parse(direct)[1])
     split='\n'.join(summary(direct+'\n'+cur.splitlines()[-1]))
     assert all(t in split for t in ('性能960档','性能档','960×544','576×320')),split
+    mixed=' bottle_n=100 bottle_fps=50.00 bottle_late=1 bottle_main_ms=6.00 bottle_gfx_ms=4.00 hand_n=200 hand_fps=60.00 hand_late=0 hand_main_ms=4.00 hand_gfx_ms=2.00'
+    single=' bottle_n=60 bottle_fps=60.00 bottle_late=0 bottle_main_ms=4.00 bottle_gfx_ms=2.00 hand_n=0 hand_fps=0.00 hand_late=0 hand_main_ms=0.00 hand_gfx_ms=0.00'
+    choices='\n'.join(summary(direct.replace('0.9.27','0.9.34')+mixed+'\n'+a+single+'\n'+a))
+    assert '选酒　160 帧　平均 53.33 FPS　超时 1 帧　主线程其余 5.25 毫秒　渲染等待 3.25 毫秒' in choices
+    assert '选牌　200 帧　平均 60.00 FPS　超时 0 帧' in choices
+    sync='\n'.join(summary(direct+mixed+' bottle_sync=40 hand_sync=80'))
+    assert '特效同步 40 帧' in sync and '特效同步 80 帧' in sync
+    assert '特效同步' not in choices
+    actions=' bottle_sync=40 hand_sync=80 skill_n=50 skill_fps=50.00 skill_late=0 skill_main_ms=4.50 skill_gfx_ms=3.75 skill_sync=22 bottle_compact=14 hand_compact=8 skill_compact=9'
+    action_summary=lambda tail:'\n'.join(summary(direct.replace('0.9.27','0.9.38')+mixed+tail))
+    current=action_summary(actions)
+    assert '用牌　50 帧　平均 50.00 FPS' in current and '特效同步 22 帧　其中二档 9 帧' in current,current
+    assert '其中二档 14 帧' in current
+    assert '用牌　' not in action_summary(actions.replace('skill_n=50','skill_n=50000'))
+    assert '其中二档 99 帧' not in action_summary(actions.replace('skill_compact=9','skill_compact=99'))
+    assert '选酒　' in action_summary(actions[:60])
+
+    for extra in ('',mixed[:-16],mixed.replace('hand_n=200','hand_n=501'),mixed.replace('hand_late=0','hand_late=3'),mixed.replace('bottle_fps=50','bottle_fps=0')):
+        assert not any(line.startswith(('选酒　','选牌　')) for line in summary(direct+extra))
     for bad in (a.replace('60.00','0.00'),a.replace('frames=600','frames=1'),a.replace('late=2','late=601'),a.replace('cap=60','cap=120')):
         assert not parse(hdr+bad)[1]
     print('Frame reports: version accounting, weighted FPS, mixed caps, invalid clocks, incomplete windows and spikes passed.')

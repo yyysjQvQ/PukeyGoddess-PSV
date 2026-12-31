@@ -2,6 +2,11 @@
 #include "base.hpp"
 #include <atomic>
 namespace pg {
+// Indexed by the same card number for playback, preload and tests.
+inline constexpr const char* skillEffects[]={
+ "","Trick_Lighter","Trick_TwoHand","Trick_IcePick","Trick_DemonBlessing","Trick_Bell",
+ "Trick_Hammer","Trick_Doping","Cointoss","T_PLAYER_PUKEYKISS_A_SE","Trick_ResetShot"
+};
 struct Sound {
  static constexpr int Frames=1024, Voices=10;
  // A 32 KiB page covers 1.356 s of stereo, twice as much in mono.
@@ -48,8 +53,9 @@ struct Sound {
  bool streaming=true;
  Bytes scratch,curveBank;
  struct Effect{u32 id=0;Bytes bytes;};
- vector<Effect> effects;
- u32 effectBytes=0,effectHits=0;
+ vector<Effect> effects,transitionHeads;
+ u32 effectBytes=0,effectHits=0,transitionBytes=0,transitionHits=0;
+ const Bytes* transitionHead(u32 id)const;
  void loadEffects();
  const Bytes* effect(u32 id)const;
  struct Head{u32 id=0,stamp=0;int mode=0;Bytes bytes;};

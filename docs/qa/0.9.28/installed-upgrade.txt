@@ -1,0 +1,74 @@
+Separate Vita3K portable installation with PGST00001. Controller automation disabled.
+Only synthetic saves were read and modified. The test stops the application after startup.
+Installed the 0.9.27 game VPK with test progress in place, then installed 0.9.28 in the same folder.
+22/22 package members compared against each archive after each installation. The same 30 FPS cap was retained.
+Both file hashes match the pre-upgrade game installation.
+progress-a.dat 832 AD04DFFB07346DCC016421F0340E4D3600268C1CAAC0EE4E3D04A9A0E42C5AA8
+progress-b.dat 832 BF5FB748549453655918591B97F80BD01F020915EE3C5051DB5EB12DE51E70FB
+
+Health 0 Normal, 1 Recovered, 2 Damaged (blocked), 3 Protected (blocked, erasure disabled).
+Slot refers to a surviving main file. The loaded sequence can come from the mirror.
+The harness hashed every progress file before launch and after stopping each instance.
+
+Install 0.9.28 over 0.9.27. Older writer v5 (both campaigns), two main files, no mirror
+801 Journal: health=0 slot=0 seq=2
+802 Settings: saved=1 cap=30 swap=1 prompts=1 icons=1 confirm=○ quality=3 language=en
+PASS. All test journals unchanged on startup.
+progress-a.dat 832 AD04DFFB07346DCC016421F0340E4D3600268C1CAAC0EE4E3D04A9A0E42C5AA8
+progress-b.dat 832 BF5FB748549453655918591B97F80BD01F020915EE3C5051DB5EB12DE51E70FB
+
+Latest file has one flipped body bit, intact matching header and mirror
+7078 Journal: health=1 slot=1 seq=2
+7079 Settings: saved=1 cap=30 swap=1 prompts=1 icons=1 confirm=○ quality=3 language=en
+PASS. All test journals unchanged on startup.
+progress-a.dat 832 9859CF073690BA1A1112F56B3C4D6BF933340B9670254CF6EB94958208B94BB7
+progress-b.dat 832 BF5FB748549453655918591B97F80BD01F020915EE3C5051DB5EB12DE51E70FB
+progress-rescue.dat 832 AD04DFFB07346DCC016421F0340E4D3600268C1CAAC0EE4E3D04A9A0E42C5AA8
+
+Latest file has an incomplete header, sibling intact, mirror intact
+715 Journal: health=1 slot=1 seq=1
+716 Settings: saved=1 cap=30 swap=1 prompts=1 icons=1 confirm=○ quality=3 language=en
+PASS. All test journals unchanged on startup.
+progress-a.dat 8 DF612F54127BB3E29D27D342002AECF728CAF9B569B49395715EC76187CC00F4
+progress-b.dat 832 BF5FB748549453655918591B97F80BD01F020915EE3C5051DB5EB12DE51E70FB
+progress-rescue.dat 832 AD04DFFB07346DCC016421F0340E4D3600268C1CAAC0EE4E3D04A9A0E42C5AA8
+
+Both main headers truncated, mirror intact
+778 Journal: health=1 slot=-1 seq=2
+779 Settings: saved=1 cap=30 swap=1 prompts=1 icons=1 confirm=○ quality=3 language=en
+PASS. All test journals unchanged on startup.
+progress-a.dat 8 DF612F54127BB3E29D27D342002AECF728CAF9B569B49395715EC76187CC00F4
+progress-b.dat 8 DF612F54127BB3E29D27D342002AECF728CAF9B569B49395715EC76187CC00F4
+progress-rescue.dat 832 AD04DFFB07346DCC016421F0340E4D3600268C1CAAC0EE4E3D04A9A0E42C5AA8
+
+Latest main has a newer schema, intact sibling and mirror
+824 Journal: health=3 slot=1 seq=1
+826 Settings: saved=1 cap=30 swap=1 prompts=1 icons=1 confirm=○ quality=3 language=en
+PASS. All test journals unchanged on startup.
+progress-a.dat 832 9B4C93601A7078536B0B7AC2295D559A6281B2306A6C0ACD929439924F7C144E
+progress-b.dat 832 BF5FB748549453655918591B97F80BD01F020915EE3C5051DB5EB12DE51E70FB
+progress-rescue.dat 832 AD04DFFB07346DCC016421F0340E4D3600268C1CAAC0EE4E3D04A9A0E42C5AA8
+
+All three headers truncated
+1090 Journal: health=2 slot=-1 seq=0
+1091 Settings: saved=0 cap=60 swap=1 prompts=1 icons=1 confirm=○ quality=3 language=en
+PASS. All test journals unchanged on startup.
+progress-a.dat 8 DF612F54127BB3E29D27D342002AECF728CAF9B569B49395715EC76187CC00F4
+progress-b.dat 8 DF612F54127BB3E29D27D342002AECF728CAF9B569B49395715EC76187CC00F4
+progress-rescue.dat 8 DF612F54127BB3E29D27D342002AECF728CAF9B569B49395715EC76187CC00F4
+
+Start again with the same three broken files
+741 Journal: health=2 slot=-1 seq=0
+742 Settings: saved=0 cap=60 swap=1 prompts=1 icons=1 confirm=○ quality=3 language=en
+PASS. All test journals unchanged on startup.
+progress-a.dat 8 DF612F54127BB3E29D27D342002AECF728CAF9B569B49395715EC76187CC00F4
+progress-b.dat 8 DF612F54127BB3E29D27D342002AECF728CAF9B569B49395715EC76187CC00F4
+progress-rescue.dat 8 DF612F54127BB3E29D27D342002AECF728CAF9B569B49395715EC76187CC00F4
+
+Restore the undamaged test files with a matching third copy
+777 Journal: health=0 slot=0 seq=2
+777 Settings: saved=1 cap=30 swap=1 prompts=1 icons=1 confirm=○ quality=3 language=en
+PASS. All test journals unchanged on startup.
+progress-a.dat 832 AD04DFFB07346DCC016421F0340E4D3600268C1CAAC0EE4E3D04A9A0E42C5AA8
+progress-b.dat 832 BF5FB748549453655918591B97F80BD01F020915EE3C5051DB5EB12DE51E70FB
+progress-rescue.dat 832 AD04DFFB07346DCC016421F0340E4D3600268C1CAAC0EE4E3D04A9A0E42C5AA8

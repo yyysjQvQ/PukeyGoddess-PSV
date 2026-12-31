@@ -62,7 +62,7 @@ u32 Game::palmKey(int side)const{
  return sel==side?Ok:(side?Right:Left);
 }
 namespace {
-constexpr int pitch=32,count=8;
+constexpr int pitch=32,count=10;
 float segment(float x,float y,float a,float b,float c,float d){
  x-=a;y-=b;c-=a;d-=b;
  float t=sat((x*c+y*d)/(c*c+d*d));
@@ -78,14 +78,37 @@ float stroke(int tile,float x,float y,float r){
  return min(segment(x,y,-7.2f,0,7.2f,0),segment(x,fabsf(y),.6f,6.45f,7.2f,0))-1.58f;
 }
 }
-// All eight system glyphs live on one immutable 32 KiB surface. A simple
-// signed-distance stroke gives a crisp mark after scaling to the menu.
+// Gold cup and closed lock share the controls atlas. The artwork is
+// independent of button mappings and does not depend on font coverage.
+static u32 badgePixel(float x,float y,bool earned){
+ const float u=fabsf(x),r=sqrtf(x*x+y*y);
+ const float line=sat(1.13f-fabsf(r-13.35f));
+ float shape;
+ if(earned){
+  const float bowl=max(max(y-2.8f,-8.6f-y),u-6.15f+.073f*(y+8)+.39f*max(0.f,y+2.9f));
+  const float foot=min(segment(x,y,0,2,0,8),segment(u,y,0,8,4,8))-1.22f;
+  const float handle=max(max(fabsf(sqrtf((u-5.3f)*(u-5.3f)+(y+3)*(y+3))-4.f)-.92f,4.6f-u),-7.9f-y);
+  shape=min(min(bowl,foot),handle);
+  shape=max(shape,.67f-fabsf(y+5.7f));
+ }else{
+  const float shackle=max(fabsf(sqrtf(x*x+min(0.f,y+4)*min(0.f,y+4))-4.3f)-1.12f,y+1);
+  shape=min(shackle,max(u-6.35f,fabsf(y-3)-4.95f));
+  shape=max(shape,1.35f-segment(x,y,0,2,0,4.4f));
+ }
+ const float light=max(line*.79f,sat(.5f-shape));
+ const u32 fg=earned?rgb(255,218,139):rgb(189,166,193);
+ const u32 bg=earned?rgb(65,32,28):rgb(28,18,33);
+ auto ch=[&](int bit){return int(mix(float((bg>>bit)&255),float((fg>>bit)&255),light)+.5f);};
+ return rgb(ch(0),ch(8),ch(16),int(255*sat(15.6f-r)));
+}
+// All glyphs live on one immutable 40 KiB surface.
 void Game::setupMarks(){
  if(padAtlas.handle||!gpu::create(padAtlas,count*pitch,pitch))return;
  constexpr u32 cap[]={rgb(131,207,255),rgb(255,116,137),rgb(255,155,221),rgb(94,255,194)};
  vector<u32> pixels(count*pitch*pitch);
  for(int i=0;i<count;i++)for(int y=0;y<pitch;y++)for(int x=0;x<pitch;x++){
   const float a=x-15.5f,b=y-15.5f,r=sqrtf(a*a+b*b);
+  if(i>=8){pixels[y*count*pitch+i*pitch+x]=badgePixel(a,b,i==8);continue;}
   const float solid=sat(15.45f-r),rim=sat(r-12.72f);
   const float pen=sat(.5f-stroke(i,a,b,r));
   u32 tint=i<4?cap[i]:paper;
@@ -97,6 +120,10 @@ void Game::setupMarks(){
   pixels[y*count*pitch+i*pitch+x]=rgb(channel(0),channel(8),channel(16),int(255*solid+.5f));
  }
  gpu::upload(padAtlas,reinterpret_cast<const u8*>(pixels.data()),padAtlas.w,padAtlas.h);
+}
+void Game::medal(bool unlocked,float x,float y,float size,float opacity){
+ if(!padAtlas.handle||opacity<=0)return;
+ gpu::quad(padAtlas,x-size*.5f,y-size*.5f,size,size,alpha(white,opacity),0,(unlocked?8:9)*pitch,0,pitch,pitch);
 }
 void Game::padMark(u32 action,float cx,float cy,float size,float opacity){
  const int tile=padIndex(action);

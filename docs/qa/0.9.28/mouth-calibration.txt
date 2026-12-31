@@ -1,0 +1,5 @@
+movie           85 valid entries
+art            888 valid entries
+Mouth light table matches all current material references.
+24 original layers. 14 with underpainting matched over 480 pose/level/frame combinations. 10 ink-only layers bypassed.
+Median skin RGB vs corresponding actor tile. Worst channel error 26 -> 0 mean 19.100 -> 0.000

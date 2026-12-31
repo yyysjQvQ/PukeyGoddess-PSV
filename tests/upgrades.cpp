@@ -76,9 +76,15 @@ int main(int argc,char **argv){
   FILE *bad=fopen(db.filename(1).c_str(),"r+b");
   assert(bad&&fseek(bad,28,SEEK_SET)==0);int byte=fgetc(bad);
   assert(byte>=0&&fseek(bad,28,SEEK_SET)==0&&fputc(byte^127,bad)!=EOF&&fclose(bad)==0);
-  assert(!db.readOne(after,1)&&db.read(after));equal(latest,after);
+  // A verified mirror with the damaged header preserves the new data.
+  assert(!db.readOne(after,1)&&db.read(after));equal(got,after);
+  // Remove just this test fixture from consideration, as on old installs
+  // with no sidecar. The intact prior generation must still be readable.
+  const string mirror=db.directory+"progress-rescue.dat";
+  assert(std::rename(mirror.c_str(),(mirror+".fixture").c_str())==0);
+  assert(db.read(after));equal(latest,after);
  }
  printf("%s. v%d snapshots %d, synthetic v3 prefix snapshots %d, checkpoint pairs %d.\n",
-  make?"Wrote and reloaded":"Read, migrated, saved again and recovered after corruption",version,modern,v3,(modern+v3)/2);
+  make?"Wrote and reloaded":"Read, migrated, saved, verified exact mirror then recovered the prior slot without a mirror",version,modern,v3,(modern+v3)/2);
 }
 

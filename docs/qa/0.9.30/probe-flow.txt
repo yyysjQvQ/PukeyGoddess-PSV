@@ -1,0 +1,92 @@
+--- a/tests/perf.hpp
++++ b/tests/perf.hpp
+@@ -141,20 +141,75 @@
+   g.disk.enabled=false;
+ #endif
+   memory();
+-  g.title();loop("title",150,0);
+-  g.setScreen(Screen::Opening);g.started=false;loop("intro",210,0);
+-  g.opts.effects=2;g.run.look=1;g.beginDuel();loop("counter",300,0);memory();
+-  g.opts.effects=1;g.run.look=0;
+-  g.beginDuel();loop("duel",810,2);memory();
+-  g.run.prepareVisit(g.rng,g.profile,false,false);g.openBar(true);loop("walk",480,1);memory();
+-  loop("talk",150,5);loop("skills",780,4);
+-#ifdef PGST_METER
+-  // Use another walk instead of showing the player's ending illustrations.
+-  g.run.prepareVisit(g.rng,g.profile,true,false);g.openBar();loop("washroom",462,1);memory();
+-#else
+-  loop("endings",462,3);memory();
+-#endif
+-  g.run.prepareVisit(g.rng,g.profile,false,true);g.openBar(true);loop("return",210,1);
++  struct Move{const char* label;int tier,points,player,rule,transfer;const char* expected;};
++  for(auto take:{
++     Move{"front",1,2,1,NoRule,0,"pair:judgeB"},
++     Move{"second",2,43,1,NoRule,0,"pair:judgeB"},
++     Move{"twice",2,43,1,Twice,0,"pair:judgeB"},
++     Move{"smile",1,0,5,NoRule,0,"T_FAM_RESULT_A_TYPEA_02"},
++     Move{"transfer",2,43,1,NoRule,1,"pair:judgeB"}}){
++   g.layer=Layer::None;g.run=Run{};g.run.firstWin=1;g.run.wins=1;g.run.tier=take.tier;g.run.look=take.tier-1;
++   g.opts.effects=take.tier;g.opts.animation=1;g.beginDuel();
++   auto& d=g.d;d.start(g.profile,g.run,g.rng);d.player=8;d.femme=take.points;d.cap=21;d.fcap=63;g.visualP=8;g.visualF=take.points;
++   d.rules[0]=take.rule;d.rules[1]=NoRule;int m=d.multi();d.count=0;d.chosen=0;d.needed=1;d.kiss=take.transfer;
++   d.drinks=0;d.cups[0]={take.player==5?2:1,take.player*m,0,0,1};d.cups[1]={1,m,0,0,1};d.cups[2]={1,m,0,0,1};
++   g.transition=g.tipTime=g.saveInd=g.menuVoiceTime=0;g.glass=0;
++   g.setPhase(Phase::Glass);
++   FramePacer lead;
++   for(int n=0;n<40;n++){
++    u64 t=micros();g.step(Input{},1.f/60);g.render();gpu::present();lead.finish(t,60);
++   }
++   verify(g.phase==Phase::Glass&&g.layer==Layer::None,"first cup");
++   Input pick;pick.held=pick.pressed=Ok;g.step(pick,1.f/60);
++   if(g.phase!=Phase::Reveal){log("FIRST PICK FAILED %d %d %d",int(g.screen),int(g.phase),int(g.layer));return 71;}
++   auto show=[&](Phase expected,const char* part){
++    if(g.phase!=expected){log("BAD PHASE %s %s phase %d",take.label,part,int(g.phase));++fails;return;}
++    FramePacer pacer;
++    const float dt=1.f/60,goal=g.phaseLen;
++    float clock=g.pt;
++    u32 startLoad=g.p.art.resultLoads;
++    if(!(goal>0.f&&goal<120.f&&clock>=0.f&&clock<goal)){++fails;return;}
++    const int limit=int(ceilf((goal-clock)/dt))+2;
++    vector<int> times;times.reserve(limit);
++    int slow=0,stalls=0,worst=0,which=0,worstPaint=0,peakWait=0,where=0;
++    u64 wall=micros();
++    for(int f=0;f<limit&&g.phase==expected&&g.screen==Screen::Battle;f++){
++     u64 start=micros();g.render();u64 drawn=micros();gpu::present();
++     Input noise;
++     switch(f%4){
++      case 0:noise.pressed=noise.held=Ok;break;
++      case 1:noise.pressed=noise.held=Back;break;
++      case 2:noise.held=R;break;
++      default:noise.tx=809;noise.ty=441;break;
++     }
++     g.step(noise,dt);clock+=dt;
++     pacer.finish(start,60);
++     int us=int(micros()-start);
++     times.push_back(us);slow+=us>33334;stalls+=us>50000;
++     if(us>worst){worst=us;which=f;}
++     if(int(drawn-start)>worstPaint){worstPaint=int(drawn-start);where=f;}
++#ifdef __vita__
++     int wait=int(gpu::frameCost().renderWait);if(wait>peakWait)peakWait=wait;
++#endif
++    }
++    int span=int(micros()-wall);
++    if(times.empty()){++fails;return;}
++    sort(times.begin(),times.end());int n=int(times.size());
++    total+=n;totalSlow+=stalls;
++    verify(g.layer==Layer::None&&g.phase!=expected&&clock+.0001f>=goal&&clock<goal+1.01f*dt,"locked phase respects timed endpoint");
++    log("SEQ %s %s n=%d expected=%.3f played=%.3f us=%d p95=%d worst=%d frame=%d draw=%d drawframe=%d wait=%d slow=%d late=%d loads=%u",take.label,part,n,goal,clock,span,times[n*95/100],worst,which,worstPaint,where,peakWait,slow,stalls,g.p.art.resultLoads-startLoad);
++   };
++   show(Phase::Reveal,"reveal");show(Phase::Cheers,"cheers");show(Phase::Drink,"drink");
++   if(take.transfer)show(Phase::KissAction,"kiss");
++   const char* pose=g.famMotion(g.resultStrong()?FamMotion::ResultStrong:FamMotion::ResultWeak).clip;
++   verify(!strcmp(take.expected,pose)&&g.phase==Phase::Judge,"pose and phase");
++   int wantF=take.points+m+take.transfer*take.player*m,wantP=8+take.player*m*(1-take.transfer);
++   verify(d.femme==wantF&&d.player==wantP&&d.drinks==m,"single settlement");
++   show(Phase::Judge,"judge");
++   verify(g.phase==Phase::DrawCards&&d.drinks==m&&g.visualP==wantP&&g.visualF==wantF,"complete score before deal");
++   log("SCORE %s %s got=%d/%d expected=%d/%d drink=%d",take.label,pose,d.femme,d.player,wantF,wantP,d.drinks);
++   memory();
++  }
+   log("STRESS %d frames, %d above 50 ms, %d assertions failed",total,totalSlow,fails);
+   return fails||g.words.misses||g.p.art.missing||g.sound.misses?6:0;
+  }

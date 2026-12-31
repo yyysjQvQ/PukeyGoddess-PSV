@@ -1,0 +1,7 @@
+1014 Content ready, 1442 text entries, 891 sounds, 85 clips
+121387 Art high 51.0 MiB, misses art=0 text=0 audio=0
+121704 GXM finished frames=7104 passes=8554 poolMax=65616 skips=0
+121753 GPU order: frames=7104 passes=8554 offscreen=1450 completed=8554 swaps=7104 retired=7104
+121753 GPU risks: pool=0 scene=0 early_swap=0 queued=0 free=0 invalid=0
+121756 Audio prefetch 348 pages, 0 gaps
+121757 Exit 0

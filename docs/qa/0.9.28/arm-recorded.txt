@@ -1,0 +1,37 @@
+405 PGST Vita 0.9.28, check
+827 GXM constant storage: 1, projection=64 tint=16
+828 Solid material program available
+829 GXM fenced, pool=1048576, GPU=222 MHz, xbar=166 MHz
+2055 Battle lens 960x544, GXM render target, dedicated=1 opaque=1
+2148 Actor loop surfaces: 6 private, 2 shared, 10.31 MiB extra
+4171 Short effects: 88 cached, 1099808 bytes in 1996.74 ms including transitions
+4171 Transition audio: 22 compressed starts, 1515784 bytes
+4967 Mouth and glass preload: 40 cels, 337933 bytes
+5410 Interface preload: 26 cels, 652508 bytes
+5552 Content ready, 1442 text entries, 891 sounds, 85 clips
+6130 Movie preload: 79 surfaces, 41.85 MiB, extra=24, compressed=8 MiB
+6658 Scene 62.5 MiB materials, 878 batches, counter 1, 1070 ms
+16402 Reference result clock 0.667 channel=actor clip=ae19aa1b frame=4
+16478 Reference result clock 0.700 channel=actor clip=ae19aa1b frame=4
+16550 Reference result clock 1.067 channel=actor clip=ae19aa1b frame=0
+16629 Reference result clock 1.200 channel=actor clip=ae19aa1b frame=3
+16698 Reference result clock 1.233 channel=actor clip=ae19aa1b frame=4
+16772 Reference result clock 1.633 channel=actor clip=ae19aa1b frame=0
+16897 Reference result clock 2.700 channel=actor clip=ae19aa1b frame=11
+17180 Reference result clock 2.400 channel=actor clip=ae19aa1b frame=4
+42409 Reference match: 3 adjudications, 2 deck rewards, side order and half-turn board covered
+42409 Journey finished, 213 rendered, 36822 ms, 0 assertions failed
+42410 Art high 52.4 MiB, misses art=0 text=0 audio=0
+42410 Prepared 50 illustrations, unavailable glyphs 0
+42410 Video frames: 11 prefetched, 21 immediate, 6 from prepared starts
+42410 Movie lighting: 8 prepared, 22 immediate
+42449 Prepared sound starts 34, used 11
+42449 Short effects: 76 memory starts
+42450 Transition audio: 20 memory starts
+42690 Resident graphics memory peak=25165824 left=0
+42690 GXM finished frames=213 passes=242 poolMax=50112 skips=0
+42798 Audio prefetch 180 pages, 0 gaps
+42799 Exit 0
+
+Vita3K internal resolution multiplier 1
+Readback verified for 176 frames (1 black)

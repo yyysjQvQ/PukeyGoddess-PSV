@@ -1,0 +1,44 @@
+PGST Vita 0.9.30, check
+Host GL NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2
+Short effects: 88 cached, 1099808 bytes in 4.99 ms including transitions
+Transition audio: 22 compressed starts, 1515784 bytes
+Mouth and glass preload: 40 cels, 337933 bytes
+Interface preload: 26 cels, 652508 bytes
+Content ready, 1442 text entries, 891 sounds, 85 clips
+Scene 62.5 MiB materials, 878 batches, counter 1, 146 ms
+SEQ front reveal n=165 expected=2.750 played=2.750 us=5147231 p95=32180 worst=32351 frame=38 draw=7484 drawframe=20 wait=0 slow=0 late=0 loads=0
+SEQ front cheers n=122 expected=2.030 played=2.033 us=3794848 p95=32145 worst=32366 frame=79 draw=3917 drawframe=61 wait=0 slow=0 late=0 loads=0
+SEQ front drink n=272 expected=4.530 played=4.533 us=8465416 p95=32162 worst=32854 frame=73 draw=4029 drawframe=0 wait=0 slow=0 late=0 loads=0
+SEQ front judge n=147 expected=2.450 played=2.450 us=4568970 p95=32188 worst=32910 frame=79 draw=7493 drawframe=0 wait=0 slow=0 late=0 loads=0
+SCORE front pair:judgeB got=3/9 expected=3/9 drink=1
+SEQ second reveal n=165 expected=2.750 played=2.750 us=5132142 p95=31968 worst=32919 frame=43 draw=8098 drawframe=55 wait=0 slow=0 late=0 loads=0
+SEQ second cheers n=140 expected=2.322 played=2.333 us=4342085 p95=31918 worst=32315 frame=138 draw=4688 drawframe=51 wait=0 slow=0 late=0 loads=0
+SEQ second drink n=232 expected=3.863 played=3.867 us=7211612 p95=31894 worst=32600 frame=134 draw=3952 drawframe=0 wait=0 slow=0 late=0 loads=0
+SEQ second judge n=147 expected=2.450 played=2.450 us=4567232 p95=32215 worst=32776 frame=77 draw=4124 drawframe=0 wait=0 slow=0 late=0 loads=0
+SCORE second pair:judgeB got=44/9 expected=44/9 drink=1
+SEQ twice reveal n=165 expected=2.750 played=2.750 us=5129533 p95=31973 worst=32255 frame=92 draw=8834 drawframe=60 wait=0 slow=0 late=0 loads=0
+SEQ twice cheers n=140 expected=2.322 played=2.333 us=4343053 p95=32070 worst=32404 frame=108 draw=5116 drawframe=28 wait=0 slow=0 late=0 loads=0
+SEQ twice drink n=232 expected=3.863 played=3.867 us=7206454 p95=31959 worst=33212 frame=100 draw=4344 drawframe=0 wait=0 slow=0 late=0 loads=0
+SEQ twice judge n=164 expected=2.725 played=2.733 us=5088383 p95=31932 worst=32344 frame=47 draw=710 drawframe=98 wait=0 slow=0 late=0 loads=0
+SCORE twice pair:judgeB got=45/10 expected=45/10 drink=2
+SEQ smile reveal n=165 expected=2.750 played=2.750 us=5123423 p95=31970 worst=32741 frame=152 draw=7899 drawframe=120 wait=0 slow=0 late=0 loads=0
+SEQ smile cheers n=122 expected=2.030 played=2.033 us=3800364 p95=32133 worst=32621 frame=50 draw=3874 drawframe=61 wait=0 slow=0 late=0 loads=0
+SEQ smile drink n=272 expected=4.530 played=4.533 us=8498466 p95=32195 worst=32895 frame=49 draw=4081 drawframe=88 wait=0 slow=0 late=0 loads=0
+SEQ smile judge n=180 expected=3.000 played=3.000 us=5611575 p95=32095 worst=32642 frame=39 draw=11234 drawframe=148 wait=0 slow=0 late=0 loads=0
+SCORE smile T_FAM_RESULT_A_TYPEA_02 got=1/13 expected=1/13 drink=1
+SEQ transfer reveal n=165 expected=2.750 played=2.750 us=5133227 p95=32112 worst=33323 frame=152 draw=10925 drawframe=30 wait=0 slow=0 late=0 loads=0
+SEQ transfer cheers n=140 expected=2.322 played=2.333 us=4368879 p95=32133 worst=32677 frame=2 draw=4601 drawframe=63 wait=0 slow=0 late=0 loads=0
+SEQ transfer drink n=232 expected=3.863 played=3.867 us=7229754 p95=31959 worst=32828 frame=201 draw=3973 drawframe=3 wait=0 slow=0 late=0 loads=0
+SEQ transfer kiss n=736 expected=12.250 played=12.267 us=22893703 p95=32118 worst=33363 frame=350 draw=13415 drawframe=565 wait=0 slow=1 late=0 loads=0
+SEQ transfer judge n=156 expected=2.588 played=2.600 us=4858948 p95=32039 worst=32722 frame=2 draw=780 drawframe=7 wait=0 slow=0 late=0 loads=0
+SCORE transfer pair:judgeB got=45/8 expected=45/8 drink=1
+STRESS 4259 frames, 0 above 50 ms, 0 assertions failed
+Art high 44.2 MiB, misses art=0 text=0 audio=0
+Prepared 0 illustrations, unavailable glyphs 0
+Video frames: 0 prefetched, 666 immediate, 0 from prepared starts
+Short effects: 48 memory starts
+Transition audio: 1 memory starts
+Image lookups: 186956 hits from 189543 requests
+Vertex reuse: text=24594 masks=531 stores=2425 saved=30848160 films=1515
+Audio prefetch 14 pages, 0 gaps
+Exit 0

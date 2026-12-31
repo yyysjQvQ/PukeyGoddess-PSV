@@ -1,0 +1,29 @@
+Reviewed 25
+Reviewed 50
+Reviewed 75
+Reviewed 100
+Supplement 117 shots from 21 clips, 285 luma regions
+Median original and aligned: 0.9095 0.91596
+Difference vs archived tests (aligned): -0.00569 drops > .04: 8
+Aligned correlation < .55: 8
+Largest decreases [('ref-intro', 'skip', -0.5174), ('ref-grow-first', 'skip', -0.2466), ('ref-grow-last', 'skip', -0.2267), ('walk-keys', 'fragment', -0.0604), ('level-up', 'ok', -0.0576), ('level-complete', 'ok', -0.0576), ('ref-note', 'ok', -0.0478), ('ref-game-over', 'right', -0.0408), ('ref-soul-help', 'ok', -0.035), ('ref-discard', 'cards', -0.0314)]
+Largest increases [('ref-collapse', 'actor', 0.0071), ('ref-slump', 'board', 0.0076), ('ref-first-lean', 'head', 0.0082), ('ref-first-win', 'actor', 0.0095), ('ref-first-dust', 'head', 0.0096), ('ref-discard-burn', 'burn', 0.1256)]
+
+prologue-rest caption 157.5 0.20413 0.30347 -1 11
+prologue-rest caption 160.0 0.68328 0.74988 0 -1
+prologue-rest caption 161.5 0.70443 0.78812 0 -1
+prologue-rest caption 163.5 0.70442 0.78812 0 -1
+ref-grow-first level 198.36 0.39267 0.54453 -4 0
+ref-grow-first level 198.43 0.39267 0.54453 -4 0
+ref-grow-first level 198.47 0.39267 0.54453 -4 0
+ref-grow-first level 198.5 0.39267 0.54453 -4 0
+ref-grow-first level 198.53 0.39267 0.54453 -4 0
+ref-grow-first level 198.57 0.39267 0.54453 -4 0
+ref-mark prompt 101.85 0.34811 0.52733 2 -3
+ref-mark prompt 102.08 0.3487 0.52779 2 -3
+ref-mark prompt 102.3 0.34886 0.52834 2 -3
+ref-discard-burn burn 103.54 0.59819 0.59819 0 0
+ref-discard-burn burn 103.57 0.63516 0.63516 0 0
+ref-discard-burn burn 103.61 0.5487 0.5487 0 0
+ref-discard-burn burn 103.65 0.42395 0.42395 0 0
+ref-discard-burn burn 103.68 0.32119 0.32246 3 -8

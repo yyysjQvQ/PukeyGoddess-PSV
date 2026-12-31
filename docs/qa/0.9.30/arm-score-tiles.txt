@@ -1,0 +1,12 @@
+art            900 valid entries
+scorePoseA01 max 0 mean 0.000000 above1 0
+scorePoseA10 max 0 mean 0.000000 above1 0
+scorePoseA13 max 0 mean 0.000000 above1 0
+scorePoseB01 max 0 mean 0.000000 above1 0
+scorePoseB10 max 0 mean 0.000000 above1 0
+scorePoseB13 max 0 mean 0.000000 above1 0
+scorePoseC01 max 0 mean 0.000000 above1 0
+scorePoseC02 max 0 mean 0.000000 above1 0
+scorePoseC03 max 0 mean 0.000000 above1 0
+scorePoseC04 max 0 mean 0.000000 above1 0
+PASS 10 native score poses, 5222400 pixels, matching source clocks

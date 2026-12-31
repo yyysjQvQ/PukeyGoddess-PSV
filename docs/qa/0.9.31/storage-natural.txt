@@ -1,0 +1,601 @@
+Windows host, same compiled storage executable, current observed free space during QA. No space filler. Test data only. Access errors intentionally caused and checked.
+Journal retry succeeded slot=b seq=3 attempts=3
+Journal failure slot=a kind=access stage=open code=0xfffffff3 bytes=0 seq=4 attempts=4 free=? total=?
+Journal failure slot=rescue kind=access stage=open code=0xfffffff3 bytes=0 seq=5 attempts=4 free=? total=?
+Journal recovery copy failed, primary verified seq=5
+Journal failure slot=none kind=state stage=position code=0x00000000 bytes=0 seq=7 attempts=0 free=? total=?
+Journal read retry succeeded slot=b attempts=3
+Journal read unavailable slot=b code=0xfffffff3 attempts=4
+Storage host_free_bytes=1893163008 journal_bytes=832
+Storage PASS first synchronous save
+Storage PASS worker online
+Storage PASS two files and mirror
+Storage lock=30ms worker=1 wait=75ms durable=1
+Storage PASS briefly busy alternate slot eventually committed the queued checkpoint
+Storage PASS read-only slot failure preserved both inputs and the verified recovery copy
+Storage PASS PSV_SAVE_ACCESS
+Storage PASS resume after access restored
+Storage PASS an unavailable mirror does not invalidate a verified main save
+Storage PASS mirror recovers on next commit
+Storage PASS invalid game state cannot touch the journal
+Storage PASS PSV_SAVE_STATE
+Storage PASS rewrite a rejected longer target without a stale tail
+Storage PASS all committed data survived restart
+Storage PASS a short read lock at startup does not hide the latest checkpoint
+Storage PASS a permanent read lock at startup keeps every file protected
+Storage test failures=0
+Journal retry succeeded slot=b seq=3 attempts=3
+Journal failure slot=a kind=access stage=open code=0xfffffff3 bytes=0 seq=4 attempts=4 free=? total=?
+Journal failure slot=rescue kind=access stage=open code=0xfffffff3 bytes=0 seq=5 attempts=4 free=? total=?
+Journal recovery copy failed, primary verified seq=5
+Journal failure slot=none kind=state stage=position code=0x00000000 bytes=0 seq=7 attempts=0 free=? total=?
+Journal read retry succeeded slot=b attempts=3
+Journal read unavailable slot=b code=0xfffffff3 attempts=4
+Storage host_free_bytes=1893076992 journal_bytes=832
+Storage PASS first synchronous save
+Storage PASS worker online
+Storage PASS two files and mirror
+Storage lock=30ms worker=1 wait=77ms durable=1
+Storage PASS briefly busy alternate slot eventually committed the queued checkpoint
+Storage PASS read-only slot failure preserved both inputs and the verified recovery copy
+Storage PASS PSV_SAVE_ACCESS
+Storage PASS resume after access restored
+Storage PASS an unavailable mirror does not invalidate a verified main save
+Storage PASS mirror recovers on next commit
+Storage PASS invalid game state cannot touch the journal
+Storage PASS PSV_SAVE_STATE
+Storage PASS rewrite a rejected longer target without a stale tail
+Storage PASS all committed data survived restart
+Storage PASS a short read lock at startup does not hide the latest checkpoint
+Storage PASS a permanent read lock at startup keeps every file protected
+Storage test failures=0
+Journal retry succeeded slot=b seq=3 attempts=3
+Journal failure slot=a kind=access stage=open code=0xfffffff3 bytes=0 seq=4 attempts=4 free=? total=?
+Journal failure slot=rescue kind=access stage=open code=0xfffffff3 bytes=0 seq=5 attempts=4 free=? total=?
+Journal recovery copy failed, primary verified seq=5
+Journal failure slot=none kind=state stage=position code=0x00000000 bytes=0 seq=7 attempts=0 free=? total=?
+Journal read retry succeeded slot=b attempts=3
+Journal read unavailable slot=b code=0xfffffff3 attempts=4
+Storage host_free_bytes=1957634048 journal_bytes=832
+Storage PASS first synchronous save
+Storage PASS worker online
+Storage PASS two files and mirror
+Storage lock=30ms worker=1 wait=77ms durable=1
+Storage PASS briefly busy alternate slot eventually committed the queued checkpoint
+Storage PASS read-only slot failure preserved both inputs and the verified recovery copy
+Storage PASS PSV_SAVE_ACCESS
+Storage PASS resume after access restored
+Storage PASS an unavailable mirror does not invalidate a verified main save
+Storage PASS mirror recovers on next commit
+Storage PASS invalid game state cannot touch the journal
+Storage PASS PSV_SAVE_STATE
+Storage PASS rewrite a rejected longer target without a stale tail
+Storage PASS all committed data survived restart
+Storage PASS a short read lock at startup does not hide the latest checkpoint
+Storage PASS a permanent read lock at startup keeps every file protected
+Storage test failures=0
+Journal retry succeeded slot=b seq=3 attempts=3
+Journal failure slot=a kind=access stage=open code=0xfffffff3 bytes=0 seq=4 attempts=4 free=? total=?
+Journal failure slot=rescue kind=access stage=open code=0xfffffff3 bytes=0 seq=5 attempts=4 free=? total=?
+Journal recovery copy failed, primary verified seq=5
+Journal failure slot=none kind=state stage=position code=0x00000000 bytes=0 seq=7 attempts=0 free=? total=?
+Journal read retry succeeded slot=b attempts=3
+Journal read unavailable slot=b code=0xfffffff3 attempts=4
+Storage host_free_bytes=1957486592 journal_bytes=832
+Storage PASS first synchronous save
+Storage PASS worker online
+Storage PASS two files and mirror
+Storage lock=30ms worker=1 wait=75ms durable=1
+Storage PASS briefly busy alternate slot eventually committed the queued checkpoint
+Storage PASS read-only slot failure preserved both inputs and the verified recovery copy
+Storage PASS PSV_SAVE_ACCESS
+Storage PASS resume after access restored
+Storage PASS an unavailable mirror does not invalidate a verified main save
+Storage PASS mirror recovers on next commit
+Storage PASS invalid game state cannot touch the journal
+Storage PASS PSV_SAVE_STATE
+Storage PASS rewrite a rejected longer target without a stale tail
+Storage PASS all committed data survived restart
+Storage PASS a short read lock at startup does not hide the latest checkpoint
+Storage PASS a permanent read lock at startup keeps every file protected
+Storage test failures=0
+Journal retry succeeded slot=b seq=3 attempts=3
+Journal failure slot=a kind=access stage=open code=0xfffffff3 bytes=0 seq=4 attempts=4 free=? total=?
+Journal failure slot=rescue kind=access stage=open code=0xfffffff3 bytes=0 seq=5 attempts=4 free=? total=?
+Journal recovery copy failed, primary verified seq=5
+Journal failure slot=none kind=state stage=position code=0x00000000 bytes=0 seq=7 attempts=0 free=? total=?
+Journal read retry succeeded slot=b attempts=3
+Journal read unavailable slot=b code=0xfffffff3 attempts=4
+Storage host_free_bytes=1956929536 journal_bytes=832
+Storage PASS first synchronous save
+Storage PASS worker online
+Storage PASS two files and mirror
+Storage lock=30ms worker=1 wait=76ms durable=1
+Storage PASS briefly busy alternate slot eventually committed the queued checkpoint
+Storage PASS read-only slot failure preserved both inputs and the verified recovery copy
+Storage PASS PSV_SAVE_ACCESS
+Storage PASS resume after access restored
+Storage PASS an unavailable mirror does not invalidate a verified main save
+Storage PASS mirror recovers on next commit
+Storage PASS invalid game state cannot touch the journal
+Storage PASS PSV_SAVE_STATE
+Storage PASS rewrite a rejected longer target without a stale tail
+Storage PASS all committed data survived restart
+Storage PASS a short read lock at startup does not hide the latest checkpoint
+Storage PASS a permanent read lock at startup keeps every file protected
+Storage test failures=0
+Journal retry succeeded slot=b seq=3 attempts=3
+Journal failure slot=a kind=access stage=open code=0xfffffff3 bytes=0 seq=4 attempts=4 free=? total=?
+Journal failure slot=rescue kind=access stage=open code=0xfffffff3 bytes=0 seq=5 attempts=4 free=? total=?
+Journal recovery copy failed, primary verified seq=5
+Journal failure slot=none kind=state stage=position code=0x00000000 bytes=0 seq=7 attempts=0 free=? total=?
+Journal read retry succeeded slot=b attempts=3
+Journal read unavailable slot=b code=0xfffffff3 attempts=4
+Storage host_free_bytes=1956765696 journal_bytes=832
+Storage PASS first synchronous save
+Storage PASS worker online
+Storage PASS two files and mirror
+Storage lock=30ms worker=1 wait=76ms durable=1
+Storage PASS briefly busy alternate slot eventually committed the queued checkpoint
+Storage PASS read-only slot failure preserved both inputs and the verified recovery copy
+Storage PASS PSV_SAVE_ACCESS
+Storage PASS resume after access restored
+Storage PASS an unavailable mirror does not invalidate a verified main save
+Storage PASS mirror recovers on next commit
+Storage PASS invalid game state cannot touch the journal
+Storage PASS PSV_SAVE_STATE
+Storage PASS rewrite a rejected longer target without a stale tail
+Storage PASS all committed data survived restart
+Storage PASS a short read lock at startup does not hide the latest checkpoint
+Storage PASS a permanent read lock at startup keeps every file protected
+Storage test failures=0
+Journal retry succeeded slot=b seq=3 attempts=3
+Journal failure slot=a kind=access stage=open code=0xfffffff3 bytes=0 seq=4 attempts=4 free=? total=?
+Journal failure slot=rescue kind=access stage=open code=0xfffffff3 bytes=0 seq=5 attempts=4 free=? total=?
+Journal recovery copy failed, primary verified seq=5
+Journal failure slot=none kind=state stage=position code=0x00000000 bytes=0 seq=7 attempts=0 free=? total=?
+Journal read retry succeeded slot=b attempts=3
+Journal read unavailable slot=b code=0xfffffff3 attempts=4
+Storage host_free_bytes=1953558528 journal_bytes=832
+Storage PASS first synchronous save
+Storage PASS worker online
+Storage PASS two files and mirror
+Storage lock=30ms worker=1 wait=76ms durable=1
+Storage PASS briefly busy alternate slot eventually committed the queued checkpoint
+Storage PASS read-only slot failure preserved both inputs and the verified recovery copy
+Storage PASS PSV_SAVE_ACCESS
+Storage PASS resume after access restored
+Storage PASS an unavailable mirror does not invalidate a verified main save
+Storage PASS mirror recovers on next commit
+Storage PASS invalid game state cannot touch the journal
+Storage PASS PSV_SAVE_STATE
+Storage PASS rewrite a rejected longer target without a stale tail
+Storage PASS all committed data survived restart
+Storage PASS a short read lock at startup does not hide the latest checkpoint
+Storage PASS a permanent read lock at startup keeps every file protected
+Storage test failures=0
+Journal retry succeeded slot=b seq=3 attempts=3
+Journal failure slot=a kind=access stage=open code=0xfffffff3 bytes=0 seq=4 attempts=4 free=? total=?
+Journal failure slot=rescue kind=access stage=open code=0xfffffff3 bytes=0 seq=5 attempts=4 free=? total=?
+Journal recovery copy failed, primary verified seq=5
+Journal failure slot=none kind=state stage=position code=0x00000000 bytes=0 seq=7 attempts=0 free=? total=?
+Journal read retry succeeded slot=b attempts=3
+Journal read unavailable slot=b code=0xfffffff3 attempts=4
+Storage host_free_bytes=1955942400 journal_bytes=832
+Storage PASS first synchronous save
+Storage PASS worker online
+Storage PASS two files and mirror
+Storage lock=30ms worker=1 wait=75ms durable=1
+Storage PASS briefly busy alternate slot eventually committed the queued checkpoint
+Storage PASS read-only slot failure preserved both inputs and the verified recovery copy
+Storage PASS PSV_SAVE_ACCESS
+Storage PASS resume after access restored
+Storage PASS an unavailable mirror does not invalidate a verified main save
+Storage PASS mirror recovers on next commit
+Storage PASS invalid game state cannot touch the journal
+Storage PASS PSV_SAVE_STATE
+Storage PASS rewrite a rejected longer target without a stale tail
+Storage PASS all committed data survived restart
+Storage PASS a short read lock at startup does not hide the latest checkpoint
+Storage PASS a permanent read lock at startup keeps every file protected
+Storage test failures=0
+Journal retry succeeded slot=b seq=3 attempts=3
+Journal failure slot=a kind=access stage=open code=0xfffffff3 bytes=0 seq=4 attempts=4 free=? total=?
+Journal failure slot=rescue kind=access stage=open code=0xfffffff3 bytes=0 seq=5 attempts=4 free=? total=?
+Journal recovery copy failed, primary verified seq=5
+Journal failure slot=none kind=state stage=position code=0x00000000 bytes=0 seq=7 attempts=0 free=? total=?
+Journal read retry succeeded slot=b attempts=3
+Journal read unavailable slot=b code=0xfffffff3 attempts=4
+Storage host_free_bytes=2096443392 journal_bytes=832
+Storage PASS first synchronous save
+Storage PASS worker online
+Storage PASS two files and mirror
+Storage lock=30ms worker=1 wait=76ms durable=1
+Storage PASS briefly busy alternate slot eventually committed the queued checkpoint
+Storage PASS read-only slot failure preserved both inputs and the verified recovery copy
+Storage PASS PSV_SAVE_ACCESS
+Storage PASS resume after access restored
+Storage PASS an unavailable mirror does not invalidate a verified main save
+Storage PASS mirror recovers on next commit
+Storage PASS invalid game state cannot touch the journal
+Storage PASS PSV_SAVE_STATE
+Storage PASS rewrite a rejected longer target without a stale tail
+Storage PASS all committed data survived restart
+Storage PASS a short read lock at startup does not hide the latest checkpoint
+Storage PASS a permanent read lock at startup keeps every file protected
+Storage test failures=0
+Journal retry succeeded slot=b seq=3 attempts=3
+Journal failure slot=a kind=access stage=open code=0xfffffff3 bytes=0 seq=4 attempts=4 free=? total=?
+Journal failure slot=rescue kind=access stage=open code=0xfffffff3 bytes=0 seq=5 attempts=4 free=? total=?
+Journal recovery copy failed, primary verified seq=5
+Journal failure slot=none kind=state stage=position code=0x00000000 bytes=0 seq=7 attempts=0 free=? total=?
+Journal read retry succeeded slot=b attempts=3
+Journal read unavailable slot=b code=0xfffffff3 attempts=4
+Storage host_free_bytes=2093998080 journal_bytes=832
+Storage PASS first synchronous save
+Storage PASS worker online
+Storage PASS two files and mirror
+Storage lock=30ms worker=1 wait=75ms durable=1
+Storage PASS briefly busy alternate slot eventually committed the queued checkpoint
+Storage PASS read-only slot failure preserved both inputs and the verified recovery copy
+Storage PASS PSV_SAVE_ACCESS
+Storage PASS resume after access restored
+Storage PASS an unavailable mirror does not invalidate a verified main save
+Storage PASS mirror recovers on next commit
+Storage PASS invalid game state cannot touch the journal
+Storage PASS PSV_SAVE_STATE
+Storage PASS rewrite a rejected longer target without a stale tail
+Storage PASS all committed data survived restart
+Storage PASS a short read lock at startup does not hide the latest checkpoint
+Storage PASS a permanent read lock at startup keeps every file protected
+Storage test failures=0
+Journal retry succeeded slot=b seq=3 attempts=3
+Journal failure slot=a kind=access stage=open code=0xfffffff3 bytes=0 seq=4 attempts=4 free=? total=?
+Journal failure slot=rescue kind=access stage=open code=0xfffffff3 bytes=0 seq=5 attempts=4 free=? total=?
+Journal recovery copy failed, primary verified seq=5
+Journal failure slot=none kind=state stage=position code=0x00000000 bytes=0 seq=7 attempts=0 free=? total=?
+Journal read retry succeeded slot=b attempts=3
+Journal read unavailable slot=b code=0xfffffff3 attempts=4
+Storage host_free_bytes=2075217920 journal_bytes=832
+Storage PASS first synchronous save
+Storage PASS worker online
+Storage PASS two files and mirror
+Storage lock=30ms worker=1 wait=76ms durable=1
+Storage PASS briefly busy alternate slot eventually committed the queued checkpoint
+Storage PASS read-only slot failure preserved both inputs and the verified recovery copy
+Storage PASS PSV_SAVE_ACCESS
+Storage PASS resume after access restored
+Storage PASS an unavailable mirror does not invalidate a verified main save
+Storage PASS mirror recovers on next commit
+Storage PASS invalid game state cannot touch the journal
+Storage PASS PSV_SAVE_STATE
+Storage PASS rewrite a rejected longer target without a stale tail
+Storage PASS all committed data survived restart
+Storage PASS a short read lock at startup does not hide the latest checkpoint
+Storage PASS a permanent read lock at startup keeps every file protected
+Storage test failures=0
+Journal retry succeeded slot=b seq=3 attempts=3
+Journal failure slot=a kind=access stage=open code=0xfffffff3 bytes=0 seq=4 attempts=4 free=? total=?
+Journal failure slot=rescue kind=access stage=open code=0xfffffff3 bytes=0 seq=5 attempts=4 free=? total=?
+Journal recovery copy failed, primary verified seq=5
+Journal failure slot=none kind=state stage=position code=0x00000000 bytes=0 seq=7 attempts=0 free=? total=?
+Journal read retry succeeded slot=b attempts=3
+Journal read unavailable slot=b code=0xfffffff3 attempts=4
+Storage host_free_bytes=2087174144 journal_bytes=832
+Storage PASS first synchronous save
+Storage PASS worker online
+Storage PASS two files and mirror
+Storage lock=30ms worker=1 wait=77ms durable=1
+Storage PASS briefly busy alternate slot eventually committed the queued checkpoint
+Storage PASS read-only slot failure preserved both inputs and the verified recovery copy
+Storage PASS PSV_SAVE_ACCESS
+Storage PASS resume after access restored
+Storage PASS an unavailable mirror does not invalidate a verified main save
+Storage PASS mirror recovers on next commit
+Storage PASS invalid game state cannot touch the journal
+Storage PASS PSV_SAVE_STATE
+Storage PASS rewrite a rejected longer target without a stale tail
+Storage PASS all committed data survived restart
+Storage PASS a short read lock at startup does not hide the latest checkpoint
+Storage PASS a permanent read lock at startup keeps every file protected
+Storage test failures=0
+Journal retry succeeded slot=b seq=3 attempts=3
+Journal failure slot=a kind=access stage=open code=0xfffffff3 bytes=0 seq=4 attempts=4 free=? total=?
+Journal failure slot=rescue kind=access stage=open code=0xfffffff3 bytes=0 seq=5 attempts=4 free=? total=?
+Journal recovery copy failed, primary verified seq=5
+Journal failure slot=none kind=state stage=position code=0x00000000 bytes=0 seq=7 attempts=0 free=? total=?
+Journal read retry succeeded slot=b attempts=3
+Journal read unavailable slot=b code=0xfffffff3 attempts=4
+Storage host_free_bytes=2084470784 journal_bytes=832
+Storage PASS first synchronous save
+Storage PASS worker online
+Storage PASS two files and mirror
+Storage lock=30ms worker=1 wait=76ms durable=1
+Storage PASS briefly busy alternate slot eventually committed the queued checkpoint
+Storage PASS read-only slot failure preserved both inputs and the verified recovery copy
+Storage PASS PSV_SAVE_ACCESS
+Storage PASS resume after access restored
+Storage PASS an unavailable mirror does not invalidate a verified main save
+Storage PASS mirror recovers on next commit
+Storage PASS invalid game state cannot touch the journal
+Storage PASS PSV_SAVE_STATE
+Storage PASS rewrite a rejected longer target without a stale tail
+Storage PASS all committed data survived restart
+Storage PASS a short read lock at startup does not hide the latest checkpoint
+Storage PASS a permanent read lock at startup keeps every file protected
+Storage test failures=0
+Journal retry succeeded slot=b seq=3 attempts=3
+Journal failure slot=a kind=access stage=open code=0xfffffff3 bytes=0 seq=4 attempts=4 free=? total=?
+Journal failure slot=rescue kind=access stage=open code=0xfffffff3 bytes=0 seq=5 attempts=4 free=? total=?
+Journal recovery copy failed, primary verified seq=5
+Journal failure slot=none kind=state stage=position code=0x00000000 bytes=0 seq=7 attempts=0 free=? total=?
+Journal read retry succeeded slot=b attempts=3
+Journal read unavailable slot=b code=0xfffffff3 attempts=4
+Storage host_free_bytes=2082496512 journal_bytes=832
+Storage PASS first synchronous save
+Storage PASS worker online
+Storage PASS two files and mirror
+Storage lock=30ms worker=1 wait=76ms durable=1
+Storage PASS briefly busy alternate slot eventually committed the queued checkpoint
+Storage PASS read-only slot failure preserved both inputs and the verified recovery copy
+Storage PASS PSV_SAVE_ACCESS
+Storage PASS resume after access restored
+Storage PASS an unavailable mirror does not invalidate a verified main save
+Storage PASS mirror recovers on next commit
+Storage PASS invalid game state cannot touch the journal
+Storage PASS PSV_SAVE_STATE
+Storage PASS rewrite a rejected longer target without a stale tail
+Storage PASS all committed data survived restart
+Storage PASS a short read lock at startup does not hide the latest checkpoint
+Storage PASS a permanent read lock at startup keeps every file protected
+Storage test failures=0
+Journal retry succeeded slot=b seq=3 attempts=3
+Journal failure slot=a kind=access stage=open code=0xfffffff3 bytes=0 seq=4 attempts=4 free=? total=?
+Journal failure slot=rescue kind=access stage=open code=0xfffffff3 bytes=0 seq=5 attempts=4 free=? total=?
+Journal recovery copy failed, primary verified seq=5
+Journal failure slot=none kind=state stage=position code=0x00000000 bytes=0 seq=7 attempts=0 free=? total=?
+Journal read retry succeeded slot=b attempts=3
+Journal read unavailable slot=b code=0xfffffff3 attempts=4
+Storage host_free_bytes=2082476032 journal_bytes=832
+Storage PASS first synchronous save
+Storage PASS worker online
+Storage PASS two files and mirror
+Storage lock=30ms worker=1 wait=78ms durable=1
+Storage PASS briefly busy alternate slot eventually committed the queued checkpoint
+Storage PASS read-only slot failure preserved both inputs and the verified recovery copy
+Storage PASS PSV_SAVE_ACCESS
+Storage PASS resume after access restored
+Storage PASS an unavailable mirror does not invalidate a verified main save
+Storage PASS mirror recovers on next commit
+Storage PASS invalid game state cannot touch the journal
+Storage PASS PSV_SAVE_STATE
+Storage PASS rewrite a rejected longer target without a stale tail
+Storage PASS all committed data survived restart
+Storage PASS a short read lock at startup does not hide the latest checkpoint
+Storage PASS a permanent read lock at startup keeps every file protected
+Storage test failures=0
+Journal retry succeeded slot=b seq=3 attempts=3
+Journal failure slot=a kind=access stage=open code=0xfffffff3 bytes=0 seq=4 attempts=4 free=? total=?
+Journal failure slot=rescue kind=access stage=open code=0xfffffff3 bytes=0 seq=5 attempts=4 free=? total=?
+Journal recovery copy failed, primary verified seq=5
+Journal failure slot=none kind=state stage=position code=0x00000000 bytes=0 seq=7 attempts=0 free=? total=?
+Journal read retry succeeded slot=b attempts=3
+Journal read unavailable slot=b code=0xfffffff3 attempts=4
+Storage host_free_bytes=2067267584 journal_bytes=832
+Storage PASS first synchronous save
+Storage PASS worker online
+Storage PASS two files and mirror
+Storage lock=30ms worker=1 wait=75ms durable=1
+Storage PASS briefly busy alternate slot eventually committed the queued checkpoint
+Storage PASS read-only slot failure preserved both inputs and the verified recovery copy
+Storage PASS PSV_SAVE_ACCESS
+Storage PASS resume after access restored
+Storage PASS an unavailable mirror does not invalidate a verified main save
+Storage PASS mirror recovers on next commit
+Storage PASS invalid game state cannot touch the journal
+Storage PASS PSV_SAVE_STATE
+Storage PASS rewrite a rejected longer target without a stale tail
+Storage PASS all committed data survived restart
+Storage PASS a short read lock at startup does not hide the latest checkpoint
+Storage PASS a permanent read lock at startup keeps every file protected
+Storage test failures=0
+Journal retry succeeded slot=b seq=3 attempts=3
+Journal failure slot=a kind=access stage=open code=0xfffffff3 bytes=0 seq=4 attempts=4 free=? total=?
+Journal failure slot=rescue kind=access stage=open code=0xfffffff3 bytes=0 seq=5 attempts=4 free=? total=?
+Journal recovery copy failed, primary verified seq=5
+Journal failure slot=none kind=state stage=position code=0x00000000 bytes=0 seq=7 attempts=0 free=? total=?
+Journal read retry succeeded slot=b attempts=3
+Journal read unavailable slot=b code=0xfffffff3 attempts=4
+Storage host_free_bytes=2389196800 journal_bytes=832
+Storage PASS first synchronous save
+Storage PASS worker online
+Storage PASS two files and mirror
+Storage lock=30ms worker=1 wait=76ms durable=1
+Storage PASS briefly busy alternate slot eventually committed the queued checkpoint
+Storage PASS read-only slot failure preserved both inputs and the verified recovery copy
+Storage PASS PSV_SAVE_ACCESS
+Storage PASS resume after access restored
+Storage PASS an unavailable mirror does not invalidate a verified main save
+Storage PASS mirror recovers on next commit
+Storage PASS invalid game state cannot touch the journal
+Storage PASS PSV_SAVE_STATE
+Storage PASS rewrite a rejected longer target without a stale tail
+Storage PASS all committed data survived restart
+Storage PASS a short read lock at startup does not hide the latest checkpoint
+Storage PASS a permanent read lock at startup keeps every file protected
+Storage test failures=0
+Journal retry succeeded slot=b seq=3 attempts=3
+Journal failure slot=a kind=access stage=open code=0xfffffff3 bytes=0 seq=4 attempts=4 free=? total=?
+Journal failure slot=rescue kind=access stage=open code=0xfffffff3 bytes=0 seq=5 attempts=4 free=? total=?
+Journal recovery copy failed, primary verified seq=5
+Journal failure slot=none kind=state stage=position code=0x00000000 bytes=0 seq=7 attempts=0 free=? total=?
+Journal read retry succeeded slot=b attempts=3
+Journal read unavailable slot=b code=0xfffffff3 attempts=4
+Storage host_free_bytes=2382573568 journal_bytes=832
+Storage PASS first synchronous save
+Storage PASS worker online
+Storage PASS two files and mirror
+Storage lock=30ms worker=1 wait=76ms durable=1
+Storage PASS briefly busy alternate slot eventually committed the queued checkpoint
+Storage PASS read-only slot failure preserved both inputs and the verified recovery copy
+Storage PASS PSV_SAVE_ACCESS
+Storage PASS resume after access restored
+Storage PASS an unavailable mirror does not invalidate a verified main save
+Storage PASS mirror recovers on next commit
+Storage PASS invalid game state cannot touch the journal
+Storage PASS PSV_SAVE_STATE
+Storage PASS rewrite a rejected longer target without a stale tail
+Storage PASS all committed data survived restart
+Storage PASS a short read lock at startup does not hide the latest checkpoint
+Storage PASS a permanent read lock at startup keeps every file protected
+Storage test failures=0
+Journal retry succeeded slot=b seq=3 attempts=3
+Journal failure slot=a kind=access stage=open code=0xfffffff3 bytes=0 seq=4 attempts=4 free=? total=?
+Journal failure slot=rescue kind=access stage=open code=0xfffffff3 bytes=0 seq=5 attempts=4 free=? total=?
+Journal recovery copy failed, primary verified seq=5
+Journal failure slot=none kind=state stage=position code=0x00000000 bytes=0 seq=7 attempts=0 free=? total=?
+Journal read retry succeeded slot=b attempts=3
+Journal read unavailable slot=b code=0xfffffff3 attempts=4
+Storage host_free_bytes=2376413184 journal_bytes=832
+Storage PASS first synchronous save
+Storage PASS worker online
+Storage PASS two files and mirror
+Storage lock=30ms worker=1 wait=76ms durable=1
+Storage PASS briefly busy alternate slot eventually committed the queued checkpoint
+Storage PASS read-only slot failure preserved both inputs and the verified recovery copy
+Storage PASS PSV_SAVE_ACCESS
+Storage PASS resume after access restored
+Storage PASS an unavailable mirror does not invalidate a verified main save
+Storage PASS mirror recovers on next commit
+Storage PASS invalid game state cannot touch the journal
+Storage PASS PSV_SAVE_STATE
+Storage PASS rewrite a rejected longer target without a stale tail
+Storage PASS all committed data survived restart
+Storage PASS a short read lock at startup does not hide the latest checkpoint
+Storage PASS a permanent read lock at startup keeps every file protected
+Storage test failures=0
+Journal retry succeeded slot=b seq=3 attempts=3
+Journal failure slot=a kind=access stage=open code=0xfffffff3 bytes=0 seq=4 attempts=4 free=? total=?
+Journal failure slot=rescue kind=access stage=open code=0xfffffff3 bytes=0 seq=5 attempts=4 free=? total=?
+Journal recovery copy failed, primary verified seq=5
+Journal failure slot=none kind=state stage=position code=0x00000000 bytes=0 seq=7 attempts=0 free=? total=?
+Journal read retry succeeded slot=b attempts=3
+Journal read unavailable slot=b code=0xfffffff3 attempts=4
+Storage host_free_bytes=2370318336 journal_bytes=832
+Storage PASS first synchronous save
+Storage PASS worker online
+Storage PASS two files and mirror
+Storage lock=30ms worker=1 wait=75ms durable=1
+Storage PASS briefly busy alternate slot eventually committed the queued checkpoint
+Storage PASS read-only slot failure preserved both inputs and the verified recovery copy
+Storage PASS PSV_SAVE_ACCESS
+Storage PASS resume after access restored
+Storage PASS an unavailable mirror does not invalidate a verified main save
+Storage PASS mirror recovers on next commit
+Storage PASS invalid game state cannot touch the journal
+Storage PASS PSV_SAVE_STATE
+Storage PASS rewrite a rejected longer target without a stale tail
+Storage PASS all committed data survived restart
+Storage PASS a short read lock at startup does not hide the latest checkpoint
+Storage PASS a permanent read lock at startup keeps every file protected
+Storage test failures=0
+Journal retry succeeded slot=b seq=3 attempts=3
+Journal failure slot=a kind=access stage=open code=0xfffffff3 bytes=0 seq=4 attempts=4 free=? total=?
+Journal failure slot=rescue kind=access stage=open code=0xfffffff3 bytes=0 seq=5 attempts=4 free=? total=?
+Journal recovery copy failed, primary verified seq=5
+Journal failure slot=none kind=state stage=position code=0x00000000 bytes=0 seq=7 attempts=0 free=? total=?
+Journal read retry succeeded slot=b attempts=3
+Journal read unavailable slot=b code=0xfffffff3 attempts=4
+Storage host_free_bytes=2370777088 journal_bytes=832
+Storage PASS first synchronous save
+Storage PASS worker online
+Storage PASS two files and mirror
+Storage lock=30ms worker=1 wait=76ms durable=1
+Storage PASS briefly busy alternate slot eventually committed the queued checkpoint
+Storage PASS read-only slot failure preserved both inputs and the verified recovery copy
+Storage PASS PSV_SAVE_ACCESS
+Storage PASS resume after access restored
+Storage PASS an unavailable mirror does not invalidate a verified main save
+Storage PASS mirror recovers on next commit
+Storage PASS invalid game state cannot touch the journal
+Storage PASS PSV_SAVE_STATE
+Storage PASS rewrite a rejected longer target without a stale tail
+Storage PASS all committed data survived restart
+Storage PASS a short read lock at startup does not hide the latest checkpoint
+Storage PASS a permanent read lock at startup keeps every file protected
+Storage test failures=0
+Journal retry succeeded slot=b seq=3 attempts=3
+Journal failure slot=a kind=access stage=open code=0xfffffff3 bytes=0 seq=4 attempts=4 free=? total=?
+Journal failure slot=rescue kind=access stage=open code=0xfffffff3 bytes=0 seq=5 attempts=4 free=? total=?
+Journal recovery copy failed, primary verified seq=5
+Journal failure slot=none kind=state stage=position code=0x00000000 bytes=0 seq=7 attempts=0 free=? total=?
+Journal read retry succeeded slot=b attempts=3
+Journal read unavailable slot=b code=0xfffffff3 attempts=4
+Storage host_free_bytes=2538319872 journal_bytes=832
+Storage PASS first synchronous save
+Storage PASS worker online
+Storage PASS two files and mirror
+Storage lock=30ms worker=1 wait=75ms durable=1
+Storage PASS briefly busy alternate slot eventually committed the queued checkpoint
+Storage PASS read-only slot failure preserved both inputs and the verified recovery copy
+Storage PASS PSV_SAVE_ACCESS
+Storage PASS resume after access restored
+Storage PASS an unavailable mirror does not invalidate a verified main save
+Storage PASS mirror recovers on next commit
+Storage PASS invalid game state cannot touch the journal
+Storage PASS PSV_SAVE_STATE
+Storage PASS rewrite a rejected longer target without a stale tail
+Storage PASS all committed data survived restart
+Storage PASS a short read lock at startup does not hide the latest checkpoint
+Storage PASS a permanent read lock at startup keeps every file protected
+Storage test failures=0
+Journal retry succeeded slot=b seq=3 attempts=3
+Journal failure slot=a kind=access stage=open code=0xfffffff3 bytes=0 seq=4 attempts=4 free=? total=?
+Journal failure slot=rescue kind=access stage=open code=0xfffffff3 bytes=0 seq=5 attempts=4 free=? total=?
+Journal recovery copy failed, primary verified seq=5
+Journal failure slot=none kind=state stage=position code=0x00000000 bytes=0 seq=7 attempts=0 free=? total=?
+Journal read retry succeeded slot=b attempts=3
+Journal read unavailable slot=b code=0xfffffff3 attempts=4
+Storage host_free_bytes=2622976000 journal_bytes=832
+Storage PASS first synchronous save
+Storage PASS worker online
+Storage PASS two files and mirror
+Storage lock=30ms worker=1 wait=75ms durable=1
+Storage PASS briefly busy alternate slot eventually committed the queued checkpoint
+Storage PASS read-only slot failure preserved both inputs and the verified recovery copy
+Storage PASS PSV_SAVE_ACCESS
+Storage PASS resume after access restored
+Storage PASS an unavailable mirror does not invalidate a verified main save
+Storage PASS mirror recovers on next commit
+Storage PASS invalid game state cannot touch the journal
+Storage PASS PSV_SAVE_STATE
+Storage PASS rewrite a rejected longer target without a stale tail
+Storage PASS all committed data survived restart
+Storage PASS a short read lock at startup does not hide the latest checkpoint
+Storage PASS a permanent read lock at startup keeps every file protected
+Storage test failures=0
+Journal retry succeeded slot=b seq=3 attempts=3
+Journal failure slot=a kind=access stage=open code=0xfffffff3 bytes=0 seq=4 attempts=4 free=? total=?
+Journal failure slot=rescue kind=access stage=open code=0xfffffff3 bytes=0 seq=5 attempts=4 free=? total=?
+Journal recovery copy failed, primary verified seq=5
+Journal failure slot=none kind=state stage=position code=0x00000000 bytes=0 seq=7 attempts=0 free=? total=?
+Journal read retry succeeded slot=b attempts=3
+Journal read unavailable slot=b code=0xfffffff3 attempts=4
+Storage host_free_bytes=2623434752 journal_bytes=832
+Storage PASS first synchronous save
+Storage PASS worker online
+Storage PASS two files and mirror
+Storage lock=30ms worker=1 wait=76ms durable=1
+Storage PASS briefly busy alternate slot eventually committed the queued checkpoint
+Storage PASS read-only slot failure preserved both inputs and the verified recovery copy
+Storage PASS PSV_SAVE_ACCESS
+Storage PASS resume after access restored
+Storage PASS an unavailable mirror does not invalidate a verified main save
+Storage PASS mirror recovers on next commit
+Storage PASS invalid game state cannot touch the journal
+Storage PASS PSV_SAVE_STATE
+Storage PASS rewrite a rejected longer target without a stale tail
+Storage PASS all committed data survived restart
+Storage PASS a short read lock at startup does not hide the latest checkpoint
+Storage PASS a permanent read lock at startup keeps every file protected
+Storage test failures=0

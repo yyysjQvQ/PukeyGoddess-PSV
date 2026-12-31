@@ -1,0 +1,68 @@
+Only changes to the samples test, in a separate directory.
+--- original/tests/comparison.hpp
++++ short/tests/comparison.hpp
+@@ -49,6 +49,9 @@
+ #ifdef __vita__
+    gpu::present();
+ #ifdef PGST_TAKE_SAMPLES
++   // Keep the immediate neighbours too, around the bottle review.
++   if(src>=684&&src<=696&&src!=690)gpu::capture(name.c_str());
++   if(src>=684&&src<=696)log("Frame note local=%d reused=%u edge=%d cache=%d table=%d effects=%d view=%d",frame,g.p.reuseCount,int(g.p.art.tableEdge.handle!=0),int(g.p.cachedScene!=nullptr),int(g.p.storeTable),g.opts.effects,g.run.look);
+    // Keep the entire timed path and PCM while avoiding 4.7 GB of PPM
+    // output. These frame numbers also drive the RGB and button checks.
+    static constexpr int selected[]={
+@@ -70,6 +73,27 @@
+    if(std::binary_search(std::begin(selected),std::end(selected),src))
+ #endif
+    gpu::capture(name.c_str());
++   if(src==690){
++    // Repeat the very same state without a tick or a clock change, then
++    // change only the table edge texture. Keep the original unchanged.
++    auto snapshot=[&](const char* id){
++      g.render();gpu::present();gpu::capture((dest+"/"+id+".ppm").c_str());
++    };
++    snapshot("repeat");
++    const bool reuse=g.p.allowReuse;
++    g.p.allowReuse=false;g.p.cachedScene=nullptr;
++    snapshot("fresh");
++    auto& edge=g.p.art.tableEdge;
++    Tex transparent;
++    if(edge.handle&&gpu::create(transparent,edge.w,edge.h)){
++     Bytes empty(size_t(edge.w)*edge.h*4,0);
++     gpu::upload(transparent,empty.data(),edge.w,edge.h);
++     std::swap(transparent,edge);snapshot("noedge");std::swap(transparent,edge);
++     gpu::wait();gpu::destroy(transparent);
++     snapshot("restored");
++    }else expect(false,"edge and control available");
++    g.p.allowReuse=reuse;g.p.cachedScene=nullptr;
++   }
+    if(src==1230||src==2118||src==2247||src==2430){
+     // PC has no Vita key caps. Keep the primary take as the player
+     // sees it, then draw the same state again with key hints hidden.
+@@ -98,7 +122,7 @@
+   using P=Phase;
+ #ifdef __vita__
+ #ifdef PGST_TAKE_SAMPLES
+-  dest=string(userdir)+"samples";
++  dest=string(userdir)+"scratch-bright";
+ #else
+   dest=string(userdir)+"comparison";
+ #endif
+@@ -121,7 +145,7 @@
+   g.decor.value=181295411;g.rackRandom.value=11956658;
+   g.rng.value=17416691; // One seed, no state changes throughout all three rounds.
+   log("Clip %d source=%d duration=%d",frame,540,3030);
+-  for(int n=540;n<3570&&!problems;n++){
++  for(int n=540;n<182+540&&!problems;n++){
+    u32 key=0;
+    switch(n){
+     case 560:case 649:case 672:case 695:case 866:key=Left;break;
+@@ -258,7 +282,7 @@
+   }
+   if(pcm)fclose(pcm);
+   log("Timed comparison: %d frames, %d automatic/input transitions, %d failures",frame,phaseChanges,problems);
+-  return problems||frame!=3030||g.words.misses||g.p.art.missing||g.sound.misses?13:0;
++  return problems||frame!=182||g.words.misses||g.p.art.missing||g.sound.misses?13:0;
+  }
+ };
+ }

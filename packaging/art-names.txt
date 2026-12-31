@@ -720,6 +720,16 @@ rack
 roomKey
 ruleDivider
 ruleicon
+scorePoseA01
+scorePoseA10
+scorePoseA13
+scorePoseB01
+scorePoseB10
+scorePoseB13
+scorePoseC01
+scorePoseC02
+scorePoseC03
+scorePoseC04
 selL
 selR
 shade
@@ -729,6 +739,8 @@ sketchCard1
 sketchCardBack
 sketchKey0
 sketchKey1
+sleeveEdge1
+sleeveEdge2
 smoke1
 smoke2
 smoke3

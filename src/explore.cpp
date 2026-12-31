@@ -426,6 +426,23 @@ void Game::updateExplore(const Input&in){
  }
 }
 
+static const std::array<string,28>& waveKeys(){
+ static const std::array<string,28> keys=[](){
+  std::array<string,28> names;
+  for(int i=0;i<28;++i)names[i]=fmt("wave%d",i);
+  return names;
+ }();
+ return keys;
+}
+void Game::anticipateWave(int cel){
+ // Give the single picture worker up to two thirds of a second
+ // of lead at 24 fps. Existing textures are only touched, never
+ // duplicated or pinned outside the entrance.
+ if(!p.art.worker)return;
+ const auto& keys=waveKeys();
+ for(int n=cel+1;n<min(cel+17,56);++n)
+  if(!p.art.anticipate(tag(keys[n%28]),p.art.grade))break;
+}
 void Game::drawStanding(bool wave,float seconds){
  if(wave){
   // The down-light in Light_Event000 points through the centre of the
@@ -440,19 +457,9 @@ void Game::drawStanding(bool wave,float seconds){
  // The entrance arm is a separate plane behind the pillar, not part of
  // the standing figure. Two cycles at 24 fps finish before input is enabled.
  if(wave&&screen==Screen::Script&&seconds<56.f/24){
-  static const std::array<string,28> keys=[](){
-   std::array<string,28> names;
-   for(int i=0;i<28;++i)names[i]=fmt("wave%d",i);
-   return names;
-  }();
   int cel=seconds<0?-1:int(seconds*24.f);
-  // Start during the half-second spot light. Touch only the next
-  // eight cels, reusing the normal cache, grade and background worker.
-  if(p.art.worker){
-   for(int n=cel+1;n<min(cel+9,56);n++)
-    if(!p.art.anticipate(tag(keys[n%28]),p.art.grade))break;
-  }
-  if(cel>=0)p.upright(keys[cel%28],camera,entry::hand,entry::handSize,entry::handSize);
+  anticipateWave(cel);
+  if(cel>=0)p.upright(waveKeys()[cel%28],camera,entry::hand,entry::handSize,entry::handSize);
  }
  float x=0,y=0,z=0;
  if(!camera.project(center,x,y,z)||x< -1000||x>1960)return;

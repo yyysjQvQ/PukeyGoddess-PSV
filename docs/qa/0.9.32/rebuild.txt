@@ -1,0 +1,15 @@
+0.9.32 clean rebuild with VitaSDK (ARMv7).
+No existing object files, executables, game banks or saves in the second tree.
+262 source inputs checked. Restored eleven banks using the game VPK.
+Local JPEG decoder compiled from source. libjpeg-turbo 3.2.0 archive SHA-256 980dd81f425082aa6d7c9e47fef27554ce7a9ffc8e2f6e863b97d263c5c50858
+
+fb5dd15d701abf3613448b5804b7b3f03ebd056026e355ac54d0325e0af4e127  PukeyGoddess-PSV-0.9.32.vpk
+Executable SHA-256 1b7de46c23752cb9b50641a5299e7b3a72f247ea50f0b57fadc64f981ce941c0
+The two independently built .vpk files match byte for byte.
+
+ddf369244845645edfe5b993874da86babb33de9253a6057f0a492aae94f48e2  PGST-Save-Test-0.9.32.vpk
+Executable SHA-256 3b0b969007b4b61c4e3093a2bd5c39c75e6e2190b47873b4fa50c6de06531502
+The two independently built .vpk files match byte for byte.
+
+The game and probe only use their own save directories.
+All 11 banks match 0.9.31. Other entries except eboot.bin and param.sfo match too.

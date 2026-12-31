@@ -1,0 +1,31 @@
+zh-hans unchanged original=1442 other_port=115 max=98 glyphs matched=2069+1420
+zh-hant unchanged original=1442 other_port=115 max=101 glyphs matched=2058+1352
+ja      unchanged original=1442 other_port=115 max=135 glyphs matched=1646+1044
+en      unchanged original=1442 other_port=115 max=343 glyphs matched=1140+202
+ko      unchanged original=1442 other_port=115 max=152 glyphs matched=1780+894
+fr      unchanged original=1442 other_port=115 max=402 glyphs matched=1158+220
+de      unchanged original=1442 other_port=115 max=367 glyphs matched=1148+210
+es      unchanged original=1442 other_port=115 max=341 glyphs matched=1150+215
+es-419  unchanged original=1442 other_port=115 max=352 glyphs matched=1149+214
+it      unchanged original=1442 other_port=115 max=330 glyphs matched=1149+211
+pl      unchanged original=1442 other_port=115 max=329 glyphs matched=1153+217
+ru      unchanged original=1442 other_port=115 max=283 glyphs matched=1200+262
+pt-br   unchanged original=1442 other_port=115 max=343 glyphs matched=1156+221
+tr      unchanged original=1442 other_port=115 max=339 glyphs matched=1150+212
+th      unchanged original=1442 other_port=115 max=292 glyphs matched=1533+595
+PASS original=21630 shared glyphs=28128 new=19 retired=0. Bitmap and advance match including Thai remapping.
+
+art            900 valid entries
+materials      152 valid entries
+Cards        48 original prints, 96 distinct light variants
+sound          891 valid entries
+speech         709 valid entries
+movie           85 valid entries
+Video         8500 frames, 5992 distinct JPEG images, 1605 alpha masks
+Batches        340 parts -> 93, max base tint delta 4/255
+Detail       54036 fast, 91871 balanced, 155810 native triangles
+Geometry       878 batches, 155810 triangles, 187445 vertices, 3 navigation zones
+fonts           32 valid entries
+strings         15 valid entries
+Text         15 locales, each 1442 strings, 121 PSV labels, both credit rolls covered
+All asset checks passed.

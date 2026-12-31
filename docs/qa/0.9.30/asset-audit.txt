@@ -1,0 +1,40 @@
+0.9.28 to 0.9.30: all 888 existing entries match, compressed bytes included.
+New identifiers only: scorePoseA01, scorePoseA10, scorePoseA13, scorePoseB01, scorePoseB10, scorePoseB13, scorePoseC01, scorePoseC02, scorePoseC03, scorePoseC04, sleeveEdge1, sleeveEdge2
+All 11 banks match 0.9.29, including the 12 additional entries.
+
+art            900 valid entries
+materials      152 valid entries
+Cards        48 original prints, 96 distinct light variants
+sound          891 valid entries
+speech         709 valid entries
+movie           85 valid entries
+Video         8500 frames, 5992 distinct JPEG images, 1605 alpha masks
+Batches        340 parts -> 93, max base tint delta 4/255
+Detail       54036 fast, 91871 balanced, 155810 native triangles
+Geometry       878 batches, 155810 triangles, 187445 vertices, 3 navigation zones
+fonts           32 valid entries
+strings         15 valid entries
+Text         15 locales, each 1442 strings, 116 PSV labels, both credit rolls covered
+All asset checks passed.
+
+art            900 valid entries
+651 art entries identical to resized PC RGBA
+Original greyscale ending art: ['T_ENDING_000', 'T_ENDING_010', 'T_ENDING_020', 'T_ENDING_030', 'T_ENDING_040', 'T_ENDING_050', 'T_ENDING_070', 'T_ENDING_080']
+Original colour ending art: ['T_ENDING_060', 'T_ENDING_090', 'T_ENDING_100']
+
+art            900 valid entries
+character with PC lighting 85
+colour cut-in 73
+coverage-weighted distance copy 2
+first-person action 20
+generated lighting 4
+hand pose 15
+ink layer 24
+material mask 4
+projected PC mesh 5
+registered score light 2
+registered score tile 10
+static focus composite 1
+static light composite 4
+249 additional layer checks passed with original animation offsets.
+Checked 900/900 total entries with colour-audit.csv.

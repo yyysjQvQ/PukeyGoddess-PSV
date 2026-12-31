@@ -1,0 +1,53 @@
+--- a/tests/perf.hpp
++++ b/tests/perf.hpp
+@@ -141,20 +141,36 @@
+   g.disk.enabled=false;
+ #endif
+   memory();
+-  g.title();loop("title",150,0);
+-  g.setScreen(Screen::Opening);g.started=false;loop("intro",210,0);
+-  g.opts.effects=2;g.run.look=1;g.beginDuel();loop("counter",300,0);memory();
+-  g.opts.effects=1;g.run.look=0;
+-  g.beginDuel();loop("duel",810,2);memory();
+-  g.run.prepareVisit(g.rng,g.profile,false,false);g.openBar(true);loop("walk",480,1);memory();
+-  loop("talk",150,5);loop("skills",780,4);
+-#ifdef PGST_METER
+-  // Use another walk instead of showing the player's ending illustrations.
+-  g.run.prepareVisit(g.rng,g.profile,true,false);g.openBar();loop("washroom",462,1);memory();
+-#else
+-  loop("endings",462,3);memory();
+-#endif
+-  g.run.prepareVisit(g.rng,g.profile,false,true);g.openBar(true);loop("return",210,1);
++  struct Move{const char* label;int tier,points,player,rule;const char* expected;};
++  for(int repeat=0;repeat<3;repeat++)for(auto take:{
++     Move{"front",1,2,1,NoRule,"pair:judgeB"},
++     Move{"second",2,43,1,NoRule,"pair:judgeB"},
++     Move{"twice",2,43,1,Twice,"pair:judgeB"},
++     Move{"smile",1,0,5,NoRule,"T_FAM_RESULT_A_TYPEA_02"}}){
++   g.layer=Layer::None;g.run=Run{};g.run.firstWin=1;g.run.wins=1;g.run.tier=take.tier;g.run.look=take.tier-1;
++   g.opts.effects=take.tier;g.opts.animation=1;g.beginDuel();
++   auto& d=g.d;d.player=8;d.femme=take.points;d.cap=21;d.fcap=63;g.visualP=8;g.visualF=take.points;
++   d.rules[0]=take.rule;d.rules[1]=NoRule;int m=d.multi();d.count=0;d.chosen=1;
++   d.cups[0]={take.player==5?2:1,take.player*m,0,1,1};d.cups[1]={1,m,0,2,1};d.cups[2]={2,5*m,0,0,1};
++   g.transition=g.tipTime=g.saveInd=g.menuVoiceTime=0;
++   g.setPhase(Phase::Reveal,2.75f);g.nextPhase();g.nextPhase();
++   verify(g.phase==Phase::Drink,"end of toast");
++   g.pt=g.phaseLen-2.10f;
++   const float actual=g.phaseLen;
++   FramePacer lead;
++   int n=0;
++   while(g.phase==Phase::Drink&&n<130){
++    u64 t=micros();g.step(Input{},1.f/60);g.render();gpu::present();lead.finish(t,60);++n;
++   }
++   const char* pose=g.famMotion(g.resultStrong()?FamMotion::ResultStrong:FamMotion::ResultWeak).clip;
++   verify(!strcmp(take.expected,pose)&&g.phase==Phase::Judge,"pose and phase");
++   verify(d.femme==take.points+m&&d.player==8+take.player*m,"points");
++   u32 foreground=g.p.art.resultLoads;
++   loop(take.label,72,0);
++   verify(g.phase==Phase::Judge,"only score frames");
++   log("TARGET %d %s frames=144 pose=%s lead=%d film=%.3f pre=%u loads=%u",repeat,take.label,pose,n,actual,foreground,g.p.art.resultLoads-foreground);
++  }
++  memory();
+   log("STRESS %d frames, %d above 50 ms, %d assertions failed",total,totalSlow,fails);
+   return fails||g.words.misses||g.p.art.missing||g.sound.misses?6:0;
+  }

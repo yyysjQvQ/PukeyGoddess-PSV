@@ -1,0 +1,13 @@
+default GPU order: frames=4590 passes=5801 offscreen=1211 completed=5801 swaps=4590 retired=4590
+default GPU risks: pool=0 scene=0 early_swap=0 queued=0 free=0 invalid=0
+default Atmosphere bindings: grain=1530 smoke=3060
+default GPU bounds and lifetime: PASS
+first_audit GPU order: frames=4590 passes=6415 offscreen=1825 completed=6415 swaps=4590 retired=4590
+first_audit GPU risks: pool=0 scene=0 early_swap=0 queued=0 free=0 invalid=0
+first_audit Atmosphere bindings: grain=0 smoke=1305
+first_audit GPU memory error missing battle overlays, frame=4590 passes=6415 draws=392563 maps=0 pending=0
+identity_audit GPU order: frames=4590 passes=6420 offscreen=1830 completed=6420 swaps=4590 retired=4590
+identity_audit GPU risks: pool=0 scene=0 early_swap=0 queued=0 free=0 invalid=0
+identity_audit Atmosphere bindings: grain=0 smoke=1311
+identity_audit Merged edge: sources=1 binds=656 draws=656
+identity_audit GPU bounds and lifetime: PASS

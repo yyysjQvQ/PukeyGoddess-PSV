@@ -1,0 +1,41 @@
+Baseline from the older render path with unchanged inputs
+Chin-rest edge RMS [27.26, 28.27, 27.3]
+hair [246, 135, 158] mean absolute error 6.00
+glove [207, 161, 177] mean absolute error 16.33
+sleeve [38, 19, 28] mean absolute error 27.33
+chin [210, 135, 143] mean absolute error 20.67
+horn [158, 127, 147] mean absolute error 7.67
+Mean colour error 15.60, normal/2x face difference 0.00
+
+0.9.30 desktop
+Chin-rest edge RMS [43.98, 44.67, 38.55]
+hair [240, 133, 167] mean absolute error 3.00
+glove [205, 184, 201] mean absolute error 0.67
+sleeve [6, 2, 5] mean absolute error 3.33
+chin [238, 137, 171] mean absolute error 6.00
+horn [161, 133, 164] mean absolute error 4.33
+Mean colour error 3.47, normal/2x face difference 0.00
+PASS native chin-rest pose, both amounts and original colours
+art            900 valid entries
+scorePoseA01 max 0 mean 0.000000 above1 0
+scorePoseA10 max 0 mean 0.000000 above1 0
+scorePoseA13 max 0 mean 0.000000 above1 0
+scorePoseB01 max 0 mean 0.000000 above1 0
+scorePoseB10 max 0 mean 0.000000 above1 0
+scorePoseB13 max 0 mean 0.000000 above1 0
+scorePoseC01 max 0 mean 0.000000 above1 0
+scorePoseC02 max 0 mean 0.000000 above1 0
+scorePoseC03 max 0 mean 0.000000 above1 0
+scorePoseC04 max 0 mean 0.000000 above1 0
+PASS 10 native score poses, 5222400 pixels, matching source clocks
+
+0.9.28 reward text
+ref-soul visible rows [11, 12], ink width 254
+ref-trick-detail visible rows [14], ink width 329
+ref-trick-book visible rows [13], ink width 47
+
+0.9.30 reward text
+ref-soul visible rows [17, 20], ink width 402
+ref-trick-detail visible rows [19], ink width 482
+ref-trick-book visible rows [16], ink width 60
+PASS soul description, received trick detail and detail hint

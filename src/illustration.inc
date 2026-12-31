@@ -5,6 +5,7 @@ struct IllustrationWorker {
  SceUID wake=-1,thread=-1;
  std::atomic<bool> stop{false},complete{false};
  Bank input;
+ WaveCache entrance;
  Bytes packed,pixels;
  int w=0,h=0,light=0;
  std::atomic<u32> requested{0};
@@ -14,7 +15,14 @@ struct IllustrationWorker {
 #endif
  static int run(SceSize,void* arg){
   auto& w=**static_cast<IllustrationWorker**>(arg);
-  while(sceKernelWaitSema(w.wake,1,nullptr)>=0){
+  if(w.art)w.entrance.plan(w.input);
+  while(!w.stop.load()){
+   // Check for a queued picture between every two speculative reads.
+   // Only the worker touches its file cursor. Posting an ordinary job
+   // never waits for the full preload, even during a fast menu skip.
+   if(w.entrance.pending()){
+    if(sceKernelPollSema(w.wake,1)<0){w.entrance.readNext(w.input);continue;}
+   }else if(sceKernelWaitSema(w.wake,1,nullptr)<0)break;
    if(w.stop.load())break;
    std::atomic_thread_fence(std::memory_order_acquire);
 #if defined(PGST_TRANSITIONS) || defined(PGST_ENDURANCE)
@@ -39,7 +47,8 @@ struct IllustrationWorker {
   return started;
  }
  bool readImage(){
-  if(!input.bytes(requested,packed)||packed.size()<=8)return false;
+  if(const auto* local=entrance.find(requested))packed=*local;
+  else if(!input.bytes(requested,packed)||packed.size()<=8)return false;
   w=get16(packed.data());h=get16(packed.data()+2);
   if(w<1||w>2048||h<1||h>2048)return false;
   pixels.resize(w*h*4);
@@ -94,6 +103,9 @@ void Art::update(){
 #endif
  if(!images.count(key)){
   if(job->ok){
+#ifdef PGST_PREFETCH_TEST
+   if(job->entrance.find(id))waveWarm.push_back(id);
+#endif
    Sprite& s=images[key];
    if(uploadImage(s.t,id,job->pixels.data(),job->w,job->h,get32(job->packed.data()+4),false)){
     s.keepCard(id,job->pixels);

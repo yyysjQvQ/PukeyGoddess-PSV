@@ -1,0 +1,54 @@
+176 PGST Vita 0.9.30, check
+252 GXM constant storage: 1, projection=64 tint=16
+254 Solid material program available
+254 GXM fenced, pool=1048576, GPU=222 MHz, xbar=166 MHz
+493 Battle lens 960x544, GXM render target, dedicated=1 opaque=1
+566 Actor loop surfaces: 6 private, 2 shared, 10.31 MiB extra
+587 Short effects: 88 cached, 1099808 bytes in 16.94 ms including transitions
+587 Transition audio: 22 compressed starts, 1515784 bytes
+643 Mouth and glass preload: 40 cels, 337933 bytes
+645 Interface preload: 26 cels, 652508 bytes
+738 Content ready, 1442 text entries, 891 sounds, 85 clips
+1686 REWARD 00 default19=48/54/54 min=19.00/18.98/18.65 card=9 soul=SOULS_UNIQUE_ENVY01_TEXT
+1813 Movie preload: 79 surfaces, 41.85 MiB, extra=24, compressed=8 MiB
+6125 Locale zh-hans: 1442 IDs, font 2048x1272 / 2048x1488, missing 0
+6258 REWARD 01 default19=48/54/54 min=19.00/18.83/19.00 card=9 soul=SOULS_UNIQUE_GREED01_TEXT
+11754 Locale zh-hant: 1442 IDs, font 2048x1272 / 2048x1392, missing 0
+11864 REWARD 02 default19=48/54/54 min=19.00/18.43/18.79 card=9 soul=SOULS_UNIQUE_ENVY01_TEXT
+16791 Locale ja: 1442 IDs, font 2048x1048 / 2048x1072, missing 0
+16859 REWARD 03 default19=48/54/54 min=19.00/19.00/19.00 card=9 soul=SOULS_UNIQUE_PRIDE01_TEXT
+21908 Locale en: 1442 IDs, font 2048x712 / 1024x360, missing 0
+21999 REWARD 04 default19=48/54/54 min=19.00/18.88/19.00 card=6 soul=SOULS_UNIQUE_WRATH01_TEXT
+26865 Locale ko: 1442 IDs, font 2048x1040 / 2048x944, missing 0
+26930 REWARD 05 default19=37/54/54 min=16.08/18.93/19.00 card=9 soul=SOULS_UNIQUE_ENVY01_TEXT
+32183 Locale fr: 1442 IDs, font 2048x712 / 1024x368, missing 0
+32249 REWARD 06 default19=47/54/54 min=17.42/19.00/19.00 card=9 soul=SOULS_COMMON_BLESSED01_TEXT
+37307 Locale de: 1442 IDs, font 2048x712 / 1024x360, missing 0
+37373 REWARD 07 default19=48/54/54 min=19.00/18.81/18.97 card=9 soul=SOULS_UNIQUE_DAREKA03_TEXT
+42241 Locale es: 1442 IDs, font 2048x712 / 1024x368, missing 0
+42304 REWARD 08 default19=48/54/54 min=19.00/18.78/19.00 card=9 soul=SOULS_UNIQUE_GREED01_TEXT
+47528 Locale es-419: 1442 IDs, font 2048x712 / 1024x368, missing 0
+47588 REWARD 09 default19=47/54/54 min=17.48/18.64/19.00 card=9 soul=SOULS_UNIQUE_GREED01_TEXT
+52333 Locale it: 1442 IDs, font 2048x712 / 1024x360, missing 0
+52398 REWARD 10 default19=38/54/54 min=16.08/18.88/19.00 card=9 soul=SOULS_UNIQUE_GREED01_TEXT
+56081 Locale pl: 1442 IDs, font 2048x712 / 1024x368, missing 0
+56148 REWARD 11 default19=48/54/54 min=19.00/19.00/18.97 card=9 soul=SOULS_UNIQUE_LUST01_TEXT
+61508 Locale ru: 1442 IDs, font 2048x752 / 1024x448, missing 0
+61575 REWARD 12 default19=48/54/54 min=19.00/18.74/19.00 card=9 soul=SOULS_UNIQUE_GREED01_TEXT
+66654 Locale pt-br: 1442 IDs, font 2048x712 / 1024x368, missing 0
+66715 REWARD 13 default19=48/54/54 min=19.00/18.88/19.00 card=9 soul=SOULS_UNIQUE_GREED01_TEXT
+71659 Locale tr: 1442 IDs, font 2048x712 / 1024x368, missing 0
+71741 REWARD 14 default19=48/54/54 min=19.00/19.00/19.00 card=8 soul=SOULS_UNIQUE_DAREKA03_TEXT
+76822 Locale th: 1442 IDs, font 2048x864 / 1024x1000, missing 0
+76935 Device integration 351 frames, 0 errors
+76936 Art high 24.1 MiB, misses art=0 text=0 audio=0
+76937 Prepared 46 illustrations, unavailable glyphs 0
+76937 Video frames: 17 prefetched, 31 immediate, 0 from prepared starts
+76937 Movie lighting: 0 prepared, 0 immediate
+76943 Prepared sound starts 4, used 16
+76943 Short effects: 111 memory starts
+76943 Transition audio: 0 memory starts
+77063 Resident graphics memory peak=25165824 left=0
+77064 GXM finished frames=351 passes=351 poolMax=42680 skips=0
+77096 Audio prefetch 414 pages, 0 gaps
+77097 Exit 0

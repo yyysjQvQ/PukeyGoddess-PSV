@@ -1,0 +1,15 @@
+smile pixels 76750 reference edge pixels 20562
+low mean RGB 9.718, edge RGB 26.127, edge gradient MAE 151.762, edge retention 0.714, drift 1.348
+full-hi mean RGB 5.454, edge RGB 15.357, edge gradient MAE 78.513, edge retention 0.887, drift 0.498
+talk pixels 76911 reference edge pixels 19499
+low mean RGB 9.147, edge RGB 25.740, edge gradient MAE 152.189, edge retention 0.698, drift 1.297
+full-hi mean RGB 5.075, edge RGB 14.865, edge gradient MAE 76.266, edge retention 0.881, drift 0.502
+eyes pixels 76911 reference edge pixels 20570
+low mean RGB 9.832, edge RGB 26.672, edge gradient MAE 156.008, edge retention 0.702, drift 1.389
+full-hi mean RGB 5.445, edge RGB 15.374, edge gradient MAE 79.299, edge retention 0.880, drift 0.598
+result pixels 75653 reference edge pixels 17713
+low mean RGB 8.343, edge RGB 25.861, edge gradient MAE 145.515, edge retention 0.731, drift 1.398
+full-hi mean RGB 4.780, edge RGB 15.386, edge gradient MAE 77.807, edge retention 0.898, drift 0.625
+Mean low 9.2602 26.0998 151.3684 0.7112 1.3582
+Mean full-hi 5.1884 15.2453 77.9713 0.8865 0.5558
+vs baseline % improvement 43.97 41.59 48.49

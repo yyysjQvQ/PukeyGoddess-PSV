@@ -1,0 +1,53 @@
+199 PGST Vita 0.9.29, check
+279 GXM constant storage: 1, projection=64 tint=16
+280 Solid material program available
+280 GXM fenced, pool=1048576, GPU=222 MHz, xbar=166 MHz
+518 Battle lens 960x544, GXM render target, dedicated=1 opaque=1
+591 Actor loop surfaces: 6 private, 2 shared, 10.31 MiB extra
+613 Short effects: 88 cached, 1099808 bytes in 17.31 ms including transitions
+614 Transition audio: 22 compressed starts, 1515784 bytes
+667 Mouth and glass preload: 40 cels, 337933 bytes
+670 Interface preload: 26 cels, 652508 bytes
+764 Content ready, 1442 text entries, 891 sounds, 85 clips
+786 Testing menu / combat / bar
+1857 Movie preload: 79 surfaces, 41.85 MiB, extra=24, compressed=8 MiB
+2050 Scene preloaded 34 textures before play
+2768 Scene 62.5 MiB materials, 878 batches, counter 1, 718 ms
+41732 Phase after a round 12, alcohol 5/15 and 1/6
+65044 Projection 0 calls 205 triangles 18616
+65132 Projection 1 calls 2 triangles 4
+65210 Projection 2 calls 174 triangles 14350
+65294 Projection 3 calls 1 triangles 2
+65485 Sticks entrance frames=177 distance=489.9 cm yaw=70.7 deg maxStep=3.77 cm pos=53.8,18.2,189.7
+65814 Sticks bar frames=548 distance=1052.9 cm yaw=531.4 deg maxStep=3.77 cm pos=-308.0,11.7,186.0
+66588 Sticks stairs frames=944 distance=1918.4 cm yaw=760.8 deg maxStep=3.77 cm pos=-530.5,-27.3,187.4
+66831 Sticks behind bar frames=1448 distance=3291.5 cm yaw=1010.6 deg maxStep=3.77 cm pos=-137.6,-267.4,186.0
+67280 Sticks bar keys frames=1546 distance=3541.3 cm yaw=1025.0 deg maxStep=3.77 cm pos=87.1,-6.0,186.0
+67280 Manual exploration audit 21 screenshots, errors=0
+136762 Lip comparison: 24 pairs with matched actor frame and mouth pose
+140498 Reference result clock 0.667 channel=actor clip=ae19aa1b frame=4
+140579 Reference result clock 0.700 channel=actor clip=ae19aa1b frame=4
+140647 Reference result clock 1.067 channel=actor clip=ae19aa1b frame=0
+140730 Reference result clock 1.200 channel=actor clip=ae19aa1b frame=3
+140797 Reference result clock 1.233 channel=actor clip=ae19aa1b frame=4
+140864 Reference result clock 1.633 channel=actor clip=ae19aa1b frame=0
+140961 Reference result clock 2.700 channel=actor clip=ae19aa1b frame=11
+141229 Reference result clock 2.400 channel=actor clip=ae19aa1b frame=4
+154244 Reference chin pose pair:judgeB totals=44/9 multi=1
+154460 Reference chin pose pair:judgeB totals=45/10 multi=2
+155628 Native score readback 10 projected poses
+155628 Reference match: 5 adjudications, 2 deck rewards, side order and half-turn board covered
+157227 First table fade 0.800 left at 0.767
+157311 Launch: notice, intro movie, title, overwrite, both difficulties, 252 XP, door, skip and first board
+157311 Journey finished, 2164 rendered, 156525 ms, 0 assertions failed
+157311 Art high 53.4 MiB, misses art=0 text=0 audio=0
+157311 Prepared 156 illustrations, unavailable glyphs 0
+157312 Video frames: 119 prefetched, 46 immediate, 24 from prepared starts
+157312 Movie lighting: 48 prepared, 96 immediate
+157326 Prepared sound starts 99, used 32
+157326 Short effects: 300 memory starts
+157327 Transition audio: 31 memory starts
+157599 Resident graphics memory peak=25165824 left=0
+157599 GXM finished frames=2164 passes=2390 poolMax=57312 skips=0
+157628 Audio prefetch 637 pages, 0 gaps
+157628 Exit 0

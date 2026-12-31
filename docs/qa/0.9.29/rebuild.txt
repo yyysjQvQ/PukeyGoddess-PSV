@@ -1,0 +1,38 @@
+PS Vita 0.9.29 / clean build verification
+Fresh staging directory, 11 verified banks restored through tools/restore.py.
+Local NEON decoder rebuilt from the source archive with tools/build_jpeg.py.
+Only content difference after ar timestamps: jcmaster.c.obj (encoder) build date 20261227 vs 20261229.
+libjpeg-turbo 3.2.0 archive SHA-256 980dd81f425082aa6d7c9e47fef27554ce7a9ffc8e2f6e863b97d263c5c50858
+Archive member count: 119 ELF objects: 117 timestamp fields changed: 118
+Local library 7e9c4cb85b5383ccad28ac9c7829b16a87074856ce4b9aeafd5cb2b4539470f3
+Clean rebuild c92120d108c72ce5c2bc6775e141cdeea8bf93b09d205777fb765e66f1521244
+SDK decoder also compiled.
+
+Output release
+eboot.bin SHA-256 300f97f2c44a2864e965bfa04c63f93b763d5d262091f7b2c6e96a879b887049
+Rebuilt executable matches VPK.
+Verified 22 members / 640449721 unpacked bytes
+Package PukeyGoddess-PSV-0.9.29.vpk 582770212 bytes
+SHA256 677781ebefab7cfe079b5e2da347ce3e56ab98026618b89e3006cd2ed968ad18
+Both entire packages match byte for byte.
+
+Output meter
+eboot.bin SHA-256 348cab024a9371a18e5e6cf189101560d4ef443973ae9a6211a4aa513c25f243
+Rebuilt executable matches VPK.
+Verified 22 members / 640435883 unpacked bytes
+Package PGST-FPS-Test-0.9.29.vpk 582749349 bytes
+SHA256 4a3e0f44731a849a43a44f6d977287602b4a39c18c1eb94c083f245180ff8da8
+Both entire packages match byte for byte.
+
+art.bin 92584693 05c862f3d24f85b34f6290cdc384d4712467bb1444d80b873c085acacc39dc53
+credits.bin 27768 890e950ca86e63679bd8d5c6e9bf3b9af82036c05b4a7e2cb7fa596f43dc9cb0
+credits2.bin 2876 6bace6ffe0fb78a9b85f607c85f94d493caebbdf293fa1f5933f50796318a8f3
+fonts.bin 13370284 5f7970833b3b872c985f89291a4581c70d7826622cedfb0bd3aad053751fe302
+materials.bin 37664085 5cd3a3b53a51c82b42457ad47e2f832b22f15a1affd814a4a43d151c276dbe5d
+movie.bin 365245710 f48da3edca3d87ec1e23305992069d2ac7ccad7142bef1c6f0f2d75a202dbafb
+nav.bin 695400 7890c08a55f3d2dfbdd1aff664c9309c3453fa7dd0a801f0582a803e3e42e131
+sound.bin 121010556 1efbba3b800862ada8f936d9e5753c15c8d6419eb3708211f1bfab346d726ca4
+speech.bin 184772 b56d978ec97cca27c5ae036cb0c7e7d7b003cb66fb790836ad28c97bc275f09b
+strings.bin 1798554 c95631866becf712fc68a042ce48972ed50745e381097238e905e98219c8d952
+world.bin 6212080 070f6434638b06adbfaa6eaafae809be98dc2bb220b0198845937d35b4673e08
+Total restored: 638796778 bytes.

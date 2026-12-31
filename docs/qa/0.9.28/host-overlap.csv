@@ -1,0 +1,3 @@
+scene,clip_id,sample,max_frame_ms,movie_wait_and_decode_ms,independent_read_ms,approximate_overlap_ms,max_ram_timer_gap_ms
+duel,ae19aa1b,6,12570.78,12568.35,13812.283,12530.61,19.373
+skills,42b21091,7,4186.67,4184.57,4373.149,4164.02,19.373

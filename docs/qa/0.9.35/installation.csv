@@ -1,0 +1,10 @@
+test,version,external,notice,embedded_banks,preserved_files
+standalone,0.9.35,False,False,True,3
+previous,0.9.34,True,False,False,3
+update,0.9.35,True,False,False,3
+missing,0.9.35,True,True,False,3
+short,0.9.35,True,True,False,3
+first,0.9.35,True,False,False,3
+full,0.9.35,False,False,True,3
+reverse,0.9.35,True,False,False,3
+played,0.9.35,True,False,False,3

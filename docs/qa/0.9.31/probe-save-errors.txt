@@ -1,0 +1,101 @@
+// Standalone ARM journal/exit-prompt test. For a separate, disposable
+// Vita3K profile only. Replace tests/recorded.hpp in a clean source copy,
+// add --wrap=sceIoOpen and --wrap=sceAppMgrGetDevInfo at link time,
+// then build recorded. This code never targets a normal save directory.
+namespace saveprobe {
+static std::atomic<int> injected{0},hits{0},queries{0};
+static uint64_t space=0;
+static string path;
+static constexpr uint64_t capacity=128ull*1024*1024*1024;
+extern "C" SceUID __real_sceIoOpen(const char*,int,SceMode);
+extern "C" int __real_sceAppMgrGetDevInfo(const char*,uint64_t*,uint64_t*);
+extern "C" SceUID __wrap_sceIoOpen(const char* name,int flags,SceMode mode){
+ const int code=injected.load();
+ if(code&&name&&(flags&SCE_O_WRONLY)&&path==name){++hits;return code;}
+ return __real_sceIoOpen(name,flags,mode);
+}
+extern "C" int __wrap_sceAppMgrGetDevInfo(const char* dev,uint64_t* total,uint64_t* avail){
+ if(dev&&injected.load()&&total&&avail&&!strcmp(dev,"ux0:")){
+  ++queries;*total=capacity;*avail=space;return 0;
+ }
+ return __real_sceAppMgrGetDevInfo(dev,total,avail);
+}
+static Bytes readSlot(const string& filename){
+ FileReader fd;Bytes data(832);
+ if(!fd.open(filename)||fd.size()!=832||!fd.read(0,data.data(),832))return {};
+ return data;
+}
+}
+inline void Rig::recorded(){
+ using namespace saveprobe;
+ const auto root=string(userdir)+"scratch-save-"+std::to_string(micros());
+ if(!g.testing||g.disk.enabled||g.disk.writer||sceIoMkdir(root.c_str(),0777)<0){check(false,"private probe directory");return;}
+ g.disk.directory=root+"/";
+ g.saved=Save{};g.live=Record{};g.setScreen(Screen::Notice,0);g.title();
+ g.disk.enabled=true;
+ g.t=g.titleTime=2;g.transition=0;g.menu=1;
+ g.saved.current.checkpoint=InBar;g.saved.current.profile.coins=901;
+ g.saved.current.profile.award(17);g.saved.other.checkpoint=InBar;
+ g.saved.other.run.challenge=1;g.saved.other.profile.coins=504;
+ g.saved.shareUnlocks();g.live=g.saved.current;
+ check(g.save()&&g.disk.finish(g.saved)&&g.saved.writes==1,"first commit");
+ g.profile.coins=g.saved.current.profile.coins=902;
+ check(g.save()&&g.disk.finish(g.saved)&&g.saved.writes==2&&g.disk.lastGood==0,"second commit");
+ const string a=g.disk.filename(0),b=g.disk.filename(1),m=g.disk.recoveryPath();
+ const auto fullA=readSlot(a),fullB=readSlot(b),mirror=readSlot(m);
+ if(fullA.size()!=832||fullB.size()!=832||fullA!=mirror||fullB==fullA){check(false,"seed files");return;}
+ Save restored;
+ auto previousIntact=[&](){
+  return fullA==readSlot(a)&&fullB==readSlot(b)&&mirror==readSlot(m)&&
+   g.disk.read(restored)&&restored.writes==2&&restored.hasRun(false)&&restored.hasRun(true)&&
+   restored.current.profile.coins==902&&restored.other.profile.coins==504&&
+   restored.current.profile.trophy(17)&&restored.other.profile.trophy(17);
+ };
+ check(previousIntact(),"both campaigns and trophy persisted");
+ g.profile.coins=g.saved.current.profile.coins=903;
+ constexpr uint64_t counters[]={1900000000ull,1999999999ull,2000000000ull,2000000001ull,
+   2147483647ull,2147483648ull,2147483649ull,2250000000ull,2500000000ull,
+   3000000000ull,4294967295ull,4294967296ull,4294967297ull,8589934592ull,68719476736ull};
+ path=b;
+ int selected=0;
+ for(int i=0;i<15;++i){
+  auto lang=Language(i);
+  check(g.changeLanguage(lang),"change language");
+  const auto full=g.get("PSV_SAVE_FULL"),access=g.get("PSV_SAVE_ACCESS");
+  check(!full.empty()&&!access.empty()&&access!=full,"separate notices");
+  for(int mode=0;mode<2;++mode){
+   if(!g.running||g.leaving||g.disk.writer||g.disk.lastGood!=0){check(false,"ready to retry safely");return;}
+   const bool filled=mode==1;
+   space=filled?0:counters[i];
+   hits=0;queries=0;
+   injected.store(int(filled?0x8001001cu:0x8001000du));
+   g.confirm(Prompt::Quit);g.acceptPrompt();
+   injected.store(0);
+   bool retry=hits.load()==(filled?1:4)&&queries.load()==1;
+   check(retry,"retry count and capacity query count");
+   check(!g.disk.writer&&!g.disk.pending()&&g.saved.writes==2&&g.disk.lastGood==0,"stop queue on failure");
+   check(g.disk.issue==(filled?SaveIssue::Full:SaveIssue::Access)&&g.tip==(filled?full:access)&&
+     g.saveTip&&g.tipTime>0&&!g.saveInd,"correct error message and no success indicator");
+   check(!g.leaving&&g.running&&g.layer==Layer::Confirm&&g.prompt==Prompt::Unsaved&&g.option==1,"safe default");
+   check(previousIntact(),"all three files intact");
+   g.lt=.7f;g.t=g.titleTime=2;
+   render(fmt("save-probe-%02d-%s",i,filled?"full":"access").c_str());
+   input(Ok,.08f);
+   check(!g.leaving&&g.running&&g.layer==Layer::None&&g.saved.writes==2,"default keeps player in game");
+   log("Save probe %02d %s %s free=%llu hits=%d queries=%d failures=%d",i,languageCode(lang),filled?"full":"access",
+      (unsigned long long)space,hits.load(),queries.load(),failures);
+   ++selected;
+  }
+ }
+ check(g.changeLanguage(Language::Hans),"restore initial language");
+ check(previousIntact()&&g.saved.current.profile.coins==903,"unsaved progress intact");
+ g.confirm(Prompt::Quit);g.acceptPrompt();
+ check(g.leaving&&g.disk.confirmed()&&!g.saveTip&&g.tipTime<=0&&g.saved.writes==3&&g.disk.lastGood==1,"commit before exit");
+ check(fullA==readSlot(a)&&readSlot(b)==readSlot(m)&&readSlot(b)!=fullB&&
+    g.disk.read(restored)&&restored.writes==3&&restored.hasRun(false)&&restored.hasRun(true)&&
+    restored.current.profile.coins==903&&restored.other.profile.coins==504&&
+    restored.current.profile.trophy(17)&&restored.other.profile.trophy(17),"clean retry with both modes");
+ log("Save probe final decisions=%d seq=%u coins=%d/%d failures=%d",selected,restored.writes,
+      restored.current.profile.coins,restored.other.profile.coins,failures);
+ g.disk.enabled=false;
+}
